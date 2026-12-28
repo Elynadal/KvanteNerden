@@ -1,0 +1,51 @@
+[
+  {
+    "objectID": "posts/forste-innlegg.html",
+    "href": "posts/forste-innlegg.html",
+    "title": "Velkommen til Kvantenerden",
+    "section": "",
+    "text": "Her starter reisen! Jeg har ikke kommet til de rene kvantefagene ennå, men grunnmuren bygges steg for steg.\nEn av de kuleste ligningene jeg gleder meg til å forstå helt til bunns, er Schrödinger-ligningen:\n\\[\\hat{H}\\psi = E\\psi\\]\n\n\n\n\n\n\nNoteHvorfor denne siden finnes\n\n\n\nÅ forklare det man lærer med egne ord er en av de beste måtene å faktisk forstå faget på."
+  },
+  {
+    "objectID": "fag.html",
+    "href": "fag.html",
+    "title": "Fagene mine",
+    "section": "",
+    "text": "Her samler jeg notater og forklaringer etter hvert som jeg jobber meg gjennom studiet."
+  },
+  {
+    "objectID": "fag.html#grunnmuren",
+    "href": "fag.html#grunnmuren",
+    "title": "Fagene mine",
+    "section": "Grunnmuren",
+    "text": "Grunnmuren\n\nMatematikk & lineær algebra (kommer snart)\nFysikk & mekanikk (kommer snart)\nProgrammering i Python og C++ (kommer snart)"
+  },
+  {
+    "objectID": "fag.html#veien-videre",
+    "href": "fag.html#veien-videre",
+    "title": "Fagene mine",
+    "section": "Veien videre",
+    "text": "Veien videre\n\nKvantemekanikk og kvanteteknologi (gleder meg!)"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "About this site"
+  },
+  {
+    "objectID": "blogg.html",
+    "href": "blogg.html",
+    "title": "Kvantebloggen",
+    "section": "",
+    "text": "Her skriver jeg om veien mot kvanteteknologi – små og store aha-øyeblikk, studiehverdag og nerdete digresjoner.\n\n\n\n\n\n\n\n\n\n\n\n\nVelkommen til Kvantenerden\n\n\n\nStart\n\nRealfag\n\n\n\n\n\n\n\n\n\n\n\n\ndes. 2026\n\n\n\n:::\n:::\n:::\nIngen resultater\n:::\n:::"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "KvanteNerden",
+    "section": "",
+    "text": "This is a Quarto website.\nTo learn more about Quarto websites visit https://quarto.org/docs/websites."
+  }
+]
