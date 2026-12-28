@@ -1,0 +1,13 @@
+---
+title: "Fagene mine"
+---
+
+Her samler jeg notater og forklaringer etter hvert som jeg jobber meg gjennom studiet.
+
+## Grunnmuren
+* **Matematikk & lineær algebra** *(kommer snart)*
+* **Fysikk & mekanikk** *(kommer snart)*
+* **Programmering i Python og C++** *(kommer snart)*
+
+## Veien videre
+* **Kvantemekanikk og kvanteteknologi** *(gleder meg!)*

@@ -1,0 +1,16 @@
+---
+title: "Velkommen til Kvantenerden"
+date: 2026-12-28
+categories: [Start, Realfag]
+---
+
+Her starter reisen! Jeg har ikke kommet til de rene kvantefagene ennå, men grunnmuren bygges steg for steg.
+
+En av de kuleste ligningene jeg gleder meg til å forstå helt til bunns, er Schrödinger-ligningen:
+
+$$\hat{H}\psi = E\psi$$
+
+::: {.callout-note}
+## Hvorfor denne siden finnes
+Å forklare det man lærer med egne ord er en av de beste måtene å faktisk forstå faget på.
+:::
