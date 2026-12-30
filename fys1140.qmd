@@ -1,0 +1,19 @@
+---
+title: "Introduksjon til Kvanteteknologi (FYS1140)"
+---
+
+Her samler jeg notater, nøkkelbegreper og forklaringer fra FYS1140.
+
+## Hva emnet handler om
+
+*(Kommer snart – oversikt over emnet og hovedtemaene.)*
+
+## Sentrale begreper og notater
+
+- Qubits og superposisjon
+- Sammenfiltring (entanglement)
+- Kvanteporter og måling
+
+---
+
+[← Tilbake til Fagene mine](fag.qmd)

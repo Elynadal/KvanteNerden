@@ -5,9 +5,7 @@ title: "Fagene mine"
 Her samler jeg notater og forklaringer etter hvert som jeg jobber meg gjennom studiet.
 
 ## Grunnmuren
-* **Matematikk & lineær algebra** *(kommer snart)*
-* **Fysikk & mekanikk** *(kommer snart)*
-* **Programmering i Python og C++** *(kommer snart)*
 
-## Veien videre
-* **Kvantemekanikk og kvanteteknologi** *(gleder meg!)*
+- [**Introduksjon til Kvanteteknologi (FYS1140)**](fys1140.qmd) *(kommer snart)*
+- [**Klassisk mekanikk (FYS1105)**](fys1105.qmd) *(kommer snart)*
+- [**Prøveforskning på den transverse Ising-modellen**](ising-modellen.qmd) *(kommer snart)*

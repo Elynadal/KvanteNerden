@@ -1,0 +1,19 @@
+---
+title: "Klassisk mekanikk (FYS1105)"
+---
+
+Her samler jeg notater, utledninger og intuisjon fra FYS1105.
+
+## Hva emnet handler om
+
+*(Kommer snart – oversikt over pensum og viktige sammenhenger.)*
+
+## Sentrale temaer og notater
+
+- Newtons lover og bevaringslover
+- Lagrange-mekanikk
+- Hamilton-formalisme og svingninger
+
+---
+
+[← Tilbake til Fagene mine](fag.qmd)

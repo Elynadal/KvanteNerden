@@ -1,0 +1,27 @@
+---
+title: "Prøveforskning på den transverse Ising-modellen"
+---
+
+Her dokumenterer jeg egne eksperimenter, simuleringer og forståelse av den transverse Ising-modellen (TFIM).
+
+## Målet med prosjektet
+
+*(Kommer snart – kort beskrivelse av hva jeg utforsker og hvordan jeg modellerer systemet.)*
+
+## Teori og modell
+
+Hamilton-operatoren for en 1D transvers Ising-modell kan skrives slik i Quarto med vanlig LaTeX:
+
+$$
+\hat{H} = -J \sum_{i} \hat{\sigma}_i^z \hat{\sigma}_{i+1}^z - h \sum_{i} \hat{\sigma}_i^x
+$$
+
+## Logg og simuleringer
+
+- Oppsett av modell og parametere
+- Numeriske forsøk i Python
+- Observasjoner og faseoverganger
+
+---
+
+[← Tilbake til Fagene mine](fag.qmd)
