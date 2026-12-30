@@ -2,6 +2,8 @@
 title: "KvanteNerden"
 ---
 
-This is a Quarto website.
+Jeg er en student på Bachelor i Kvanteteknologi. 
 
-To learn more about Quarto websites visit <https://quarto.org/docs/websites>.
+Dette er min reise gjennom studiene og jeg vil vise både studiehverdagen og 
+det jeg lærer i de forskjellige emnene.
+

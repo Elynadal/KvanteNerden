@@ -1,5 +1,6 @@
 ---
-title: "About"
+title: "Om meg"
 ---
 
-About this site
+Jeg er en person på 42 år som studerer Bachelor i Kvanteteknologi.
+Jeg har også nettsiden [www.ospda.com](https://ospda.com){target="_blank"}, hvor jeg har skrevet en bruksanvisning i å bygge opp et helt menneske.
