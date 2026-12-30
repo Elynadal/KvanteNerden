@@ -7,83 +7,6 @@
     "text": "Her starter reisen! Jeg har ikke kommet til de rene kvantefagene ennå, men grunnmuren bygges steg for steg.\nEn av de kuleste ligningene jeg gleder meg til å forstå helt til bunns, er Schrödinger-ligningen:\n\\[\\hat{H}\\psi = E\\psi\\]\n\n\n\n\n\n\nNoteHvorfor denne siden finnes\n\n\n\nÅ forklare det man lærer med egne ord er en av de beste måtene å faktisk forstå faget på."
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Velkommen til KvanteNerden!",
-    "section": "",
-    "text": "Jeg er en student på Bachelor i Kvanteteknologi.\nDette er min reise gjennom studiene og jeg vil vise både studiehverdagen og det jeg lærer i de forskjellige emnene."
-  },
-  {
-    "objectID": "fys1105.html",
-    "href": "fys1105.html",
-    "title": "Klassisk mekanikk (FYS1105)",
-    "section": "",
-    "text": "Her samler jeg notater, utledninger og intuisjon fra FYS1105."
-  },
-  {
-    "objectID": "fys1105.html#hva-emnet-handler-om",
-    "href": "fys1105.html#hva-emnet-handler-om",
-    "title": "Klassisk mekanikk (FYS1105)",
-    "section": "Hva emnet handler om",
-    "text": "Hva emnet handler om\n(Kommer snart – oversikt over pensum og viktige sammenhenger.)"
-  },
-  {
-    "objectID": "fys1105.html#sentrale-temaer-og-notater",
-    "href": "fys1105.html#sentrale-temaer-og-notater",
-    "title": "Klassisk mekanikk (FYS1105)",
-    "section": "Sentrale temaer og notater",
-    "text": "Sentrale temaer og notater\n\nNewtons lover og bevaringslover\nLagrange-mekanikk\nHamilton-formalisme og svingninger\n\n\n← Tilbake til Fagene mine"
-  },
-  {
-    "objectID": "blogg.html",
-    "href": "blogg.html",
-    "title": "Kvantebloggen",
-    "section": "",
-    "text": "Her skriver jeg om veien mot kvanteteknologi – små og store aha-øyeblikk, studiehverdag og nerdete digresjoner.\n\n\n\n\n\n\n\n\n\n\n\n\nVelkommen til Kvantenerden\n\n\n\nStart\n\nRealfag\n\n\n\n\n\n\n\n\n\n\n\n\ndes. 2026\n\n\n\n:::\n:::\n:::\nIngen resultater\n:::\n:::"
-  },
-  {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "Om meg",
-    "section": "",
-    "text": "Jeg er en person på 42 år som studerer Bachelor i Kvanteteknologi.\nJeg har også laget nettsiden www.ospda.com, hvor jeg har skrevet en bruksanvisning i å bygge opp et helt menneske."
-  },
-  {
-    "objectID": "fag.html",
-    "href": "fag.html",
-    "title": "Fagene mine",
-    "section": "",
-    "text": "Her samler jeg notater og forklaringer etter hvert som jeg jobber meg gjennom studiet."
-  },
-  {
-    "objectID": "fag.html#grunnmuren",
-    "href": "fag.html#grunnmuren",
-    "title": "Fagene mine",
-    "section": "Grunnmuren",
-    "text": "Grunnmuren\n\nIntroduksjon til Kvanteteknologi (FYS1140) (kommer snart)\nKlassisk mekanikk (FYS1105) (kommer snart)\nPrøveforskning på den transverse Ising-modellen (kommer snart)"
-  },
-  {
-    "objectID": "fys1140.html",
-    "href": "fys1140.html",
-    "title": "Introduksjon til Kvanteteknologi (FYS1140)",
-    "section": "",
-    "text": "Her samler jeg notater, nøkkelbegreper og forklaringer fra FYS1140."
-  },
-  {
-    "objectID": "fys1140.html#hva-emnet-handler-om",
-    "href": "fys1140.html#hva-emnet-handler-om",
-    "title": "Introduksjon til Kvanteteknologi (FYS1140)",
-    "section": "Hva emnet handler om",
-    "text": "Hva emnet handler om\n(Kommer snart – oversikt over emnet og hovedtemaene.)"
-  },
-  {
-    "objectID": "fys1140.html#sentrale-begreper-og-notater",
-    "href": "fys1140.html#sentrale-begreper-og-notater",
-    "title": "Introduksjon til Kvanteteknologi (FYS1140)",
-    "section": "Sentrale begreper og notater",
-    "text": "Sentrale begreper og notater\n\nQubits og superposisjon\nSammenfiltring (entanglement)\nKvanteporter og måling\n\n\n← Tilbake til Fagene mine"
-  },
-  {
     "objectID": "ising-modellen.html",
     "href": "ising-modellen.html",
     "title": "Prøveforskning på den transverse Ising-modellen",
@@ -110,5 +33,89 @@
     "title": "Prøveforskning på den transverse Ising-modellen",
     "section": "Logg og simuleringer",
     "text": "Logg og simuleringer\n\nOppsett av modell og parametere\nNumeriske forsøk i Python\nObservasjoner og faseoverganger\n\n\n← Tilbake til Fagene mine"
+  },
+  {
+    "objectID": "fys1140.html",
+    "href": "fys1140.html",
+    "title": "Introduksjon til Kvanteteknologi (FYS1140)",
+    "section": "",
+    "text": "Her samler jeg notater, nøkkelbegreper og forklaringer fra FYS1140."
+  },
+  {
+    "objectID": "fys1140.html#hva-emnet-handler-om",
+    "href": "fys1140.html#hva-emnet-handler-om",
+    "title": "Introduksjon til Kvanteteknologi (FYS1140)",
+    "section": "Hva emnet handler om",
+    "text": "Hva emnet handler om\n(Kommer snart – oversikt over emnet og hovedtemaene.)"
+  },
+  {
+    "objectID": "fys1140.html#sentrale-begreper-og-notater",
+    "href": "fys1140.html#sentrale-begreper-og-notater",
+    "title": "Introduksjon til Kvanteteknologi (FYS1140)",
+    "section": "Sentrale begreper og notater",
+    "text": "Sentrale begreper og notater\n\nQubits og superposisjon\nSammenfiltring (entanglement)\nKvanteporter og måling\n\n\n← Tilbake til Fagene mine"
+  },
+  {
+    "objectID": "fag.html",
+    "href": "fag.html",
+    "title": "Fagene mine",
+    "section": "",
+    "text": "Her samler jeg notater og forklaringer etter hvert som jeg jobber meg gjennom studiet."
+  },
+  {
+    "objectID": "fag.html#grunnmuren",
+    "href": "fag.html#grunnmuren",
+    "title": "Fagene mine",
+    "section": "Grunnmuren",
+    "text": "Grunnmuren\n\nIntroduksjon til Kvanteteknologi (FYS1140) (kommer snart)\nKlassisk mekanikk (FYS1105) (kommer snart)\nPrøveforskning på den transverse Ising-modellen (kommer snart)"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "Om meg",
+    "section": "",
+    "text": "Jeg er en person på 42 år som studerer Bachelor i Kvanteteknologi.\nJeg har også laget nettsiden www.ospda.com, hvor jeg har skrevet en bruksanvisning i å bygge opp et helt menneske."
+  },
+  {
+    "objectID": "blogg.html",
+    "href": "blogg.html",
+    "title": "Kvantebloggen",
+    "section": "",
+    "text": "Her skriver jeg om veien mot kvanteteknologi – små og store aha-øyeblikk, studiehverdag og nerdete digresjoner.\n\n\n\n\n\n\n\n\n\n\n\n\nSiden er oppe og går\n\n\n\nStart\n\nKvanteteknologi\n\n\n\n\nEt kort testinnlegg for å bekrefte at bloggflyten i Quarto og GitHub Pages fungerer.\n\n\n\n\n\n\n\ndes. 2026\n\n\n\n:::\n:::\n\n\n\n\n\n\n\n\nVelkommen til Kvantenerden\n\n\n\nStart\n\nRealfag\n\n\n\n\n\n\n\n\n\n\n\n\ndes. 2026\n\n\n\n:::\n:::\n:::\nIngen resultater\n:::\n:::"
+  },
+  {
+    "objectID": "fys1105.html",
+    "href": "fys1105.html",
+    "title": "Klassisk mekanikk (FYS1105)",
+    "section": "",
+    "text": "Her samler jeg notater, utledninger og intuisjon fra FYS1105."
+  },
+  {
+    "objectID": "fys1105.html#hva-emnet-handler-om",
+    "href": "fys1105.html#hva-emnet-handler-om",
+    "title": "Klassisk mekanikk (FYS1105)",
+    "section": "Hva emnet handler om",
+    "text": "Hva emnet handler om\n(Kommer snart – oversikt over pensum og viktige sammenhenger.)"
+  },
+  {
+    "objectID": "fys1105.html#sentrale-temaer-og-notater",
+    "href": "fys1105.html#sentrale-temaer-og-notater",
+    "title": "Klassisk mekanikk (FYS1105)",
+    "section": "Sentrale temaer og notater",
+    "text": "Sentrale temaer og notater\n\nNewtons lover og bevaringslover\nLagrange-mekanikk\nHamilton-formalisme og svingninger\n\n\n← Tilbake til Fagene mine"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Velkommen til KvanteNerden!",
+    "section": "",
+    "text": "Jeg er en student på Bachelor i Kvanteteknologi.\nDette er min reise gjennom studiene og jeg vil vise både studiehverdagen og det jeg lærer i de forskjellige emnene."
+  },
+  {
+    "objectID": "posts/andre-innlegg.html",
+    "href": "posts/andre-innlegg.html",
+    "title": "Siden er oppe og går",
+    "section": "",
+    "text": "Nå har jeg fått nettsiden KvanteNerden opp og jeg tror alt fungerer.\nJeg er veldig fornøyd med hvordan det har blitt. Gemini har hjulpet meg hvert steg på veien.\nAkkurat nå er det tre uker til studiene starter og jeg må begynne å forberede meg, særlig til Klassisk Mekanikk. Jeg tror jeg repeterer litt fra Fys1100 Mekanikk og Modellering. På den måten er jeg litt forberedt."
   }
 ]
