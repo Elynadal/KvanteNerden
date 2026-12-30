@@ -4,7 +4,12 @@
     "href": "posts/forste-innlegg.html",
     "title": "Velkommen til Kvantenerden",
     "section": "",
-    "text": "Her starter reisen! Jeg har ikke kommet til de rene kvantefagene ennå, men grunnmuren bygges steg for steg.\nEn av de kuleste ligningene jeg gleder meg til å forstå helt til bunns, er Schrödinger-ligningen:\n\\[\\hat{H}\\psi = E\\psi\\]\n\n\n\n\n\n\nNoteHvorfor denne siden finnes\n\n\n\nÅ forklare det man lærer med egne ord er en av de beste måtene å faktisk forstå faget på."
+    "text": "Her starter reisen! Jeg har ikke kommet til de rene kvantefagene ennå, men grunnmuren bygges steg for steg.\nEn av de kuleste ligningene jeg gleder meg til å forstå helt til bunns, er Schrödinger-ligningen:\n\\[\\hat{H}\\psi = E\\psi\\]\n\n\n\n\n\n\nNoteHvorfor denne siden finnes\n\n\n\nÅ forklare det man lærer med egne ord er en av de beste måtene å faktisk forstå faget på.",
+    "crumbs": [
+      "Blogg",
+      "Blogginnlegg",
+      "Velkommen til Kvantenerden"
+    ]
   },
   {
     "objectID": "ising-modellen.html",
@@ -81,7 +86,11 @@
     "href": "blogg.html",
     "title": "Kvantebloggen",
     "section": "",
-    "text": "Her skriver jeg om veien mot kvanteteknologi – små og store aha-øyeblikk, studiehverdag og nerdete digresjoner.\n\n\n\n\n\n\n\n\n\nSiden er oppe og går\n\n\n\nEt kort testinnlegg for å bekrefte at bloggflyten i Quarto og GitHub Pages fungerer.\n\n\n\n\n\n\n30.desember.2026\n\n\n\n\n\n\n\nVelkommen til Kvantenerden\n\n\n\n\n\n\n\n\n\n\n28.desember.2026\n\n\n\n\n\nIngen resultater"
+    "text": "Her skriver jeg om veien mot kvanteteknologi – små og store aha-øyeblikk, studiehverdag og nerdete digresjoner.\n\n\n\n\n\n\n\n\n\nSiden er oppe og går\n\n\n\nEt kort testinnlegg for å bekrefte at bloggflyten i Quarto og GitHub Pages fungerer.\n\n\n\n\n\n\n30.desember.2026\n\n\n\n\n\n\n\nVelkommen til Kvantenerden\n\n\n\n\n\n\n\n\n\n\n28.desember.2026\n\n\n\n\n\nIngen resultater",
+    "crumbs": [
+      "Blogg",
+      "Alle innlegg"
+    ]
   },
   {
     "objectID": "fys1105.html",
@@ -116,6 +125,11 @@
     "href": "posts/andre-innlegg.html",
     "title": "Siden er oppe og går",
     "section": "",
-    "text": "Nå har jeg fått nettsiden KvanteNerden opp og jeg tror alt fungerer.\nJeg er veldig fornøyd med hvordan det har blitt. Gemini har hjulpet meg hvert steg på veien.\nAkkurat nå er det tre uker til studiene starter og jeg må begynne å forberede meg, særlig til Klassisk Mekanikk. Jeg tror jeg repeterer litt fra Fys1100 Mekanikk og Modellering. På den måten er jeg litt forberedt."
+    "text": "Nå har jeg fått nettsiden KvanteNerden opp og jeg tror alt fungerer.\nJeg er veldig fornøyd med hvordan det har blitt. Gemini har hjulpet meg hvert steg på veien.\nAkkurat nå er det tre uker til studiene starter og jeg må begynne å forberede meg, særlig til Klassisk Mekanikk. Jeg tror jeg repeterer litt fra Fys1100 Mekanikk og Modellering. På den måten er jeg litt forberedt.",
+    "crumbs": [
+      "Blogg",
+      "Blogginnlegg",
+      "Siden er oppe og går"
+    ]
   }
 ]

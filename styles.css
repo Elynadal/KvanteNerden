@@ -238,3 +238,77 @@ text-decoration: none;
 text-decoration: underline;
 text-underline-offset: 4px;
 }
+
+/* === LYS NORDLYS-SIDEBAR (KVANTEBLOGGEN) === */
+body.quarto-dark #quarto-sidebar,
+body.quarto-light #quarto-sidebar {
+  background: linear-gradient(160deg, #E6ECFF 0%, #ECE4FF 55%, #DCF3F7 100%) !important;
+  color: #1E1B4B !important;
+}
+
+/* Litt ekstra lys og luftig variant når hele siden er i lys modus */
+body.quarto-light #quarto-sidebar {
+  background: linear-gradient(160deg, #F6F4FF 0%, #FFFFFF 55%, #ECF9FB 100%) !important;
+  border: 1px solid rgba(91, 53, 181, 0.18);
+  box-shadow: 0 8px 24px rgba(46, 26, 107, 0.08);
+}
+
+/* Avrundet, svevende kortform på PC-skjerm */
+@media (min-width: 992px) {
+  #quarto-sidebar {
+    border-radius: 16px;
+    padding: 1.35rem 1.15rem !important;
+    margin-top: 1.5rem;
+    height: fit-content;
+    max-height: calc(100vh - 120px);
+    border: 1px solid rgba(196, 181, 253, 0.55);
+    box-shadow: 0 10px 28px rgba(8, 6, 28, 0.35);
+  }
+}
+
+/* Overskrift og seksjonstitler i sidebaren */
+#quarto-sidebar .sidebar-title,
+#quarto-sidebar .sidebar-title a {
+  color: #2E1A6B !important;
+  font-weight: 700;
+}
+
+/* Vanlige lenker og blogginnlegg */
+#quarto-sidebar a,
+#quarto-sidebar .sidebar-item-text {
+  color: #1E1B4B !important;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#quarto-sidebar a.sidebar-link {
+  border-radius: 8px;
+  padding: 0.28rem 0.55rem;
+}
+
+/* Liten pil ved sammenleggbar seksjon (Blogginnlegg) */
+#quarto-sidebar .sidebar-item-toggle,
+#quarto-sidebar .sidebar-item-toggle .bi {
+  color: #5B35B5 !important;
+}
+
+/* Aktivt innlegg / aktiv side får en myk, lys lilla markering */
+#quarto-sidebar a.active {
+  background-color: rgba(91, 53, 181, 0.13);
+  font-weight: 700;
+}
+
+#quarto-sidebar a.active,
+#quarto-sidebar a.active .menu-text {
+  color: #5B35B5 !important;
+}
+
+/* Når du holder musepekeren over et innlegg */
+#quarto-sidebar a:hover {
+  background-color: rgba(14, 116, 144, 0.11);
+}
+
+#quarto-sidebar a:hover,
+#quarto-sidebar a:hover .menu-text {
+  color: #0E7490 !important;
+}
