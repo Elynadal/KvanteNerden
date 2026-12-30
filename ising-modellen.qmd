@@ -21,8 +21,13 @@ $$
 \hat{H} = -J \sum_{i} \hat{\sigma}_i^z \hat{\sigma}_{i+1}^z - h \sum_{i} \hat{\sigma}_i^x
 $$
 
+Er du nysgjerrig på hva disse symbolene faktisk betyr i praksis – helt uten forkunnskaper i kvantefysikk? Jeg har laget en egen steg-for-steg-gjennomgang der jeg bygger opp modellen fra ren lineær algebra (spinn-vektorer, Hamilton-operatoren, Pauli-matriser, Kronecker-produkter og de fire egenverdiene for to spinn):
+
+**[Gå til forberedelsen: Fra lineær algebra til Hamilton-matrisen og egenverdier →](ising-modellen-forberedelse.qmd)**
+
 ## Logg og simuleringer
 
+- [Forberedelse: Spinn, Pauli-matriser, tensorprodukt og egenverdier](ising-modellen-forberedelse.qmd)
 - Oppsett av modell og parametere
 - Numeriske forsøk i Python
 - Observasjoner og faseoverganger
