@@ -7,4 +7,6 @@ listing:
   categories: true
 ---
 
+![](images/blogg-forside.jpg){fig-alt="Stemningsfullt bilde av en koselig studieplass ved et stort vindu i et mursteinsbygg med utsikt mot campus, et trebord med laptop, åpne notatbøker, kalkulator, briller, hodetelefoner, en dampende kopp og lærebøker i kvantemekanikk og klassisk mekanikk" width="100%"}
+
 Her skriver jeg om veien mot kvanteteknologi – små og store aha-øyeblikk, studiehverdag og nerdete digresjoner.
