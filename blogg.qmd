@@ -5,6 +5,8 @@ listing:
   sort: "date desc"
   type: default
   categories: true
+  date-format: "DD.MMMM.YYYY"
+  fields: [date, title, description, categories]
 ---
 
 ![](images/blogg-forside.jpg){fig-alt="Stemningsfullt bilde av en koselig studieplass ved et stort vindu i et mursteinsbygg med utsikt mot campus, et trebord med laptop, åpne notatbøker, kalkulator, briller, hodetelefoner, en dampende kopp og lærebøker i kvantemekanikk og klassisk mekanikk" width="100%"}
