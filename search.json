@@ -7,6 +7,48 @@
     "text": "Her starter reisen! Jeg har ikke kommet til de rene kvantefagene ennå, men grunnmuren bygges steg for steg.\nEn av de kuleste ligningene jeg gleder meg til å forstå helt til bunns, er Schrödinger-ligningen:\n\\[\\hat{H}\\psi = E\\psi\\]\n\n\n\n\n\n\nNoteHvorfor denne siden finnes\n\n\n\nÅ forklare det man lærer med egne ord er en av de beste måtene å faktisk forstå faget på."
   },
   {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "KvanteNerden",
+    "section": "",
+    "text": "This is a Quarto website.\nTo learn more about Quarto websites visit https://quarto.org/docs/websites."
+  },
+  {
+    "objectID": "fys1105.html",
+    "href": "fys1105.html",
+    "title": "Klassisk mekanikk (FYS1105)",
+    "section": "",
+    "text": "Her samler jeg notater, utledninger og intuisjon fra FYS1105."
+  },
+  {
+    "objectID": "fys1105.html#hva-emnet-handler-om",
+    "href": "fys1105.html#hva-emnet-handler-om",
+    "title": "Klassisk mekanikk (FYS1105)",
+    "section": "Hva emnet handler om",
+    "text": "Hva emnet handler om\n(Kommer snart – oversikt over pensum og viktige sammenhenger.)"
+  },
+  {
+    "objectID": "fys1105.html#sentrale-temaer-og-notater",
+    "href": "fys1105.html#sentrale-temaer-og-notater",
+    "title": "Klassisk mekanikk (FYS1105)",
+    "section": "Sentrale temaer og notater",
+    "text": "Sentrale temaer og notater\n\nNewtons lover og bevaringslover\nLagrange-mekanikk\nHamilton-formalisme og svingninger\n\n\n← Tilbake til Fagene mine"
+  },
+  {
+    "objectID": "blogg.html",
+    "href": "blogg.html",
+    "title": "Kvantebloggen",
+    "section": "",
+    "text": "Her skriver jeg om veien mot kvanteteknologi – små og store aha-øyeblikk, studiehverdag og nerdete digresjoner.\n\n\n\n\n\n\n\n\n\n\n\n\nVelkommen til Kvantenerden\n\n\n\nStart\n\nRealfag\n\n\n\n\n\n\n\n\n\n\n\n\ndes. 2026\n\n\n\n:::\n:::\n:::\nIngen resultater\n:::\n:::"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "About this site"
+  },
+  {
     "objectID": "fag.html",
     "href": "fag.html",
     "title": "Fagene mine",
@@ -18,34 +60,55 @@
     "href": "fag.html#grunnmuren",
     "title": "Fagene mine",
     "section": "Grunnmuren",
-    "text": "Grunnmuren\n\nMatematikk & lineær algebra (kommer snart)\nFysikk & mekanikk (kommer snart)\nProgrammering i Python og C++ (kommer snart)"
+    "text": "Grunnmuren\n\nIntroduksjon til Kvanteteknologi (FYS1140) (kommer snart)\nKlassisk mekanikk (FYS1105) (kommer snart)\nPrøveforskning på den transverse Ising-modellen (kommer snart)"
   },
   {
-    "objectID": "fag.html#veien-videre",
-    "href": "fag.html#veien-videre",
-    "title": "Fagene mine",
-    "section": "Veien videre",
-    "text": "Veien videre\n\nKvantemekanikk og kvanteteknologi (gleder meg!)"
-  },
-  {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About",
+    "objectID": "fys1140.html",
+    "href": "fys1140.html",
+    "title": "Introduksjon til Kvanteteknologi (FYS1140)",
     "section": "",
-    "text": "About this site"
+    "text": "Her samler jeg notater, nøkkelbegreper og forklaringer fra FYS1140."
   },
   {
-    "objectID": "blogg.html",
-    "href": "blogg.html",
-    "title": "Kvantebloggen",
-    "section": "",
-    "text": "Her skriver jeg om veien mot kvanteteknologi – små og store aha-øyeblikk, studiehverdag og nerdete digresjoner.\n\n\n\n\n\n\n\n\n\n\n\n\nVelkommen til Kvantenerden\n\n\n\nStart\n\nRealfag\n\n\n\n\n\n\n\n\n\n\n\n\ndes. 2026\n\n\n\n:::\n:::\n:::\nIngen resultater\n:::\n:::"
+    "objectID": "fys1140.html#hva-emnet-handler-om",
+    "href": "fys1140.html#hva-emnet-handler-om",
+    "title": "Introduksjon til Kvanteteknologi (FYS1140)",
+    "section": "Hva emnet handler om",
+    "text": "Hva emnet handler om\n(Kommer snart – oversikt over emnet og hovedtemaene.)"
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "KvanteNerden",
+    "objectID": "fys1140.html#sentrale-begreper-og-notater",
+    "href": "fys1140.html#sentrale-begreper-og-notater",
+    "title": "Introduksjon til Kvanteteknologi (FYS1140)",
+    "section": "Sentrale begreper og notater",
+    "text": "Sentrale begreper og notater\n\nQubits og superposisjon\nSammenfiltring (entanglement)\nKvanteporter og måling\n\n\n← Tilbake til Fagene mine"
+  },
+  {
+    "objectID": "ising-modellen.html",
+    "href": "ising-modellen.html",
+    "title": "Prøveforskning på den transverse Ising-modellen",
     "section": "",
-    "text": "This is a Quarto website.\nTo learn more about Quarto websites visit https://quarto.org/docs/websites."
+    "text": "Her dokumenterer jeg egne eksperimenter, simuleringer og forståelse av den transverse Ising-modellen (TFIM)."
+  },
+  {
+    "objectID": "ising-modellen.html#målet-med-prosjektet",
+    "href": "ising-modellen.html#målet-med-prosjektet",
+    "title": "Prøveforskning på den transverse Ising-modellen",
+    "section": "Målet med prosjektet",
+    "text": "Målet med prosjektet\n(Kommer snart – kort beskrivelse av hva jeg utforsker og hvordan jeg modellerer systemet.)"
+  },
+  {
+    "objectID": "ising-modellen.html#teori-og-modell",
+    "href": "ising-modellen.html#teori-og-modell",
+    "title": "Prøveforskning på den transverse Ising-modellen",
+    "section": "Teori og modell",
+    "text": "Teori og modell\nHamilton-operatoren for en 1D transvers Ising-modell kan skrives slik i Quarto med vanlig LaTeX:\n\\[\n\\hat{H} = -J \\sum_{i} \\hat{\\sigma}_i^z \\hat{\\sigma}_{i+1}^z - h \\sum_{i} \\hat{\\sigma}_i^x\n\\]"
+  },
+  {
+    "objectID": "ising-modellen.html#logg-og-simuleringer",
+    "href": "ising-modellen.html#logg-og-simuleringer",
+    "title": "Prøveforskning på den transverse Ising-modellen",
+    "section": "Logg og simuleringer",
+    "text": "Logg og simuleringer\n\nOppsett av modell og parametere\nNumeriske forsøk i Python\nObservasjoner og faseoverganger\n\n\n← Tilbake til Fagene mine"
   }
 ]
