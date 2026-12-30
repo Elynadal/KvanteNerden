@@ -312,3 +312,124 @@ body.quarto-light #quarto-sidebar {
 #quarto-sidebar a:hover .menu-text {
   color: #0E7490 !important;
 }
+
+
+/* === LYS NORDLYS-KORT FOR HØYRESIDEN (KATEGORIER OG "PÅ DENNE SIDEN") === */
+body.quarto-dark #quarto-margin-sidebar:has(.quarto-listing-category, nav[role="doc-toc"] li),
+body.quarto-light #quarto-margin-sidebar:has(.quarto-listing-category, nav[role="doc-toc"] li) {
+  background: linear-gradient(160deg, #E6ECFF 0%, #ECE4FF 55%, #DCF3F7 100%) !important;
+  color: #1E1B4B !important;
+}
+
+/* Litt ekstra lys og luftig variant når hele siden er i lys modus */
+body.quarto-light #quarto-margin-sidebar:has(.quarto-listing-category, nav[role="doc-toc"] li) {
+  background: linear-gradient(160deg, #F6F4FF 0%, #FFFFFF 55%, #ECF9FB 100%) !important;
+  border: 1px solid rgba(91, 53, 181, 0.18);
+  box-shadow: 0 8px 24px rgba(46, 26, 107, 0.08);
+}
+
+/* Avrundet, svevende kortform på PC-skjerm som flukter med hovedkortet */
+@media (min-width: 992px) {
+  #quarto-margin-sidebar:has(.quarto-listing-category, nav[role="doc-toc"] li) {
+    border-radius: 16px;
+    padding: 1.35rem 1.15rem !important;
+    margin-top: 1.5rem;
+    height: fit-content;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    align-self: start;
+    border: 1px solid rgba(196, 181, 253, 0.55);
+    box-shadow: 0 10px 28px rgba(8, 6, 28, 0.35);
+  }
+}
+
+/* Ryddig kortform også på mobil og nettbrett */
+@media (max-width: 991.98px) {
+  #quarto-margin-sidebar:has(.quarto-listing-category, nav[role="doc-toc"] li) {
+    border-radius: 12px;
+    padding: 1.1rem 1.15rem !important;
+    margin-top: 1rem;
+    margin-bottom: 1.25rem;
+    border: 1px solid rgba(196, 181, 253, 0.45);
+  }
+}
+
+/* Felles overskriftstil for "Kategorier" og "På denne siden" */
+#quarto-margin-sidebar .quarto-listing-category-title,
+#quarto-margin-sidebar #toc-title {
+  color: #2E1A6B !important;
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-top: 0 !important;
+  margin-bottom: 0.65rem;
+}
+
+/* Litt luft hvis en side skulle ha både innholdsfortegnelse og kategorier */
+#quarto-margin-sidebar nav[role="doc-toc"] + .quarto-listing-category-title {
+  margin-top: 1.25rem !important;
+}
+
+/* --- INNHOLDSFORTEGNELSE ("PÅ DENNE SIDEN" PÅ FAGSIDER OG INNLEGG) --- */
+body.quarto-dark #quarto-margin-sidebar nav[role="doc-toc"] ul > li > a,
+body.quarto-light #quarto-margin-sidebar nav[role="doc-toc"] ul > li > a {
+  color: #1E1B4B !important;
+  font-weight: 500;
+  border-left: 2px solid rgba(91, 53, 181, 0.22) !important;
+  padding: 0.3rem 0.6rem !important;
+  border-radius: 0 8px 8px 0;
+  transition: background-color 0.2s ease, color 0.2s ease, border-left-color 0.2s ease;
+}
+
+body.quarto-dark #quarto-margin-sidebar nav[role="doc-toc"] ul > li > a.active,
+body.quarto-light #quarto-margin-sidebar nav[role="doc-toc"] ul > li > a.active {
+  background-color: rgba(91, 53, 181, 0.13);
+  color: #5B35B5 !important;
+  border-left-color: #5B35B5 !important;
+  font-weight: 700;
+}
+
+body.quarto-dark #quarto-margin-sidebar nav[role="doc-toc"] ul > li > a:hover,
+body.quarto-light #quarto-margin-sidebar nav[role="doc-toc"] ul > li > a:hover {
+  background-color: rgba(14, 116, 144, 0.11);
+  color: #0E7490 !important;
+  border-left-color: #0E7490 !important;
+}
+
+/* --- KATEGORIER PÅ BLOGGSIDEN --- */
+#quarto-margin-sidebar .quarto-listing-category {
+  border-top: none;
+  padding-top: 0;
+}
+
+#quarto-margin-sidebar .quarto-listing-category .category {
+  color: #1E1B4B !important;
+  font-weight: 500;
+  border-radius: 8px;
+  padding: 0.28rem 0.55rem;
+  margin-bottom: 0.2rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#quarto-margin-sidebar .quarto-listing-category .category .quarto-category-count {
+  color: #4B457A !important;
+  font-weight: 400;
+}
+
+#quarto-margin-sidebar .quarto-listing-category .category.active {
+  background-color: rgba(91, 53, 181, 0.13);
+  color: #5B35B5 !important;
+  font-weight: 700;
+}
+
+#quarto-margin-sidebar .quarto-listing-category .category.active .quarto-category-count {
+  color: #5B35B5 !important;
+}
+
+#quarto-margin-sidebar .quarto-listing-category .category:hover {
+  background-color: rgba(14, 116, 144, 0.11);
+  color: #0E7490 !important;
+}
+
+#quarto-margin-sidebar .quarto-listing-category .category:hover .quarto-category-count {
+  color: #0E7490 !important;
+}
