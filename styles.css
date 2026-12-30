@@ -2,148 +2,122 @@
 
 /* --- LYS MODUS --- */
 body.quarto-light {
-  background: linear-gradient(135deg, #E8EEFF 0%, #F1E9FF 50%, #E3F6F5 100%);
-  background-attachment: fixed;
-  color: #1E2030;
-}
-
-body.quarto-light .navbar {
-  background: linear-gradient(90deg, #2E1A6B 0%, #1F5B8C 100%) !important;
+background: linear-gradient(135deg, #E8EEFF 0%, #F1E9FF 50%, #E3F6F5 100%);
+background-attachment: fixed;
+color: #1E2030;
 }
 
 body.quarto-light main.content {
-  background-color: rgba(255, 255, 255, 0.92);
-  padding: 2.2rem 2.6rem;
-  border-radius: 16px;
-  box-shadow: 0 8px 28px rgba(46, 26, 107, 0.08);
-  margin-top: 1.5rem;
-  margin-bottom: 2.5rem;
+background-color: rgba(255, 255, 255, 0.92);
+padding: 2.2rem 2.6rem;
+border-radius: 16px;
+box-shadow: 0 8px 28px rgba(46, 26, 107, 0.08);
+margin-top: 1.5rem;
+margin-bottom: 2.5rem;
 }
 
 body.quarto-light h1,
 body.quarto-light h2 {
-  color: #2E1A6B;
-}
-
-body.quarto-light main a {
-  color: #0077B6;
-  font-weight: 500;
-}
-
-body.quarto-light main a:hover {
-  color: #7B2CBF;
+color: #2E1A6B;
 }
 
 /* --- MØRK MODUS --- */
 body.quarto-dark {
-  background: linear-gradient(135deg, #0D1025 0%, #181236 55%, #0D2235 100%);
-  background-attachment: fixed;
-  color: #E8ECF8;
-}
-
-body.quarto-dark .navbar {
-  background: linear-gradient(90deg, #160E3B 0%, #103A5C 100%) !important;
+background: linear-gradient(135deg, #0D1025 0%, #181236 55%, #0D2235 100%);
+background-attachment: fixed;
+color: #E8ECF8;
 }
 
 body.quarto-dark main.content {
-  background-color: rgba(22, 26, 48, 0.88);
-  padding: 2.2rem 2.6rem;
-  border-radius: 16px;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
-  margin-top: 1.5rem;
-  margin-bottom: 2.5rem;
+background-color: rgba(22, 26, 48, 0.88);
+padding: 2.2rem 2.6rem;
+border-radius: 16px;
+box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+margin-top: 1.5rem;
+margin-bottom: 2.5rem;
 }
 
 body.quarto-dark h1,
 body.quarto-dark h2 {
-  color: #90E0EF;
-}
-
-body.quarto-dark main a {
-  color: #48CAE4;
-  font-weight: 500;
-}
-
-body.quarto-dark main a:hover {
-  color: #C77DFF;
+color: #90E0EF;
 }
 
 /* Litt smalere innvendige marger på mobil */
 @media (max-width: 768px) {
-  main.content {
-    padding: 1.4rem 1.2rem !important;
-    border-radius: 10px !important;
-  }
+main.content {
+padding: 1.4rem 1.2rem !important;
+border-radius: 10px !important;
+}
 }
 
-/* Fin innramming av bilder på nettsiden (avrundede hjørner og myk skygge) */
+/* Fin innramming av bilder på nettsiden */
 main.content img {
-  border-radius: 14px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-  margin-top: 0.8rem;
-  margin-bottom: 1.5rem;
+border-radius: 14px;
+box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+margin-top: 0.8rem;
+margin-bottom: 1.5rem;
 }
 
 /* === FOTON-HEADER FOR KVANTENERDEN === */
 body.quarto-light .navbar,
 body.quarto-dark .navbar {
-  background-color: #1A103D !important;
-  background-image:
-    linear-gradient(rgba(16, 10, 42, 0.32), rgba(16, 10, 42, 0.32)),
-    url("images/header-fotoner.jpg") !important;
-  background-size: cover !important;
-  background-position: center center !important;
-  background-repeat: no-repeat !important;
-  min-height: 88px;
-  padding-top: 0.85rem;
-  padding-bottom: 0.85rem;
-  border-bottom: 1px solid rgba(124, 238, 255, 0.25);
-  box-shadow: 0 4px 18px rgba(10, 6, 30, 0.35);
+background-color: #1A103D !important;
+background-image:
+linear-gradient(rgba(16, 10, 42, 0.32), rgba(16, 10, 42, 0.32)),
+url("images/header-fotoner.jpg") !important;
+background-size: cover !important;
+background-position: center center !important;
+background-repeat: no-repeat !important;
+min-height: 88px;
+padding-top: 0.85rem;
+padding-bottom: 0.85rem;
+border-bottom: 1px solid rgba(124, 238, 255, 0.25);
+box-shadow: 0 4px 18px rgba(10, 6, 30, 0.35);
 }
 
-/* Tydelig hvit tittel med myk skygge saa den er sylskarp over fotonene */
+/* Tydelig hvit tittel med myk skygge */
 .navbar-brand,
 .navbar-title {
-  color: #FFFFFF !important;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+color: #FFFFFF !important;
+font-weight: 700;
+letter-spacing: 0.02em;
+text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
 }
 
-/* Menylenker (Hjem, Fagene, Blogg, Om meg) */
+/* Menylenker */
 .navbar-nav .nav-link {
-  color: rgba(255, 255, 255, 0.94) !important;
-  font-weight: 500;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
-  transition: color 0.2s ease, text-shadow 0.2s ease;
+color: rgba(255, 255, 255, 0.94) !important;
+font-weight: 500;
+text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+transition: color 0.2s ease, text-shadow 0.2s ease;
 }
 
-/* Kvanteturkis gloed naar du holder musa over eller staar paa en aktiv side */
 .navbar-nav .nav-link:hover,
 .navbar-nav .nav-link.active {
-  color: #7CEEFF !important;
-  text-shadow: 0 0 10px rgba(124, 238, 255, 0.8), 0 1px 4px rgba(0, 0, 0, 0.9);
+color: #7CEEFF !important;
+text-shadow: 0 0 10px rgba(124, 238, 255, 0.8), 0 1px 4px rgba(0, 0, 0, 0.9);
 }
 
-/* Hold soekeikon, lys/moerk-bryter og mobilmeny-knapp hvite og synlige */
+/* Hold søkeikon, lys/mørk-bryter og mobilmeny-knapp hvite */
 .navbar .quarto-navbar-tools .quarto-navigation-tool,
 .navbar .aa-DetachedSearchButton,
 .navbar .aa-DetachedSearchButtonIcon,
 .navbar .quarto-color-scheme-toggle {
-  color: #FFFFFF !important;
+color: #FFFFFF !important;
 }
 
 .navbar-toggler {
-  border-color: rgba(255, 255, 255, 0.55) !important;
+border-color: rgba(255, 255, 255, 0.55) !important;
 }
 
 .navbar-toggler-icon {
-  filter: brightness(0) invert(1);
+filter: brightness(0) invert(1);
 }
 
 /* === LENKEFARGER I LYS MODUS === */
 body.quarto-light main a {
 color: #5B35B5;
+font-weight: 500;
 text-decoration-thickness: 1.5px;
 text-underline-offset: 4px;
 text-decoration-color: rgba(91, 53, 181, 0.45);
@@ -155,7 +129,6 @@ color: #0E7490;
 text-decoration-color: #0E7490;
 }
 
-/* === FIKSER ORANSJE FARGE I HØYREMENYEN (PÅ DENNE SIDEN) === */
 body.quarto-light .sidebar nav[role="doc-toc"] a.active,
 body.quarto-light .sidebar nav[role="doc-toc"] a:hover {
 color: #5B35B5 !important;
@@ -165,6 +138,7 @@ border-left-color: #5B35B5 !important;
 /* === LENKEFARGER I MØRK MODUS === */
 body.quarto-dark main a {
 color: #C4B5FD;
+font-weight: 500;
 text-decoration-thickness: 1.5px;
 text-underline-offset: 4px;
 text-decoration-color: rgba(196, 181, 253, 0.45);
@@ -201,12 +175,10 @@ white-space: nowrap;
 text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
 }
 
-/* Når siden er i lys modus */
 body.quarto-light .navbar .quarto-color-scheme-toggle::before {
 content: "Mørk modus";
 }
 
-/* Når siden er i mørk modus */
 body.quarto-dark .navbar .quarto-color-scheme-toggle::before {
 content: "Lys modus";
 }
