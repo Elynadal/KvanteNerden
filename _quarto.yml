@@ -17,6 +17,17 @@ website:
         text: Blogg
       - href: about.qmd
         text: Om meg
+  sidebar:
+    - id: blogg
+      title: "Kvantebloggen"
+      style: "floating"
+      collapse-level: 2
+      contents:
+        - href: blogg.qmd
+          text: "Alle innlegg"
+        - section: "Blogginnlegg"
+          contents:
+            - auto: "posts/*.qmd"
 
 format:
   html:
