@@ -2,6 +2,8 @@
 title: "Klassisk mekanikk (FYS1105)"
 ---
 
+![](images/fys1105-bilde.jpg){fig-alt="Realistisk bilde av et klassisk fysikklaboratorium i varmt dagslys med et gammelt arbeidsbord i tre, gyroskop i messing, fjærpendler, skråplan, åpne notatbøker og en krittavle med formler fra klassisk mekanikk som L = T - V og faseromsbaner" width="100%"}
+
 Her samler jeg notater, utledninger og intuisjon fra FYS1105.
 
 ## Hva emnet handler om

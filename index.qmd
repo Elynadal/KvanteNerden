@@ -1,6 +1,8 @@
 ---
-title: "KvanteNerden"
+title: "Velkommen til KvanteNerden!"
 ---
+
+![](images/kvante-forside.jpg){fig-alt="Fantasifull illustrasjon av en gyllen kvantedatamaskin med lysende bølgefunksjoner i et stjerneklart observatorium" width="100%"}
 
 Jeg er en student på Bachelor i Kvanteteknologi. 
 

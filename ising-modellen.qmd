@@ -2,6 +2,8 @@
 title: "Prøveforskning på den transverse Ising-modellen"
 ---
 
+![](images/ising-modellen.jpg){fig-alt="Humoristisk illustrasjon av en 1D transvers Ising-kjede der små spinn-figurer forsøker å stå på linje i ferromagnetisk orden (J > 0) mens en stor kobberspole skyter ut et transversalt felt hx som skaper superposisjon, kvantefluktuasjoner og kvantefaseovergang til kaos" width="100%"}
+
 Her dokumenterer jeg egne eksperimenter, simuleringer og forståelse av den transverse Ising-modellen (TFIM).
 
 ## Målet med prosjektet

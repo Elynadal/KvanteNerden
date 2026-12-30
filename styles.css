@@ -75,3 +75,11 @@ body.quarto-dark main a:hover {
     border-radius: 10px !important;
   }
 }
+
+/* Fin innramming av bilder på nettsiden (avrundede hjørner og myk skygge) */
+main.content img {
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  margin-top: 0.8rem;
+  margin-bottom: 1.5rem;
+}

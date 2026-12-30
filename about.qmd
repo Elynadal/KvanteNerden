@@ -2,5 +2,8 @@
 title: "Om meg"
 ---
 
+![](images/om-meg-bilde.jpg){fig-alt="Eventyrlig og koselig tegneserieillustrasjon av en jente med briller, langt hår, turkappe og vandrestav med stjernelykt, som går på en magisk skogssti sammen med en glad golden retriever med tørkle og kløvveske" width="65%" fig-align="center"}
+
 Jeg er en person på 42 år som studerer Bachelor i Kvanteteknologi.
+
 Jeg har også nettsiden [www.ospda.com](https://ospda.com){target="_blank"}, hvor jeg har skrevet en bruksanvisning i å bygge opp et helt menneske.

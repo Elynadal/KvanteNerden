@@ -2,6 +2,8 @@
 title: "Introduksjon til Kvanteteknologi (FYS1140)"
 ---
 
+![](images/fys1140-bilde.jpg){fig-alt="Fantasifull illustrasjon av et kvanteteknologisk laboratorium med et optisk bord, laserstråler, en svevende Bloch-kule for qubits, sammenfiltrede lyspartikler, kvanteporter og en stjernehimmel i vinduet" width="100%"}
+
 Her samler jeg notater, nøkkelbegreper og forklaringer fra FYS1140.
 
 ## Hva emnet handler om
