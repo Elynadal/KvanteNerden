@@ -83,3 +83,60 @@ main.content img {
   margin-top: 0.8rem;
   margin-bottom: 1.5rem;
 }
+
+/* === FOTON-HEADER FOR KVANTENERDEN === */
+body.quarto-light .navbar,
+body.quarto-dark .navbar {
+  background-color: #1A103D !important;
+  background-image:
+    linear-gradient(rgba(16, 10, 42, 0.32), rgba(16, 10, 42, 0.32)),
+    url("images/header-fotoner.jpg") !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  min-height: 88px;
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(124, 238, 255, 0.25);
+  box-shadow: 0 4px 18px rgba(10, 6, 30, 0.35);
+}
+
+/* Tydelig hvit tittel med myk skygge saa den er sylskarp over fotonene */
+.navbar-brand,
+.navbar-title {
+  color: #FFFFFF !important;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+}
+
+/* Menylenker (Hjem, Fagene, Blogg, Om meg) */
+.navbar-nav .nav-link {
+  color: rgba(255, 255, 255, 0.94) !important;
+  font-weight: 500;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+/* Kvanteturkis gloed naar du holder musa over eller staar paa en aktiv side */
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+  color: #7CEEFF !important;
+  text-shadow: 0 0 10px rgba(124, 238, 255, 0.8), 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+/* Hold soekeikon, lys/moerk-bryter og mobilmeny-knapp hvite og synlige */
+.navbar .quarto-navbar-tools .quarto-navigation-tool,
+.navbar .aa-DetachedSearchButton,
+.navbar .aa-DetachedSearchButtonIcon,
+.navbar .quarto-color-scheme-toggle {
+  color: #FFFFFF !important;
+}
+
+.navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.55) !important;
+}
+
+.navbar-toggler-icon {
+  filter: brightness(0) invert(1);
+}
