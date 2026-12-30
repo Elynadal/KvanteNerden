@@ -1,5 +1,8 @@
 ---
 title: "Klassisk mekanikk (FYS1105)"
+description: "Studienotater, utledninger og intuisjon fra FYS1105 Klassisk mekanikk – Newtons lover, bevaringslover, Lagrange- og Hamilton-formalisme og svingninger."
+image: images/fys1105-bilde.jpg
+image-alt: "Klassisk fysikklaboratorium med gyroskop i messing, fjærpendler, skråplan, notatbøker og krittavle med formler som L = T - V."
 ---
 
 ![](images/fys1105-bilde.jpg){fig-alt="Realistisk bilde av et klassisk fysikklaboratorium i varmt dagslys med et gammelt arbeidsbord i tre, gyroskop i messing, fjærpendler, skråplan, åpne notatbøker og en krittavle med formler fra klassisk mekanikk som L = T - V og faseromsbaner" width="100%"}

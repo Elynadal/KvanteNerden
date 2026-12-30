@@ -1,12 +1,19 @@
 project:
   type: website
-  resources: 
+  resources:
     - images/
     - CNAME
 
 website:
   title: "KvanteNerden"
   site-url: https://kvantenerden.no
+  image: images/kvante-forside.jpg
+  image-alt: "KvanteNerden – studienotater og blogg om kvanteteknologi"
+  open-graph:
+    locale: nb_NO
+    site-name: "KvanteNerden"
+  twitter-card:
+    card-style: summary_large_image
   navbar:
     left:
       - href: index.qmd
@@ -34,7 +41,6 @@ format:
     theme:
       dark: darkly
       light: united
-
     css: styles.css
     toc: true
 

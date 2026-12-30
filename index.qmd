@@ -1,11 +1,13 @@
 ---
 title: "Velkommen til KvanteNerden!"
+description: "KvanteNerden – følg min reise gjennom Bachelor i Kvanteteknologi, med studiehverdag, fagnotater og det jeg lærer i emnene underveis."
+image: images/kvante-forside.jpg
+image-alt: "Gyllen kvantedatamaskin med lysende bølgefunksjoner i et stjerneklart observatorium – forsidebilde for KvanteNerden."
 ---
 
 ![](images/kvante-forside.jpg){fig-alt="Fantasifull illustrasjon av en gyllen kvantedatamaskin med lysende bølgefunksjoner i et stjerneklart observatorium" width="100%"}
 
-Jeg er en student på Bachelor i Kvanteteknologi. 
+Jeg er en student på Bachelor i Kvanteteknologi.
 
-Dette er min reise gjennom studiene og jeg vil vise både studiehverdagen og 
+Dette er min reise gjennom studiene og jeg vil vise både studiehverdagen og
 det jeg lærer i de forskjellige emnene.
-

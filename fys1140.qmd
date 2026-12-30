@@ -1,5 +1,8 @@
 ---
 title: "Introduksjon til Kvanteteknologi (FYS1140)"
+description: "Notater, nøkkelbegreper og forklaringer i kvanteteknologi (FYS1140) – om qubits, superposisjon, sammenfiltring (entanglement), kvanteporter og måling."
+image: images/fys1140-bilde.jpg
+image-alt: "Kvanteteknologisk laboratorium med optisk bord, laserstråler, svevende Bloch-kule for qubits, sammenfiltrede lyspartikler og kvanteporter."
 ---
 
 ![](images/fys1140-bilde.jpg){fig-alt="Fantasifull illustrasjon av et kvanteteknologisk laboratorium med et optisk bord, laserstråler, en svevende Bloch-kule for qubits, sammenfiltrede lyspartikler, kvanteporter og en stjernehimmel i vinduet" width="100%"}

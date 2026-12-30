@@ -1,5 +1,8 @@
 ---
 title: "Prøveforskning på den transverse Ising-modellen"
+description: "Eksperimenter, teori og Python-simuleringer av den 1D transverse Ising-modellen (TFIM) – fra Hamilton-operatoren til kvantefaseoverganger."
+image: images/ising-modellen.jpg
+image-alt: "Humoristisk illustrasjon av en 1D transvers Ising-kjede med spinn-figurer i ferromagnetisk orden, kobberspole med transversalt felt og kvantefaseovergang."
 ---
 
 ![](images/ising-modellen.jpg){fig-alt="Humoristisk illustrasjon av en 1D transvers Ising-kjede der små spinn-figurer forsøker å stå på linje i ferromagnetisk orden (J > 0) mens en stor kobberspole skyter ut et transversalt felt hx som skaper superposisjon, kvantefluktuasjoner og kvantefaseovergang til kaos" width="100%"}

@@ -1,5 +1,8 @@
 ---
 title: "Kvantebloggen"
+description: "Kvantebloggen – små og store aha-øyeblikk, studiehverdag, realfag og nerdete digresjoner på veien mot en bachelor i kvanteteknologi."
+image: images/blogg-forside.jpg
+image-alt: "Koselig studieplass ved et vindu mot campus med laptop, åpne notatbøker, kalkulator, dampende kopp og lærebøker i kvantemekanikk og klassisk mekanikk."
 listing:
   contents: posts
   sort: "date desc"

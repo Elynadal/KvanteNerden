@@ -1,5 +1,8 @@
 ---
 title: "Om meg"
+description: "Personen bak KvanteNerden: 42 år, student på Bachelor i Kvanteteknologi og skaperen av ospda.com – en bruksanvisning i å bygge opp et helt menneske."
+image: images/om-meg-bilde.jpg
+image-alt: "Eventyrlig illustrasjon av en jente med briller, turkappe og stjernelykt på en magisk skogssti med en glad golden retriever med kløvveske."
 ---
 
 ![](images/om-meg-bilde.jpg){fig-alt="Eventyrlig og koselig tegneserieillustrasjon av en jente med briller, langt hår, turkappe og vandrestav med stjernelykt, som går på en magisk skogssti sammen med en glad golden retriever med tørkle og kløvveske" width="65%" fig-align="center"}
