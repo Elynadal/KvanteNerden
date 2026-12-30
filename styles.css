@@ -182,3 +182,59 @@ content: "Mørk modus";
 body.quarto-dark .navbar .quarto-color-scheme-toggle::before {
 content: "Lys modus";
 }
+
+/* === RYDDIG BLOGGLISTE UNDER HVERANDRE (KVANTEBLOGGEN) === */
+.quarto-listing-default .list {
+display: flex;
+flex-direction: column;
+gap: 0.5rem;
+}
+
+.quarto-listing-default .quarto-post {
+display: flex;
+flex-direction: column;
+gap: 0.35rem;
+padding: 1.35rem 0;
+margin-bottom: 0;
+border-bottom: 1px solid rgba(196, 181, 253, 0.2);
+}
+
+body.quarto-light .quarto-listing-default .quarto-post {
+border-bottom-color: rgba(91, 53, 181, 0.16);
+}
+
+.quarto-listing-default .quarto-post:last-child {
+border-bottom: none;
+}
+
+.quarto-listing-default .quarto-post .metadata {
+flex-basis: auto;
+width: 100%;
+order: -1;
+font-size: 0.88rem;
+opacity: 0.82;
+margin-bottom: 0.1rem;
+}
+
+.quarto-listing-default .quarto-post .body {
+flex-basis: auto;
+width: 100%;
+}
+
+.quarto-listing-default .quarto-post .listing-title {
+margin-top: 0;
+margin-bottom: 0.35rem;
+}
+
+.quarto-listing-default .quarto-post .listing-categories {
+margin-bottom: 0.45rem;
+}
+
+.quarto-listing-default .quarto-post a {
+text-decoration: none;
+}
+
+.quarto-listing-default .quarto-post .listing-title a:hover {
+text-decoration: underline;
+text-underline-offset: 4px;
+}
