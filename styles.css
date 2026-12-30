@@ -441,3 +441,8 @@ body.quarto-light #quarto-margin-sidebar nav[role="doc-toc"] ul > li > a:hover {
     top: 112px !important;
   }
 }
+
+/* === SKJUL SYNLIG BESKRIVELSE PÅ HOVEDSIDER (BEHOLD PÅ BLOGGINNLEGG OG FOR GOOGLE/DELING) === */
+#title-block-header:not(:has(.quarto-title-meta-contents)) .description {
+  display: none;
+}
