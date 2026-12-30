@@ -1,1 +1,77 @@
-/* css styles */
+/* === PAKKE A: KVANTE & NORDLYS === */
+
+/* --- LYS MODUS --- */
+body.quarto-light {
+  background: linear-gradient(135deg, #E8EEFF 0%, #F1E9FF 50%, #E3F6F5 100%);
+  background-attachment: fixed;
+  color: #1E2030;
+}
+
+body.quarto-light .navbar {
+  background: linear-gradient(90deg, #2E1A6B 0%, #1F5B8C 100%) !important;
+}
+
+body.quarto-light main.content {
+  background-color: rgba(255, 255, 255, 0.92);
+  padding: 2.2rem 2.6rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(46, 26, 107, 0.08);
+  margin-top: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+body.quarto-light h1,
+body.quarto-light h2 {
+  color: #2E1A6B;
+}
+
+body.quarto-light main a {
+  color: #0077B6;
+  font-weight: 500;
+}
+
+body.quarto-light main a:hover {
+  color: #7B2CBF;
+}
+
+/* --- MØRK MODUS --- */
+body.quarto-dark {
+  background: linear-gradient(135deg, #0D1025 0%, #181236 55%, #0D2235 100%);
+  background-attachment: fixed;
+  color: #E8ECF8;
+}
+
+body.quarto-dark .navbar {
+  background: linear-gradient(90deg, #160E3B 0%, #103A5C 100%) !important;
+}
+
+body.quarto-dark main.content {
+  background-color: rgba(22, 26, 48, 0.88);
+  padding: 2.2rem 2.6rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  margin-top: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+body.quarto-dark h1,
+body.quarto-dark h2 {
+  color: #90E0EF;
+}
+
+body.quarto-dark main a {
+  color: #48CAE4;
+  font-weight: 500;
+}
+
+body.quarto-dark main a:hover {
+  color: #C77DFF;
+}
+
+/* Litt smalere innvendige marger på mobil */
+@media (max-width: 768px) {
+  main.content {
+    padding: 1.4rem 1.2rem !important;
+    border-radius: 10px !important;
+  }
+}
