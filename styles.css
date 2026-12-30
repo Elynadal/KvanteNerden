@@ -140,3 +140,73 @@ body.quarto-dark .navbar {
 .navbar-toggler-icon {
   filter: brightness(0) invert(1);
 }
+
+/* === LENKEFARGER I LYS MODUS === */
+body.quarto-light main a {
+color: #5B35B5;
+text-decoration-thickness: 1.5px;
+text-underline-offset: 4px;
+text-decoration-color: rgba(91, 53, 181, 0.45);
+transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+body.quarto-light main a:hover {
+color: #0E7490;
+text-decoration-color: #0E7490;
+}
+
+/* === FIKSER ORANSJE FARGE I HØYREMENYEN (PÅ DENNE SIDEN) === */
+body.quarto-light .sidebar nav[role="doc-toc"] a.active,
+body.quarto-light .sidebar nav[role="doc-toc"] a:hover {
+color: #5B35B5 !important;
+border-left-color: #5B35B5 !important;
+}
+
+/* === LENKEFARGER I MØRK MODUS === */
+body.quarto-dark main a {
+color: #C4B5FD;
+text-decoration-thickness: 1.5px;
+text-underline-offset: 4px;
+text-decoration-color: rgba(196, 181, 253, 0.45);
+transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+body.quarto-dark main a:hover {
+color: #7CEEFF;
+text-decoration-color: #7CEEFF;
+}
+
+body.quarto-dark .sidebar nav[role="doc-toc"] a.active,
+body.quarto-dark .sidebar nav[role="doc-toc"] a:hover {
+color: #C4B5FD !important;
+border-left-color: #C4B5FD !important;
+}
+
+/* === TEKST OVER LYS/MØRK-KNAPPEN I HEADEREN === */
+.navbar .quarto-color-scheme-toggle {
+display: inline-flex !important;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 3px;
+text-decoration: none !important;
+line-height: 1.1;
+}
+
+.navbar .quarto-color-scheme-toggle::before {
+font-size: 0.72rem;
+font-weight: 600;
+color: #FFFFFF;
+white-space: nowrap;
+text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+/* Når siden er i lys modus */
+body.quarto-light .navbar .quarto-color-scheme-toggle::before {
+content: "Mørk modus";
+}
+
+/* Når siden er i mørk modus */
+body.quarto-dark .navbar .quarto-color-scheme-toggle::before {
+content: "Lys modus";
+}
