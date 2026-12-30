@@ -433,3 +433,11 @@ body.quarto-light #quarto-margin-sidebar nav[role="doc-toc"] ul > li > a:hover {
 #quarto-margin-sidebar .quarto-listing-category .category:hover .quarto-category-count {
   color: #0E7490 !important;
 }
+
+/* === LITT LUFT UNDER FOTON-HEADEREN NÅR DU SKROLLER === */
+@media (min-width: 992px) {
+  #quarto-sidebar,
+  #quarto-margin-sidebar:has(.quarto-listing-category, nav[role="doc-toc"] li) {
+    top: 112px !important;
+  }
+}
