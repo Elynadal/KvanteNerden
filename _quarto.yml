@@ -1,9 +1,12 @@
 project:
   type: website
-  resources: images/
+  resources: 
+    - images/
+    - CNAME
 
 website:
   title: "KvanteNerden"
+  site-url: https://kvantenerden.no
   navbar:
     left:
       - href: index.qmd
