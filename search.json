@@ -30,67 +30,21 @@
     "href": "ising-modellen.html#teori-og-modell",
     "title": "Prøveforskning på den transverse Ising-modellen",
     "section": "Teori og modell",
-    "text": "Teori og modell\nHamilton-operatoren for en 1D transvers Ising-modell kan skrives slik i Quarto med vanlig LaTeX:\n\\[\n\\hat{H} = -J \\sum_{i} \\hat{\\sigma}_i^z \\hat{\\sigma}_{i+1}^z - h \\sum_{i} \\hat{\\sigma}_i^x\n\\]"
+    "text": "Teori og modell\nHamilton-operatoren for en 1D transvers Ising-modell kan skrives slik i Quarto med vanlig LaTeX:\n\\[\n\\hat{H} = -J \\sum_{i} \\hat{\\sigma}_i^z \\hat{\\sigma}_{i+1}^z - h \\sum_{i} \\hat{\\sigma}_i^x\n\\]\nEr du nysgjerrig på hva disse symbolene faktisk betyr i praksis – helt uten forkunnskaper i kvantefysikk? Jeg har laget en egen steg-for-steg-gjennomgang der jeg bygger opp modellen fra ren lineær algebra (spinn-vektorer, Hamilton-operatoren, Pauli-matriser, Kronecker-produkter og de fire egenverdiene for to spinn):\nGå til forberedelsen: Fra lineær algebra til Hamilton-matrisen og egenverdier →"
   },
   {
     "objectID": "ising-modellen.html#logg-og-simuleringer",
     "href": "ising-modellen.html#logg-og-simuleringer",
     "title": "Prøveforskning på den transverse Ising-modellen",
     "section": "Logg og simuleringer",
-    "text": "Logg og simuleringer\n\nOppsett av modell og parametere\nNumeriske forsøk i Python\nObservasjoner og faseoverganger\n\n\n← Tilbake til Fagene mine"
+    "text": "Logg og simuleringer\n\nForberedelse: Spinn, Pauli-matriser, tensorprodukt og egenverdier\nOppsett av modell og parametere\nNumeriske forsøk i Python\nObservasjoner og faseoverganger\n\n\n← Tilbake til Fagene mine"
   },
   {
-    "objectID": "fys1140.html",
-    "href": "fys1140.html",
-    "title": "Introduksjon til Kvanteteknologi (FYS1140)",
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Velkommen til KvanteNerden!",
     "section": "",
-    "text": "Her samler jeg notater, nøkkelbegreper og forklaringer fra FYS1140."
-  },
-  {
-    "objectID": "fys1140.html#hva-emnet-handler-om",
-    "href": "fys1140.html#hva-emnet-handler-om",
-    "title": "Introduksjon til Kvanteteknologi (FYS1140)",
-    "section": "Hva emnet handler om",
-    "text": "Hva emnet handler om\n(Kommer snart – oversikt over emnet og hovedtemaene.)"
-  },
-  {
-    "objectID": "fys1140.html#sentrale-begreper-og-notater",
-    "href": "fys1140.html#sentrale-begreper-og-notater",
-    "title": "Introduksjon til Kvanteteknologi (FYS1140)",
-    "section": "Sentrale begreper og notater",
-    "text": "Sentrale begreper og notater\n\nQubits og superposisjon\nSammenfiltring (entanglement)\nKvanteporter og måling\n\n\n← Tilbake til Fagene mine"
-  },
-  {
-    "objectID": "fag.html",
-    "href": "fag.html",
-    "title": "Fagene mine",
-    "section": "",
-    "text": "Her samler jeg notater og forklaringer etter hvert som jeg jobber meg gjennom studiet."
-  },
-  {
-    "objectID": "fag.html#grunnmuren",
-    "href": "fag.html#grunnmuren",
-    "title": "Fagene mine",
-    "section": "Grunnmuren",
-    "text": "Grunnmuren\n\nIntroduksjon til Kvanteteknologi (FYS1140) (kommer snart)\nKlassisk mekanikk (FYS1105) (kommer snart)\nPrøveforskning på den transverse Ising-modellen (kommer snart)"
-  },
-  {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "Om meg",
-    "section": "",
-    "text": "Jeg er en person på 42 år som studerer Bachelor i Kvanteteknologi.\nJeg har også laget nettsiden www.ospda.com, hvor jeg har skrevet en bruksanvisning i å bygge opp et helt menneske."
-  },
-  {
-    "objectID": "blogg.html",
-    "href": "blogg.html",
-    "title": "Kvantebloggen",
-    "section": "",
-    "text": "Her skriver jeg om veien mot kvanteteknologi – små og store aha-øyeblikk, studiehverdag og nerdete digresjoner.\n\n\n\n\n\n\n\n\n\nSiden er oppe og går\n\n\n\nEt kort testinnlegg for å bekrefte at bloggflyten i Quarto og GitHub Pages fungerer.\n\n\n\n\n\n\n30.desember.2026\n\n\n\n\n\n\n\nVelkommen til Kvantenerden\n\n\n\n\n\n\n\n\n\n\n28.desember.2026\n\n\n\n\n\nIngen resultater",
-    "crumbs": [
-      "Blogg",
-      "Alle innlegg"
-    ]
+    "text": "Jeg er en student på Bachelor i Kvanteteknologi.\nDette er min reise gjennom studiene og jeg vil vise både studiehverdagen og det jeg lærer i de forskjellige emnene."
   },
   {
     "objectID": "fys1105.html",
@@ -114,11 +68,64 @@
     "text": "Sentrale temaer og notater\n\nNewtons lover og bevaringslover\nLagrange-mekanikk\nHamilton-formalisme og svingninger\n\n\n← Tilbake til Fagene mine"
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Velkommen til KvanteNerden!",
+    "objectID": "blogg.html",
+    "href": "blogg.html",
+    "title": "Kvantebloggen",
     "section": "",
-    "text": "Jeg er en student på Bachelor i Kvanteteknologi.\nDette er min reise gjennom studiene og jeg vil vise både studiehverdagen og det jeg lærer i de forskjellige emnene."
+    "text": "Her skriver jeg om veien mot kvanteteknologi – små og store aha-øyeblikk, studiehverdag og nerdete digresjoner.\n\n\n\n\n\n\n\n\n\nSiden er oppe og går\n\n\n\nEt kort testinnlegg for å bekrefte at bloggflyten i Quarto og GitHub Pages fungerer.\n\n\n\n\n\n\n30.desember.2026\n\n\n\n\n\n\n\nVelkommen til Kvantenerden\n\n\n\n\n\n\n\n\n\n\n28.desember.2026\n\n\n\n\n\nIngen resultater",
+    "crumbs": [
+      "Blogg",
+      "Alle innlegg"
+    ]
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "Om meg",
+    "section": "",
+    "text": "Jeg er en person på 42 år som studerer Bachelor i Kvanteteknologi.\nJeg har også laget nettsiden www.ospda.com, hvor jeg har skrevet en bruksanvisning i å bygge opp et helt menneske."
+  },
+  {
+    "objectID": "fag.html",
+    "href": "fag.html",
+    "title": "Fagene mine",
+    "section": "",
+    "text": "Her samler jeg notater og forklaringer etter hvert som jeg jobber meg gjennom studiet."
+  },
+  {
+    "objectID": "fag.html#grunnmuren",
+    "href": "fag.html#grunnmuren",
+    "title": "Fagene mine",
+    "section": "Grunnmuren",
+    "text": "Grunnmuren\n\nIntroduksjon til Kvanteteknologi (FYS1140) (kommer snart)\nKlassisk mekanikk (FYS1105) (kommer snart)\nPrøveforskning på den transverse Ising-modellen (kommer snart)"
+  },
+  {
+    "objectID": "fys1140.html",
+    "href": "fys1140.html",
+    "title": "Introduksjon til Kvanteteknologi (FYS1140)",
+    "section": "",
+    "text": "Her samler jeg notater, nøkkelbegreper og forklaringer fra FYS1140."
+  },
+  {
+    "objectID": "fys1140.html#hva-emnet-handler-om",
+    "href": "fys1140.html#hva-emnet-handler-om",
+    "title": "Introduksjon til Kvanteteknologi (FYS1140)",
+    "section": "Hva emnet handler om",
+    "text": "Hva emnet handler om\n(Kommer snart – oversikt over emnet og hovedtemaene.)"
+  },
+  {
+    "objectID": "fys1140.html#sentrale-begreper-og-notater",
+    "href": "fys1140.html#sentrale-begreper-og-notater",
+    "title": "Introduksjon til Kvanteteknologi (FYS1140)",
+    "section": "Sentrale begreper og notater",
+    "text": "Sentrale begreper og notater\n\nQubits og superposisjon\nSammenfiltring (entanglement)\nKvanteporter og måling\n\n\n← Tilbake til Fagene mine"
+  },
+  {
+    "objectID": "ising-modellen-forberedelse.html",
+    "href": "ising-modellen-forberedelse.html",
+    "title": "Den transverse Ising-modellen: Fra lineær algebra til kvantefysikk",
+    "section": "",
+    "text": "I dette prosjektet skal vi bruke KI og dette kommer fra Gemini.\nI den transverse Ising-modellen ser vi på bittesmå kvantepartikler med spinn (som en mikroskopisk pil). Hvis vi måler spinnet langs den loddrette aksen (\\(z\\)-aksen), finnes det bare to mulige utfall: spinn opp eller spinn ned.\nI lineær algebra er disse to mulighetene representert med standardbasisvektorene i \\(\\mathbb{R}^2\\):\\[\\vert\\uparrow\\rangle = \\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix} \\quad (\\text{spinn opp}), \\qquad \\vert\\downarrow\\rangle = \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix} \\quad (\\text{spinn ned})\\]\nSymbolet \\(\\vert\\dots\\rangle\\) heter en ket og betyr at det er en kolonnevektor. Det spesielle i kvantefysikk er at et spinn ikke bare kan være rent opp eller rent ned – det kan være i en lineærkombinasjon (kalt superposisjon) av de to vektorene:\\[\\vert\\psi\\rangle = a\\vert\\uparrow\\rangle + b\\vert\\downarrow\\rangle = \\begin{bmatrix} a \\\\ b \\end{bmatrix}\\]\nHvis lengden av vektoren er \\(1\\) (altså \\(a^2 + b^2 = 1\\) for reelle tall), betyr det at:\\(a^2\\) er sannsynligheten for å måle spinn opp.\\(b^2\\) er sannsynligheten for å måle spinn ned.For eksempel har tilstanden \\(\\frac{1}{\\sqrt{2}}\\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix}\\) sannsynlighet \\(\\left(\\frac{1}{\\sqrt{2}}\\right)^2 = \\frac{1}{2} = 50\\,\\%\\) for opp og \\(50\\,\\%\\) for ned.\nSteg 1: Hva er en Hamilton (Hamilton-operatoren \\(\\hat{H}\\))?\nI klassisk fysikk (den vanlige verdenen med kuler, pendler og fjærer) er en Hamilton rett og slett en formel for den totale energien til et system: kinetisk energi (bevegelsesenergi) pluss potensiell energi (stillingsenergi).I kvantefysikk har vi ikke lenger bare en posisjon og en fart – hele tilstanden til systemet er lagret i en vektor \\(\\vert\\psi\\rangle\\). Og i lineær algebra er verktøyet som tar inn en vektor og gjør noe med den, en matrise. (Fysikere kaller en matrise for en operator og setter en liten hatt over bokstaven: \\(\\hat{H}\\).) Man kan derfor tenke på Hamilton-operatoren \\(\\hat{H}\\) som energi-regelboken til systemet, skrevet som en matrise. Den inneholder all informasjon om hvilke krefter som virker i systemet.\nHjertet i kvantemekanikk er ligningen:\\[\\hat{H}\\vert\\psi\\rangle = E\\vert\\psi\\rangle\\]\nI lineær algebra kjenner man igjen dette som det vanlige egenverdiproblemet \\(A\\mathbf{v} = \\lambda \\mathbf{v}\\): Hvis du ganger \\(\\hat{H}\\) med en helt tilfeldig tilstandsvektor, blir den vridd i en annen retning. Det betyr fysisk at tilstanden er en blanding av flere ulike energier.\nHvis du derimot treffer en egenvektor \\(\\vert\\psi\\rangle\\) til matrisen \\(\\hat{H}\\), peker vektoren i nøyaktig samme retning etterpå – den blir bare skalert med ett enkelt tall \\(E\\) (egenverdien \\(\\lambda\\)). Det betyr at akkurat denne kvantetilstanden har en helt skarp, veldefinert energi \\(E\\).\nDen aller laveste (mest negative) egenverdien kalles grunntilstandsenergien \\(E_0\\), og egenvektoren som hører til den, er tilstanden naturen helst vil ligge i når det er helt kaldt.\nHvorfor er det så viktig at \\(\\hat{H}\\) er hermitisk?\nDet at Hamilton-operatoren er hermitisk, garanterer at egenverdiene alltid er reelle tall. For matriser som bare inneholder reelle tall (slik denne Ising-matrisen gjør), betyr hermitisk nøyaktig det samme som symmetrisk (\\(H^T = H\\)) – altså at tallene speiler seg over hoveddiagonalen.\nFra spektralteoremet i lineær algebra vet vi to ting om symmetriske/hermitiske matriser:\nAlle egenverdiene er garantert reelle tall (energi kan aldri være et komplekst tall som \\(2 + 3i\\)).Egenvektorene til ulike energinivåer står alltid vinkelrett på hverandre (er ortogonale), slik at de danner en ryddig basis for hele rommet.\nSteg 2: Pauli-Z-matrisen (\\(\\sigma^z\\)) – «hvilken vei peker spinnet?»\nNå trenger vi byggeklossene for å skrive energi-regelboken \\(\\hat{H}\\) for spinn.\nDen første byggeklossen er Pauli-Z-matrisen, en superenkel \\(2 \\times 2\\) diagonalmatrise:\\[\\sigma^z = \\begin{bmatrix} 1 & 0 \\\\ 0 & -1 \\end{bmatrix}\\]\nLa oss teste hva som skjer når vi ganger \\(\\sigma^z\\) med de to basisvektorene våre, helt vanlig matrise-vektor-multiplikasjon:\nPå spinn opp \\(\\vert\\uparrow\\rangle\\):\\[\\sigma^z \\vert\\uparrow\\rangle = \\begin{bmatrix} 1 & 0 \\\\ 0 & -1 \\end{bmatrix} \\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix} = \\begin{bmatrix} 1 \\cdot 1 + 0 \\cdot 0 \\\\ 0 \\cdot 1 + (-1) \\cdot 0 \\end{bmatrix} = \\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix} = (+1)\\vert\\uparrow\\rangle\\]\nPå spinn ned \\(\\vert\\downarrow\\rangle\\):\\[\\sigma^z \\vert\\downarrow\\rangle = \\begin{bmatrix} 1 & 0 \\\\ 0 & -1 \\end{bmatrix} \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix} = \\begin{bmatrix} 1 \\cdot 0 + 0 \\cdot 1 \\\\ 0 \\cdot 0 + (-1) \\cdot 1 \\end{bmatrix} = \\begin{bmatrix} 0 \\\\ -1 \\end{bmatrix} = (-1)\\vert\\downarrow\\rangle\\]\nSe hva \\(\\sigma^z\\) gjør: den forandrer ikke spinnet i det hele tatt! Den fungerer bare som en avleser langs \\(z\\)-aksen:Ser den et spinn som peker opp, gir den tilbake tallet \\(+1\\).Ser den et spinn som peker ned, gir den tilbake tallet \\(-1\\).\nSagt med lineær algebra-språk: \\(\\vert\\uparrow\\rangle\\) og \\(\\vert\\downarrow\\rangle\\) er egenvektorene til \\(\\sigma^z\\), med egenverdier \\(+1\\) og \\(-1\\).\nSteg 3: Pauli-X-matrisen (\\(\\sigma^x\\)) – «flipp spinnet rundt!»Den andre byggeklossen er Pauli-X-matrisen:\\[\\sigma^x = \\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}\\]\nLa oss gjøre nøyaktig samme regnestykke på \\(\\vert\\uparrow\\rangle\\) og \\(\\vert\\downarrow\\rangle\\):\nPå spinn opp \\(\\vert\\uparrow\\rangle\\):\\[\\sigma^x \\vert\\uparrow\\rangle = \\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix} \\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix} = \\begin{bmatrix} 0 \\cdot 1 + 1 \\cdot 0 \\\\ 1 \\cdot 1 + 0 \\cdot 0 \\end{bmatrix} = \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix} = \\vert\\downarrow\\rangle\\]\nPå spinn ned \\(\\vert\\downarrow\\rangle\\):\\[\\sigma^x \\vert\\downarrow\\rangle = \\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix} \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix} = \\begin{bmatrix} 0 \\cdot 0 + 1 \\cdot 1 \\\\ 1 \\cdot 0 + 0 \\cdot 1 \\end{bmatrix} = \\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix} = \\vert\\uparrow\\rangle\\]\\(\\sigma^x\\) bytter rett og slett plass på det øverste og det nederste tallet i vektoren! Den gjør spinn opp til spinn ned, og spinn ned til spinn opp – den er en bit-flip.\nDet store aha-øyeblikket: Egenvektorene til \\(\\sigma^x\\)\nHer kommer det mest spennende i hele modellen, og det er ren lineær algebra:\\(\\vert\\uparrow\\rangle\\) og \\(\\vert\\downarrow\\rangle\\) er ikke egenvektorer til \\(\\sigma^x\\), fordi \\(\\sigma^x\\) forandrer dem til hverandre. Hvilken vektor \\(\\begin{bmatrix} a \\\\ b \\end{bmatrix}\\) blir ikke forandret når du bytter plass på \\(a\\) og \\(b\\)? Jo, en vektor der \\(a\\) og \\(b\\) er helt like (eller nøyaktig motsatte av hverandre)! Derfor har \\(\\sigma^x\\) disse to egenvektorene (normert til lengde \\(1\\)):\\[\\vert +\\rangle = \\frac{1}{\\sqrt{2}} \\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix} \\quad (\\text{egenverdi } +1), \\qquad \\vert -\\rangle = \\frac{1}{\\sqrt{2}} \\begin{bmatrix} 1 \\\\ -1 \\end{bmatrix} \\quad (\\text{egenverdi } -1)\\]\nSjekk det selv på én linje: bytter du plass på \\(1\\) og \\(1\\) i \\(\\vert +\\rangle\\), får du fortsatt \\(\\frac{1}{\\sqrt{2}}\\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix} = (+1)\\vert +\\rangle\\).\nBytter du plass på \\(1\\) og \\(-1\\) i \\(\\vert -\\rangle\\), får du \\(\\frac{1}{\\sqrt{2}}\\begin{bmatrix} -1 \\\\ 1 \\end{bmatrix} = (-1)\\vert -\\rangle\\).\nFysisk betyr \\(\\vert +\\rangle\\) at spinnet peker sideveis langs \\(x\\)-aksen – som er en 50/50-superposisjon av opp og ned langs \\(z\\)-aksen. Og her er selve årsaken til drakampen i Ising-modellen, direkte fra lineær algebra:\\(\\sigma^z\\) og \\(\\sigma^x\\) har helt forskjellige egenvektorer. En tilstand som er helt ryddig for \\(\\sigma^z\\) (enten \\(\\vert\\uparrow\\rangle\\) eller \\(\\vert\\downarrow\\rangle\\)) er helt «rotete» for \\(\\sigma^x\\), og omvendt er en tilstand som er helt ryddig for \\(\\sigma^x\\) (\\(\\vert +\\rangle\\)) en 50/50-blanding for \\(\\sigma^z\\). De kan ikke begge vinne samtidig!\nSteg 4: Tensorproduktet / Kronecker-produktet (\\(\\otimes\\)) – hvordan vi limer sammen to spinn\nAlt frem til nå gjaldt ett spinn (vektorer med 2 tall og \\(2 \\times 2\\)-matriser). Men en magnet eller en Ising-modell handler om flere spinn som påvirker hverandre.La oss starte med to spinn (spinn 1 og spinn 2). Hvor mange mulige kombinasjoner av opp og ned finnes det til sammen?\nBegge opp: \\(\\vert\\uparrow\\uparrow\\rangle\\) Første opp, andre ned: \\(\\vert\\uparrow\\downarrow\\rangle\\) Første ned, andre opp: \\(\\vert\\downarrow\\uparrow\\rangle\\) Begge ned: \\(\\vert\\downarrow\\downarrow\\rangle\\) Det er \\(2 \\times 2 = 4\\) mulige grunntilstander! Derfor trenger vi nå vektorer med 4 tall (i \\(\\mathbb{R}^4\\)) og \\(4 \\times 4\\)-matriser for å beskrive hele to-spinn-systemet samlet.\nVerktøyet som bygger 4-vektorer ut av to 2-vektorer – og \\(4 \\times 4\\)-matriser ut av to \\(2 \\times 2\\)-matriser – heter tensorproduktet (eller Kronecker-produktet når vi regner det ut konkret med matriser, skrevet med symbolet \\(\\otimes\\)).\nSlik fungerer oppskriften på vektorer\nHvis spinn 1 er i tilstanden \\(\\begin{bmatrix} a \\\\ b \\end{bmatrix}\\) og spinn 2 er i tilstanden \\(\\begin{bmatrix} c \\\\ d \\end{bmatrix}\\), tar du hvert tall i den første vektoren og ganger det med hele den andre vektoren:\\[\\begin{bmatrix} a \\\\ b \\end{bmatrix} \\otimes \\begin{bmatrix} c \\\\ d \\end{bmatrix} = \\begin{bmatrix} a \\begin{bmatrix} c \\\\ d \\end{bmatrix} \\\\ b \\begin{bmatrix} c \\\\ d \\end{bmatrix} \\end{bmatrix} = \\begin{bmatrix} ac \\\\ ad \\\\ bc \\\\ bd \\end{bmatrix}\\]Prøv dette på spinn 1 = opp \\(\\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix}\\) og spinn 2 = ned \\(\\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix}\\):\\[\\vert\\uparrow\\downarrow\\rangle = \\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix} \\otimes \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix} = \\begin{bmatrix} 1 \\cdot 0 \\\\ 1 \\cdot 1 \\\\ 0 \\cdot 0 \\\\ 0 \\cdot 1 \\end{bmatrix} = \\begin{bmatrix} 0 \\\\ 1 \\\\ 0 \\\\ 0 \\end{bmatrix}\\]\nSlik fungerer nøyaktig samme oppskrift på matriserNår vi har to matriser \\(A\\) og \\(B\\) og skriver \\(A \\otimes B\\), betyr det:\\(A\\) virker på spinn 1 (den venstre plassen).\\(B\\) virker på spinn 2 (den høyre plassen).\nRegneregelen er den samme som for vektorer: du erstatter hvert eneste tall i den venstre matrisen \\(A\\) med det tallet ganget med hele den høyre matrisen \\(B\\):\\[\\begin{bmatrix} a_{11} & a_{12} \\\\ a_{21} & a_{22} \\end{bmatrix} \\otimes B = \\begin{bmatrix} a_{11} B & a_{12} B \\\\ a_{21} B & a_{22} B \\end{bmatrix}\\]1.\nNabokoblingen: \\(\\sigma^z \\otimes \\sigma^z\\) («Peker de to spinnene samme vei?»)\nHer sjekker vi retningen til både spinn 1 og spinn 2 langs \\(z\\)-aksen og ganger resultatene sammen:\\[\\sigma^z \\otimes \\sigma^z = \\begin{bmatrix} 1 & 0 \\\\ 0 & -1 \\end{bmatrix} \\otimes \\begin{bmatrix} 1 & 0 \\\\ 0 & -1 \\end{bmatrix} = \\begin{bmatrix} 1 & 0 & 0 & 0 \\\\ 0 & -1 & 0 & 0 \\\\ 0 & 0 & -1 & 0 \\\\ 0 & 0 & 0 & 1 \\end{bmatrix}\\]\nSe på de fire tallene langs diagonalen: \\(+1, -1, -1, +1\\). De hører rett til de fire tilstandene våre:\\(\\vert\\uparrow\\uparrow\\rangle\\): \\((+1) \\cdot (+1) = +1\\) (peker likt!)\\(\\vert\\uparrow\\downarrow\\rangle\\): \\((+1) \\cdot (-1) = -1\\) (peker motsatt!)\\(\\vert\\downarrow\\uparrow\\rangle\\): \\((-1) \\cdot (+1) = -1\\) (peker motsatt!)\\(\\vert\\downarrow\\downarrow\\rangle\\): \\((-1) \\cdot (-1) = +1\\) (peker likt!)\nNår vi så setter \\(-J\\) foran (med positiv \\(J\\)), snus fortegnene til \\(-J, +J, +J, -J\\):\nPeker spinnene likt, får de energien \\(-J\\) (lav energi – altså belønning!).\nPeker spinnene motsatt, får de energien \\(+J\\) (høy energi – altså straff!).\n\nFeltet på spinn 1: \\(\\sigma^x \\otimes I\\) («Flipp spinn 1, la spinn 2 være i fred!»)\n\nHva gjør identitetsmatrisen \\(I = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}\\) i lineær algebra? Den gjør ingenting! Så \\(\\sigma^x \\otimes I\\) betyr bokstavelig talt: «Gjør en bit-flip på spinn 1, og ikke rør spinn 2.»\\[\\sigma^x \\otimes I = \\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix} \\otimes \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix} = \\begin{bmatrix} 0 & 0 & 1 & 0 \\\\ 0 & 0 & 0 & 1 \\\\ 1 & 0 & 0 & 0 \\\\ 0 & 1 & 0 & 0 \\end{bmatrix}\\]\nTest den mentalt på \\(\\vert\\uparrow\\uparrow\\rangle = [1, 0, 0, 0]^T\\): du henter ut kolonne 1, som er \\([0, 0, 1, 0]^T = \\vert\\downarrow\\uparrow\\rangle\\). Spinn 1 flippet fra \\(\\uparrow\\) til \\(\\downarrow\\), mens spinn 2 ble stående som \\(\\uparrow\\)!3.\nFeltet på spinn 2: \\(I \\otimes \\sigma^x\\) («La spinn 1 være i fred, flipp spinn 2!»)\nHer står \\(I\\) til venstre og \\(\\sigma^x\\) til høyre – altså «ikke rør spinn 1, men flipp spinn 2»:\\[I \\otimes \\sigma^x = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix} \\otimes \\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix} = \\begin{bmatrix} 0 & 1 & 0 & 0 \\\\ 1 & 0 & 0 & 0 \\\\ 0 & 0 & 0 & 1 \\\\ 0 & 0 & 1 & 0 \\end{bmatrix}\\]\nTester du den på \\(\\vert\\uparrow\\uparrow\\rangle = [1, 0, 0, 0]^T\\), får du kolonne 1, som er \\([0, 1, 0, 0]^T = \\vert\\uparrow\\downarrow\\rangle\\). Spinn 1 forble \\(\\uparrow\\), mens spinn 2 flippet til \\(\\downarrow\\)!\nSteg 5: Slik klikker alle brikkene sammen til Hamilton-matrisen \\(H\\)\nNå legger vi rett og slett sammen de tre \\(4 \\times 4\\)-matrisene med vektene \\(-J\\) og \\(-g\\):\\[\\hat{H} = -J(\\sigma^z \\otimes \\sigma^z) - g(\\sigma^x \\otimes I + I \\otimes \\sigma^x)\\]\\[H = \\begin{bmatrix} -J & -g & -g & 0 \\\\ -g & +J & 0 & -g \\\\ -g & 0 & +J & -g \\\\ 0 & -g & -g & -J \\end{bmatrix}\\]\nSe på den ferdige matrisen med helt nye øyne nå – hvert eneste tall i denne \\(4 \\times 4\\)-matrisen har en helt konkret fysisk mening:\nLangs hoveddiagonalen står det \\(-J, +J, +J, -J\\). Det er energien til hver av de fire tilstandene \\(\\vert\\uparrow\\uparrow\\rangle, \\vert\\uparrow\\downarrow\\rangle, \\vert\\downarrow\\uparrow\\rangle, \\vert\\downarrow\\downarrow\\rangle\\) når magnetfeltet \\(g\\) er skrudd av (\\(g = 0\\)). Da er matrisen allerede diagonal, så du kan lese av egenverdiene rett fra diagonalen!Utenfor diagonalen står det \\(-g\\) på alle plassene som kobler to tilstander som bare er ett spinn-flipp unna hverandre (for eksempel mellom \\(\\vert\\uparrow\\uparrow\\rangle\\) og \\(\\vert\\uparrow\\downarrow\\rangle\\), eller mellom \\(\\vert\\uparrow\\uparrow\\rangle\\) og \\(\\vert\\downarrow\\uparrow\\rangle\\)).Nullene i hjørnene (øverst til høyre og nederst til venstre) er null fordi \\(\\vert\\uparrow\\uparrow\\rangle\\) og \\(\\vert\\downarrow\\downarrow\\rangle\\) er to spinn-flipp unna hverandre – og \\(\\sigma^x \\otimes I + I \\otimes \\sigma^x\\) kan bare flippe ett spinn om gangen.\nÅ finne egenverdiene\nFor å finne egenverdiene \\(\\lambda\\) løser vi den karakteristiske ligningen \\(\\det(H - \\lambda I) = 0\\), der vi trekker \\(\\lambda\\) fra hvert element langs hoveddiagonalen:\\[H - \\lambda I = \\begin{bmatrix} -J - \\lambda & -g & -g & 0 \\\\ -g & J - \\lambda & 0 & -g \\\\ -g & 0 & J - \\lambda & -g \\\\ 0 & -g & -g & -J - \\lambda \\end{bmatrix}\\]\nDe fire egenverdiene til \\(4 \\times 4\\)-Hamilton-matrisen \\(H\\) i to-spinn-modellen (TFIM) er \\(\\lambda = \\pm J\\) og \\(\\lambda = \\pm \\sqrt{J^2 + 4g^2}\\).\nSortert fra laveste til høyeste energi for ferromagnetisk kobling (\\(J &gt; 0\\)) er de:\\[E_0 = -\\sqrt{J^2 + 4g^2}, \\qquad E_1 = -J, \\qquad E_2 = +J, \\qquad E_3 = +\\sqrt{J^2 + 4g^2}\\]\nFire viktige ting disse egenverdiene avslører1.\nTo «faste» nivåer og to «levende» nivåer\nHvis du ser for deg grafen med \\(g\\) langs \\(x\\)-aksen og energi langs \\(y\\)-aksen, har de fire egenverdiene en veldig ryddig geometri:De to midterste nivåene (\\(E_1 = -J\\) og \\(E_2 = +J\\)) er helt rette, vannrette linjer. Magnetfeltet \\(g\\) dukker ikke opp i formlene deres i det hele tatt. Grunnen er at de tilhørende egenvektorene (\\(\\frac{1}{\\sqrt{2}}(\\vert\\uparrow\\uparrow\\rangle - \\vert\\downarrow\\downarrow\\rangle)\\) og \\(\\frac{1}{\\sqrt{2}}(\\vert\\uparrow\\downarrow\\rangle - \\vert\\downarrow\\uparrow\\rangle)\\)) har motsatte fortegn som gjør at spinn-flippene fra feltet kansellerer hverandre ut.\nDe to ytterste nivåene (\\(E_0\\) og \\(E_3\\)) er speilsymmetriske hyperbler. Så snart du skrur på \\(g &gt; 0\\), bøyer \\(E_0\\) jevnt nedover og \\(E_3\\) nøyaktig like mye oppover.\n\nGrunntilstanden \\(E_0\\) i de to yttergrenseneVed å trekke \\(J\\) utenfor rottegnet får vi uttrykket \\(E_0 = -J\\sqrt{1 + 4(g/J)^2}\\). Fra denne ene formelen kan du lese av begge de fysiske ytterlighetene direkte:\n\nSvakt magnetfelt (\\(g/J \\to 0\\)): Leddet \\(4(g/J)^2\\) blir nesten null, slik at \\(\\sqrt{1 + 4(g/J)^2} \\approx 1\\), og dermed \\(E_0 \\approx -J\\). Ising-koblingen dominerer og systemet foretrekker ferromagnetisk orden (\\(\\vert\\uparrow\\uparrow\\rangle\\) og \\(\\vert\\downarrow\\downarrow\\rangle\\)).\nSterkt magnetfelt (\\(g/J \\to \\infty\\)): Nå drukner \\(1\\)-tallet fullstendig ved siden av \\(4(g/J)^2\\), slik at \\(\\sqrt{1 + 4(g/J)^2} \\approx 2g/J\\), og dermed \\(E_0 \\approx -2g\\). Energien faller lineært med \\(g\\), og hvert av de to spinnene legger seg langs \\(x\\)-aksen (\\(\\vert +\\rangle \\otimes \\vert +\\rangle\\), paramagnetisk orden).\nOvergangen imellom:\nFordi rotuttrykket \\(\\sqrt{1 + 4(g/J)^2}\\) er en helt glatt funksjon uten knekkpunkter for alle verdier av \\(g\\), går et isolert to-spinn-system helt mykt og gradvis fra den ene fasen til den andre – en ekte, skarp kvantefaseovergang ved \\(g/J = 1\\) oppstår først når antall spinn blir makroskopisk stort.3. Degenerasjon og energigapet \\(\\Delta = E_1 - E_0\\)\nEt nyttig begrep fra kvantefysikk (og lineær algebra) er degenerasjon, som bare betyr at én egenverdi har multiplisitet større enn 1 – altså at flere ulike tilstander har eksakt samme energi.\nVed \\(g = 0\\) er spekteret dobbelt degenerert: Da får vi \\(E_0 = E_1 = -J\\) (fordi både \\(\\vert\\uparrow\\uparrow\\rangle\\) og \\(\\vert\\downarrow\\downarrow\\rangle\\) har samme laveste energi) og \\(E_2 = E_3 = +J\\) (fordi både \\(\\vert\\uparrow\\downarrow\\rangle\\) og \\(\\vert\\downarrow\\uparrow\\rangle\\) har samme høyeste energi).Så snart \\(g &gt; 0\\) løftes degenerasjonen: Alle fire egenverdiene blir strengt ulike, og energigapet mellom grunntilstanden og første eksiterte tilstand vokser jevnt ut fra null etter formelen:\\[\\Delta = E_1 - E_0 = \\sqrt{J^2 + 4g^2} - J\\]Med \\(J = 1\\) og \\(g = 1\\) er gapet \\(\\Delta = \\sqrt{5} - 1 \\approx 1{,}24\\).\n\nHva som skjer hvis \\(J\\) blir negativ (\\(J = -1\\) vs. \\(J = +1\\))\n\nSelve mengden av de fire egenverdiene er 100 % identisk uansett om \\(J = +1\\) eller \\(J = -1\\), fordi:i \\(\\pm \\sqrt{J^2 + 4g^2}\\) står \\(J\\) opphøyd i andre potens, og \\((-1)^2 = (+1)^2 = 1\\),i paret \\(\\lambda_1 = J\\) og \\(\\lambda_2 = -J\\) bytter de to verdiene bare plass slik at settet fortsatt er \\(\\{-1, +1\\}\\).\nGenerelt (for både positiv og negativ \\(J\\)) kan de fire sorterte energinivåene derfor skrives samlet som:\\[E_0 = -\\sqrt{J^2 + 4g^2}, \\qquad E_1 = -\\vert J\\vert, \\qquad E_2 = +\\vert J\\vert, \\qquad E_3 = +\\sqrt{J^2 + 4g^2}\\]\nDet er nettopp derfor det ikke holder å bare se på egenverdiene når du sammenligner \\(+J\\) og \\(-J\\) – energikurvene ligger helt oppå hverandre, mens hele den fysiske forskjellen mellom ferromagnetisk orden (like nabospinn) og antiferromagnetisk orden (motsatte nabospinn) gjemmer seg i egenvektorene."
   },
   {
     "objectID": "posts/andre-innlegg.html",
