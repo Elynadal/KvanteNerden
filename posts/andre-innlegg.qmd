@@ -1,0 +1,17 @@
+---
+title: "Siden er oppe og går"
+description: "Et kort testinnlegg for å bekrefte at bloggflyten i Quarto og GitHub Pages fungerer."
+date: 2026-12-30
+categories: [Start, Kvanteteknologi]
+---
+
+Nå har jeg fått nettsiden KvanteNerden opp og jeg tror alt fungerer.
+
+Jeg er veldig fornøyd med hvordan det har blitt. Gemini har hjulpet meg hvert 
+steg på veien. 
+
+Akkurat nå er det tre uker til studiene starter og jeg må begynne å forberede 
+meg, særlig til Klassisk Mekanikk. Jeg tror jeg repeterer litt fra Fys1100 
+Mekanikk og Modellering. På den måten er jeg litt forberedt. 
+
+
