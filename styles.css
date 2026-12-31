@@ -446,3 +446,62 @@ body.quarto-light #quarto-margin-sidebar nav[role="doc-toc"] ul > li > a:hover {
 #title-block-header:not(:has(.quarto-title-meta-contents)) .description {
   display: none;
 }
+
+/* === MOBILVENNLIGE LATEX-FORMLER OG TABELLER === */
+main.content {
+  overflow-x: hidden;
+}
+
+/* Sørger for at brede blokkformler (både MathJax og KaTeX) kan sveipes sideveis */
+.math.display,
+mjx-container[jax="CHTML"][display="true"],
+.katex-display {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.35rem 0.15rem;
+}
+
+/* Diskret, fin rullefelt-stil i Nordlys-farger for ekstra brede matriser */
+.math.display::-webkit-scrollbar,
+mjx-container[display="true"]::-webkit-scrollbar,
+.katex-display::-webkit-scrollbar {
+  height: 6px;
+}
+
+body.quarto-dark .math.display::-webkit-scrollbar-thumb,
+body.quarto-dark mjx-container[display="true"]::-webkit-scrollbar-thumb,
+body.quarto-dark .katex-display::-webkit-scrollbar-thumb {
+  background: rgba(144, 224, 239, 0.35);
+  border-radius: 999px;
+}
+
+body.quarto-light .math.display::-webkit-scrollbar-thumb,
+body.quarto-light mjx-container[display="true"]::-webkit-scrollbar-thumb,
+body.quarto-light .katex-display::-webkit-scrollbar-thumb {
+  background: rgba(91, 53, 181, 0.28);
+  border-radius: 999px;
+}
+
+/* Litt bedre plass og litt nettere formelstørrelse på mobil */
+@media (max-width: 768px) {
+  main.content {
+    padding: 1.25rem 0.95rem !important;
+  }
+
+  .math.display,
+  mjx-container[jax="CHTML"][display="true"],
+  .katex-display {
+    font-size: 0.88em;
+  }
+
+  /* Hindrer at brede oppsummeringstabeller stikker utenfor på mobil */
+  main.content table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}

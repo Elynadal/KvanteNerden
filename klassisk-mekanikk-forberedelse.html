@@ -78,8 +78,22 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -352,8 +366,8 @@ window.Quarto = {
   </ul></li>
   <li><a href="#del-2-to-måter-å-gange-vektorer-på" id="toc-del-2-to-måter-å-gange-vektorer-på" class="nav-link" data-scroll-target="#del-2-to-måter-å-gange-vektorer-på">Del 2: To måter å gange vektorer på</a>
   <ul class="collapse">
-  <li><a href="#prikkproduktet-skalarproduktet-mathbfr-cdot-mathbfs" id="toc-prikkproduktet-skalarproduktet-mathbfr-cdot-mathbfs" class="nav-link" data-scroll-target="#prikkproduktet-skalarproduktet-mathbfr-cdot-mathbfs">1. Prikkproduktet (skalarproduktet): <span class="math inline">\(\mathbf{r} \cdot \mathbf{s}\)</span></a></li>
-  <li><a href="#kryssproduktet-vektorproduktet-mathbfr-times-mathbfs" id="toc-kryssproduktet-vektorproduktet-mathbfr-times-mathbfs" class="nav-link" data-scroll-target="#kryssproduktet-vektorproduktet-mathbfr-times-mathbfs">2. Kryssproduktet (vektorproduktet): <span class="math inline">\(\mathbf{r} \times \mathbf{s}\)</span></a></li>
+  <li><a href="#prikkproduktet-skalarproduktet-mathbfr-cdot-mathbfs" id="toc-prikkproduktet-skalarproduktet-mathbfr-cdot-mathbfs" class="nav-link" data-scroll-target="#prikkproduktet-skalarproduktet-mathbfr-cdot-mathbfs">1. Prikkproduktet (skalarproduktet): <span class="math inline">\mathbf{r} \cdot \mathbf{s}</span></a></li>
+  <li><a href="#kryssproduktet-vektorproduktet-mathbfr-times-mathbfs" id="toc-kryssproduktet-vektorproduktet-mathbfr-times-mathbfs" class="nav-link" data-scroll-target="#kryssproduktet-vektorproduktet-mathbfr-times-mathbfs">2. Kryssproduktet (vektorproduktet): <span class="math inline">\mathbf{r} \times \mathbf{s}</span></a></li>
   </ul></li>
   <li><a href="#del-3-bevegelse-over-tid-derivasjon-og-prikknotasjon" id="toc-del-3-bevegelse-over-tid-derivasjon-og-prikknotasjon" class="nav-link" data-scroll-target="#del-3-bevegelse-over-tid-derivasjon-og-prikknotasjon">Del 3: Bevegelse over tid – derivasjon og prikknotasjon</a>
   <ul class="collapse">
@@ -366,7 +380,7 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#newtons-1.-lov-n1l-treghetsloven-law-of-inertia" id="toc-newtons-1.-lov-n1l-treghetsloven-law-of-inertia" class="nav-link" data-scroll-target="#newtons-1.-lov-n1l-treghetsloven-law-of-inertia">Newtons 1. lov (N1L) – Treghetsloven (<em>Law of Inertia</em>)</a></li>
   <li><a href="#newtons-2.-lov-n2l-kraftloven" id="toc-newtons-2.-lov-n2l-kraftloven" class="nav-link" data-scroll-target="#newtons-2.-lov-n2l-kraftloven">Newtons 2. lov (N2L) – Kraftloven</a></li>
-  <li><a href="#bevegelsesmengde-momentum-mathbfp-og-den-mest-generelle-formen-av-n2l" id="toc-bevegelsesmengde-momentum-mathbfp-og-den-mest-generelle-formen-av-n2l" class="nav-link" data-scroll-target="#bevegelsesmengde-momentum-mathbfp-og-den-mest-generelle-formen-av-n2l">Bevegelsesmengde (Momentum, <span class="math inline">\(\mathbf{p}\)</span>) og den mest generelle formen av N2L</a></li>
+  <li><a href="#bevegelsesmengde-momentum-mathbfp-og-den-mest-generelle-formen-av-n2l" id="toc-bevegelsesmengde-momentum-mathbfp-og-den-mest-generelle-formen-av-n2l" class="nav-link" data-scroll-target="#bevegelsesmengde-momentum-mathbfp-og-den-mest-generelle-formen-av-n2l">Bevegelsesmengde (Momentum, <span class="math inline">\mathbf{p}</span>) og den mest generelle formen av N2L</a></li>
   </ul></li>
   <li><a href="#hurtigoppsummering" id="toc-hurtigoppsummering" class="nav-link" data-scroll-target="#hurtigoppsummering">Hurtigoppsummering</a></li>
   </ul>
@@ -415,76 +429,76 @@ window.Quarto = {
 <hr>
 <section id="del-1-posisjon-og-vektorer-i-rommet" class="level2">
 <h2 class="anchored" data-anchor-id="del-1-posisjon-og-vektorer-i-rommet">Del 1: Posisjon og vektorer i rommet</h2>
-<p>For å fortelle nøyaktig hvor en partikkel befinner seg i et tredimensjonalt rom, holder det ikke med ett enkelt tall – vi trenger en <strong>posisjonsvektor</strong> <span class="math inline">\(\mathbf{r}\)</span> som peker fra origo <span class="math inline">\((0, 0, 0)\)</span> til punktet der partikkelen er.</p>
-<p>Vi kan skrive denne vektoren på to helt likeverdige måter ved hjelp av tre enhetsvektorer (piler med lengde <span class="math inline">\(1\)</span> som peker langs <span class="math inline">\(x\)</span>-, <span class="math inline">\(y\)</span>- og <span class="math inline">\(z\)</span>-aksen):</p>
-<p><span class="math display">\[
+<p>For å fortelle nøyaktig hvor en partikkel befinner seg i et tredimensjonalt rom, holder det ikke med ett enkelt tall – vi trenger en <strong>posisjonsvektor</strong> <span class="math inline">\mathbf{r}</span> som peker fra origo <span class="math inline">(0, 0, 0)</span> til punktet der partikkelen er.</p>
+<p>Vi kan skrive denne vektoren på to helt likeverdige måter ved hjelp av tre enhetsvektorer (piler med lengde <span class="math inline">1</span> som peker langs <span class="math inline">x</span>-, <span class="math inline">y</span>- og <span class="math inline">z</span>-aksen):</p>
+<p><span class="math display">
 \mathbf{r} = x\hat{x} + y\hat{y} + z\hat{z}
-\]</span></p>
-<p><span class="math display">\[
+</span></p>
+<p><span class="math display">
 \mathbf{r} = x\hat{i} + y\hat{j} + z\hat{k}
-\]</span></p>
-<p>Her betyr <span class="math inline">\(\hat{x}\)</span> og <span class="math inline">\(\hat{i}\)</span> nøyaktig det samme (enhetsvektoren langs <span class="math inline">\(x\)</span>-aksen), <span class="math inline">\(\hat{y}\)</span> og <span class="math inline">\(\hat{j}\)</span> peker langs <span class="math inline">\(y\)</span>-aksen, og <span class="math inline">\(\hat{z}\)</span> og <span class="math inline">\(\hat{k}\)</span> peker langs <span class="math inline">\(z\)</span>-aksen. Den lille «hatten» (<span class="math inline">\(\hat{\ }\)</span>) betyr alltid i fysikk at vektoren har <strong>lengde lik <span class="math inline">\(1\)</span></strong> – den forteller bare <em>retning</em>.</p>
+</span></p>
+<p>Her betyr <span class="math inline">\hat{x}</span> og <span class="math inline">\hat{i}</span> nøyaktig det samme (enhetsvektoren langs <span class="math inline">x</span>-aksen), <span class="math inline">\hat{y}</span> og <span class="math inline">\hat{j}</span> peker langs <span class="math inline">y</span>-aksen, og <span class="math inline">\hat{z}</span> og <span class="math inline">\hat{k}</span> peker langs <span class="math inline">z</span>-aksen. Den lille «hatten» (<span class="math inline">\hat{\ }</span>) betyr alltid i fysikk at vektoren har <strong>lengde lik <span class="math inline">1</span></strong> – den forteller bare <em>retning</em>.</p>
 <section id="lengden-størrelsen-til-en-vektor" class="level3">
 <h3 class="anchored" data-anchor-id="lengden-størrelsen-til-en-vektor">Lengden (størrelsen) til en vektor</h3>
-<p>Hvor langt unna origo er partikkelen egentlig? Da bruker vi Pytagoras’ setning i tre dimensjoner. Skriver vi komponentene som <span class="math inline">\((r_1, r_2, r_3)\)</span> (det samme som <span class="math inline">\((x, y, z)\)</span>), blir lengden <span class="math inline">\(|\mathbf{r}|\)</span>:</p>
-<p><span class="math display">\[
+<p>Hvor langt unna origo er partikkelen egentlig? Da bruker vi Pytagoras’ setning i tre dimensjoner. Skriver vi komponentene som <span class="math inline">(r_1, r_2, r_3)</span> (det samme som <span class="math inline">(x, y, z)</span>), blir lengden <span class="math inline">|\mathbf{r}|</span>:</p>
+<p><span class="math display">
 |\mathbf{r}| = \sqrt{r_1^2 + r_2^2 + r_3^2} = \sqrt{\mathbf{r} \cdot \mathbf{r}}
-\]</span></p>
-<p>At lengden også kan skrives som <span class="math inline">\(\sqrt{\mathbf{r} \cdot \mathbf{r}}\)</span>, henger direkte sammen med prikkproduktet under.</p>
+</span></p>
+<p>At lengden også kan skrives som <span class="math inline">\sqrt{\mathbf{r} \cdot \mathbf{r}}</span>, henger direkte sammen med prikkproduktet under.</p>
 <hr>
 </section>
 </section>
 <section id="del-2-to-måter-å-gange-vektorer-på" class="level2">
 <h2 class="anchored" data-anchor-id="del-2-to-måter-å-gange-vektorer-på">Del 2: To måter å gange vektorer på</h2>
-<p>Når vi har to vektorer <span class="math inline">\(\mathbf{r}\)</span> og <span class="math inline">\(\mathbf{s}\)</span>, finnes det to helt ulike måter å «gange» dem sammen på i fysikk. Den ene gir oss et vanlig <strong>tall</strong> (en skalar), mens den andre gir oss en <strong>ny vektor</strong>.</p>
+<p>Når vi har to vektorer <span class="math inline">\mathbf{r}</span> og <span class="math inline">\mathbf{s}</span>, finnes det to helt ulike måter å «gange» dem sammen på i fysikk. Den ene gir oss et vanlig <strong>tall</strong> (en skalar), mens den andre gir oss en <strong>ny vektor</strong>.</p>
 <section id="prikkproduktet-skalarproduktet-mathbfr-cdot-mathbfs" class="level3">
-<h3 class="anchored" data-anchor-id="prikkproduktet-skalarproduktet-mathbfr-cdot-mathbfs">1. Prikkproduktet (skalarproduktet): <span class="math inline">\(\mathbf{r} \cdot \mathbf{s}\)</span></h3>
-<p>Prikkproduktet måler i hvor stor grad to vektorer peker i <strong>samme retning</strong>. Det kan regnes ut på to måter – enten geometrisk med vinkelen <span class="math inline">\(\theta\)</span> mellom dem, eller algebraisk ved å gange sammen komponent for komponent:</p>
-<p><span class="math display">\[
+<h3 class="anchored" data-anchor-id="prikkproduktet-skalarproduktet-mathbfr-cdot-mathbfs">1. Prikkproduktet (skalarproduktet): <span class="math inline">\mathbf{r} \cdot \mathbf{s}</span></h3>
+<p>Prikkproduktet måler i hvor stor grad to vektorer peker i <strong>samme retning</strong>. Det kan regnes ut på to måter – enten geometrisk med vinkelen <span class="math inline">\theta</span> mellom dem, eller algebraisk ved å gange sammen komponent for komponent:</p>
+<p><span class="math display">
 \mathbf{r} \cdot \mathbf{s} = r s \cos\theta = r_1 s_1 + r_2 s_2 + r_3 s_3
-\]</span></p>
-<p><em>(Her er <span class="math inline">\(r = |\mathbf{r}|\)</span> og <span class="math inline">\(s = |\mathbf{s}|\)</span> lengdene til de to vektorene.)</em></p>
+</span></p>
+<p><em>(Her er <span class="math inline">r = |\mathbf{r}|</span> og <span class="math inline">s = |\mathbf{s}|</span> lengdene til de to vektorene.)</em></p>
 <ul>
-<li>Peker vektorene i <strong>samme retning</strong> (<span class="math inline">\(\theta = 0^\circ\)</span>), er <span class="math inline">\(\cos 0^\circ = 1\)</span>, og prikkproduktet er så stort som mulig.</li>
-<li>Står de <strong>vinkelrett på hverandre</strong> (<span class="math inline">\(\theta = 90^\circ\)</span>), er <span class="math inline">\(\cos 90^\circ = 0\)</span>, og prikkproduktet blir nøyaktig <span class="math inline">\(0\)</span>.</li>
-<li>Tar du prikkproduktet av en vektor med seg selv (<span class="math inline">\(\mathbf{r} \cdot \mathbf{r}\)</span>), får du <span class="math inline">\(r_1^2 + r_2^2 + r_3^2 = |\mathbf{r}|^2\)</span>.</li>
+<li>Peker vektorene i <strong>samme retning</strong> (<span class="math inline">\theta = 0^\circ</span>), er <span class="math inline">\cos 0^\circ = 1</span>, og prikkproduktet er så stort som mulig.</li>
+<li>Står de <strong>vinkelrett på hverandre</strong> (<span class="math inline">\theta = 90^\circ</span>), er <span class="math inline">\cos 90^\circ = 0</span>, og prikkproduktet blir nøyaktig <span class="math inline">0</span>.</li>
+<li>Tar du prikkproduktet av en vektor med seg selv (<span class="math inline">\mathbf{r} \cdot \mathbf{r}</span>), får du <span class="math inline">r_1^2 + r_2^2 + r_3^2 = |\mathbf{r}|^2</span>.</li>
 </ul>
 <section id="fysisk-eksempel-arbeid-w" class="level4">
-<h4 class="anchored" data-anchor-id="fysisk-eksempel-arbeid-w">Fysisk eksempel: Arbeid (<span class="math inline">\(W\)</span>)</h4>
-<p>Et av de viktigste eksemplene på prikkprodukt i fysikk er <strong>arbeid</strong> – altså hvor mye energi en kraft overfører når den flytter noe et lite stykke <span class="math inline">\(d\mathbf{r}\)</span>:</p>
-<p><span class="math display">\[
+<h4 class="anchored" data-anchor-id="fysisk-eksempel-arbeid-w">Fysisk eksempel: Arbeid (<span class="math inline">W</span>)</h4>
+<p>Et av de viktigste eksemplene på prikkprodukt i fysikk er <strong>arbeid</strong> – altså hvor mye energi en kraft overfører når den flytter noe et lite stykke <span class="math inline">d\mathbf{r}</span>:</p>
+<p><span class="math display">
 dW = \mathbf{F} \cdot d\mathbf{r} \qquad (\text{eller skrevet kort: } W = \mathbf{F} \cdot d\mathbf{r})
-\]</span></p>
-<p>Tenk på å dra en tung kjelke bortover snøen: det er bare den delen av kraften <span class="math inline">\(\mathbf{F}\)</span> som faktisk peker i bevegelsesretningen <span class="math inline">\(d\mathbf{r}\)</span> som gjør arbeid. Hvis du bare løfter rett oppover mens kjelken står stille eller glir rett frem (vinkel <span class="math inline">\(90^\circ\)</span>), gjør løftekraften null arbeid i bevegelsesretningen.</p>
+</span></p>
+<p>Tenk på å dra en tung kjelke bortover snøen: det er bare den delen av kraften <span class="math inline">\mathbf{F}</span> som faktisk peker i bevegelsesretningen <span class="math inline">d\mathbf{r}</span> som gjør arbeid. Hvis du bare løfter rett oppover mens kjelken står stille eller glir rett frem (vinkel <span class="math inline">90^\circ</span>), gjør løftekraften null arbeid i bevegelsesretningen.</p>
 <hr>
 </section>
 </section>
 <section id="kryssproduktet-vektorproduktet-mathbfr-times-mathbfs" class="level3">
-<h3 class="anchored" data-anchor-id="kryssproduktet-vektorproduktet-mathbfr-times-mathbfs">2. Kryssproduktet (vektorproduktet): <span class="math inline">\(\mathbf{r} \times \mathbf{s}\)</span></h3>
+<h3 class="anchored" data-anchor-id="kryssproduktet-vektorproduktet-mathbfr-times-mathbfs">2. Kryssproduktet (vektorproduktet): <span class="math inline">\mathbf{r} \times \mathbf{s}</span></h3>
 <p>Mens prikkproduktet måler hvor <em>parallelle</em> to vektorer er og gir et tall, måler kryssproduktet hvor <em>vinkelrette</em> de er og gir en <strong>helt ny vektor</strong>.</p>
-<p>Vi regner ut kryssproduktet ved hjelp av en <span class="math inline">\(3 \times 3\)</span>-determinant:</p>
-<p><span class="math display">\[
+<p>Vi regner ut kryssproduktet ved hjelp av en <span class="math inline">3 \times 3</span>-determinant:</p>
+<p><span class="math display">
 \mathbf{r} \times \mathbf{s} = \det \begin{bmatrix} \hat{x} &amp; \hat{y} &amp; \hat{z} \\ r_x &amp; r_y &amp; r_z \\ s_x &amp; s_y &amp; s_z \end{bmatrix}
-\]</span></p>
+</span></p>
 <p>Utvider vi determinanten langs øverste rad, får vi komponentene rett ut:</p>
-<p><span class="math display">\[
+<p><span class="math display">
 \mathbf{r} \times \mathbf{s} = (r_y s_z - r_z s_y)\hat{x} - (r_x s_z - r_z s_x)\hat{y} + (r_x s_y - r_y s_x)\hat{z}
-\]</span></p>
+</span></p>
 <p>Den viktigste geometriske egenskapen til kryssproduktet er enkel å huske:</p>
 <blockquote class="blockquote">
-<p><strong>Vektoren <span class="math inline">\(\mathbf{r} \times \mathbf{s}\)</span> står alltid vinkelrett (<span class="math inline">\(\perp\)</span>) på både <span class="math inline">\(\mathbf{r}\)</span> og <span class="math inline">\(\mathbf{s}\)</span> samtidig.</strong></p>
+<p><strong>Vektoren <span class="math inline">\mathbf{r} \times \mathbf{s}</span> står alltid vinkelrett (<span class="math inline">\perp</span>) på både <span class="math inline">\mathbf{r}</span> og <span class="math inline">\mathbf{s}</span> samtidig.</strong></p>
 </blockquote>
-<p>Retningen finner du med <strong>høyrehåndsregelen</strong>: pek fingrene langs den første vektoren (<span class="math inline">\(\mathbf{r}\)</span>), bøy dem mot den andre vektoren (<span class="math inline">\(\mathbf{s}\)</span>), og tommelen din peker i retningen til <span class="math inline">\(\mathbf{r} \times \mathbf{s}\)</span>.</p>
+<p>Retningen finner du med <strong>høyrehåndsregelen</strong>: pek fingrene langs den første vektoren (<span class="math inline">\mathbf{r}</span>), bøy dem mot den andre vektoren (<span class="math inline">\mathbf{s}</span>), og tommelen din peker i retningen til <span class="math inline">\mathbf{r} \times \mathbf{s}</span>.</p>
 <section id="fysisk-eksempel-kraftmoment-torque-boldsymboltau" class="level4">
-<h4 class="anchored" data-anchor-id="fysisk-eksempel-kraftmoment-torque-boldsymboltau">Fysisk eksempel: Kraftmoment (Torque, <span class="math inline">\(\boldsymbol{\tau}\)</span>)</h4>
-<p>Når du åpner en dør eller strammer en mutter med skiftenøkkel, handler det ikke bare om hvor hardt du dytter (kraften <span class="math inline">\(\mathbf{F}\)</span>), men også <em>hvor langt fra hengselet</em> du dytter (posisjonsvektoren <span class="math inline">\(\mathbf{r}\)</span> fra omdreiningspunktet til punktet der kraften virker) og i hvilken vinkel:</p>
-<p><span class="math display">\[
+<h4 class="anchored" data-anchor-id="fysisk-eksempel-kraftmoment-torque-boldsymboltau">Fysisk eksempel: Kraftmoment (Torque, <span class="math inline">\boldsymbol{\tau}</span>)</h4>
+<p>Når du åpner en dør eller strammer en mutter med skiftenøkkel, handler det ikke bare om hvor hardt du dytter (kraften <span class="math inline">\mathbf{F}</span>), men også <em>hvor langt fra hengselet</em> du dytter (posisjonsvektoren <span class="math inline">\mathbf{r}</span> fra omdreiningspunktet til punktet der kraften virker) og i hvilken vinkel:</p>
+<p><span class="math display">
 \boldsymbol{\tau} = \mathbf{r} \times \mathbf{F}
-\]</span></p>
+</span></p>
 <ul>
-<li>Dytter du <strong>vinkelrett</strong> på døra helt ytterst ved dørhåndtaket (stor <span class="math inline">\(\mathbf{r}\)</span>), får du maksimalt kraftmoment og døra går lett opp.</li>
-<li>Prøver du å dytte rett <em>inn mot hengselet</em> (parallelt med <span class="math inline">\(\mathbf{r}\)</span>), blir kryssproduktet null – døra rikker seg ikke.</li>
-<li>Selve vektoren <span class="math inline">\(\boldsymbol{\tau}\)</span> peker langs rotasjonsaksen (for eksempel oppover eller nedover langs dørhengselet).</li>
+<li>Dytter du <strong>vinkelrett</strong> på døra helt ytterst ved dørhåndtaket (stor <span class="math inline">\mathbf{r}</span>), får du maksimalt kraftmoment og døra går lett opp.</li>
+<li>Prøver du å dytte rett <em>inn mot hengselet</em> (parallelt med <span class="math inline">\mathbf{r}</span>), blir kryssproduktet null – døra rikker seg ikke.</li>
+<li>Selve vektoren <span class="math inline">\boldsymbol{\tau}</span> peker langs rotasjonsaksen (for eksempel oppover eller nedover langs dørhengselet).</li>
 </ul>
 <hr>
 </section>
@@ -492,50 +506,50 @@ dW = \mathbf{F} \cdot d\mathbf{r} \qquad (\text{eller skrevet kort: } W = \mathb
 </section>
 <section id="del-3-bevegelse-over-tid-derivasjon-og-prikknotasjon" class="level2">
 <h2 class="anchored" data-anchor-id="del-3-bevegelse-over-tid-derivasjon-og-prikknotasjon">Del 3: Bevegelse over tid – derivasjon og prikknotasjon</h2>
-<p>Fysikk blir først ordentlig levende når ting <strong>flytter på seg</strong> over tid <span class="math inline">\(t\)</span>. Da er posisjonen ikke lenger et fast punkt, men en funksjon av tid: <span class="math inline">\(x(t)\)</span> i én dimensjon, eller <span class="math inline">\(\mathbf{r}(t)\)</span> i tre dimensjoner.</p>
+<p>Fysikk blir først ordentlig levende når ting <strong>flytter på seg</strong> over tid <span class="math inline">t</span>. Da er posisjonen ikke lenger et fast punkt, men en funksjon av tid: <span class="math inline">x(t)</span> i én dimensjon, eller <span class="math inline">\mathbf{r}(t)</span> i tre dimensjoner.</p>
 <section id="hva-den-deriverte-faktisk-betyr" class="level3">
 <h3 class="anchored" data-anchor-id="hva-den-deriverte-faktisk-betyr">Hva den deriverte faktisk betyr</h3>
-<p>Den deriverte måler <strong>hvor fort noe endrer seg akkurat nå</strong> (øyeblikksfarten). Vi ser på hvor langt posisjonen har flyttet seg (<span class="math inline">\(\Delta x\)</span>) i løpet av et bittelite tidssteg (<span class="math inline">\(\Delta t\)</span>), og lar tidssteget krympe mot null:</p>
-<p><span class="math display">\[
+<p>Den deriverte måler <strong>hvor fort noe endrer seg akkurat nå</strong> (øyeblikksfarten). Vi ser på hvor langt posisjonen har flyttet seg (<span class="math inline">\Delta x</span>) i løpet av et bittelite tidssteg (<span class="math inline">\Delta t</span>), og lar tidssteget krympe mot null:</p>
+<p><span class="math display">
 \frac{dx}{dt} = \lim_{\Delta t \to 0} \frac{\Delta x}{\Delta t}, \qquad \text{der } \Delta x = x(t + \Delta t) - x(t)
-\]</span></p>
-<p>For en hel posisjonsvektor <span class="math inline">\(\mathbf{r}(t)\)</span> i rommet gjelder nøyaktig samme definisjon:</p>
-<p><span class="math display">\[
+</span></p>
+<p>For en hel posisjonsvektor <span class="math inline">\mathbf{r}(t)</span> i rommet gjelder nøyaktig samme definisjon:</p>
+<p><span class="math display">
 \frac{d\mathbf{r}}{dt} = \lim_{\Delta t \to 0} \frac{\Delta \mathbf{r}}{\Delta t}
-\]</span></p>
+</span></p>
 <p>I praksis betyr det noe veldig hyggelig: <strong>å derivere en vektor betyr bare å derivere hver av de tre komponentene for seg!</strong> Dermed får vi de tre fartskomponentene:</p>
-<p><span class="math display">\[
+<p><span class="math display">
 v_x = \frac{dx}{dt}, \qquad v_y = \frac{dy}{dt}, \qquad v_z = \frac{dz}{dt}
-\]</span></p>
+</span></p>
 </section>
 <section id="to-nyttige-derivasjonsregler-for-vektorer" class="level3">
 <h3 class="anchored" data-anchor-id="to-nyttige-derivasjonsregler-for-vektorer">To nyttige derivasjonsregler for vektorer</h3>
 <p>De vanlige regnereglene du kjenner fra kalkulus, fungerer heldigvis helt likt for vektorer:</p>
 <ol type="1">
 <li><p><strong>Sumregelen:</strong> Den deriverte av en sum er summen av de deriverte:</p>
-<p><span class="math display">\[
+<p><span class="math display">
 \frac{d}{dt}(\mathbf{r} + \mathbf{s}) = \frac{d\mathbf{r}}{dt} + \frac{d\mathbf{s}}{dt}
-\]</span></p></li>
-<li><p><strong>Produktregelen (skalar ganget med vektor):</strong> Hvis <span class="math inline">\(f(t)\)</span> er en vanlig tallfunksjon (skalar) og <span class="math inline">\(\mathbf{r}(t)\)</span> er en vektorfunksjon, deriverer vi én faktor av gangen akkurat som vanlig:</p>
-<p><span class="math display">\[
+</span></p></li>
+<li><p><strong>Produktregelen (skalar ganget med vektor):</strong> Hvis <span class="math inline">f(t)</span> er en vanlig tallfunksjon (skalar) og <span class="math inline">\mathbf{r}(t)</span> er en vektorfunksjon, deriverer vi én faktor av gangen akkurat som vanlig:</p>
+<p><span class="math display">
 \frac{d}{dt}\big(f\mathbf{r}\big) = f\frac{d\mathbf{r}}{dt} + \frac{df}{dt}\mathbf{r}
-\]</span></p></li>
+</span></p></li>
 </ol>
 </section>
 <section id="newtons-prikknotasjon-fysikernes-snarvei" class="level3">
 <h3 class="anchored" data-anchor-id="newtons-prikknotasjon-fysikernes-snarvei">Newtons prikknotasjon – fysikernes snarvei</h3>
-<p>Fordi vi deriverer med hensyn på tid <span class="math inline">\(t\)</span> <em>hele tiden</em> i klassisk mekanikk, bruker fysikere en kompakt og ryddig snarvei kalt <strong>prikknotasjon</strong> (én prikk per tidsderivasjon):</p>
+<p>Fordi vi deriverer med hensyn på tid <span class="math inline">t</span> <em>hele tiden</em> i klassisk mekanikk, bruker fysikere en kompakt og ryddig snarvei kalt <strong>prikknotasjon</strong> (én prikk per tidsderivasjon):</p>
 <ul>
-<li><p><strong>Fart (<span class="math inline">\(\mathbf{v}\)</span>)</strong> er posisjon derivert én gang med hensyn på tid:</p>
-<p><span class="math display">\[
+<li><p><strong>Fart (<span class="math inline">\mathbf{v}</span>)</strong> er posisjon derivert én gang med hensyn på tid:</p>
+<p><span class="math display">
 \mathbf{v} = \frac{d\mathbf{r}}{dt} \equiv \dot{\mathbf{r}}
-\]</span></p></li>
-<li><p><strong>Akselerasjon (<span class="math inline">\(\mathbf{a}\)</span>)</strong> er fart derivert én gang (eller posisjon derivert to ganger) med hensyn på tid:</p>
-<p><span class="math display">\[
+</span></p></li>
+<li><p><strong>Akselerasjon (<span class="math inline">\mathbf{a}</span>)</strong> er fart derivert én gang (eller posisjon derivert to ganger) med hensyn på tid:</p>
+<p><span class="math display">
 \mathbf{a} = \frac{d\mathbf{v}}{dt} \equiv \dot{\mathbf{v}} = \frac{d^2\mathbf{r}}{dt^2} \equiv \ddot{\mathbf{r}}
-\]</span></p></li>
+</span></p></li>
 </ul>
-<p>Alle disse skrivemåtene er altså 100 % ekvivalente – <span class="math inline">\(\dot{\mathbf{v}}\)</span> og <span class="math inline">\(\ddot{\mathbf{r}}\)</span> sparer bare masse blekk når ligningene blir lengre!</p>
+<p>Alle disse skrivemåtene er altså 100 % ekvivalente – <span class="math inline">\dot{\mathbf{v}}</span> og <span class="math inline">\ddot{\mathbf{r}}</span> sparer bare masse blekk når ligningene blir lengre!</p>
 <hr>
 </section>
 </section>
@@ -543,13 +557,13 @@ v_x = \frac{dx}{dt}, \qquad v_y = \frac{dy}{dt}, \qquad v_z = \frac{dz}{dt}
 <h2 class="anchored" data-anchor-id="del-4-masse-kraft-og-punktmasse">Del 4: Masse, kraft og punktmasse</h2>
 <p>Før vi setter opp selve naturlovene, må vi være helt tydelige på hva tre sentrale ord betyr i fysikkens verden:</p>
 <ul>
-<li><p><strong>Masse (<span class="math inline">\(m\)</span>) – et objekts treghet (<em>inertia</em>):</strong> Masse er ikke bare «hvor mye stoff» noe inneholder; i mekanikken er masse først og fremst et mål på <strong>gjenstandens motstand mot å bli akselerert</strong>. En lastebil har stor masse og er tung å få opp i fart (og tung å bremse), mens en tennisball har liten masse og endrer fart med et lite knips.</p></li>
-<li><p><strong>Kraft (<span class="math inline">\(\mathbf{F}\)</span>) – et dytt eller et drag (<em>push or pull</em>):</strong> Kraft er enhver påvirkning som prøver å endre bevegelsen til et objekt.</p>
+<li><p><strong>Masse (<span class="math inline">m</span>) – et objekts treghet (<em>inertia</em>):</strong> Masse er ikke bare «hvor mye stoff» noe inneholder; i mekanikken er masse først og fremst et mål på <strong>gjenstandens motstand mot å bli akselerert</strong>. En lastebil har stor masse og er tung å få opp i fart (og tung å bremse), mens en tennisball har liten masse og endrer fart med et lite knips.</p></li>
+<li><p><strong>Kraft (<span class="math inline">\mathbf{F}</span>) – et dytt eller et drag (<em>push or pull</em>):</strong> Kraft er enhver påvirkning som prøver å endre bevegelsen til et objekt.</p>
 <ul>
 <li>Kraft er en <strong>vektor</strong> – den har alltid både en <strong>størrelse</strong> (hvor hardt?) og en <strong>retning</strong> (hvilken vei?).</li>
-<li>SI-enheten for kraft er <strong>newton (<span class="math inline">\(\text{N}\)</span>)</strong>, der <span class="math inline">\(1\,\text{N} = 1\,\text{kg} \cdot \frac{\text{m}}{\text{s}^2}\)</span> (kraften som trengs for å gi en masse på <span class="math inline">\(1\,\text{kg}\)</span> en akselerasjon på <span class="math inline">\(1\,\text{m}/\text{s}^2\)</span>).</li>
+<li>SI-enheten for kraft er <strong>newton (<span class="math inline">\text{N}</span>)</strong>, der <span class="math inline">1\,\text{N} = 1\,\text{kg} \cdot \frac{\text{m}}{\text{s}^2}</span> (kraften som trengs for å gi en masse på <span class="math inline">1\,\text{kg}</span> en akselerasjon på <span class="math inline">1\,\text{m}/\text{s}^2</span>).</li>
 </ul></li>
-<li><p><strong>Punktmasse (partikkel):</strong> I starten av klassisk mekanikk forenkler vi ofte virkelige gjenstander til en <strong>punktmasse</strong> – en tenkt partikkel som har <strong>masse, men ingen utstrekning (null størrelse)</strong>. Hvorfor er det så nyttig? Fordi et matematisk punkt ikke kan spinne rundt sin egen akse! En punktmasse kan derfor bare flytte seg fra sted til sted, og har kun <strong>translasjonsenergi</strong> (bevegelsesenergi knyttet til forflytning: <span class="math inline">\(K = \frac{1}{2}mv^2\)</span>), uten at vi trenger å bekymre oss for rotasjon ennå.</p></li>
+<li><p><strong>Punktmasse (partikkel):</strong> I starten av klassisk mekanikk forenkler vi ofte virkelige gjenstander til en <strong>punktmasse</strong> – en tenkt partikkel som har <strong>masse, men ingen utstrekning (null størrelse)</strong>. Hvorfor er det så nyttig? Fordi et matematisk punkt ikke kan spinne rundt sin egen akse! En punktmasse kan derfor bare flytte seg fra sted til sted, og har kun <strong>translasjonsenergi</strong> (bevegelsesenergi knyttet til forflytning: <span class="math inline">K = \frac{1}{2}mv^2</span>), uten at vi trenger å bekymre oss for rotasjon ennå.</p></li>
 </ul>
 <hr>
 </section>
@@ -559,34 +573,34 @@ v_x = \frac{dx}{dt}, \qquad v_y = \frac{dy}{dt}, \qquad v_z = \frac{dz}{dt}
 <section id="newtons-1.-lov-n1l-treghetsloven-law-of-inertia" class="level3">
 <h3 class="anchored" data-anchor-id="newtons-1.-lov-n1l-treghetsloven-law-of-inertia">Newtons 1. lov (N1L) – Treghetsloven (<em>Law of Inertia</em>)</h3>
 <blockquote class="blockquote">
-<p><strong>Hvis det ikke virker noen nettokraft på et objekt (<span class="math inline">\(\mathbf{F}_{\text{net}} = \mathbf{0}\)</span>), holder det konstant hastighet <span class="math inline">\(\mathbf{v}\)</span>.</strong></p>
+<p><strong>Hvis det ikke virker noen nettokraft på et objekt (<span class="math inline">\mathbf{F}_{\text{net}} = \mathbf{0}</span>), holder det konstant hastighet <span class="math inline">\mathbf{v}</span>.</strong></p>
 </blockquote>
-<p>Det betyr to ting samtidig: - Står tingen stille (<span class="math inline">\(\mathbf{v} = \mathbf{0}\)</span>), blir den stående stille. - Er den allerede i bevegelse, fortsetter den rett frem med nøyaktig samme fart og retning – helt til en kraft griper inn. (Grunnen til at ting stopper i hverdagen, er ikke at de «går tom for fart», men at friksjon og luftmotstand virker som bremsekrefter!)</p>
+<p>Det betyr to ting samtidig: - Står tingen stille (<span class="math inline">\mathbf{v} = \mathbf{0}</span>), blir den stående stille. - Er den allerede i bevegelse, fortsetter den rett frem med nøyaktig samme fart og retning – helt til en kraft griper inn. (Grunnen til at ting stopper i hverdagen, er ikke at de «går tom for fart», men at friksjon og luftmotstand virker som bremsekrefter!)</p>
 </section>
 <section id="newtons-2.-lov-n2l-kraftloven" class="level3">
 <h3 class="anchored" data-anchor-id="newtons-2.-lov-n2l-kraftloven">Newtons 2. lov (N2L) – Kraftloven</h3>
-<p>Hvis kreftene som virker på et objekt <em>ikke</em> utligner hverandre, får vi en resulterende nettokraft (<span class="math inline">\(\mathbf{F}_{\text{net}}\)</span>) som skaper akselerasjon:</p>
-<p><span class="math display">\[
+<p>Hvis kreftene som virker på et objekt <em>ikke</em> utligner hverandre, får vi en resulterende nettokraft (<span class="math inline">\mathbf{F}_{\text{net}}</span>) som skaper akselerasjon:</p>
+<p><span class="math display">
 \mathbf{F}_{\text{net}} = m\mathbf{a} = m\dot{\mathbf{v}} = m\ddot{\mathbf{r}}
-\]</span></p>
+</span></p>
 <p>Jo større nettokraft du dytter med, desto større blir akselerasjonen – og jo større masse (treghet) objektet har, desto mindre akselerasjon får du for samme kraft.</p>
 </section>
 <section id="bevegelsesmengde-momentum-mathbfp-og-den-mest-generelle-formen-av-n2l" class="level3">
-<h3 class="anchored" data-anchor-id="bevegelsesmengde-momentum-mathbfp-og-den-mest-generelle-formen-av-n2l">Bevegelsesmengde (Momentum, <span class="math inline">\(\mathbf{p}\)</span>) og den mest generelle formen av N2L</h3>
+<h3 class="anchored" data-anchor-id="bevegelsesmengde-momentum-mathbfp-og-den-mest-generelle-formen-av-n2l">Bevegelsesmengde (Momentum, <span class="math inline">\mathbf{p}</span>) og den mest generelle formen av N2L</h3>
 <p>I fysikk definerer vi <strong>bevegelsesmengde</strong> (på engelsk <em>momentum</em>) som masse ganget med hastighetsvektor:</p>
-<p><span class="math display">\[
+<p><span class="math display">
 \mathbf{p} = m\mathbf{v}
-\]</span></p>
+</span></p>
 <p>Bevegelsesmengde er en vektor som fanger opp «hvor mye futt» en gjenstand har i bevegelsen sin – en tung lastebil i lav fart kan ha like mye bevegelsesmengde som en lett kule i enorm fart.</p>
-<p>Deriverer vi bevegelsesmengden <span class="math inline">\(\mathbf{p}\)</span> med hensyn på tid (for en konstant masse <span class="math inline">\(m\)</span>), får vi:</p>
-<p><span class="math display">\[
+<p>Deriverer vi bevegelsesmengden <span class="math inline">\mathbf{p}</span> med hensyn på tid (for en konstant masse <span class="math inline">m</span>), får vi:</p>
+<p><span class="math display">
 \dot{\mathbf{p}} = \frac{d}{dt}(m\mathbf{v}) = m\dot{\mathbf{v}} = m\mathbf{a}
-\]</span></p>
-<p>Siden <span class="math inline">\(\mathbf{F}_{\text{net}} = m\mathbf{a}\)</span>, kan vi skrive Newtons 2. lov på en enda renere og mer generell form:</p>
-<p><span class="math display">\[
+</span></p>
+<p>Siden <span class="math inline">\mathbf{F}_{\text{net}} = m\mathbf{a}</span>, kan vi skrive Newtons 2. lov på en enda renere og mer generell form:</p>
+<p><span class="math display">
 \mathbf{F} = \dot{\mathbf{p}}
-\]</span></p>
-<p>Med ord betyr dette: <strong>Nettokraften på et objekt er lik endringsraten til bevegelsesmengden over tid.</strong> Denne versjonen er faktisk enda sterkere enn <span class="math inline">\(\mathbf{F} = m\mathbf{a}\)</span>, fordi den også fungerer når massen endrer seg underveis (for eksempel i en rakett som brenner drivstoff mens den flyr!).</p>
+</span></p>
+<p>Med ord betyr dette: <strong>Nettokraften på et objekt er lik endringsraten til bevegelsesmengden over tid.</strong> Denne versjonen er faktisk enda sterkere enn <span class="math inline">\mathbf{F} = m\mathbf{a}</span>, fordi den også fungerer når massen endrer seg underveis (for eksempel i en rakett som brenner drivstoff mens den flyr!).</p>
 <hr>
 </section>
 </section>
@@ -608,33 +622,33 @@ v_x = \frac{dx}{dt}, \qquad v_y = \frac{dy}{dt}, \qquad v_z = \frac{dz}{dt}
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><strong>Posisjonsvektor</strong></td>
-<td style="text-align: left;"><span class="math inline">\(\mathbf{r} = x\hat{x} + y\hat{y} + z\hat{z}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\mathbf{r} = x\hat{x} + y\hat{y} + z\hat{z}</span></td>
 <td style="text-align: left;">Pil fra origo til der partikkelen er</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Prikkprodukt</strong></td>
-<td style="text-align: left;"><span class="math inline">\(\mathbf{r} \cdot \mathbf{s} = rs\cos\theta = \sum r_i s_i\)</span></td>
-<td style="text-align: left;">Gir et <strong>tall</strong> – måler hvor parallelle vektorene er (brukes i arbeid <span class="math inline">\(W = \mathbf{F} \cdot d\mathbf{r}\)</span>)</td>
+<td style="text-align: left;"><span class="math inline">\mathbf{r} \cdot \mathbf{s} = rs\cos\theta = \sum r_i s_i</span></td>
+<td style="text-align: left;">Gir et <strong>tall</strong> – måler hvor parallelle vektorene er (brukes i arbeid <span class="math inline">W = \mathbf{F} \cdot d\mathbf{r}</span>)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>Kryssprodukt</strong></td>
-<td style="text-align: left;"><span class="math inline">\(\mathbf{r} \times \mathbf{s}\)</span> (via <span class="math inline">\(3 \times 3\)</span>-determinant)</td>
-<td style="text-align: left;">Gir en <strong>vektor</strong> vinkelrett på begge (brukes i kraftmoment <span class="math inline">\(\boldsymbol{\tau} = \mathbf{r} \times \mathbf{F}\)</span>)</td>
+<td style="text-align: left;"><span class="math inline">\mathbf{r} \times \mathbf{s}</span> (via <span class="math inline">3 \times 3</span>-determinant)</td>
+<td style="text-align: left;">Gir en <strong>vektor</strong> vinkelrett på begge (brukes i kraftmoment <span class="math inline">\boldsymbol{\tau} = \mathbf{r} \times \mathbf{F}</span>)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Fart og akselerasjon</strong></td>
-<td style="text-align: left;"><span class="math inline">\(\mathbf{v} = \dot{\mathbf{r}}\)</span>, <span class="math inline">\(\quad \mathbf{a} = \dot{\mathbf{v}} = \ddot{\mathbf{r}}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\mathbf{v} = \dot{\mathbf{r}}</span>, <span class="math inline">\quad \mathbf{a} = \dot{\mathbf{v}} = \ddot{\mathbf{r}}</span></td>
 <td style="text-align: left;">Første- og andrederivert av posisjon med hensyn på tid</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>Newtons 1. lov (N1L)</strong></td>
-<td style="text-align: left;"><span class="math inline">\(\mathbf{F}_{\text{net}} = \mathbf{0} \implies \mathbf{v} = \text{konstant}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\mathbf{F}_{\text{net}} = \mathbf{0} \implies \mathbf{v} = \text{konstant}</span></td>
 <td style="text-align: left;">Ingen nettokraft gir uendret bevegelse (treghet)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Newtons 2. lov (N2L)</strong></td>
-<td style="text-align: left;"><span class="math inline">\(\mathbf{F}_{\text{net}} = m\mathbf{a} = \dot{\mathbf{p}}\)</span></td>
-<td style="text-align: left;">Nettokraft endrer bevegelsesmengden <span class="math inline">\(\mathbf{p} = m\mathbf{v}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\mathbf{F}_{\text{net}} = m\mathbf{a} = \dot{\mathbf{p}}</span></td>
+<td style="text-align: left;">Nettokraft endrer bevegelsesmengden <span class="math inline">\mathbf{p} = m\mathbf{v}</span></td>
 </tr>
 </tbody>
 </table>
