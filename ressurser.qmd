@@ -1,0 +1,58 @@
+---
+title: "Ressurser"
+description: "Mine favorittressurser for matematikk, fysikk, nettbaserte kurs, studieteknikk og verktøyene bak KvanteNerden."
+image: images/ressurser-bilde.jpg
+image-alt: "Koselig fantasibibliotek inne i et gammelt tre der en pandabjørn med briller og skjerf sitter i en lenestol og leser en bok med lysende matematikk- og fysikksymboler."
+---
+
+![](images/ressurser-bilde.jpg){fig-alt="Koselig fantasibibliotek inne i et gammelt tre med bokhyller, lykter, tekopp og stjernehimmel utenfor, der en pandabjørn med briller og skjerf sitter i en lenestol og leser en åpen bok med lysende matematikk- og fysikksymboler." width="100%"}
+
+Her samler jeg lærebøker, nettkurs, nettsider, programvare og verktøy jeg faktisk bruker i studiehverdagen – alt fra repetisjon i differensialligninger til studieteknikk og oppsett av selve nettsiden.
+
+Tanken er at dette skal være en levende verktøykasse som vokser i takt med studiet. Under hver lenke skriver jeg kort *hva* ressursen er god på og *hvordan* jeg bruker den.
+
+---
+
+## Generelt
+
+Gode kilder med stort utvalg.
+
+- **[Coursera](https://www.coursera.org)** – MOOC-plattform som dekker de fleste universitetsfag og emner.
+- **[Udemy](https://www.udemy.com)** – Rimeligere enn Coursera og har tusenvis av praktiske og anvendte kurs.
+
+---
+
+## Matematikk
+
+Gode kilder som viser mellomregningene steg for steg og bygger trygg intuisjon før man møter formlene i fysikken.
+
+- **[CalcWorkshop](https://calcworkshop.com)** – Strukturerte videoleksjoner og grundige oppgavegjennomganger i kalkulus, differensialligninger og lineær algebra. Kjempefin når man vil se hele algebraen utregnet rolig fra start til slutt.
+- **[3Blue1Brown](https://www.3blue1brown.com)** – Visuelle forklaringer (spesielt seriene *Essence of Linear Algebra* og *Essence of Calculus*) som gir skikkelig god geometrisk intuisjon for egenverdier, vektorrom og derivasjon.
+
+---
+
+## Fysikk og klassisk mekanikk
+
+Lærebøker og forelesninger jeg bruker til forberedelse og fordypning i klassisk mekanikk (FYS1105) og veien videre inn i kvantefysikken.
+
+- ***Classical Mechanics* av John R. Taylor** – Hovedboken jeg bruker for å bygge grunnmuren i klassisk mekanikk. Tydelig, velskrevet og full av gode eksempler fra vektorregning og Newtons lover til Lagrange- og Hamilton-formalisme.
+- **[The Theoretical Minimum (Leonard Susskind)](https://theoreticalminimum.com)** – Åpne Stanford-forelesninger som bygger fysikken opp fra de grunnleggende prinsippene i klassisk mekanikk, kvantemekanikk og statistisk mekanikk.
+
+---
+
+## Slik bygger jeg KvanteNerden (skriving, LaTeX og publisering)
+
+Nysgjerrig på hva som ligger under panseret på selve nettsiden? Alt er bygget med åpne og gratis verktøy og med assistanse fra Gemini:
+
+- **[Quarto](https://quarto.org)** – Publiseringssystemet som gjør vanlige tekstfiler (`.qmd`) med Markdown, LaTeX-formler og Python-kode om til ferdige nettsider.
+- **[Visual Studio Code](https://code.visualstudio.com)** – Redigeringsprogrammet jeg skriver både nettsiden og Python-kode i, med innebygd forhåndsvisning og terminal.
+- **[GitHub Pages](https://pages.github.com)** – Gratis og stabil publisering av nettsiden rett fra GitHub-repoet med eget domene.
+
+---
+
+## Studieteknikk og arbeidsflyt
+
+Metoder og verktøy som hjelper meg å organisere kunnskapen slik at den faktisk sitter over tid – ikke bare til neste eksamen.
+
+- **Skriving som læringsmetode** – Å tvinge seg selv til å forklare et tema med egne ord og vise hvert steg på nettsiden avslører umiddelbart hvor det fortsatt er hull i forståelsen.
+- **[iCanStudy](https://icanstudy.com)** – Studieteknikker og mestring av studiehverdagen.

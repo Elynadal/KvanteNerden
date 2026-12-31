@@ -22,6 +22,8 @@ website:
         text: Fagene
       - href: blogg.qmd
         text: Blogg
+      - href: ressurser.qmd
+        text: Ressurser
       - href: about.qmd
         text: Om meg
   sidebar:
