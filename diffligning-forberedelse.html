@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="nb" xml:lang="nb"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="En pedagogisk steg-for-steg-gjennomgang av separable differensialligninger: oppskriften, implisitt og eksplisitt løsning, startverdiproblemer (IVP) og tre fullt utregnede eksempler med delvis integrasjon, faktorisering ved gruppering, polynomdivisjon og u-substitusjon.">
+
+<title>Differensialligninger – Del 1: Separable differensialligninger – KvanteNerden</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-a1e6d6f4cd7d3f3257769471fb45e658.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-f48fb05cf36c7d3a21b32e8ede64a95a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Ingen resultater",
+    "search-matching-documents-text": "Samsvarende dokumenter",
+    "search-copy-link-title": "Kopier link for å søke",
+    "search-hide-matches-text": "Skjul ytterlige resultater",
+    "search-more-match-text": "annet resultat i dette dokumentet",
+    "search-more-matches-text": "andre resultater i dette dokumentet",
+    "search-clear-button-title": "Tøm",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Avbryt",
+    "search-submit-button-title": "Send inn",
+    "search-label": "Søk"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+<meta property="og:title" content="Differensialligninger – Del 1: Separable differensialligninger – KvanteNerden">
+<meta property="og:description" content="En pedagogisk steg-for-steg-gjennomgang av separable differensialligninger: oppskriften, implisitt og eksplisitt løsning, startverdiproblemer (IVP) og tre fullt utregnede eksempler med delvis integrasjon, faktorisering ved gruppering, polynomdivisjon og u-substitusjon.">
+<meta property="og:image" content="https://kvantenerden.no/images/diffligning-bilde.jpg">
+<meta property="og:site_name" content="KvanteNerden">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:image:alt" content="Illustrasjon til differensialligninger.">
+<meta name="twitter:title" content="Differensialligninger – Del 1: Separable differensialligninger – KvanteNerden">
+<meta name="twitter:description" content="En pedagogisk steg-for-steg-gjennomgang av separable differensialligninger: oppskriften, implisitt og eksplisitt løsning, startverdiproblemer (IVP) og tre fullt utregnede eksempler med delvis integrasjon, faktorisering ved gruppering, polynomdivisjon og u-substitusjon.">
+<meta name="twitter:image" content="https://kvantenerden.no/images/diffligning-bilde.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="Illustrasjon til differensialligninger.">
+</head>
+
+<body class="nav-fixed quarto-dark"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Nettsted">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">KvanteNerden</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Slå på navigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Hjem</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./fag.html"> 
+<span class="menu-text">Fagene</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./blogg.html"> 
+<span class="menu-text">Blogg</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">Om meg</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Bytt mørk modus" aria-label="Bytt mørk modus"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Søk"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">På denne siden</h2>
+   
+  <ul>
+  <li><a href="#del-1-hva-er-en-separabel-differensialligning" id="toc-del-1-hva-er-en-separabel-differensialligning" class="nav-link active" data-scroll-target="#del-1-hva-er-en-separabel-differensialligning">Del 1: Hva er en separabel differensialligning?</a>
+  <ul class="collapse">
+  <li><a href="#implisitt-vs.-eksplisitt-løsning" id="toc-implisitt-vs.-eksplisitt-løsning" class="nav-link" data-scroll-target="#implisitt-vs.-eksplisitt-løsning">Implisitt vs.&nbsp;eksplisitt løsning</a></li>
+  </ul></li>
+  <li><a href="#del-2-fem-stegs-oppskriften" id="toc-del-2-fem-stegs-oppskriften" class="nav-link" data-scroll-target="#del-2-fem-stegs-oppskriften">Del 2: Fem-stegs-oppskriften</a></li>
+  <li><a href="#del-3-tre-eksempler-løst-steg-for-steg" id="toc-del-3-tre-eksempler-løst-steg-for-steg" class="nav-link" data-scroll-target="#del-3-tre-eksempler-løst-steg-for-steg">Del 3: Tre eksempler løst steg for steg</a>
+  <ul class="collapse">
+  <li><a href="#eksempel-1-eksplisitt-løsning-med-sin5x-og-eksponentialfunksjon" id="toc-eksempel-1-eksplisitt-løsning-med-sin5x-og-eksponentialfunksjon" class="nav-link" data-scroll-target="#eksempel-1-eksplisitt-løsning-med-sin5x-og-eksponentialfunksjon">Eksempel 1: Eksplisitt løsning med <span class="math inline">\(\sin(5x)\)</span> og eksponentialfunksjon</a></li>
+  <li><a href="#eksempel-2-delvis-integrasjon-og-implisitt-løsning" id="toc-eksempel-2-delvis-integrasjon-og-implisitt-løsning" class="nav-link" data-scroll-target="#eksempel-2-delvis-integrasjon-og-implisitt-løsning">Eksempel 2: Delvis integrasjon og implisitt løsning</a></li>
+  <li><a href="#eksempel-3-faktorisering-ved-gruppering-polynomdivisjon-og-u-substitusjon" id="toc-eksempel-3-faktorisering-ved-gruppering-polynomdivisjon-og-u-substitusjon" class="nav-link" data-scroll-target="#eksempel-3-faktorisering-ved-gruppering-polynomdivisjon-og-u-substitusjon">Eksempel 3: Faktorisering ved gruppering, polynomdivisjon og <span class="math inline">\(u\)</span>-substitusjon</a></li>
+  </ul></li>
+  <li><a href="#hurtigoppsummering" id="toc-hurtigoppsummering" class="nav-link" data-scroll-target="#hurtigoppsummering">Hurtigoppsummering</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Differensialligninger – Del 1: Separable differensialligninger</h1>
+</div>
+
+<div>
+  <div class="description">
+    En pedagogisk steg-for-steg-gjennomgang av separable differensialligninger: oppskriften, implisitt og eksplisitt løsning, startverdiproblemer (IVP) og tre fullt utregnede eksempler med delvis integrasjon, faktorisering ved gruppering, polynomdivisjon og u-substitusjon.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>En <strong>differensialligning</strong> er rett og slett en ligning der den ukjente ikke er et tall (som <span class="math inline">\(x = 5\)</span>), men en <strong>hel funksjon</strong> <span class="math inline">\(y(x)\)</span> – og der ligningen inneholder én eller flere deriverte av funksjonen, som <span class="math inline">\(\frac{dy}{dx}\)</span>.</p>
+<p>I stedet for å fortelle deg verdien til funksjonen direkte, forteller ligningen deg <em>hvordan funksjonen endrer seg</em>. Jobben vår er å regne oss baklengs (ved hjelp av integrasjon) for å finne funksjonen <span class="math inline">\(y(x)\)</span> selv.</p>
+<p>I dette notatet ser vi på den aller første – og mest takknemlige – typen: <strong>separable differensialligninger</strong>.</p>
+<hr>
+<section id="del-1-hva-er-en-separabel-differensialligning" class="level2">
+<h2 class="anchored" data-anchor-id="del-1-hva-er-en-separabel-differensialligning">Del 1: Hva er en separabel differensialligning?</h2>
+<p>En førsteordens differensialligning kalles <strong>separabel</strong> hvis vi kan skrive den deriverte <span class="math inline">\(\frac{dy}{dx}\)</span> som et rent <strong>produkt</strong> av én funksjon som bare inneholder <span class="math inline">\(x\)</span>, og én funksjon som bare inneholder <span class="math inline">\(y\)</span>:</p>
+<p><span class="math display">\[
+\frac{dy}{dx} = g(x) \cdot h(y)
+\]</span></p>
+<p>Hvorfor er dette så fantastisk? Fordi vi kan <strong>skille (separere)</strong> alle <span class="math inline">\(y\)</span>-ene over på venstre side og alle <span class="math inline">\(x\)</span>-ene over på høyre side!</p>
+<p>Vi deler begge sider på <span class="math inline">\(h(y)\)</span> (forutsatt at <span class="math inline">\(h(y) \neq 0\)</span>) og ganger begge sider med <span class="math inline">\(dx\)</span>:</p>
+<p><span class="math display">\[
+\frac{1}{h(y)}\,dy = g(x)\,dx
+\]</span></p>
+<p>Nå står hver variabel helt for seg selv på hver sin side. Da kan vi integrere begge sider samtidig:</p>
+<p><span class="math display">\[
+\int \frac{1}{h(y)}\,dy = \int g(x)\,dx
+\]</span></p>
+<p>Når vi regner ut de to integralene, får vi en antiderivert <span class="math inline">\(H(y)\)</span> på venstre side og en antiderivert <span class="math inline">\(G(x)\)</span> pluss en integrasjonskonstant <span class="math inline">\(C\)</span> på høyre side:</p>
+<p><span class="math display">\[
+H(y) = G(x) + C
+\]</span></p>
+<p><em>(Hvorfor trenger vi bare én <span class="math inline">\(+ C\)</span>, og ikke både <span class="math inline">\(+ C_1\)</span> på venstre side og <span class="math inline">\(+ C_2\)</span> på høyre side? Fordi hvis vi flytter <span class="math inline">\(C_1\)</span> over til høyre side, er <span class="math inline">\(C_2 - C_1\)</span> uansett bare én ny, vilkårlig konstant som vi like gjerne kan kalle <span class="math inline">\(C\)</span>!)</em></p>
+<section id="implisitt-vs.-eksplisitt-løsning" class="level3">
+<h3 class="anchored" data-anchor-id="implisitt-vs.-eksplisitt-løsning">Implisitt vs.&nbsp;eksplisitt løsning</h3>
+<p>Når vi har integrert ferdig, havner vi i ett av to tilfeller:</p>
+<ul>
+<li><strong>Implisitt løsning:</strong> <span class="math inline">\(y\)</span> er fortsatt «pakket inn» i ligningen <span class="math inline">\(H(y) = G(x) + C\)</span> og står ikke alene på venstre side. Dette er en helt gyldig løsning – noen ganger er det faktisk umulig å løse ligningen for <span class="math inline">\(y\)</span> med vanlig algebra.</li>
+<li><strong>Eksplisitt løsning:</strong> Vi klarer å rydde <span class="math inline">\(y\)</span> helt alene på venstre side, slik at svaret står som en ren funksjon: <span class="math inline">\(y = f(x)\)</span>.</li>
+</ul>
+<p>Fordi svaret inneholder én fri konstant <span class="math inline">\(C\)</span> (som kan velges til hvilket som helst tall), får vi egentlig uendelig mange løsningskurver på én gang. Det kalles en <strong>en-parameter-familie av løsninger</strong> (<em>one-parameter family of solutions</em>).</p>
+<hr>
+</section>
+</section>
+<section id="del-2-fem-stegs-oppskriften" class="level2">
+<h2 class="anchored" data-anchor-id="del-2-fem-stegs-oppskriften">Del 2: Fem-stegs-oppskriften</h2>
+<p>Hver gang du møter en separabel differensialligning, kan du følge nøyaktig disse fem stegene i rekkefølge:</p>
+<ol type="1">
+<li><strong>Separer variablene:</strong> Bruk vanlig algebra (ofte kryssmultiplikasjon og faktorisering) til alle <span class="math inline">\(y\)</span>-er og <span class="math inline">\(dy\)</span> står på venstre side, og alle <span class="math inline">\(x\)</span>-er og <span class="math inline">\(dx\)</span> står på høyre side.</li>
+<li><strong>Integrer begge sider:</strong> Regn ut integralet på venstre side med hensyn på <span class="math inline">\(y\)</span> og integralet på høyre side med hensyn på <span class="math inline">\(x\)</span>. Husk å legge på <strong>integrasjonskonstanten <span class="math inline">\(+ C\)</span></strong> på høyre side!</li>
+<li><strong>Hvis du har et startverdiproblem (IVP):</strong> Et <em>Initial Value Problem</em> betyr at oppgaven gir deg et konkret punkt <span class="math inline">\((x_0, y_0)\)</span> som kurven skal gå gjennom (en startbetingelse, <em>IC</em>). Da setter du dette punktet rett inn i den implisitte løsningen og løser for å finne den eksakte verdien til <span class="math inline">\(C\)</span>.</li>
+<li><strong>Løs for <span class="math inline">\(y = f(x)\)</span> hvis det er mulig:</strong> Prøv å få <span class="math inline">\(y\)</span> helt alene for å finne den eksplisitte løsningen. Hvis det ikke går (eller blir helt uhåndterlig), beholder du den implisitte løsningen.</li>
+<li><strong>Hvis du har et startverdiproblem (IVP), oppgi gyldighetsintervallet (<em>interval of validity</em>):</strong></li>
+</ol>
+<blockquote class="blockquote">
+<p><strong>Hva er gyldighetsintervallet?</strong> Det er det <strong>største åpne intervallet</strong> langs <span class="math inline">\(x\)</span>-aksen som oppfyller tre krav samtidig: 1. Løsningen er <strong>kontinuerlig</strong> på hele intervallet (ingen hopp eller deling på null). 2. Løsningen er <strong>deriverbar</strong> på hele intervallet (ingen knekker eller loddrette tangenter). 3. Intervallet <strong>inneholder startbetingelsen</strong> <span class="math inline">\(x_0\)</span> (IC).</p>
+</blockquote>
+<hr>
+</section>
+<section id="del-3-tre-eksempler-løst-steg-for-steg" class="level2">
+<h2 class="anchored" data-anchor-id="del-3-tre-eksempler-løst-steg-for-steg">Del 3: Tre eksempler løst steg for steg</h2>
+<p>I alle tre eksemplene under er oppgaven å finne en <strong>en-parameter-familie av løsninger</strong> (<em>one-parameter family of solutions</em>) – altså løsningen med konstanten <span class="math inline">\(C\)</span> (eller <span class="math inline">\(c\)</span>) i svaret.</p>
+<hr>
+<section id="eksempel-1-eksplisitt-løsning-med-sin5x-og-eksponentialfunksjon" class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-1-eksplisitt-løsning-med-sin5x-og-eksponentialfunksjon">Eksempel 1: Eksplisitt løsning med <span class="math inline">\(\sin(5x)\)</span> og eksponentialfunksjon</h3>
+<p>Løs differensialligningen:</p>
+<p><span class="math display">\[
+\frac{dy}{dx} = y \sin(5x)
+\]</span></p>
+<section id="steg-1-separer-variablene" class="level4">
+<h4 class="anchored" data-anchor-id="steg-1-separer-variablene">Steg 1: Separer variablene</h4>
+<p>Høyresiden er allerede et rent produkt av <span class="math inline">\(y\)</span> og <span class="math inline">\(\sin(5x)\)</span>. Vi deler begge sider på <span class="math inline">\(y\)</span> (for <span class="math inline">\(y \neq 0\)</span>) og ganger med <span class="math inline">\(dx\)</span>:</p>
+<p><span class="math display">\[
+\frac{1}{y}\,dy = \sin(5x)\,dx
+\]</span></p>
+</section>
+<section id="steg-2-integrer-begge-sider" class="level4">
+<h4 class="anchored" data-anchor-id="steg-2-integrer-begge-sider">Steg 2: Integrer begge sider</h4>
+<p>Vi setter integraltegn på begge sider:</p>
+<p><span class="math display">\[
+\int \frac{1}{y}\,dy = \int \sin(5x)\,dx
+\]</span></p>
+<ul>
+<li><strong>Venstre side:</strong> Den antideriverte til <span class="math inline">\(\frac{1}{y}\)</span> er <span class="math inline">\(\ln|y|\)</span> (husk absoluttverditegnet, siden logaritmen bare er definert for positive tall!).</li>
+<li><strong>Høyre side:</strong> Den deriverte av <span class="math inline">\(-\cos(5x)\)</span> er <span class="math inline">\(+5\sin(5x)\)</span> på grunn av kjerneregelen. For å bli kvitt <span class="math inline">\(5\)</span>-tallet må vi dele på <span class="math inline">\(5\)</span>, altså <span class="math inline">\(-\frac{1}{5}\cos(5x)\)</span>. Og så legger vi på <span class="math inline">\(+ C\)</span>:</li>
+</ul>
+<p><span class="math display">\[
+\ln|y| = -\frac{1}{5}\cos(5x) + C
+\]</span></p>
+<p>Dette er den <strong>implisitte løsningen</strong>. Her er det lett å få <span class="math inline">\(y\)</span> helt alene, så vi går videre til steg 4!</p>
+</section>
+<section id="steg-3-løs-for-y-eksplisitt-løsning" class="level4">
+<h4 class="anchored" data-anchor-id="steg-3-løs-for-y-eksplisitt-løsning">Steg 3: Løs for <span class="math inline">\(y\)</span> (eksplisitt løsning)</h4>
+<p>For å få vekk <span class="math inline">\(\ln\)</span> tar vi eksponentialfunksjonen (<span class="math inline">\(e\)</span> opphøyd i hver side):</p>
+<p><span class="math display">\[
+e^{\ln|y|} = e^{-\frac{1}{5}\cos(5x) + C}
+\]</span></p>
+<p>På venstre side opphever <span class="math inline">\(e\)</span> og <span class="math inline">\(\ln\)</span> hverandre, slik at vi står igjen med <span class="math inline">\(|y|\)</span>. På høyre side bruker vi potensregelen <span class="math inline">\(e^{n + m} = e^n \cdot e^m\)</span> baklengs for å splitte opp eksponenten:</p>
+<p><span class="math display">\[
+|y| = e^{-\frac{1}{5}\cos(5x)} \cdot e^C
+\]</span></p>
+<p>Fjerner vi absoluttverditegnet rundt <span class="math inline">\(y\)</span>, får høyresiden <span class="math inline">\(\pm\)</span> foran seg:</p>
+<p><span class="math display">\[
+y = \pm e^C \cdot e^{-\frac{1}{5}\cos(5x)}
+\]</span></p>
+<p>Her kommer et klassisk diffligning-triks som sparer masse styr: <span class="math inline">\(e^C\)</span> er alltid et positivt tall, så <span class="math inline">\(\pm e^C\)</span> kan være hvilket som helst tall forskjellig fra null. I tillegg ser vi fra den opprinnelige ligningen at <span class="math inline">\(y = 0\)</span> også er en gyldig løsning (<span class="math inline">\(\frac{d}{dx}(0) = 0 \cdot \sin(5x) = 0\)</span>).</p>
+<p>Derfor samler vi hele konstanten <span class="math inline">\(\pm e^C\)</span> til én ny, vilkårlig konstant <span class="math inline">\(c\)</span> (der <span class="math inline">\(c\)</span> kan være et hvilket som helst reelt tall):</p>
+<p><span class="math display">\[
+y = c\,e^{-\frac{1}{5}\cos(5x)}
+\]</span></p>
+<p>Dette er vår ferdige <strong>eksplisitte løsning</strong>!</p>
+<hr>
+</section>
+</section>
+<section id="eksempel-2-delvis-integrasjon-og-implisitt-løsning" class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-2-delvis-integrasjon-og-implisitt-løsning">Eksempel 2: Delvis integrasjon og implisitt løsning</h3>
+<p>Løs differensialligningen:</p>
+<p><span class="math display">\[
+\frac{\ln y}{x}\,\frac{dy}{dx} = \left(\frac{x + 1}{y}\right)^2
+\]</span></p>
+<section id="steg-1-skriv-om-og-separer-variablene" class="level4">
+<h4 class="anchored" data-anchor-id="steg-1-skriv-om-og-separer-variablene">Steg 1: Skriv om og separer variablene</h4>
+<p>Først løser vi opp parentesen på høyre side ved å kvadrere både teller og nevner:</p>
+<p><span class="math display">\[
+\frac{\ln y}{x}\,\frac{dy}{dx} = \frac{(x + 1)^2}{y^2}
+\]</span></p>
+<p>Nå vil vi ha alle <span class="math inline">\(y\)</span>-er på venstre side og alle <span class="math inline">\(x\)</span>-er på høyre side. Vi ganger begge sider med <span class="math inline">\(y^2\)</span>, med <span class="math inline">\(x\)</span>, og med <span class="math inline">\(dx\)</span> (kryssmultiplikasjon):</p>
+<p><span class="math display">\[
+y^2 \ln y\,dy = x(x + 1)^2\,dx
+\]</span></p>
+</section>
+<section id="steg-2-sett-opp-integralene-og-rydd-høyresiden" class="level4">
+<h4 class="anchored" data-anchor-id="steg-2-sett-opp-integralene-og-rydd-høyresiden">Steg 2: Sett opp integralene og rydd høyresiden</h4>
+<p>Vi integrerer begge sider:</p>
+<p><span class="math display">\[
+\int y^2 \ln y\,dy = \int x(x + 1)^2\,dx
+\]</span></p>
+<p>På <strong>høyre side</strong> er det mye enklere å integrere hvis vi ganger ut parentesen først. Bruker vi første kvadratsetning får vi <span class="math inline">\((x + 1)^2 = x^2 + 2x + 1\)</span>, og ganger vi inn <span class="math inline">\(x\)</span> blir det:</p>
+<p><span class="math display">\[
+x(x^2 + 2x + 1) = x^3 + 2x^2 + x
+\]</span></p>
+<p>Dermed ser ligningen vår slik ut:</p>
+<p><span class="math display">\[
+\int y^2 \ln y\,dy = \int (x^3 + 2x^2 + x)\,dx
+\]</span></p>
+</section>
+<section id="steg-3-regn-ut-venstre-side-med-delvis-integrasjon" class="level4">
+<h4 class="anchored" data-anchor-id="steg-3-regn-ut-venstre-side-med-delvis-integrasjon">Steg 3: Regn ut venstre side med delvis integrasjon</h4>
+<p>På venstre side har vi et produkt av <span class="math inline">\(y^2\)</span> og <span class="math inline">\(\ln y\)</span>, og da bruker vi <strong>delvis integrasjon</strong> (<em>integration by parts</em>):</p>
+<p><span class="math display">\[
+\int u\,dv = u v - \int v\,du
+\]</span></p>
+<p>Triks for å velge <span class="math inline">\(u\)</span> og <span class="math inline">\(dv\)</span>: Vi velger <span class="math inline">\(u = \ln y\)</span> fordi den blir mye snillere (<span class="math inline">\(\frac{1}{y}\)</span>) når vi deriverer den, mens <span class="math inline">\(y^2\)</span> er superenkel å integrere!</p>
+<ul>
+<li><span class="math inline">\(u = \ln y \quad \implies \quad du = \frac{1}{y}\,dy\)</span></li>
+<li><span class="math inline">\(dv = y^2\,dy \quad \implies \quad v = \frac{1}{3}y^3\)</span></li>
+</ul>
+<p>Nå setter vi alt rett inn i formelen <span class="math inline">\(uv - \int v\,du\)</span>:</p>
+<p><span class="math display">\[
+\int y^2 \ln y\,dy = (\ln y)\left(\frac{1}{3}y^3\right) - \int \frac{1}{3}y^3 \cdot \frac{1}{y}\,dy
+\]</span></p>
+<p>Trekk konstanten <span class="math inline">\(\frac{1}{3}\)</span> utenfor integralet og forkort <span class="math inline">\(y^3 \cdot \frac{1}{y} = y^2\)</span>:</p>
+<p><span class="math display">\[
+= \frac{1}{3}y^3 \ln y - \frac{1}{3}\int y^2\,dy
+\]</span></p>
+<p>Regn ut det siste, enkle integralet (<span class="math inline">\(\int y^2\,dy = \frac{1}{3}y^3\)</span>), og husk at <span class="math inline">\(\frac{1}{3} \cdot \frac{1}{3} = \frac{1}{9}\)</span>:</p>
+<p><span class="math display">\[
+= \frac{1}{3}y^3 \ln y - \frac{1}{9}y^3
+\]</span></p>
+</section>
+<section id="steg-4-regn-ut-høyre-side-og-sett-sammen-svaret" class="level4">
+<h4 class="anchored" data-anchor-id="steg-4-regn-ut-høyre-side-og-sett-sammen-svaret">Steg 4: Regn ut høyre side og sett sammen svaret</h4>
+<p>På høyre side integrerer vi ledd for ledd med vanlig potensregel (<span class="math inline">\(\int x^n\,dx = \frac{1}{n+1}x^{n+1}\)</span>) og legger på <span class="math inline">\(+ C\)</span>:</p>
+<p><span class="math display">\[
+\int (x^3 + 2x^2 + x)\,dx = \frac{1}{4}x^4 + \frac{2}{3}x^3 + \frac{1}{2}x^2 + C
+\]</span></p>
+<p>Setter vi venstre og høyre side lik hverandre, får vi den ferdige løsningen:</p>
+<p><span class="math display">\[
+\frac{1}{3}y^3 \ln y - \frac{1}{9}y^3 = \frac{1}{4}x^4 + \frac{2}{3}x^3 + \frac{1}{2}x^2 + C
+\]</span></p>
+<p>Her står <span class="math inline">\(y\)</span> både utenfor logaritmen (som <span class="math inline">\(y^3\)</span>) og inni logaritmen (som <span class="math inline">\(\ln y\)</span>), så det går ikke an å løse ligningen for <span class="math inline">\(y\)</span> med vanlig algebra. Derfor stopper vi her og sier at dette er vår <strong>implisitte løsning</strong>!</p>
+<hr>
+</section>
+</section>
+<section id="eksempel-3-faktorisering-ved-gruppering-polynomdivisjon-og-u-substitusjon" class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-3-faktorisering-ved-gruppering-polynomdivisjon-og-u-substitusjon">Eksempel 3: Faktorisering ved gruppering, polynomdivisjon og <span class="math inline">\(u\)</span>-substitusjon</h3>
+<p>Løs differensialligningen:</p>
+<p><span class="math display">\[
+\frac{dy}{dx} = \frac{xy + 3x - y - 3}{xy - 2x}
+\]</span></p>
+<p>Ved første øyekast ser ikke denne separabel ut i det hele tatt – <span class="math inline">\(x\)</span> og <span class="math inline">\(y\)</span> er viklet helt inn i hverandre i både teller og nevner! Hemmeligheten er å <strong>faktorisere</strong>.</p>
+<section id="steg-1-faktoriser-teller-og-nevner" class="level4">
+<h4 class="anchored" data-anchor-id="steg-1-faktoriser-teller-og-nevner">Steg 1: Faktoriser teller og nevner</h4>
+<ul>
+<li><p><strong>Telleren</strong> har fire ledd, så vi bruker <strong>faktorisering ved gruppering</strong> (<em>factor by grouping</em>). Vi deler den i to par:</p>
+<p><span class="math display">\[
+(xy + 3x) + (-y - 3)
+\]</span></p>
+<p>Vi setter <span class="math inline">\(x\)</span> utenfor første parentes og <span class="math inline">\(-1\)</span> utenfor andre parentes:</p>
+<p><span class="math display">\[
+x(y + 3) - 1(y + 3)
+\]</span></p>
+<p>Se så pent: begge leddene inneholder nå den felles faktoren <span class="math inline">\((y + 3)\)</span>, som vi kan trekke utenfor:</p>
+<p><span class="math display">\[
+(y + 3)(x - 1)
+\]</span></p></li>
+<li><p><strong>Nevneren</strong> har <span class="math inline">\(x\)</span> i begge ledd, så vi setter bare <span class="math inline">\(x\)</span> utenfor en parentes:</p>
+<p><span class="math display">\[
+xy - 2x = x(y - 2)
+\]</span></p></li>
+</ul>
+<p>Plutselig ser hele differensialligningen vår helt oversiktlig og separabel ut:</p>
+<p><span class="math display">\[
+\frac{dy}{dx} = \frac{(y + 3)(x - 1)}{x(y - 2)}
+\]</span></p>
+</section>
+<section id="steg-2-separer-variablene-og-sett-opp-integralene" class="level4">
+<h4 class="anchored" data-anchor-id="steg-2-separer-variablene-og-sett-opp-integralene">Steg 2: Separer variablene og sett opp integralene</h4>
+<p>Vi flytter alle <span class="math inline">\(y\)</span>-faktorene til venstre side (ganger med <span class="math inline">\(y - 2\)</span> og deler på <span class="math inline">\(y + 3\)</span>) og ganger med <span class="math inline">\(dx\)</span>:</p>
+<p><span class="math display">\[
+\frac{y - 2}{y + 3}\,dy = \frac{x - 1}{x}\,dx
+\]</span></p>
+<p>Vi integrerer begge sider:</p>
+<p><span class="math display">\[
+\int \frac{y - 2}{y + 3}\,dy = \int \frac{x - 1}{x}\,dx
+\]</span></p>
+</section>
+<section id="steg-3-forenkle-brøkene-før-vi-integrerer" class="level4">
+<h4 class="anchored" data-anchor-id="steg-3-forenkle-brøkene-før-vi-integrerer">Steg 3: Forenkle brøkene før vi integrerer</h4>
+<ul>
+<li><p><strong>Høyre side</strong> har bare ett ledd i nevneren (<span class="math inline">\(x\)</span>), så vi splitter brøken rett opp i to:</p>
+<p><span class="math display">\[
+\frac{x - 1}{x} = \frac{x}{x} - \frac{1}{x} = 1 - \frac{1}{x}
+\]</span></p></li>
+<li><p><strong>Venstre side</strong> har to ledd i nevneren (<span class="math inline">\(y + 3\)</span>). Her er en superviktig regel fra integrasjon av rasjonale funksjoner (og delbrøkoppspaltning / <em>partial fractions</em>):</p>
+<blockquote class="blockquote">
+<p><strong>Regel for brøker:</strong> For at en brøk skal være «ekte» (klar for delbrøkoppspaltning eller direkte integrasjon), <strong>må graden til nevneren være strengt større enn graden til telleren</strong>.</p>
+</blockquote>
+<p>I <span class="math inline">\(\frac{y - 2}{y + 3}\)</span> har både teller og nevner grad <span class="math inline">\(1\)</span> (begge er lineære i <span class="math inline">\(y\)</span>). Derfor må vi først utføre <strong>polynomdivisjon</strong> (<em>long division</em>) av <span class="math inline">\((y - 2)\)</span> delt på <span class="math inline">\((y + 3)\)</span>:</p>
+<ol type="1">
+<li>Hvor mange ganger går <span class="math inline">\(y\)</span> opp i <span class="math inline">\(y\)</span>? Nøyaktig <strong><span class="math inline">\(1\)</span></strong> gang.</li>
+<li>Vi ganger tilbake: <span class="math inline">\(1 \cdot (y + 3) = y + 3\)</span>.</li>
+<li>Vi trekker fra telleren for å finne resten: <span class="math inline">\((y - 2) - (y + 3) = y - 2 - y - 3 = -5\)</span>.</li>
+</ol>
+<p>Med kvotient <span class="math inline">\(1\)</span> og rest <span class="math inline">\(-5\)</span> kan hele brøken skrives som:</p>
+<p><span class="math display">\[
+\frac{y - 2}{y + 3} = 1 + \frac{-5}{y + 3} = 1 - \frac{5}{y + 3}
+\]</span></p>
+<p><em>(Kjapp kontroll: <span class="math inline">\(1 - \frac{5}{y + 3} = \frac{y + 3}{y + 3} - \frac{5}{y + 3} = \frac{y - 2}{y + 3}\)</span> – stemmer på prikken!)</em></p></li>
+</ul>
+<p>Nå er begge integralene våre blitt kjempeenkle å håndtere:</p>
+<p><span class="math display">\[
+\int \left(1 - \frac{5}{y + 3}\right)\,dy = \int \left(1 - \frac{1}{x}\right)\,dx
+\]</span></p>
+</section>
+<section id="steg-4-integrer-med-u-substitusjon-på-venstre-side" class="level4">
+<h4 class="anchored" data-anchor-id="steg-4-integrer-med-u-substitusjon-på-venstre-side">Steg 4: Integrer (med <span class="math inline">\(u\)</span>-substitusjon på venstre side)</h4>
+<p>For brøkleddet <span class="math inline">\(\int \frac{5}{y + 3}\,dy\)</span> på venstre side gjør vi en kjapp <strong><span class="math inline">\(u\)</span>-substitusjon</strong>:</p>
+<ul>
+<li>Sett <span class="math inline">\(u = y + 3\)</span>.</li>
+<li>Deriver: <span class="math inline">\(\frac{du}{dy} = 1 \implies du = 1\,dy = dy\)</span>.</li>
+</ul>
+<p>Da blir integralet på venstre side:</p>
+<p><span class="math display">\[
+\int 1\,dy - 5 \int \frac{1}{u}\,du = y - 5\ln|u| = y - 5\ln|y + 3|
+\]</span></p>
+<p>På høyre side integrerer vi direkte ledd for ledd og legger på <span class="math inline">\(+ C\)</span>:</p>
+<p><span class="math display">\[
+\int \left(1 - \frac{1}{x}\right)\,dx = x - \ln|x| + C
+\]</span></p>
+</section>
+<section id="steg-5-sett-sammen-svaret" class="level4">
+<h4 class="anchored" data-anchor-id="steg-5-sett-sammen-svaret">Steg 5: Sett sammen svaret</h4>
+<p>Setter vi de to sidene lik hverandre, får vi den ferdige <strong>implisitte løsningen</strong>:</p>
+<p><span class="math display">\[
+y - 5\ln|y + 3| = x - \ln|x| + C
+\]</span></p>
+<p>Akkurat som i Eksempel 2 står <span class="math inline">\(y\)</span> både utenfor og inni logaritmen, så her lar vi svaret stå som en ryddig implisitt løsning.</p>
+<hr>
+</section>
+</section>
+</section>
+<section id="hurtigoppsummering" class="level2">
+<h2 class="anchored" data-anchor-id="hurtigoppsummering">Hurtigoppsummering</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Begrep / Teknikk</th>
+<th style="text-align: left;">Hva det er</th>
+<th style="text-align: left;">Når bruker du det?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Separabel ligning</strong></td>
+<td style="text-align: left;"><span class="math inline">\(\frac{dy}{dx} = g(x)h(y)\)</span></td>
+<td style="text-align: left;">Når du klarer å samle alle <span class="math inline">\(y\)</span> på venstre side og alle <span class="math inline">\(x\)</span> på høyre side</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Implisitt løsning</strong></td>
+<td style="text-align: left;"><span class="math inline">\(H(y) = G(x) + C\)</span></td>
+<td style="text-align: left;">Når <span class="math inline">\(y\)</span> ikke står alene (ofte sluttresultatet hvis <span class="math inline">\(y\)</span> både står inni og utenfor f.eks. <span class="math inline">\(\ln y\)</span>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Eksplisitt løsning</strong></td>
+<td style="text-align: left;"><span class="math inline">\(y = f(x)\)</span></td>
+<td style="text-align: left;">Når du klarer å løse ligningen for <span class="math inline">\(y\)</span> helt alene</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Startverdiproblem (IVP)</strong></td>
+<td style="text-align: left;">Diffligning + punkt <span class="math inline">\((x_0, y_0)\)</span></td>
+<td style="text-align: left;">Når du skal finne den eksakte verdien til <span class="math inline">\(C\)</span> og oppgi gyldighetsintervallet</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Delvis integrasjon</strong></td>
+<td style="text-align: left;"><span class="math inline">\(\int u\,dv = uv - \int v\,du\)</span></td>
+<td style="text-align: left;">På produkter som <span class="math inline">\(y^2 \ln y\)</span> der én faktor blir enklere av å deriveres</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Faktorisering ved gruppering</strong></td>
+<td style="text-align: left;"><span class="math inline">\(x(y+3) - 1(y+3) = (y+3)(x-1)\)</span></td>
+<td style="text-align: left;">Når telleren har fire ledd og ser «umulig» å separere ved første øyekast</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Polynomdivisjon</strong></td>
+<td style="text-align: left;"><span class="math inline">\(\frac{y - 2}{y + 3} = 1 - \frac{5}{y + 3}\)</span></td>
+<td style="text-align: left;">Når graden i telleren er større enn eller lik graden i nevneren</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><span class="math inline">\(u\)</span>-substitusjon</strong></td>
+<td style="text-align: left;"><span class="math inline">\(u = y + 3 \implies du = dy\)</span></td>
+<td style="text-align: left;">Når du har en enkel kjerne inni f.eks. <span class="math inline">\(\frac{1}{y + 3}\)</span></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<p><a href="./matematikk-forberedelse.html">← Tilbake til Matematikkforberedelse</a> | <a href="./fag.html">Tilbake til Fagene mine</a></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Bytt mørk modus");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Bytt mørk modus");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopiert!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopiert!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/kvantenerden\.no");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Rullbar kode","output":"Rullbare utdata"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
