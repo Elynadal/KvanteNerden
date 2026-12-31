@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="En pedagogisk steg-for-steg-gjennomgang av separable differensialligninger: oppskriften, implisitt og eksplisitt løsning, startverdiproblemer (IVP) og tre fullt utregnede eksempler med delvis integrasjon, faktorisering ved gruppering, polynomdivisjon og u-substitusjon.">
+<meta name="description" content="En pedagogisk steg-for-steg-gjennomgang av separable differensialligninger: oppskriften, implisitt og eksplisitt løsning, startverdiproblemer (IVP), gyldighetsintervall, singulære løsninger og syv fullt utregnede eksempler.">
 
 <title>Differensialligninger – Del 1: Separable differensialligninger – KvanteNerden</title>
 <style>
@@ -110,14 +110,16 @@ window.Quarto = {
 
 <link rel="stylesheet" href="styles.css">
 <meta property="og:title" content="Differensialligninger – Del 1: Separable differensialligninger – KvanteNerden">
-<meta property="og:description" content="En pedagogisk steg-for-steg-gjennomgang av separable differensialligninger: oppskriften, implisitt og eksplisitt løsning, startverdiproblemer (IVP) og tre fullt utregnede eksempler med delvis integrasjon, faktorisering ved gruppering, polynomdivisjon og u-substitusjon.">
-<meta property="og:image" content="https://kvantenerden.no/images/diffligning-bilde.jpg">
+<meta property="og:description" content="En pedagogisk steg-for-steg-gjennomgang av separable differensialligninger: oppskriften, implisitt og eksplisitt løsning, startverdiproblemer (IVP), gyldighetsintervall, singulære løsninger og syv fullt utregnede eksempler.">
+<meta property="og:image" content="https://kvantenerden.no/images/diff-likning-forberedelse-bilde.jpg">
 <meta property="og:site_name" content="KvanteNerden">
 <meta property="og:locale" content="nb_NO">
+<meta property="og:image:height" content="1512">
+<meta property="og:image:width" content="2688">
 <meta property="og:image:alt" content="Illustrasjon til differensialligninger.">
 <meta name="twitter:title" content="Differensialligninger – Del 1: Separable differensialligninger – KvanteNerden">
-<meta name="twitter:description" content="En pedagogisk steg-for-steg-gjennomgang av separable differensialligninger: oppskriften, implisitt og eksplisitt løsning, startverdiproblemer (IVP) og tre fullt utregnede eksempler med delvis integrasjon, faktorisering ved gruppering, polynomdivisjon og u-substitusjon.">
-<meta name="twitter:image" content="https://kvantenerden.no/images/diffligning-bilde.jpg">
+<meta name="twitter:description" content="En pedagogisk steg-for-steg-gjennomgang av separable differensialligninger: oppskriften, implisitt og eksplisitt løsning, startverdiproblemer (IVP), gyldighetsintervall, singulære løsninger og syv fullt utregnede eksempler.">
+<meta name="twitter:image" content="https://kvantenerden.no/images/diff-likning-forberedelse-bilde.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image:alt" content="Illustrasjon til differensialligninger.">
 </head>
@@ -351,6 +353,13 @@ window.Quarto = {
   <li><a href="#eksempel-2-delvis-integrasjon-og-implisitt-løsning" id="toc-eksempel-2-delvis-integrasjon-og-implisitt-løsning" class="nav-link" data-scroll-target="#eksempel-2-delvis-integrasjon-og-implisitt-løsning">Eksempel 2: Delvis integrasjon og implisitt løsning</a></li>
   <li><a href="#eksempel-3-faktorisering-ved-gruppering-polynomdivisjon-og-u-substitusjon" id="toc-eksempel-3-faktorisering-ved-gruppering-polynomdivisjon-og-u-substitusjon" class="nav-link" data-scroll-target="#eksempel-3-faktorisering-ved-gruppering-polynomdivisjon-og-u-substitusjon">Eksempel 3: Faktorisering ved gruppering, polynomdivisjon og <span class="math inline">\(u\)</span>-substitusjon</a></li>
   </ul></li>
+  <li><a href="#del-4-startverdiproblemer-ivp-gyldighetsintervall-og-singulære-løsninger" id="toc-del-4-startverdiproblemer-ivp-gyldighetsintervall-og-singulære-løsninger" class="nav-link" data-scroll-target="#del-4-startverdiproblemer-ivp-gyldighetsintervall-og-singulære-løsninger">Del 4: Startverdiproblemer (IVP), gyldighetsintervall og singulære løsninger</a>
+  <ul class="collapse">
+  <li><a href="#eksempel-4-startverdiproblem-ivp-og-gyldighetsintervall-ved-brøk" id="toc-eksempel-4-startverdiproblem-ivp-og-gyldighetsintervall-ved-brøk" class="nav-link" data-scroll-target="#eksempel-4-startverdiproblem-ivp-og-gyldighetsintervall-ved-brøk">Eksempel 4: Startverdiproblem (IVP) og gyldighetsintervall ved brøk</a></li>
+  <li><a href="#eksempel-5-crazy-technique-eksplisitt-løsning-med-andregradsformelen" id="toc-eksempel-5-crazy-technique-eksplisitt-løsning-med-andregradsformelen" class="nav-link" data-scroll-target="#eksempel-5-crazy-technique-eksplisitt-løsning-med-andregradsformelen">Eksempel 5: «Crazy technique» – eksplisitt løsning med andregradsformelen</a></li>
+  <li><a href="#eksempel-6-absoluttverdi-og-hvorfor-knekkpunkter-kutter-gyldighetsintervallet" id="toc-eksempel-6-absoluttverdi-og-hvorfor-knekkpunkter-kutter-gyldighetsintervallet" class="nav-link" data-scroll-target="#eksempel-6-absoluttverdi-og-hvorfor-knekkpunkter-kutter-gyldighetsintervallet">Eksempel 6: Absoluttverdi og hvorfor knekkpunkter kutter gyldighetsintervallet</a></li>
+  <li><a href="#eksempel-7-singulære-løsninger-løsningen-vi-mistet-da-vi-delte" id="toc-eksempel-7-singulære-løsninger-løsningen-vi-mistet-da-vi-delte" class="nav-link" data-scroll-target="#eksempel-7-singulære-løsninger-løsningen-vi-mistet-da-vi-delte">Eksempel 7: Singulære løsninger – løsningen vi «mistet» da vi delte</a></li>
+  </ul></li>
   <li><a href="#hurtigoppsummering" id="toc-hurtigoppsummering" class="nav-link" data-scroll-target="#hurtigoppsummering">Hurtigoppsummering</a></li>
   </ul>
 </nav>
@@ -366,7 +375,7 @@ window.Quarto = {
 
 <div>
   <div class="description">
-    En pedagogisk steg-for-steg-gjennomgang av separable differensialligninger: oppskriften, implisitt og eksplisitt løsning, startverdiproblemer (IVP) og tre fullt utregnede eksempler med delvis integrasjon, faktorisering ved gruppering, polynomdivisjon og u-substitusjon.
+    En pedagogisk steg-for-steg-gjennomgang av separable differensialligninger: oppskriften, implisitt og eksplisitt løsning, startverdiproblemer (IVP), gyldighetsintervall, singulære løsninger og syv fullt utregnede eksempler.
   </div>
 </div>
 
@@ -383,6 +392,7 @@ window.Quarto = {
 </header>
 
 
+<p><img src="images/diff-likning-forberedelse-bilde.jpg" class="img-fluid" style="width:100.0%" alt="Fantasikart over den separable reisen fra dy/dx til y = f(x) med y-verdenen, x-verdenen, integrasjonsportalen, gyldighetsintervall og den singulære løsningen y = 3."></p>
 <p>En <strong>differensialligning</strong> er rett og slett en ligning der den ukjente ikke er et tall (som <span class="math inline">\(x = 5\)</span>), men en <strong>hel funksjon</strong> <span class="math inline">\(y(x)\)</span> – og der ligningen inneholder én eller flere deriverte av funksjonen, som <span class="math inline">\(\frac{dy}{dx}\)</span>.</p>
 <p>I stedet for å fortelle deg verdien til funksjonen direkte, forteller ligningen deg <em>hvordan funksjonen endrer seg</em>. Jobben vår er å regne oss baklengs (ved hjelp av integrasjon) for å finne funksjonen <span class="math inline">\(y(x)\)</span> selv.</p>
 <p>I dette notatet ser vi på den aller første – og mest takknemlige – typen: <strong>separable differensialligninger</strong>.</p>
@@ -656,6 +666,326 @@ y - 5\ln|y + 3| = x - \ln|x| + C
 </section>
 </section>
 </section>
+<section id="del-4-startverdiproblemer-ivp-gyldighetsintervall-og-singulære-løsninger" class="level2">
+<h2 class="anchored" data-anchor-id="del-4-startverdiproblemer-ivp-gyldighetsintervall-og-singulære-løsninger">Del 4: Startverdiproblemer (IVP), gyldighetsintervall og singulære løsninger</h2>
+<p>I Eksempel 1–3 fant vi generelle løsningsfamilier med en fri konstant <span class="math inline">\(C\)</span>. Nå tar vi neste steg og øver på tre av de viktigste detaljene i differensialligninger:</p>
+<ul>
+<li>hvordan vi bruker en <strong>startbetingelse</strong> (IVP) til å låse fast verdien av <span class="math inline">\(C\)</span> og velge riktig gren av løsningen,</li>
+<li>hvordan vi finner det eksakte <strong>gyldighetsintervallet</strong> (<em>interval of validity</em>) – altså det største åpne intervallet som inneholder startpunktet og der funksjonen både er kontinuerlig og deriverbar,</li>
+<li>og hvordan vi fanger opp <strong>singulære løsninger</strong> som vi uforvarende kan ha «kastet bort» da vi delte under separasjonen.</li>
+</ul>
+<hr>
+<section id="eksempel-4-startverdiproblem-ivp-og-gyldighetsintervall-ved-brøk" class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-4-startverdiproblem-ivp-og-gyldighetsintervall-ved-brøk">Eksempel 4: Startverdiproblem (IVP) og gyldighetsintervall ved brøk</h3>
+<p>Løs startverdiproblemet og finn gyldighetsintervallet:</p>
+<p><span class="math display">\[
+\frac{dy}{dx} = 6y^2 x, \qquad y(1) = \frac{1}{25}
+\]</span></p>
+<section id="steg-1-separer-variablene-1" class="level4">
+<h4 class="anchored" data-anchor-id="steg-1-separer-variablene-1">Steg 1: Separer variablene</h4>
+<p>Vi deler begge sider på <span class="math inline">\(y^2\)</span> (forutsatt <span class="math inline">\(y \neq 0\)</span>) og ganger med <span class="math inline">\(dx\)</span>:</p>
+<p><span class="math display">\[
+\frac{1}{y^2}\,dy = 6x\,dx
+\]</span></p>
+</section>
+<section id="steg-2-integrer-begge-sider-1" class="level4">
+<h4 class="anchored" data-anchor-id="steg-2-integrer-begge-sider-1">Steg 2: Integrer begge sider</h4>
+<p>For å integrere <span class="math inline">\(\frac{1}{y^2}\)</span> på venstre side skriver vi den om som negativ potens <span class="math inline">\(y^{-2}\)</span> og bruker vanlig potensregel (<span class="math inline">\(\int y^n\,dy = \frac{y^{n+1}}{n+1}\)</span>):</p>
+<p><span class="math display">\[
+\int \frac{1}{y^2}\,dy = \int 6x\,dx
+\]</span></p>
+<p><span class="math display">\[
+\int y^{-2}\,dy = \int 6x\,dx
+\]</span></p>
+<p>På venstre side får vi <span class="math inline">\(\frac{y^{-1}}{-1} = -\frac{1}{y}\)</span>, og på høyre side får vi <span class="math inline">\(6 \cdot \frac{1}{2}x^2 + C = 3x^2 + C\)</span>:</p>
+<p><span class="math display">\[
+-\frac{1}{y} = 3x^2 + C
+\]</span></p>
+<p>Dette er den generelle <strong>implisitte løsningen</strong>.</p>
+</section>
+<section id="steg-3-bruk-startbetingelsen-ivp-til-å-finne-c" class="level4">
+<h4 class="anchored" data-anchor-id="steg-3-bruk-startbetingelsen-ivp-til-å-finne-c">Steg 3: Bruk startbetingelsen (IVP) til å finne <span class="math inline">\(C\)</span></h4>
+<p>Startbetingelsen <span class="math inline">\(y(1) = \frac{1}{25}\)</span> betyr at når <span class="math inline">\(x = 1\)</span>, skal <span class="math inline">\(y = \frac{1}{25}\)</span> – altså punktet <span class="math inline">\(\left(1, \frac{1}{25}\right)\)</span>. Vi setter dette rett inn i den implisitte løsningen:</p>
+<p><span class="math display">\[
+-\frac{1}{\frac{1}{25}} = 3(1)^2 + C
+\]</span></p>
+<p>Å dele <span class="math inline">\(1\)</span> på <span class="math inline">\(\frac{1}{25}\)</span> er det samme som å gange med <span class="math inline">\(25\)</span>, så venstre side blir <span class="math inline">\(-25\)</span>:</p>
+<p><span class="math display">\[
+-25 = 3 + C \quad \implies \quad C = -28
+\]</span></p>
+</section>
+<section id="steg-4-løs-for-y-eksplisitt-løsning" class="level4">
+<h4 class="anchored" data-anchor-id="steg-4-løs-for-y-eksplisitt-løsning">Steg 4: Løs for <span class="math inline">\(y\)</span> (eksplisitt løsning)</h4>
+<p>Vi setter <span class="math inline">\(C = -28\)</span> inn i den implisitte løsningen:</p>
+<p><span class="math display">\[
+-\frac{1}{y} = 3x^2 - 28
+\]</span></p>
+<p>Først ganger vi hele ligningen med <span class="math inline">\(-1\)</span> for å bli kvitt minustegnet på venstre side:</p>
+<p><span class="math display">\[
+\frac{1}{y} = -3x^2 + 28 = 28 - 3x^2
+\]</span></p>
+<p>Deretter snur vi begge sider opp-ned (tar den inverse) for å få <span class="math inline">\(y\)</span> alene:</p>
+<p><span class="math display">\[
+y = \frac{1}{28 - 3x^2}
+\]</span></p>
+<p>Dette er den <strong>eksplisitte løsningen</strong> på startverdiproblemet!</p>
+</section>
+<section id="steg-5-finn-gyldighetsintervallet-interval-of-validity" class="level4">
+<h4 class="anchored" data-anchor-id="steg-5-finn-gyldighetsintervallet-interval-of-validity">Steg 5: Finn gyldighetsintervallet (<em>interval of validity</em>)</h4>
+<p>Siden løsningen er en brøk, kan nevneren aldri være lik null:</p>
+<p><span class="math display">\[
+28 - 3x^2 \neq 0
+\]</span></p>
+<p><span class="math display">\[
+-3x^2 \neq -28 \quad \implies \quad x^2 \neq \frac{28}{3} \quad \implies \quad x \neq \pm\sqrt{\frac{28}{3}}
+\]</span></p>
+<p>Tallmessig er <span class="math inline">\(\sqrt{\frac{28}{3}} \approx 3{,}06\)</span>. Disse to forbudte punktene deler hele tallinjen (definisjonsmengden) i tre atskilte, åpne intervaller:</p>
+<ol type="1">
+<li><span class="math inline">\(\left(-\infty,\ -\sqrt{\frac{28}{3}}\right)\)</span></li>
+<li><span class="math inline">\(\left(-\sqrt{\frac{28}{3}},\ \sqrt{\frac{28}{3}}\right)\)</span></li>
+<li><span class="math inline">\(\left(\sqrt{\frac{28}{3}},\ \infty\right)\)</span></li>
+</ol>
+<p>Hvilket av de tre intervallene inneholder startbetingelsen vår <span class="math inline">\(x = 1\)</span>? Siden <span class="math inline">\(-3{,}06 &lt; 1 &lt; 3{,}06\)</span>, ligger <span class="math inline">\(x = 1\)</span> i det midterste intervallet.</p>
+<blockquote class="blockquote">
+<p><strong>Gyldighetsintervall:</strong> <span class="math inline">\(\left(-\sqrt{\frac{28}{3}},\ \sqrt{\frac{28}{3}}\right)\)</span></p>
+</blockquote>
+<hr>
+</section>
+</section>
+<section id="eksempel-5-crazy-technique-eksplisitt-løsning-med-andregradsformelen" class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-5-crazy-technique-eksplisitt-løsning-med-andregradsformelen">Eksempel 5: «Crazy technique» – eksplisitt løsning med andregradsformelen</h3>
+<p>Løs startverdiproblemet og finn betingelsen for gyldighetsintervallet:</p>
+<p><span class="math display">\[
+\frac{dy}{dx} = y' = \frac{3x^2 + 4x - 4}{2y - 4}, \qquad y(1) = 3
+\]</span></p>
+<section id="steg-1-separer-variablene-2" class="level4">
+<h4 class="anchored" data-anchor-id="steg-1-separer-variablene-2">Steg 1: Separer variablene</h4>
+<p>Vi kryssmultipliserer (ganger med <span class="math inline">\(2y - 4\)</span> og med <span class="math inline">\(dx\)</span>):</p>
+<p><span class="math display">\[
+(2y - 4)\,dy = (3x^2 + 4x - 4)\,dx
+\]</span></p>
+</section>
+<section id="steg-2-integrer-begge-sider-2" class="level4">
+<h4 class="anchored" data-anchor-id="steg-2-integrer-begge-sider-2">Steg 2: Integrer begge sider</h4>
+<p>Vi integrerer ledd for ledd på begge sider og legger til <span class="math inline">\(+ C\)</span> på høyre side:</p>
+<p><span class="math display">\[
+\int (2y - 4)\,dy = \int (3x^2 + 4x - 4)\,dx
+\]</span></p>
+<p><span class="math display">\[
+y^2 - 4y = x^3 + 2x^2 - 4x + C
+\]</span></p>
+<p>Dette er den generelle <strong>implisitte løsningen</strong>.</p>
+</section>
+<section id="steg-3-finn-konstanten-c-med-startbetingelsen-1-3" class="level4">
+<h4 class="anchored" data-anchor-id="steg-3-finn-konstanten-c-med-startbetingelsen-1-3">Steg 3: Finn konstanten <span class="math inline">\(C\)</span> med startbetingelsen <span class="math inline">\((1, 3)\)</span></h4>
+<p>Vi setter inn <span class="math inline">\(x = 1\)</span> og <span class="math inline">\(y = 3\)</span>:</p>
+<p><span class="math display">\[
+3^2 - 4(3) = 1^3 + 2(1)^2 - 4(1) + C
+\]</span></p>
+<p><span class="math display">\[
+9 - 12 = 1 + 2 - 4 + C
+\]</span></p>
+<p><span class="math display">\[
+-3 = -1 + C \quad \implies \quad C = -2
+\]</span></p>
+<p>Setter vi inn <span class="math inline">\(C = -2\)</span>, har vi den spesielle implisitte løsningen:</p>
+<p><span class="math display">\[
+y^2 - 4y = x^3 + 2x^2 - 4x - 2
+\]</span></p>
+</section>
+<section id="steg-4-løs-for-y-med-andregradsformelen-crazy-technique" class="level4">
+<h4 class="anchored" data-anchor-id="steg-4-løs-for-y-med-andregradsformelen-crazy-technique">Steg 4: Løs for <span class="math inline">\(y\)</span> med andregradsformelen («crazy technique»)</h4>
+<p>Ved første øyekast ser det vanskelig ut å få <span class="math inline">\(y\)</span> alene når vi både har <span class="math inline">\(y^2\)</span> og <span class="math inline">\(-4y\)</span>. Men her kommer et kjempesmart triks: vi flytter hele høyresiden over på venstre side og behandler ligningen som en vanlig <strong>andregradsligning i <span class="math inline">\(y\)</span></strong> på formen <span class="math inline">\(ay^2 + by + c = 0\)</span>:</p>
+<p><span class="math display">\[
+y^2 - 4y - (x^3 + 2x^2 - 4x - 2) = 0
+\]</span></p>
+<p>Her leser vi av koeffisientene (og passer ekstra godt på <strong>minustegnet</strong> foran hele <span class="math inline">\(c\)</span>!):</p>
+<ul>
+<li><span class="math inline">\(a = 1\)</span></li>
+<li><span class="math inline">\(b = -4\)</span></li>
+<li><span class="math inline">\(c = -(x^3 + 2x^2 - 4x - 2)\)</span></li>
+</ul>
+<p>Nå setter vi <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> og <span class="math inline">\(c\)</span> rett inn i andregradsformelen <span class="math inline">\(y = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}\)</span>:</p>
+<p><span class="math display">\[
+y = \frac{-(-4) \pm \sqrt{(-4)^2 - 4(1)\big(-(x^3 + 2x^2 - 4x - 2)\big)}}{2(1)}
+\]</span></p>
+<p>Pass på dobbelt minus under rottegnet: <span class="math inline">\(-4 \cdot (-(\dots)) = +4(\dots)\)</span>!</p>
+<p><span class="math display">\[
+y = \frac{4 \pm \sqrt{16 + 4x^3 + 8x^2 - 16x - 8}}{2}
+\]</span></p>
+<p>Slår vi sammen konstantene <span class="math inline">\(16 - 8 = 8\)</span> inni roten, får vi:</p>
+<p><span class="math display">\[
+y = \frac{4 \pm \sqrt{4x^3 + 8x^2 - 16x + 8}}{2}
+\]</span></p>
+<p>Alle leddene under rottegnet er delelige med <span class="math inline">\(4\)</span>, så vi kan trekke <span class="math inline">\(\sqrt{4} = 2\)</span> utenfor rottegnet og forkorte hele brøken med <span class="math inline">\(2\)</span>:</p>
+<p><span class="math display">\[
+y = \frac{4 \pm 2\sqrt{x^3 + 2x^2 - 4x + 2}}{2} = 2 \pm \sqrt{x^3 + 2x^2 - 4x + 2}
+\]</span></p>
+<p><em>(Kjapp dobbeltsjekk ved å fullføre kvadratet: legger du til <span class="math inline">\(4\)</span> på begge sider av <span class="math inline">\(y^2 - 4y = x^3 + 2x^2 - 4x - 2\)</span>, får du <span class="math inline">\((y - 2)^2 = x^3 + 2x^2 - 4x + 2\)</span>, som med én gang gir <span class="math inline">\(y = 2 \pm \sqrt{x^3 + 2x^2 - 4x + 2}\)</span> – nøyaktig det samme!)</em></p>
+<p><strong>Hvilket fortegn (<span class="math inline">\(+\)</span> eller <span class="math inline">\(-\)</span>) gjelder for vår startbetingelse?</strong> En funksjon kan bare ha én <span class="math inline">\(y\)</span>-verdi for hver <span class="math inline">\(x\)</span>, så vi må teste startbetingelsen <span class="math inline">\(y(1) = 3\)</span>:</p>
+<ul>
+<li>Med <span class="math inline">\(+\)</span>: <span class="math inline">\(y(1) = 2 + \sqrt{1^3 + 2(1)^2 - 4(1) + 2} = 2 + \sqrt{1} = 3\)</span> <em>(stemmer på prikken!)</em></li>
+<li>Med <span class="math inline">\(-\)</span>: <span class="math inline">\(y(1) = 2 - \sqrt{1} = 1 \neq 3\)</span></li>
+</ul>
+<p>Dermed er den <strong>eksplisitte løsningen</strong>:</p>
+<p><span class="math display">\[
+y = 2 + \sqrt{x^3 + 2x^2 - 4x + 2}
+\]</span></p>
+</section>
+<section id="steg-5-gyldighetsintervall-interval-of-validity" class="level4">
+<h4 class="anchored" data-anchor-id="steg-5-gyldighetsintervall-interval-of-validity">Steg 5: Gyldighetsintervall (<em>interval of validity</em>)</h4>
+<p>Her må vi tenke på to ting samtidig:</p>
+<ol type="1">
+<li>For at kvadratroten skal gi et reelt tall, må uttrykket under rottegnet være <span class="math inline">\(\ge 0\)</span>.</li>
+<li>For at løsningen også skal være <strong>deriverbar</strong> (husk at den opprinnelige differensialligningen deler på <span class="math inline">\(2y - 4\)</span>, som blir null når <span class="math inline">\(y = 2\)</span> – altså nøyaktig der rotuttrykket blir lik <span class="math inline">\(0\)</span>!), må uttrykket under rottegnet være <strong>strengt større enn null</strong>:</li>
+</ol>
+<p><span class="math display">\[
+x^3 + 2x^2 - 4x + 2 &gt; 0
+\]</span></p>
+<p>Dette tredjegradspolynomet <strong>lar seg ikke faktorisere ved gruppering</strong> eller med pene heltall for hånd. Bruker vi kalkulator eller Python til å finne det reelle nullpunktet, får vi <span class="math inline">\(x \approx -3{,}37\)</span> (og uttrykket holder seg positivt for alle <span class="math inline">\(x &gt; -3{,}37\)</span>).</p>
+<blockquote class="blockquote">
+<p><strong>Gyldighetsintervall:</strong> Omtrent <span class="math inline">\((-3{,}37,\ \infty)\)</span>, som trygt inneholder startpunktet <span class="math inline">\(x = 1\)</span>.</p>
+</blockquote>
+<hr>
+</section>
+</section>
+<section id="eksempel-6-absoluttverdi-og-hvorfor-knekkpunkter-kutter-gyldighetsintervallet" class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-6-absoluttverdi-og-hvorfor-knekkpunkter-kutter-gyldighetsintervallet">Eksempel 6: Absoluttverdi og hvorfor knekkpunkter kutter gyldighetsintervallet</h3>
+<p>Løs startverdiproblemet og finn gyldighetsintervallet (her heter variabelen <span class="math inline">\(t\)</span> i stedet for <span class="math inline">\(x\)</span>, akkurat som tid i fysikk!):</p>
+<p><span class="math display">\[
+t\,\frac{dy}{dt} = y, \qquad y(1) = e
+\]</span></p>
+<section id="steg-1-separer-variablene-3" class="level4">
+<h4 class="anchored" data-anchor-id="steg-1-separer-variablene-3">Steg 1: Separer variablene</h4>
+<p>Vi deler begge sider på <span class="math inline">\(y\)</span> og på <span class="math inline">\(t\)</span>, og ganger med <span class="math inline">\(dt\)</span>:</p>
+<p><span class="math display">\[
+\frac{1}{y}\,dy = \frac{1}{t}\,dt
+\]</span></p>
+</section>
+<section id="steg-2-integrer-begge-sider-3" class="level4">
+<h4 class="anchored" data-anchor-id="steg-2-integrer-begge-sider-3">Steg 2: Integrer begge sider</h4>
+<p>Begge sidene har det velkjente <span class="math inline">\(\ln\)</span>-integralet (husk absoluttverditegnene!):</p>
+<p><span class="math display">\[
+\int \frac{1}{y}\,dy = \int \frac{1}{t}\,dt
+\]</span></p>
+<p><span class="math display">\[
+\ln|y| = \ln|t| + C
+\]</span></p>
+<p>Dette er den generelle <strong>implisitte løsningen</strong>.</p>
+</section>
+<section id="steg-3-finn-konstanten-c-med-startbetingelsen-1-e" class="level4">
+<h4 class="anchored" data-anchor-id="steg-3-finn-konstanten-c-med-startbetingelsen-1-e">Steg 3: Finn konstanten <span class="math inline">\(C\)</span> med startbetingelsen <span class="math inline">\((1, e)\)</span></h4>
+<p>Vi setter inn <span class="math inline">\(t = 1\)</span> og <span class="math inline">\(y = e\)</span>:</p>
+<p><span class="math display">\[
+\ln|e| = \ln|1| + C
+\]</span></p>
+<p>Vi husker at <span class="math inline">\(\ln e = 1\)</span> og <span class="math inline">\(\ln 1 = 0\)</span>:</p>
+<p><span class="math display">\[
+1 = 0 + C \quad \implies \quad C = 1
+\]</span></p>
+<p>Den spesielle implisitte løsningen er altså:</p>
+<p><span class="math display">\[
+\ln|y| = \ln|t| + 1
+\]</span></p>
+</section>
+<section id="steg-4-løs-for-y-eksplisitt-løsning-1" class="level4">
+<h4 class="anchored" data-anchor-id="steg-4-løs-for-y-eksplisitt-løsning-1">Steg 4: Løs for <span class="math inline">\(y\)</span> (eksplisitt løsning)</h4>
+<p>Vi tar <span class="math inline">\(e\)</span> opphøyd i hver side for å fjerne logaritmene, og bruker potensregelen <span class="math inline">\(e^{a + b} = e^a \cdot e^b\)</span>:</p>
+<p><span class="math display">\[
+e^{\ln|y|} = e^{\ln|t| + 1} = e^{\ln|t|} \cdot e^1
+\]</span></p>
+<p><span class="math display">\[
+|y| = |t| \cdot e = e|t|
+\]</span></p>
+<p>Siden startbetingelsen krever at <span class="math inline">\(y(1) = e &gt; 0\)</span>, velger vi den positive grenen:</p>
+<p><span class="math display">\[
+y = e|t|
+\]</span></p>
+</section>
+<section id="steg-5-finn-gyldighetsintervallet-interval-of-validity-1" class="level4">
+<h4 class="anchored" data-anchor-id="steg-5-finn-gyldighetsintervallet-interval-of-validity-1">Steg 5: Finn gyldighetsintervallet (<em>interval of validity</em>)</h4>
+<p>Her er en klassisk felle som det er kjempenyttig å se én gang for alle!</p>
+<p>Tenk på hvordan grafen til en vanlig absoluttverdifunksjon ser ut (for eksempel <span class="math inline">\(y = 3|x|\)</span>, eller vår <span class="math inline">\(y = e|t|\)</span>): den danner en skarp <strong>V-form</strong> med spissen nede i <span class="math inline">\(t = 0\)</span>.</p>
+<ul>
+<li>I <span class="math inline">\(t = 0\)</span> er funksjonen <strong>kontinuerlig</strong> (grafen henger sammen),</li>
+<li><strong>men den er IKKE deriverbar i <span class="math inline">\(t = 0\)</span></strong> fordi den har et skarpt knekkpunkt! (I tillegg ville den opprinnelige differensialligningen <span class="math inline">\(\frac{dy}{dt} = \frac{y}{t}\)</span> delt på <span class="math inline">\(0\)</span> i <span class="math inline">\(t = 0\)</span>.)</li>
+</ul>
+<p>Husk at gyldighetsintervallet krever at løsningen er både <strong>kontinuerlig og deriverbar</strong> på hele intervallet. Derfor kuttes tallinjen ved <span class="math inline">\(t = 0\)</span> i to deler: <span class="math inline">\((-\infty, 0)\)</span> og <span class="math inline">\((0, \infty)\)</span>.</p>
+<p>Siden startbetingelsen vår er oppgitt ved <span class="math inline">\(t = 1\)</span> (som er større enn <span class="math inline">\(0\)</span>), er det den høyre halvdelen som gjelder:</p>
+<blockquote class="blockquote">
+<p><strong>Gyldighetsintervall:</strong> <span class="math inline">\((0,\ \infty)\)</span></p>
+<p><em>(Fin bonus: Siden <span class="math inline">\(t &gt; 0\)</span> på hele gyldighetsintervallet, er <span class="math inline">\(|t| = t\)</span>, så på dette intervallet kan den eksplisitte løsningen forenkles helt ned til den rette linjen <span class="math inline">\(y = et\)</span>!)</em></p>
+</blockquote>
+<hr>
+</section>
+</section>
+<section id="eksempel-7-singulære-løsninger-løsningen-vi-mistet-da-vi-delte" class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-7-singulære-løsninger-løsningen-vi-mistet-da-vi-delte">Eksempel 7: Singulære løsninger – løsningen vi «mistet» da vi delte</h3>
+<p>Finn både den generelle eksplisitte løsningen og eventuelle <strong>singulære løsninger</strong> til:</p>
+<p><span class="math display">\[
+\frac{dy}{dx} = (y - 3)^2
+\]</span></p>
+<section id="steg-1-separer-variablene-og-merk-deg-hva-vi-deler-på" class="level4">
+<h4 class="anchored" data-anchor-id="steg-1-separer-variablene-og-merk-deg-hva-vi-deler-på">Steg 1: Separer variablene (og merk deg hva vi deler på!)</h4>
+<p>Vi deler begge sider på <span class="math inline">\((y - 3)^2\)</span> og ganger med <span class="math inline">\(dx\)</span>:</p>
+<p><span class="math display">\[
+\frac{1}{(y - 3)^2}\,dy = dx
+\]</span></p>
+<blockquote class="blockquote">
+<p><strong>Viktig varsellampe:</strong> I det øyeblikket vi deler på <span class="math inline">\((y - 3)^2\)</span>, forutsetter vi automatisk at <span class="math inline">\(y \neq 3\)</span> gjennom hele resten av regningen! Vi noterer oss <span class="math inline">\(y = 3\)</span> i margen, så vi kan sjekke den separat til slutt.</p>
+</blockquote>
+</section>
+<section id="steg-2-integrer-begge-sider-med-u-substitusjon" class="level4">
+<h4 class="anchored" data-anchor-id="steg-2-integrer-begge-sider-med-u-substitusjon">Steg 2: Integrer begge sider med <span class="math inline">\(u\)</span>-substitusjon</h4>
+<p>Vi setter opp integralene:</p>
+<p><span class="math display">\[
+\int \frac{1}{(y - 3)^2}\,dy = \int dx
+\]</span></p>
+<p>På venstre side gjør vi en rask <strong><span class="math inline">\(u\)</span>-substitusjon</strong>:</p>
+<ul>
+<li><span class="math inline">\(u = y - 3 \quad \implies \quad du = 1\,dy = dy\)</span></li>
+</ul>
+<p>Da blir integralet kjempeenkelt med vanlig potensregel:</p>
+<p><span class="math display">\[
+\int \frac{1}{u^2}\,du = \int 1\,dx \quad \implies \quad \int u^{-2}\,du = \int 1\,dx
+\]</span></p>
+<p><span class="math display">\[
+-\frac{1}{u} = x + C
+\]</span></p>
+<p>Setter vi tilbake <span class="math inline">\(u = y - 3\)</span>, får vi den <strong>implisitte løsningen</strong>:</p>
+<p><span class="math display">\[
+-\frac{1}{y - 3} = x + C
+\]</span></p>
+</section>
+<section id="steg-3-løs-for-y-generell-eksplisitt-løsning" class="level4">
+<h4 class="anchored" data-anchor-id="steg-3-løs-for-y-generell-eksplisitt-løsning">Steg 3: Løs for <span class="math inline">\(y\)</span> (generell eksplisitt løsning)</h4>
+<p>Vi snur brøken (ganger med <span class="math inline">\(y - 3\)</span> og deler på <span class="math inline">\(-(x + C)\)</span>):</p>
+<p><span class="math display">\[
+y - 3 = -\frac{1}{x + C}
+\]</span></p>
+<p>Flytter vi <span class="math inline">\(-3\)</span> over på høyre side, får vi den <strong>generelle eksplisitte løsningen</strong>:</p>
+<p><span class="math display">\[
+y = 3 - \frac{1}{x + C}
+\]</span></p>
+</section>
+<section id="steg-4-sjekk-for-singulær-løsning-singular-solution" class="level4">
+<h4 class="anchored" data-anchor-id="steg-4-sjekk-for-singulær-løsning-singular-solution">Steg 4: Sjekk for singulær løsning (<em>singular solution</em>)</h4>
+<p>Nå går vi tilbake til varsellampen vår fra steg 1: <em>Hvilken verdi av <span class="math inline">\(y\)</span> fikk <span class="math inline">\(\frac{1}{(y - 3)^2}\,dy = dx\)</span> til å «eksplodere» (dele på null)?</em></p>
+<p>Svaret var <strong><span class="math inline">\(y = 3\)</span></strong>. La oss teste den konstante funksjonen <span class="math inline">\(y(x) = 3\)</span> direkte i den <strong>opprinnelige</strong> differensialligningen <span class="math inline">\(\frac{dy}{dx} = (y - 3)^2\)</span>:</p>
+<ul>
+<li><strong>Venstre side:</strong> <span class="math inline">\(\frac{d}{dx}(3) = 0\)</span> (den deriverte av en konstant er alltid <span class="math inline">\(0\)</span>).</li>
+<li><strong>Høyre side:</strong> <span class="math inline">\((3 - 3)^2 = 0^2 = 0\)</span>.</li>
+</ul>
+<p>Venstre side er lik høyre side (<span class="math inline">\(0 = 0\)</span>), så <strong><span class="math inline">\(y = 3\)</span> er faktisk en 100 % gyldig løsning!</strong></p>
+<p>Men kan vi få <span class="math inline">\(y = 3\)</span> ut av den generelle formelen <span class="math inline">\(y = 3 - \frac{1}{x + C}\)</span> ved å velge et vanlig tall for <span class="math inline">\(C\)</span>? <strong>Nei</strong>, for brøken <span class="math inline">\(-\frac{1}{x + C}\)</span> kan aldri bli eksakt lik <span class="math inline">\(0\)</span> for noen endelig verdi av <span class="math inline">\(C\)</span>.</p>
+<blockquote class="blockquote">
+<p><strong>Singulær løsning:</strong> <span class="math inline">\(y = 3\)</span></p>
+<p>En <em>singulær løsning</em> er altså en ekte løsning av differensialligningen som ikke lar seg fange opp av den generelle løsningsfamilien (ingen verdi av <span class="math inline">\(C\)</span> gir den). I separable ligninger finner du dem alltid ved å sjekke hvilke <span class="math inline">\(y\)</span>-verdier som gjør uttrykket vi delte på lik null!</p>
+</blockquote>
+<hr>
+</section>
+</section>
+</section>
 <section id="hurtigoppsummering" class="level2">
 <h2 class="anchored" data-anchor-id="hurtigoppsummering">Hurtigoppsummering</h2>
 <table class="caption-top table">
@@ -680,37 +1010,52 @@ y - 5\ln|y + 3| = x - \ln|x| + C
 <tr class="even">
 <td style="text-align: left;"><strong>Implisitt løsning</strong></td>
 <td style="text-align: left;"><span class="math inline">\(H(y) = G(x) + C\)</span></td>
-<td style="text-align: left;">Når <span class="math inline">\(y\)</span> ikke står alene (ofte sluttresultatet hvis <span class="math inline">\(y\)</span> både står inni og utenfor f.eks. <span class="math inline">\(\ln y\)</span>)</td>
+<td style="text-align: left;">Når <span class="math inline">\(y\)</span> ikke står alene (ofte mellomsteg før du finner <span class="math inline">\(C\)</span> eller løser for <span class="math inline">\(y\)</span>)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>Eksplisitt løsning</strong></td>
 <td style="text-align: left;"><span class="math inline">\(y = f(x)\)</span></td>
-<td style="text-align: left;">Når du klarer å løse ligningen for <span class="math inline">\(y\)</span> helt alene</td>
+<td style="text-align: left;">Når du klarer å rydde <span class="math inline">\(y\)</span> helt alene på venstre side</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Startverdiproblem (IVP)</strong></td>
 <td style="text-align: left;">Diffligning + punkt <span class="math inline">\((x_0, y_0)\)</span></td>
-<td style="text-align: left;">Når du skal finne den eksakte verdien til <span class="math inline">\(C\)</span> og oppgi gyldighetsintervallet</td>
+<td style="text-align: left;">Når du skal finne den eksakte verdien til <span class="math inline">\(C\)</span> (og velge riktig <span class="math inline">\(\pm\)</span>-gren)</td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;"><strong>Gyldighetsintervall</strong></td>
+<td style="text-align: left;">Største åpne intervall rundt <span class="math inline">\(x_0\)</span></td>
+<td style="text-align: left;">Der løsningen er både <strong>kontinuerlig</strong> og <strong>deriverbar</strong> (pass på brøker, røtter og knekkpunkter som <span class="math inline">\(|t|\)</span>!)</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;"><strong>Delvis integrasjon</strong></td>
 <td style="text-align: left;"><span class="math inline">\(\int u\,dv = uv - \int v\,du\)</span></td>
 <td style="text-align: left;">På produkter som <span class="math inline">\(y^2 \ln y\)</span> der én faktor blir enklere av å deriveres</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><strong>Faktorisering ved gruppering</strong></td>
 <td style="text-align: left;"><span class="math inline">\(x(y+3) - 1(y+3) = (y+3)(x-1)\)</span></td>
 <td style="text-align: left;">Når telleren har fire ledd og ser «umulig» å separere ved første øyekast</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><strong>Polynomdivisjon</strong></td>
 <td style="text-align: left;"><span class="math inline">\(\frac{y - 2}{y + 3} = 1 - \frac{5}{y + 3}\)</span></td>
 <td style="text-align: left;">Når graden i telleren er større enn eller lik graden i nevneren</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><strong><span class="math inline">\(u\)</span>-substitusjon</strong></td>
-<td style="text-align: left;"><span class="math inline">\(u = y + 3 \implies du = dy\)</span></td>
-<td style="text-align: left;">Når du har en enkel kjerne inni f.eks. <span class="math inline">\(\frac{1}{y + 3}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(u = y - 3 \implies du = dy\)</span></td>
+<td style="text-align: left;">Når du har en enkel kjerne inni en brøk eller potens</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Andregradsformelen på <span class="math inline">\(y\)</span></strong></td>
+<td style="text-align: left;"><span class="math inline">\(ay^2 + by + c = 0\)</span></td>
+<td style="text-align: left;">Når den implisitte løsningen inneholder både <span class="math inline">\(y^2\)</span> og <span class="math inline">\(y\)</span> («crazy technique»)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Singulær løsning</strong></td>
+<td style="text-align: left;">F.eks. <span class="math inline">\(y = 3\)</span> for <span class="math inline">\(y' = (y - 3)^2\)</span></td>
+<td style="text-align: left;">En gyldig løsning som ble «mistet» da vi delte på <span class="math inline">\(h(y) = 0\)</span>, og som ingen <span class="math inline">\(C\)</span> kan gi</td>
 </tr>
 </tbody>
 </table>
