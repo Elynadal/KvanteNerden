@@ -32,14 +32,14 @@
     "href": "ressurser.html#slik-bygger-jeg-kvantenerden-skriving-latex-og-publisering",
     "title": "Ressurser",
     "section": "Slik bygger jeg KvanteNerden (skriving, LaTeX og publisering)",
-    "text": "Slik bygger jeg KvanteNerden (skriving, LaTeX og publisering)\nNysgjerrig på hva som ligger under panseret på selve nettsiden? Alt er bygget med åpne og gratis verktøy og med assistanse fra Gemini:\n\nQuarto – Publiseringssystemet som gjør vanlige tekstfiler (.qmd) med Markdown, LaTeX-formler og Python-kode om til ferdige nettsider.\nVisual Studio Code – Redigeringsprogrammet jeg skriver både nettsiden og Python-kode i, med innebygd forhåndsvisning og terminal.\nGitHub Pages – Gratis og stabil publisering av nettsiden rett fra GitHub-repoet med eget domene."
+    "text": "Slik bygger jeg KvanteNerden (skriving, LaTeX og publisering)\nNysgjerrig på hva som ligger under panseret på selve nettsiden? Alt er bygget med åpne og gratis verktøy:\n\nQuarto – Publiseringssystemet som gjør vanlige tekstfiler (.qmd) med Markdown, LaTeX-formler og Python-kode om til ferdige nettsider.\nVisual Studio Code – Redigeringsprogrammet jeg skriver både nettsiden og Python-kode i, med innebygd forhåndsvisning og terminal.\nGitHub Pages – Gratis og stabil publisering av nettsiden rett fra GitHub-repoet med eget domene."
   },
   {
     "objectID": "ressurser.html#studieteknikk-og-arbeidsflyt",
     "href": "ressurser.html#studieteknikk-og-arbeidsflyt",
     "title": "Ressurser",
     "section": "Studieteknikk og arbeidsflyt",
-    "text": "Studieteknikk og arbeidsflyt\nMetoder og verktøy som hjelper meg å organisere kunnskapen slik at den faktisk sitter over tid – ikke bare til neste eksamen.\n\nSkriving som læringsmetode – Å tvinge seg selv til å forklare et tema med egne ord og vise hvert steg på nettsiden avslører umiddelbart hvor det fortsatt er hull i forståelsen.\niCanStudy – Studieteknikker og mestring av studiehverdagen."
+    "text": "Studieteknikk og arbeidsflyt\nMetoder og verktøy som hjelper meg å organisere kunnskapen slik at den faktisk sitter over tid – ikke bare til neste eksamen.\n\nSkriving som læringsmetode – Å tvinge seg selv til å forklare et tema med egne ord og vise hvert steg på nettsiden avslører umiddelbart hvor det fortsatt er hull i forståelsen.\niCanStudy – Studieteknikker og mestring av studiehverdagen.\nObsidian – Fleksibelt notatverktøy basert på vanlige Markdown-filer (akkurat som Quarto!) som gjør det enkelt å bygge et Zettelkasten-nettverk og koble sammen ideer på tvers av matematikk, fysikk og programmering.\nRemNote – Kombinerer notatskriving med innebygde spørrekort og spaced repetition (tidsstyrt repetisjon), slik at viktige definisjoner, formler og begreper faktisk fester seg i langtidsminnet."
   },
   {
     "objectID": "posts/andre-innlegg.html",
