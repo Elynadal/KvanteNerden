@@ -7,8 +7,9 @@ image-alt: "Illustrasjon til differensialligninger."
 ---
 ![](images/diff-likning-forberedelse-bilde.jpg){fig-alt="Fantasikart over den separable reisen fra dy/dx til y = f(x) med y-verdenen, x-verdenen, integrasjonsportalen, gyldighetsintervall og den singulære løsningen y = 3." width="100%"}
 
-Eksemplene på denne siden er basert på gjennomganger og oppgaver jeg har jobbet meg gjennom hos [CalcWorkshop](https://calcworkshop.com) og det er Gemini som har gått gjennom notatene mine
-og forklart på en pedagogisk måte.
+::: {.callout-note appearance="simple"}
+**Om kilder og arbeidsmåte:** Eksemplene på denne siden er basert på gjennomganger og oppgaver jeg har jobbet meg gjennom hos [CalcWorkshop](https://calcworkshop.com){target="_blank"}, og det er Gemini som har gått gjennom notatene mine og forklart dem på en pedagogisk måte.
+:::
 
 En **differensialligning** er rett og slett en ligning der den ukjente ikke er et tall (som $x = 5$), men en **hel funksjon** $y(x)$ – og der ligningen inneholder én eller flere deriverte av funksjonen, som $\frac{dy}{dx}$.
 

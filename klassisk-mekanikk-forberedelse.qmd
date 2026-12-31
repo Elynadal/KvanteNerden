@@ -6,8 +6,10 @@ description: "En pedagogisk gjennomgang av grunnmuren i klassisk mekanikk: rom, 
 # image-alt: "Illustrasjon til klassisk mekanikk."
 ---
 
-For å forberede meg til dette faget, har jeg begynt fra starten på Classical Mechanics av Taylor. 
+::: {.callout-note appearance="simple"}
+**Om kilder og arbeidsmåte:** For å forberede meg til dette faget, har jeg begynt fra starten på Classical Mechanics av Taylor. 
 Jeg skriver notater og får Gemini til å renskrive dem og skrive koden for å få det fint på nettsiden.
+:::
 
 Klassisk mekanikk handler i bunn og grunn om å beskrive og forutsi hvordan fysiske gjenstander beveger seg – alt fra en kaffekopp på et bord til planeter i bane rundt solen.
 
