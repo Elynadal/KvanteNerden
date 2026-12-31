@@ -344,7 +344,10 @@ window.Quarto = {
   <ul>
   <li><a href="#målet-med-prosjektet" id="toc-målet-med-prosjektet" class="nav-link active" data-scroll-target="#målet-med-prosjektet">Målet med prosjektet</a></li>
   <li><a href="#teori-og-modell" id="toc-teori-og-modell" class="nav-link" data-scroll-target="#teori-og-modell">Teori og modell</a></li>
-  <li><a href="#logg-og-simuleringer" id="toc-logg-og-simuleringer" class="nav-link" data-scroll-target="#logg-og-simuleringer">Logg og simuleringer</a></li>
+  <li><a href="#logg-og-simuleringer" id="toc-logg-og-simuleringer" class="nav-link" data-scroll-target="#logg-og-simuleringer">Logg og simuleringer</a>
+  <ul class="collapse">
+  <li><a href="#oversikt-over-stegene-i-prosjektet" id="toc-oversikt-over-stegene-i-prosjektet" class="nav-link" data-scroll-target="#oversikt-over-stegene-i-prosjektet">Oversikt over stegene i prosjektet</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -377,7 +380,7 @@ window.Quarto = {
 
 
 <p><img src="images/ising-modellen.jpg" class="img-fluid" style="width:100.0%" alt="Humoristisk illustrasjon av en 1D transvers Ising-kjede der små spinn-figurer forsøker å stå på linje i ferromagnetisk orden (J > 0) mens en stor kobberspole skyter ut et transversalt felt hx som skaper superposisjon, kvantefluktuasjoner og kvantefaseovergang til kaos"></p>
-<p>Her dokumenterer jeg egne eksperimenter, simuleringer og forståelse av den transverse Ising-modellen (TFIM).</p>
+<p>Jeg deltar på forskningserfaring med den transverse Ising-modellen og jeg skal bruke KI som studiepartner. Så mye på denne siden kommer fra Gemini eller Claude.</p>
 <section id="målet-med-prosjektet" class="level2">
 <h2 class="anchored" data-anchor-id="målet-med-prosjektet">Målet med prosjektet</h2>
 <p><em>(Kommer snart – kort beskrivelse av hva jeg utforsker og hvordan jeg modellerer systemet.)</em></p>
@@ -393,16 +396,20 @@ window.Quarto = {
 </section>
 <section id="logg-og-simuleringer" class="level2">
 <h2 class="anchored" data-anchor-id="logg-og-simuleringer">Logg og simuleringer</h2>
+<p>Når matematikken for to spinn er på plass, er neste steg å la Python løse egenverdiproblemet for mange ulike verdier av magnetfeltet <span class="math inline">\(g\)</span> og visualisere resultatene. Her finner du koden, grafene og analysen av både egenverdiene <span class="math inline">\(\lambda\)</span> og grunntilstandens egenvektor for <span class="math inline">\(J = +1\)</span> og <span class="math inline">\(J = -1\)</span>:</p>
+<p><strong><a href="./ising-modellen-plotting.html">Gå til plottingen: Egenverdier, egenvektorer og grafanalyse for to spinn →</a></strong></p>
+<section id="oversikt-over-stegene-i-prosjektet" class="level3">
+<h3 class="anchored" data-anchor-id="oversikt-over-stegene-i-prosjektet">Oversikt over stegene i prosjektet</h3>
 <ul>
 <li><a href="./ising-modellen-forberedelse.html">Forberedelse: Spinn, Pauli-matriser, tensorprodukt og egenverdier</a></li>
-<li>Oppsett av modell og parametere</li>
-<li>Numeriske forsøk i Python</li>
-<li>Observasjoner og faseoverganger</li>
+<li><a href="./ising-modellen-plotting.html">Plottingen: Python-simulering, grafer og analyse for to spinn (<span class="math inline">\(J = +1\)</span> vs.&nbsp;<span class="math inline">\(J = -1\)</span>)</a></li>
+<li>Videre utforskning: Flere spinn (<span class="math inline">\(N = 8\)</span>) og observasjoner av kvantefaseoverganger</li>
 </ul>
 <hr>
 <p><a href="./fag.html">← Tilbake til Fagene mine</a></p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

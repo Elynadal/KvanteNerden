@@ -337,8 +337,36 @@ window.Quarto = {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">På denne siden</h2>
+   
+  <ul>
+  <li><a href="#steg-1-hva-er-en-hamilton-hamilton-operatoren-hath" id="toc-steg-1-hva-er-en-hamilton-hamilton-operatoren-hath" class="nav-link active" data-scroll-target="#steg-1-hva-er-en-hamilton-hamilton-operatoren-hath">Steg 1: Hva er en Hamilton (Hamilton-operatoren <span class="math inline">\(\hat{H}\)</span>)?</a>
+  <ul class="collapse">
+  <li><a href="#hvorfor-er-det-så-viktig-at-hath-er-hermitisk" id="toc-hvorfor-er-det-så-viktig-at-hath-er-hermitisk" class="nav-link" data-scroll-target="#hvorfor-er-det-så-viktig-at-hath-er-hermitisk">Hvorfor er det så viktig at <span class="math inline">\(\hat{H}\)</span> er hermitisk?</a></li>
+  </ul></li>
+  <li><a href="#steg-2-pauli-z-matrisen-sigmaz-hvilken-vei-peker-spinnet" id="toc-steg-2-pauli-z-matrisen-sigmaz-hvilken-vei-peker-spinnet" class="nav-link" data-scroll-target="#steg-2-pauli-z-matrisen-sigmaz-hvilken-vei-peker-spinnet">Steg 2: Pauli-Z-matrisen (<span class="math inline">\(\sigma^z\)</span>) – «hvilken vei peker spinnet?»</a></li>
+  <li><a href="#steg-3-pauli-x-matrisen-sigmax-flipp-spinnet-rundt" id="toc-steg-3-pauli-x-matrisen-sigmax-flipp-spinnet-rundt" class="nav-link" data-scroll-target="#steg-3-pauli-x-matrisen-sigmax-flipp-spinnet-rundt">Steg 3: Pauli-X-matrisen (<span class="math inline">\(\sigma^x\)</span>) – «flipp spinnet rundt!»</a>
+  <ul class="collapse">
+  <li><a href="#det-store-aha-øyeblikket-egenvektorene-til-sigmax" id="toc-det-store-aha-øyeblikket-egenvektorene-til-sigmax" class="nav-link" data-scroll-target="#det-store-aha-øyeblikket-egenvektorene-til-sigmax">Det store aha-øyeblikket: Egenvektorene til <span class="math inline">\(\sigma^x\)</span></a></li>
+  </ul></li>
+  <li><a href="#steg-4-tensorproduktet-kronecker-produktet-otimes-hvordan-vi-limer-sammen-to-spinn" id="toc-steg-4-tensorproduktet-kronecker-produktet-otimes-hvordan-vi-limer-sammen-to-spinn" class="nav-link" data-scroll-target="#steg-4-tensorproduktet-kronecker-produktet-otimes-hvordan-vi-limer-sammen-to-spinn">Steg 4: Tensorproduktet / Kronecker-produktet (<span class="math inline">\(\otimes\)</span>) – hvordan vi limer sammen to spinn</a>
+  <ul class="collapse">
+  <li><a href="#slik-fungerer-oppskriften-på-vektorer" id="toc-slik-fungerer-oppskriften-på-vektorer" class="nav-link" data-scroll-target="#slik-fungerer-oppskriften-på-vektorer">Slik fungerer oppskriften på vektorer</a></li>
+  <li><a href="#slik-fungerer-nøyaktig-samme-oppskrift-på-matriser" id="toc-slik-fungerer-nøyaktig-samme-oppskrift-på-matriser" class="nav-link" data-scroll-target="#slik-fungerer-nøyaktig-samme-oppskrift-på-matriser">Slik fungerer nøyaktig samme oppskrift på matriser</a></li>
+  </ul></li>
+  <li><a href="#steg-5-slik-klikker-alle-brikkene-sammen-til-hamilton-matrisen-h" id="toc-steg-5-slik-klikker-alle-brikkene-sammen-til-hamilton-matrisen-h" class="nav-link" data-scroll-target="#steg-5-slik-klikker-alle-brikkene-sammen-til-hamilton-matrisen-h">Steg 5: Slik klikker alle brikkene sammen til Hamilton-matrisen <span class="math inline">\(H\)</span></a></li>
+  <li><a href="#å-finne-egenverdiene" id="toc-å-finne-egenverdiene" class="nav-link" data-scroll-target="#å-finne-egenverdiene">Å finne egenverdiene</a></li>
+  <li><a href="#fire-viktige-ting-disse-egenverdiene-avslører" id="toc-fire-viktige-ting-disse-egenverdiene-avslører" class="nav-link" data-scroll-target="#fire-viktige-ting-disse-egenverdiene-avslører">Fire viktige ting disse egenverdiene avslører</a>
+  <ul class="collapse">
+  <li><a href="#to-faste-nivåer-og-to-levende-nivåer" id="toc-to-faste-nivåer-og-to-levende-nivåer" class="nav-link" data-scroll-target="#to-faste-nivåer-og-to-levende-nivåer">1. To «faste» nivåer og to «levende» nivåer</a></li>
+  <li><a href="#grunntilstanden-e_0-i-de-to-yttergrensene" id="toc-grunntilstanden-e_0-i-de-to-yttergrensene" class="nav-link" data-scroll-target="#grunntilstanden-e_0-i-de-to-yttergrensene">2. Grunntilstanden <span class="math inline">\(E_0\)</span> i de to yttergrensene</a></li>
+  <li><a href="#degenerasjon-og-energigapet-delta-e_1---e_0" id="toc-degenerasjon-og-energigapet-delta-e_1---e_0" class="nav-link" data-scroll-target="#degenerasjon-og-energigapet-delta-e_1---e_0">3. Degenerasjon og energigapet <span class="math inline">\(\Delta = E_1 - E_0\)</span></a></li>
+  <li><a href="#hva-som-skjer-hvis-j-blir-negativ-j--1-vs.-j-1" id="toc-hva-som-skjer-hvis-j-blir-negativ-j--1-vs.-j-1" class="nav-link" data-scroll-target="#hva-som-skjer-hvis-j-blir-negativ-j--1-vs.-j-1">4. Hva som skjer hvis <span class="math inline">\(J\)</span> blir negativ (<span class="math inline">\(J = -1\)</span> vs.&nbsp;<span class="math inline">\(J = +1\)</span>)</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -368,89 +396,271 @@ window.Quarto = {
 </header>
 
 
-<p>I dette prosjektet skal vi bruke KI og dette kommer fra Gemini.</p>
-<p>I den transverse Ising-modellen ser vi på bittesmå kvantepartikler med spinn (som en mikroskopisk pil). Hvis vi måler spinnet langs den loddrette aksen (<span class="math inline">\(z\)</span>-aksen), finnes det bare to mulige utfall: spinn opp eller spinn ned.</p>
-<p>I lineær algebra er disse to mulighetene representert med standardbasisvektorene i <span class="math inline">\(\mathbb{R}^2\)</span>:<span class="math display">\[\vert\uparrow\rangle = \begin{bmatrix} 1 \\ 0 \end{bmatrix} \quad (\text{spinn opp}), \qquad \vert\downarrow\rangle = \begin{bmatrix} 0 \\ 1 \end{bmatrix} \quad (\text{spinn ned})\]</span></p>
-<p>Symbolet <span class="math inline">\(\vert\dots\rangle\)</span> heter en ket og betyr at det er en kolonnevektor. Det spesielle i kvantefysikk er at et spinn ikke bare kan være rent opp eller rent ned – det kan være i en lineærkombinasjon (kalt superposisjon) av de to vektorene:<span class="math display">\[\vert\psi\rangle = a\vert\uparrow\rangle + b\vert\downarrow\rangle = \begin{bmatrix} a \\ b \end{bmatrix}\]</span></p>
-<p>Hvis lengden av vektoren er <span class="math inline">\(1\)</span> (altså <span class="math inline">\(a^2 + b^2 = 1\)</span> for reelle tall), betyr det at:<span class="math inline">\(a^2\)</span> er sannsynligheten for å måle spinn opp.<span class="math inline">\(b^2\)</span> er sannsynligheten for å måle spinn ned.For eksempel har tilstanden <span class="math inline">\(\frac{1}{\sqrt{2}}\begin{bmatrix} 1 \\ 1 \end{bmatrix}\)</span> sannsynlighet <span class="math inline">\(\left(\frac{1}{\sqrt{2}}\right)^2 = \frac{1}{2} = 50\,\%\)</span> for opp og <span class="math inline">\(50\,\%\)</span> for ned.</p>
-<p>Steg 1: Hva er en Hamilton (Hamilton-operatoren <span class="math inline">\(\hat{H}\)</span>)?</p>
-<p>I klassisk fysikk (den vanlige verdenen med kuler, pendler og fjærer) er en Hamilton rett og slett en formel for den totale energien til et system: kinetisk energi (bevegelsesenergi) pluss potensiell energi (stillingsenergi).I kvantefysikk har vi ikke lenger bare en posisjon og en fart – hele tilstanden til systemet er lagret i en vektor <span class="math inline">\(\vert\psi\rangle\)</span>. Og i lineær algebra er verktøyet som tar inn en vektor og gjør noe med den, en matrise. (Fysikere kaller en matrise for en operator og setter en liten hatt over bokstaven: <span class="math inline">\(\hat{H}\)</span>.) Man kan derfor tenke på Hamilton-operatoren <span class="math inline">\(\hat{H}\)</span> som energi-regelboken til systemet, skrevet som en matrise. Den inneholder all informasjon om hvilke krefter som virker i systemet.</p>
-<p>Hjertet i kvantemekanikk er ligningen:<span class="math display">\[\hat{H}\vert\psi\rangle = E\vert\psi\rangle\]</span></p>
-<p>I lineær algebra kjenner man igjen dette som det vanlige egenverdiproblemet <span class="math inline">\(A\mathbf{v} = \lambda \mathbf{v}\)</span>: Hvis du ganger <span class="math inline">\(\hat{H}\)</span> med en helt tilfeldig tilstandsvektor, blir den vridd i en annen retning. Det betyr fysisk at tilstanden er en blanding av flere ulike energier.</p>
-<p>Hvis du derimot treffer en egenvektor <span class="math inline">\(\vert\psi\rangle\)</span> til matrisen <span class="math inline">\(\hat{H}\)</span>, peker vektoren i nøyaktig samme retning etterpå – den blir bare skalert med ett enkelt tall <span class="math inline">\(E\)</span> (egenverdien <span class="math inline">\(\lambda\)</span>). Det betyr at akkurat denne kvantetilstanden har en helt skarp, veldefinert energi <span class="math inline">\(E\)</span>.</p>
-<p>Den aller laveste (mest negative) egenverdien kalles grunntilstandsenergien <span class="math inline">\(E_0\)</span>, og egenvektoren som hører til den, er tilstanden naturen helst vil ligge i når det er helt kaldt.</p>
-<p>Hvorfor er det så viktig at <span class="math inline">\(\hat{H}\)</span> er hermitisk?</p>
-<p>Det at Hamilton-operatoren er hermitisk, garanterer at egenverdiene alltid er reelle tall. For matriser som bare inneholder reelle tall (slik denne Ising-matrisen gjør), betyr hermitisk nøyaktig det samme som symmetrisk (<span class="math inline">\(H^T = H\)</span>) – altså at tallene speiler seg over hoveddiagonalen.</p>
+<p>I dette prosjektet skal vi bruke KI og informasjonen nedenfor kommer fra Gemini</p>
+<p>I den transverse Ising-modellen ser vi på bittesmå kvantepartikler med <strong>spinn</strong> (som en mikroskopisk pil). Hvis vi måler spinnet langs den loddrette aksen (z-aksen), finnes det bare to mulige utfall: <strong>spinn opp</strong> eller <strong>spinn ned</strong>.</p>
+<p>I lineær algebra er disse to mulighetene representert med standardbasisvektorene i <span class="math inline">\(\mathbb{R}^2\)</span>:</p>
+<p><span class="math display">\[
+|\uparrow\rangle = \begin{bmatrix} 1 \\ 0 \end{bmatrix} \quad (\text{spinn opp}), \qquad |\downarrow\rangle = \begin{bmatrix} 0 \\ 1 \end{bmatrix} \quad (\text{spinn ned})
+\]</span></p>
+<p>Symbolet <span class="math inline">\(|\dots\rangle\)</span> heter en <strong>ket</strong> og betyr at det er en kolonnevektor.</p>
+<p>Det spesielle i kvantefysikk er at et spinn ikke bare kan være rent opp eller rent ned – det kan være i en lineærkombinasjon (kalt <strong>superposisjon</strong>) av de to vektorene:</p>
+<p><span class="math display">\[
+|\psi\rangle = a|\uparrow\rangle + b|\downarrow\rangle = \begin{bmatrix} a \\ b \end{bmatrix}
+\]</span></p>
+<p>Hvis lengden av vektoren er <span class="math inline">\(1\)</span> (altså <span class="math inline">\(a^2 + b^2 = 1\)</span> for reelle tall), betyr det at:</p>
+<ul>
+<li><span class="math inline">\(a^2\)</span> er sannsynligheten for å måle spinn opp.</li>
+<li><span class="math inline">\(b^2\)</span> er sannsynligheten for å måle spinn ned.</li>
+</ul>
+<p>For eksempel har tilstanden <span class="math inline">\(\frac{1}{\sqrt{2}}\begin{bmatrix} 1 \\ 1 \end{bmatrix}\)</span> sannsynlighet <span class="math inline">\(\left(\frac{1}{\sqrt{2}}\right)^2 = \frac{1}{2} = 50\,\%\)</span> for opp og <span class="math inline">\(50\,\%\)</span> for ned.</p>
+<hr>
+<section id="steg-1-hva-er-en-hamilton-hamilton-operatoren-hath" class="level2">
+<h2 class="anchored" data-anchor-id="steg-1-hva-er-en-hamilton-hamilton-operatoren-hath">Steg 1: Hva er en Hamilton (Hamilton-operatoren <span class="math inline">\(\hat{H}\)</span>)?</h2>
+<p>I klassisk fysikk (den vanlige verdenen med kuler, pendler og fjærer) er en Hamilton rett og slett en formel for den totale energien til et system: kinetisk energi (bevegelsesenergi) pluss potensiell energi (stillingsenergi).</p>
+<p>I kvantefysikk har vi ikke lenger bare en posisjon og en fart – hele tilstanden til systemet er lagret i en vektor <span class="math inline">\(|\psi\rangle\)</span>. Og i lineær algebra er verktøyet som tar inn en vektor og gjør noe med den, en matrise. (Fysikere kaller en matrise for en <strong>operator</strong> og setter en liten hatt over bokstaven: <span class="math inline">\(\hat{H}\)</span>.)</p>
+<p>Man kan derfor tenke på Hamilton-operatoren <span class="math inline">\(\hat{H}\)</span> som <strong>energi-regelboken</strong> til systemet, skrevet som en matrise. Den inneholder all informasjon om hvilke krefter som virker i systemet.</p>
+<p>Hjertet i kvantemekanikk er:</p>
+<p><span class="math display">\[
+\hat{H}|\psi\rangle = E|\psi\rangle
+\]</span></p>
+<p>I lineær algebra kjenner man igjen dette som det vanlige egenverdiproblemet <span class="math inline">\(A\mathbf{v} = \lambda \mathbf{v}\)</span>:</p>
+<ul>
+<li>Hvis du ganger <span class="math inline">\(\hat{H}\)</span> med en helt tilfeldig tilstandsvektor, blir den vridd i en annen retning. Det betyr fysisk at tilstanden er en blanding av flere ulike energier.</li>
+<li>Hvis du derimot treffer en <strong>egenvektor</strong> <span class="math inline">\(|\psi\rangle\)</span> til matrisen <span class="math inline">\(\hat{H}\)</span>, peker vektoren i nøyaktig samme retning etterpå – den blir bare skalert med ett enkelt tall <span class="math inline">\(E\)</span> (egenverdien <span class="math inline">\(\lambda\)</span>). Det betyr at akkurat denne kvantetilstanden har en helt skarp, veldefinert energi <span class="math inline">\(E\)</span>.</li>
+<li>Den aller laveste (mest negative) egenverdien kalles <strong>grunntilstandsenergien</strong> <span class="math inline">\(E_0\)</span>, og egenvektoren som hører til den, er tilstanden naturen helst vil ligge i når det er helt kaldt.</li>
+</ul>
+<section id="hvorfor-er-det-så-viktig-at-hath-er-hermitisk" class="level3">
+<h3 class="anchored" data-anchor-id="hvorfor-er-det-så-viktig-at-hath-er-hermitisk">Hvorfor er det så viktig at <span class="math inline">\(\hat{H}\)</span> er hermitisk?</h3>
+<p>Det at Hamilton-operatoren er hermitisk, garanterer at egenverdiene alltid er reelle tall. For matriser som bare inneholder reelle tall (slik denne Ising-matrisen gjør), betyr <em>hermitisk</em> nøyaktig det samme som <strong>symmetrisk</strong> (<span class="math inline">\(H^T = H\)</span>) – altså at tallene speiler seg over hoveddiagonalen.</p>
 <p>Fra spektralteoremet i lineær algebra vet vi to ting om symmetriske/hermitiske matriser:</p>
-<p>Alle egenverdiene er garantert reelle tall (energi kan aldri være et komplekst tall som <span class="math inline">\(2 + 3i\)</span>).Egenvektorene til ulike energinivåer står alltid vinkelrett på hverandre (er ortogonale), slik at de danner en ryddig basis for hele rommet.</p>
-<p>Steg 2: Pauli-Z-matrisen (<span class="math inline">\(\sigma^z\)</span>) – «hvilken vei peker spinnet?»</p>
-<p>Nå trenger vi byggeklossene for å skrive energi-regelboken <span class="math inline">\(\hat{H}\)</span> for spinn.</p>
-<p>Den første byggeklossen er Pauli-Z-matrisen, en superenkel <span class="math inline">\(2 \times 2\)</span> diagonalmatrise:<span class="math display">\[\sigma^z = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{bmatrix}\]</span></p>
+<ol type="1">
+<li>Alle egenverdiene er garantert reelle tall (energi kan aldri være et komplekst tall som <span class="math inline">\(2 + 3i\)</span>).</li>
+<li>Egenvektorene til ulike energinivåer står alltid vinkelrett på hverandre (er ortogonale), slik at de danner en ryddig basis for hele rommet.</li>
+</ol>
+<hr>
+</section>
+</section>
+<section id="steg-2-pauli-z-matrisen-sigmaz-hvilken-vei-peker-spinnet" class="level2">
+<h2 class="anchored" data-anchor-id="steg-2-pauli-z-matrisen-sigmaz-hvilken-vei-peker-spinnet">Steg 2: Pauli-Z-matrisen (<span class="math inline">\(\sigma^z\)</span>) – «hvilken vei peker spinnet?»</h2>
+<p>Nå trenger vi byggeklossene for å skrive energi-regelboken <span class="math inline">\(\hat{H}\)</span> for spinn. Den første byggeklossen er <strong>Pauli-Z-matrisen</strong>, en superenkel <span class="math inline">\(2 \times 2\)</span> diagonalmatrise:</p>
+<p><span class="math display">\[
+\sigma^z = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{bmatrix}
+\]</span></p>
 <p>La oss teste hva som skjer når vi ganger <span class="math inline">\(\sigma^z\)</span> med de to basisvektorene våre, helt vanlig matrise-vektor-multiplikasjon:</p>
-<p>På spinn opp <span class="math inline">\(\vert\uparrow\rangle\)</span>:<span class="math display">\[\sigma^z \vert\uparrow\rangle = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{bmatrix} \begin{bmatrix} 1 \\ 0 \end{bmatrix} = \begin{bmatrix} 1 \cdot 1 + 0 \cdot 0 \\ 0 \cdot 1 + (-1) \cdot 0 \end{bmatrix} = \begin{bmatrix} 1 \\ 0 \end{bmatrix} = (+1)\vert\uparrow\rangle\]</span></p>
-<p>På spinn ned <span class="math inline">\(\vert\downarrow\rangle\)</span>:<span class="math display">\[\sigma^z \vert\downarrow\rangle = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{bmatrix} \begin{bmatrix} 0 \\ 1 \end{bmatrix} = \begin{bmatrix} 1 \cdot 0 + 0 \cdot 1 \\ 0 \cdot 0 + (-1) \cdot 1 \end{bmatrix} = \begin{bmatrix} 0 \\ -1 \end{bmatrix} = (-1)\vert\downarrow\rangle\]</span></p>
-<p>Se hva <span class="math inline">\(\sigma^z\)</span> gjør: den forandrer ikke spinnet i det hele tatt! Den fungerer bare som en avleser langs <span class="math inline">\(z\)</span>-aksen:Ser den et spinn som peker opp, gir den tilbake tallet <span class="math inline">\(+1\)</span>.Ser den et spinn som peker ned, gir den tilbake tallet <span class="math inline">\(-1\)</span>.</p>
-<p>Sagt med lineær algebra-språk: <span class="math inline">\(\vert\uparrow\rangle\)</span> og <span class="math inline">\(\vert\downarrow\rangle\)</span> er egenvektorene til <span class="math inline">\(\sigma^z\)</span>, med egenverdier <span class="math inline">\(+1\)</span> og <span class="math inline">\(-1\)</span>.</p>
-<p>Steg 3: Pauli-X-matrisen (<span class="math inline">\(\sigma^x\)</span>) – «flipp spinnet rundt!»Den andre byggeklossen er Pauli-X-matrisen:<span class="math display">\[\sigma^x = \begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}\]</span></p>
-<p>La oss gjøre nøyaktig samme regnestykke på <span class="math inline">\(\vert\uparrow\rangle\)</span> og <span class="math inline">\(\vert\downarrow\rangle\)</span>:</p>
-<p>På spinn opp <span class="math inline">\(\vert\uparrow\rangle\)</span>:<span class="math display">\[\sigma^x \vert\uparrow\rangle = \begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix} \begin{bmatrix} 1 \\ 0 \end{bmatrix} = \begin{bmatrix} 0 \cdot 1 + 1 \cdot 0 \\ 1 \cdot 1 + 0 \cdot 0 \end{bmatrix} = \begin{bmatrix} 0 \\ 1 \end{bmatrix} = \vert\downarrow\rangle\]</span></p>
-<p>På spinn ned <span class="math inline">\(\vert\downarrow\rangle\)</span>:<span class="math display">\[\sigma^x \vert\downarrow\rangle = \begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix} \begin{bmatrix} 0 \\ 1 \end{bmatrix} = \begin{bmatrix} 0 \cdot 0 + 1 \cdot 1 \\ 1 \cdot 0 + 0 \cdot 1 \end{bmatrix} = \begin{bmatrix} 1 \\ 0 \end{bmatrix} = \vert\uparrow\rangle\]</span><span class="math inline">\(\sigma^x\)</span> bytter rett og slett plass på det øverste og det nederste tallet i vektoren! Den gjør spinn opp til spinn ned, og spinn ned til spinn opp – den er en bit-flip.</p>
-<p>Det store aha-øyeblikket: Egenvektorene til <span class="math inline">\(\sigma^x\)</span></p>
-<p>Her kommer det mest spennende i hele modellen, og det er ren lineær algebra:<span class="math inline">\(\vert\uparrow\rangle\)</span> og <span class="math inline">\(\vert\downarrow\rangle\)</span> er ikke egenvektorer til <span class="math inline">\(\sigma^x\)</span>, fordi <span class="math inline">\(\sigma^x\)</span> forandrer dem til hverandre. Hvilken vektor <span class="math inline">\(\begin{bmatrix} a \\ b \end{bmatrix}\)</span> blir ikke forandret når du bytter plass på <span class="math inline">\(a\)</span> og <span class="math inline">\(b\)</span>? Jo, en vektor der <span class="math inline">\(a\)</span> og <span class="math inline">\(b\)</span> er helt like (eller nøyaktig motsatte av hverandre)! Derfor har <span class="math inline">\(\sigma^x\)</span> disse to egenvektorene (normert til lengde <span class="math inline">\(1\)</span>):<span class="math display">\[\vert +\rangle = \frac{1}{\sqrt{2}} \begin{bmatrix} 1 \\ 1 \end{bmatrix} \quad (\text{egenverdi } +1), \qquad \vert -\rangle = \frac{1}{\sqrt{2}} \begin{bmatrix} 1 \\ -1 \end{bmatrix} \quad (\text{egenverdi } -1)\]</span></p>
-<p>Sjekk det selv på én linje: bytter du plass på <span class="math inline">\(1\)</span> og <span class="math inline">\(1\)</span> i <span class="math inline">\(\vert +\rangle\)</span>, får du fortsatt <span class="math inline">\(\frac{1}{\sqrt{2}}\begin{bmatrix} 1 \\ 1 \end{bmatrix} = (+1)\vert +\rangle\)</span>.</p>
-<p>Bytter du plass på <span class="math inline">\(1\)</span> og <span class="math inline">\(-1\)</span> i <span class="math inline">\(\vert -\rangle\)</span>, får du <span class="math inline">\(\frac{1}{\sqrt{2}}\begin{bmatrix} -1 \\ 1 \end{bmatrix} = (-1)\vert -\rangle\)</span>.</p>
-<p>Fysisk betyr <span class="math inline">\(\vert +\rangle\)</span> at spinnet peker sideveis langs <span class="math inline">\(x\)</span>-aksen – som er en 50/50-superposisjon av opp og ned langs <span class="math inline">\(z\)</span>-aksen. Og her er selve årsaken til drakampen i Ising-modellen, direkte fra lineær algebra:<span class="math inline">\(\sigma^z\)</span> og <span class="math inline">\(\sigma^x\)</span> har helt forskjellige egenvektorer. En tilstand som er helt ryddig for <span class="math inline">\(\sigma^z\)</span> (enten <span class="math inline">\(\vert\uparrow\rangle\)</span> eller <span class="math inline">\(\vert\downarrow\rangle\)</span>) er helt «rotete» for <span class="math inline">\(\sigma^x\)</span>, og omvendt er en tilstand som er helt ryddig for <span class="math inline">\(\sigma^x\)</span> (<span class="math inline">\(\vert +\rangle\)</span>) en 50/50-blanding for <span class="math inline">\(\sigma^z\)</span>. De kan ikke begge vinne samtidig!</p>
-<p>Steg 4: Tensorproduktet / Kronecker-produktet (<span class="math inline">\(\otimes\)</span>) – hvordan vi limer sammen to spinn</p>
-<p>Alt frem til nå gjaldt ett spinn (vektorer med 2 tall og <span class="math inline">\(2 \times 2\)</span>-matriser). Men en magnet eller en Ising-modell handler om flere spinn som påvirker hverandre.La oss starte med to spinn (spinn 1 og spinn 2). Hvor mange mulige kombinasjoner av opp og ned finnes det til sammen?</p>
-<p>Begge opp: <span class="math inline">\(\vert\uparrow\uparrow\rangle\)</span> Første opp, andre ned: <span class="math inline">\(\vert\uparrow\downarrow\rangle\)</span> Første ned, andre opp: <span class="math inline">\(\vert\downarrow\uparrow\rangle\)</span> Begge ned: <span class="math inline">\(\vert\downarrow\downarrow\rangle\)</span> Det er <span class="math inline">\(2 \times 2 = 4\)</span> mulige grunntilstander! Derfor trenger vi nå vektorer med 4 tall (i <span class="math inline">\(\mathbb{R}^4\)</span>) og <span class="math inline">\(4 \times 4\)</span>-matriser for å beskrive hele to-spinn-systemet samlet.</p>
-<p>Verktøyet som bygger 4-vektorer ut av to 2-vektorer – og <span class="math inline">\(4 \times 4\)</span>-matriser ut av to <span class="math inline">\(2 \times 2\)</span>-matriser – heter tensorproduktet (eller Kronecker-produktet når vi regner det ut konkret med matriser, skrevet med symbolet <span class="math inline">\(\otimes\)</span>).</p>
-<p>Slik fungerer oppskriften på vektorer</p>
-<p>Hvis spinn 1 er i tilstanden <span class="math inline">\(\begin{bmatrix} a \\ b \end{bmatrix}\)</span> og spinn 2 er i tilstanden <span class="math inline">\(\begin{bmatrix} c \\ d \end{bmatrix}\)</span>, tar du hvert tall i den første vektoren og ganger det med hele den andre vektoren:<span class="math display">\[\begin{bmatrix} a \\ b \end{bmatrix} \otimes \begin{bmatrix} c \\ d \end{bmatrix} = \begin{bmatrix} a \begin{bmatrix} c \\ d \end{bmatrix} \\ b \begin{bmatrix} c \\ d \end{bmatrix} \end{bmatrix} = \begin{bmatrix} ac \\ ad \\ bc \\ bd \end{bmatrix}\]</span>Prøv dette på spinn 1 = opp <span class="math inline">\(\begin{bmatrix} 1 \\ 0 \end{bmatrix}\)</span> og spinn 2 = ned <span class="math inline">\(\begin{bmatrix} 0 \\ 1 \end{bmatrix}\)</span>:<span class="math display">\[\vert\uparrow\downarrow\rangle = \begin{bmatrix} 1 \\ 0 \end{bmatrix} \otimes \begin{bmatrix} 0 \\ 1 \end{bmatrix} = \begin{bmatrix} 1 \cdot 0 \\ 1 \cdot 1 \\ 0 \cdot 0 \\ 0 \cdot 1 \end{bmatrix} = \begin{bmatrix} 0 \\ 1 \\ 0 \\ 0 \end{bmatrix}\]</span></p>
-<p>Slik fungerer nøyaktig samme oppskrift på matriserNår vi har to matriser <span class="math inline">\(A\)</span> og <span class="math inline">\(B\)</span> og skriver <span class="math inline">\(A \otimes B\)</span>, betyr det:<span class="math inline">\(A\)</span> virker på spinn 1 (den venstre plassen).<span class="math inline">\(B\)</span> virker på spinn 2 (den høyre plassen).</p>
-<p>Regneregelen er den samme som for vektorer: du erstatter hvert eneste tall i den venstre matrisen <span class="math inline">\(A\)</span> med det tallet ganget med hele den høyre matrisen <span class="math inline">\(B\)</span>:<span class="math display">\[\begin{bmatrix} a_{11} &amp; a_{12} \\ a_{21} &amp; a_{22} \end{bmatrix} \otimes B = \begin{bmatrix} a_{11} B &amp; a_{12} B \\ a_{21} B &amp; a_{22} B \end{bmatrix}\]</span>1.</p>
-<p>Nabokoblingen: <span class="math inline">\(\sigma^z \otimes \sigma^z\)</span> («Peker de to spinnene samme vei?»)</p>
-<p>Her sjekker vi retningen til både spinn 1 og spinn 2 langs <span class="math inline">\(z\)</span>-aksen og ganger resultatene sammen:<span class="math display">\[\sigma^z \otimes \sigma^z = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{bmatrix} \otimes \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{bmatrix} = \begin{bmatrix} 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; -1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; -1 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 1 \end{bmatrix}\]</span></p>
-<p>Se på de fire tallene langs diagonalen: <span class="math inline">\(+1, -1, -1, +1\)</span>. De hører rett til de fire tilstandene våre:<span class="math inline">\(\vert\uparrow\uparrow\rangle\)</span>: <span class="math inline">\((+1) \cdot (+1) = +1\)</span> (peker likt!)<span class="math inline">\(\vert\uparrow\downarrow\rangle\)</span>: <span class="math inline">\((+1) \cdot (-1) = -1\)</span> (peker motsatt!)<span class="math inline">\(\vert\downarrow\uparrow\rangle\)</span>: <span class="math inline">\((-1) \cdot (+1) = -1\)</span> (peker motsatt!)<span class="math inline">\(\vert\downarrow\downarrow\rangle\)</span>: <span class="math inline">\((-1) \cdot (-1) = +1\)</span> (peker likt!)</p>
+<ul>
+<li><strong>På spinn opp <span class="math inline">\(|\uparrow\rangle\)</span>:</strong></li>
+</ul>
+<p><span class="math display">\[
+\sigma^z |\uparrow\rangle = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{bmatrix} \begin{bmatrix} 1 \\ 0 \end{bmatrix} = \begin{bmatrix} 1 \cdot 1 + 0 \cdot 0 \\ 0 \cdot 1 + (-1) \cdot 0 \end{bmatrix} = \begin{bmatrix} 1 \\ 0 \end{bmatrix} = (+1)|\uparrow\rangle
+\]</span></p>
+<ul>
+<li><strong>På spinn ned <span class="math inline">\(|\downarrow\rangle\)</span>:</strong></li>
+</ul>
+<p><span class="math display">\[
+\sigma^z |\downarrow\rangle = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{bmatrix} \begin{bmatrix} 0 \\ 1 \end{bmatrix} = \begin{bmatrix} 1 \cdot 0 + 0 \cdot 1 \\ 0 \cdot 0 + (-1) \cdot 1 \end{bmatrix} = \begin{bmatrix} 0 \\ -1 \end{bmatrix} = (-1)|\downarrow\rangle
+\]</span></p>
+<p>Se hva <span class="math inline">\(\sigma^z\)</span> gjør: den forandrer ikke spinnet i det hele tatt! Den fungerer bare som en avleser langs z-aksen:</p>
+<ul>
+<li>Ser den et spinn som peker opp, gir den tilbake tallet <span class="math inline">\(+1\)</span>.</li>
+<li>Ser den et spinn som peker ned, gir den tilbake tallet <span class="math inline">\(-1\)</span>.</li>
+</ul>
+<p>Sagt med lineær algebra-språk: <span class="math inline">\(|\uparrow\rangle\)</span> og <span class="math inline">\(|\downarrow\rangle\)</span> er egenvektorene til <span class="math inline">\(\sigma^z\)</span>, med egenverdier <span class="math inline">\(+1\)</span> og <span class="math inline">\(-1\)</span>.</p>
+<hr>
+</section>
+<section id="steg-3-pauli-x-matrisen-sigmax-flipp-spinnet-rundt" class="level2">
+<h2 class="anchored" data-anchor-id="steg-3-pauli-x-matrisen-sigmax-flipp-spinnet-rundt">Steg 3: Pauli-X-matrisen (<span class="math inline">\(\sigma^x\)</span>) – «flipp spinnet rundt!»</h2>
+<p>Den andre byggeklossen er <strong>Pauli-X-matrisen</strong>:</p>
+<p><span class="math display">\[
+\sigma^x = \begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}
+\]</span></p>
+<p>La oss gjøre nøyaktig samme regnestykke på <span class="math inline">\(|\uparrow\rangle\)</span> og <span class="math inline">\(|\downarrow\rangle\)</span>:</p>
+<ul>
+<li><strong>På spinn opp <span class="math inline">\(|\uparrow\rangle\)</span>:</strong></li>
+</ul>
+<p><span class="math display">\[
+\sigma^x |\uparrow\rangle = \begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix} \begin{bmatrix} 1 \\ 0 \end{bmatrix} = \begin{bmatrix} 0 \cdot 1 + 1 \cdot 0 \\ 1 \cdot 1 + 0 \cdot 0 \end{bmatrix} = \begin{bmatrix} 0 \\ 1 \end{bmatrix} = |\downarrow\rangle
+\]</span></p>
+<ul>
+<li><strong>På spinn ned <span class="math inline">\(|\downarrow\rangle\)</span>:</strong></li>
+</ul>
+<p><span class="math display">\[
+\sigma^x |\downarrow\rangle = \begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix} \begin{bmatrix} 0 \\ 1 \end{bmatrix} = \begin{bmatrix} 0 \cdot 0 + 1 \cdot 1 \\ 1 \cdot 0 + 0 \cdot 1 \end{bmatrix} = \begin{bmatrix} 1 \\ 0 \end{bmatrix} = |\uparrow\rangle
+\]</span></p>
+<p><span class="math inline">\(\sigma^x\)</span> bytter rett og slett plass på det øverste og det nederste tallet i vektoren! Den gjør spinn opp til spinn ned, og spinn ned til spinn opp – den er en <strong>bit-flip</strong>.</p>
+<section id="det-store-aha-øyeblikket-egenvektorene-til-sigmax" class="level3">
+<h3 class="anchored" data-anchor-id="det-store-aha-øyeblikket-egenvektorene-til-sigmax">Det store aha-øyeblikket: Egenvektorene til <span class="math inline">\(\sigma^x\)</span></h3>
+<p>Her kommer det mest spennende i hele modellen, og det er ren lineær algebra:</p>
+<ul>
+<li><span class="math inline">\(|\uparrow\rangle\)</span> og <span class="math inline">\(|\downarrow\rangle\)</span> er <strong>ikke</strong> egenvektorer til <span class="math inline">\(\sigma^x\)</span>, fordi <span class="math inline">\(\sigma^x\)</span> forandrer dem til hverandre.</li>
+<li>Hvilken vektor <span class="math inline">\(\begin{bmatrix} a \\ b \end{bmatrix}\)</span> blir ikke forandret når du bytter plass på <span class="math inline">\(a\)</span> og <span class="math inline">\(b\)</span>? Jo, en vektor der <span class="math inline">\(a\)</span> og <span class="math inline">\(b\)</span> er helt like (eller nøyaktig motsatte av hverandre)!</li>
+</ul>
+<p>Derfor har <span class="math inline">\(\sigma^x\)</span> disse to egenvektorene (normert til lengde <span class="math inline">\(1\)</span>):</p>
+<p><span class="math display">\[
+|+\rangle = \frac{1}{\sqrt{2}} \begin{bmatrix} 1 \\ 1 \end{bmatrix} \quad (\text{egenverdi } +1), \qquad |-\rangle = \frac{1}{\sqrt{2}} \begin{bmatrix} 1 \\ -1 \end{bmatrix} \quad (\text{egenverdi } -1)
+\]</span></p>
+<p>Sjekk det selv på én linje: bytter du plass på <span class="math inline">\(1\)</span> og <span class="math inline">\(1\)</span> i <span class="math inline">\(|+\rangle\)</span>, får du fortsatt <span class="math inline">\(\frac{1}{\sqrt{2}}\begin{bmatrix} 1 \\ 1 \end{bmatrix} = (+1)|+\rangle\)</span>. Bytter du plass på <span class="math inline">\(1\)</span> og <span class="math inline">\(-1\)</span> i <span class="math inline">\(|-\rangle\)</span>, får du <span class="math inline">\(\frac{1}{\sqrt{2}}\begin{bmatrix} -1 \\ 1 \end{bmatrix} = (-1)|-\rangle\)</span>.</p>
+<p>Fysisk betyr <span class="math inline">\(|+\rangle\)</span> at spinnet peker sideveis langs x-aksen – som er en 50/50-superposisjon av opp og ned langs z-aksen.</p>
+<p>Og her er selve årsaken til drakampen i Ising-modellen, direkte fra lineær algebra:</p>
+<blockquote class="blockquote">
+<p><span class="math inline">\(\sigma^z\)</span> og <span class="math inline">\(\sigma^x\)</span> har helt forskjellige egenvektorer. En tilstand som er helt ryddig for <span class="math inline">\(\sigma^z\)</span> (enten <span class="math inline">\(|\uparrow\rangle\)</span> eller <span class="math inline">\(|\downarrow\rangle\)</span>) er helt «rotete» for <span class="math inline">\(\sigma^x\)</span>, og omvendt er en tilstand som er helt ryddig for <span class="math inline">\(\sigma^x\)</span> (<span class="math inline">\(|+\rangle\)</span>) en 50/50-blanding for <span class="math inline">\(\sigma^z\)</span>. De kan ikke begge vinne samtidig!</p>
+</blockquote>
+<hr>
+</section>
+</section>
+<section id="steg-4-tensorproduktet-kronecker-produktet-otimes-hvordan-vi-limer-sammen-to-spinn" class="level2">
+<h2 class="anchored" data-anchor-id="steg-4-tensorproduktet-kronecker-produktet-otimes-hvordan-vi-limer-sammen-to-spinn">Steg 4: Tensorproduktet / Kronecker-produktet (<span class="math inline">\(\otimes\)</span>) – hvordan vi limer sammen to spinn</h2>
+<p>Alt frem til nå gjaldt ett spinn (vektorer med <span class="math inline">\(2\)</span> tall og <span class="math inline">\(2 \times 2\)</span>-matriser). Men en magnet eller en Ising-modell handler om flere spinn som påvirker hverandre.</p>
+<p>La oss starte med <strong>to spinn</strong> (spinn 1 og spinn 2). Hvor mange mulige kombinasjoner av opp og ned finnes det til sammen?</p>
+<ol type="1">
+<li>Begge opp: <span class="math inline">\(|\uparrow\uparrow\rangle\)</span></li>
+<li>Første opp, andre ned: <span class="math inline">\(|\uparrow\downarrow\rangle\)</span></li>
+<li>Første ned, andre opp: <span class="math inline">\(|\downarrow\uparrow\rangle\)</span></li>
+<li>Begge ned: <span class="math inline">\(|\downarrow\downarrow\rangle\)</span></li>
+</ol>
+<p>Det er <span class="math inline">\(2 \times 2 = 4\)</span> mulige grunntilstander! Derfor trenger vi nå vektorer med <span class="math inline">\(4\)</span> tall (i <span class="math inline">\(\mathbb{R}^4\)</span>) og <span class="math inline">\(4 \times 4\)</span>-matriser for å beskrive hele to-spinn-systemet samlet.</p>
+<p>Verktøyet som bygger 4-vektorer ut av to 2-vektorer – og <span class="math inline">\(4 \times 4\)</span>-matriser ut av to <span class="math inline">\(2 \times 2\)</span>-matriser – heter <strong>tensorproduktet</strong> (eller <strong>Kronecker-produktet</strong> når vi regner det ut konkret med matriser, skrevet med symbolet <span class="math inline">\(\otimes\)</span>).</p>
+<section id="slik-fungerer-oppskriften-på-vektorer" class="level3">
+<h3 class="anchored" data-anchor-id="slik-fungerer-oppskriften-på-vektorer">Slik fungerer oppskriften på vektorer</h3>
+<p>Hvis spinn 1 er i tilstanden <span class="math inline">\(\begin{bmatrix} a \\ b \end{bmatrix}\)</span> og spinn 2 er i tilstanden <span class="math inline">\(\begin{bmatrix} c \\ d \end{bmatrix}\)</span>, tar du hvert tall i den første vektoren og ganger det med hele den andre vektoren:</p>
+<p><span class="math display">\[
+\begin{bmatrix} a \\ b \end{bmatrix} \otimes \begin{bmatrix} c \\ d \end{bmatrix} = \begin{bmatrix} a \begin{bmatrix} c \\ d \end{bmatrix} \\ b \begin{bmatrix} c \\ d \end{bmatrix} \end{bmatrix} = \begin{bmatrix} ac \\ ad \\ bc \\ bd \end{bmatrix}
+\]</span></p>
+<p>Prøv dette på spinn 1 = opp <span class="math inline">\(\begin{bmatrix} 1 \\ 0 \end{bmatrix}\)</span> og spinn 2 = ned <span class="math inline">\(\begin{bmatrix} 0 \\ 1 \end{bmatrix}\)</span>:</p>
+<p><span class="math display">\[
+|\uparrow\downarrow\rangle = \begin{bmatrix} 1 \\ 0 \end{bmatrix} \otimes \begin{bmatrix} 0 \\ 1 \end{bmatrix} = \begin{bmatrix} 1 \cdot 0 \\ 1 \cdot 1 \\ 0 \cdot 0 \\ 0 \cdot 1 \end{bmatrix} = \begin{bmatrix} 0 \\ 1 \\ 0 \\ 0 \end{bmatrix}
+\]</span></p>
+</section>
+<section id="slik-fungerer-nøyaktig-samme-oppskrift-på-matriser" class="level3">
+<h3 class="anchored" data-anchor-id="slik-fungerer-nøyaktig-samme-oppskrift-på-matriser">Slik fungerer nøyaktig samme oppskrift på matriser</h3>
+<p>Når vi har to matriser <span class="math inline">\(A\)</span> og <span class="math inline">\(B\)</span> og skriver <span class="math inline">\(A \otimes B\)</span>, betyr det:</p>
+<ul>
+<li><span class="math inline">\(A\)</span> virker på spinn 1 (den venstre plassen).</li>
+<li><span class="math inline">\(B\)</span> virker på spinn 2 (den høyre plassen).</li>
+</ul>
+<p>Regneregelen er den samme som for vektorer: du erstatter hvert eneste tall i den venstre matrisen <span class="math inline">\(A\)</span> med det tallet ganget med hele den høyre matrisen <span class="math inline">\(B\)</span>:</p>
+<p><span class="math display">\[
+\begin{bmatrix} a_{11} &amp; a_{12} \\ a_{21} &amp; a_{22} \end{bmatrix} \otimes B = \begin{bmatrix} a_{11} B &amp; a_{12} B \\ a_{21} B &amp; a_{22} B \end{bmatrix}
+\]</span></p>
+<section id="nabokoblingen-sigmaz-otimes-sigmaz-peker-de-to-spinnene-samme-vei" class="level4">
+<h4 class="anchored" data-anchor-id="nabokoblingen-sigmaz-otimes-sigmaz-peker-de-to-spinnene-samme-vei">1. Nabokoblingen: <span class="math inline">\(\sigma^z \otimes \sigma^z\)</span> («Peker de to spinnene samme vei?»)</h4>
+<p>Her sjekker vi retningen til både spinn 1 og spinn 2 langs z-aksen og ganger resultatene sammen:</p>
+<p><span class="math display">\[
+\sigma^z \otimes \sigma^z = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{bmatrix} \otimes \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{bmatrix} = \begin{bmatrix} 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; -1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; -1 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 1 \end{bmatrix}
+\]</span></p>
+<p>Se på de fire tallene langs diagonalen: <span class="math inline">\(+1, -1, -1, +1\)</span>. De hører rett til de fire tilstandene våre:</p>
+<ul>
+<li><span class="math inline">\(|\uparrow\uparrow\rangle\)</span>: <span class="math inline">\((+1) \cdot (+1) = +1\)</span> (peker likt!)</li>
+<li><span class="math inline">\(|\uparrow\downarrow\rangle\)</span>: <span class="math inline">\((+1) \cdot (-1) = -1\)</span> (peker motsatt!)</li>
+<li><span class="math inline">\(|\downarrow\uparrow\rangle\)</span>: <span class="math inline">\((-1) \cdot (+1) = -1\)</span> (peker motsatt!)</li>
+<li><span class="math inline">\(|\downarrow\downarrow\rangle\)</span>: <span class="math inline">\((-1) \cdot (-1) = +1\)</span> (peker likt!)</li>
+</ul>
 <p>Når vi så setter <span class="math inline">\(-J\)</span> foran (med positiv <span class="math inline">\(J\)</span>), snus fortegnene til <span class="math inline">\(-J, +J, +J, -J\)</span>:</p>
-<p>Peker spinnene likt, får de energien <span class="math inline">\(-J\)</span> (lav energi – altså belønning!).</p>
-<p>Peker spinnene motsatt, får de energien <span class="math inline">\(+J\)</span> (høy energi – altså straff!).</p>
-<ol start="2" type="1">
-<li>Feltet på spinn 1: <span class="math inline">\(\sigma^x \otimes I\)</span> («Flipp spinn 1, la spinn 2 være i fred!»)</li>
-</ol>
-<p>Hva gjør identitetsmatrisen <span class="math inline">\(I = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}\)</span> i lineær algebra? Den gjør ingenting! Så <span class="math inline">\(\sigma^x \otimes I\)</span> betyr bokstavelig talt: «Gjør en bit-flip på spinn 1, og ikke rør spinn 2.»<span class="math display">\[\sigma^x \otimes I = \begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix} \otimes \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix} = \begin{bmatrix} 0 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 1 \\ 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; 0 \end{bmatrix}\]</span></p>
-<p>Test den mentalt på <span class="math inline">\(\vert\uparrow\uparrow\rangle = [1, 0, 0, 0]^T\)</span>: du henter ut kolonne 1, som er <span class="math inline">\([0, 0, 1, 0]^T = \vert\downarrow\uparrow\rangle\)</span>. Spinn 1 flippet fra <span class="math inline">\(\uparrow\)</span> til <span class="math inline">\(\downarrow\)</span>, mens spinn 2 ble stående som <span class="math inline">\(\uparrow\)</span>!3.</p>
-<p>Feltet på spinn 2: <span class="math inline">\(I \otimes \sigma^x\)</span> («La spinn 1 være i fred, flipp spinn 2!»)</p>
-<p>Her står <span class="math inline">\(I\)</span> til venstre og <span class="math inline">\(\sigma^x\)</span> til høyre – altså «ikke rør spinn 1, men flipp spinn 2»:<span class="math display">\[I \otimes \sigma^x = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix} \otimes \begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix} = \begin{bmatrix} 0 &amp; 1 &amp; 0 &amp; 0 \\ 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 1 &amp; 0 \end{bmatrix}\]</span></p>
-<p>Tester du den på <span class="math inline">\(\vert\uparrow\uparrow\rangle = [1, 0, 0, 0]^T\)</span>, får du kolonne 1, som er <span class="math inline">\([0, 1, 0, 0]^T = \vert\uparrow\downarrow\rangle\)</span>. Spinn 1 forble <span class="math inline">\(\uparrow\)</span>, mens spinn 2 flippet til <span class="math inline">\(\downarrow\)</span>!</p>
-<p>Steg 5: Slik klikker alle brikkene sammen til Hamilton-matrisen <span class="math inline">\(H\)</span></p>
-<p>Nå legger vi rett og slett sammen de tre <span class="math inline">\(4 \times 4\)</span>-matrisene med vektene <span class="math inline">\(-J\)</span> og <span class="math inline">\(-g\)</span>:<span class="math display">\[\hat{H} = -J(\sigma^z \otimes \sigma^z) - g(\sigma^x \otimes I + I \otimes \sigma^x)\]</span><span class="math display">\[H = \begin{bmatrix} -J &amp; -g &amp; -g &amp; 0 \\ -g &amp; +J &amp; 0 &amp; -g \\ -g &amp; 0 &amp; +J &amp; -g \\ 0 &amp; -g &amp; -g &amp; -J \end{bmatrix}\]</span></p>
+<ul>
+<li>Peker spinnene likt, får de energien <span class="math inline">\(-J\)</span> (lav energi – altså belønning!).</li>
+<li>Peker spinnene motsatt, får de energien <span class="math inline">\(+J\)</span> (høy energi – altså straff!).</li>
+</ul>
+</section>
+<section id="feltet-på-spinn-1-sigmax-otimes-i-flipp-spinn-1-la-spinn-2-være-i-fred" class="level4">
+<h4 class="anchored" data-anchor-id="feltet-på-spinn-1-sigmax-otimes-i-flipp-spinn-1-la-spinn-2-være-i-fred">2. Feltet på spinn 1: <span class="math inline">\(\sigma^x \otimes I\)</span> («Flipp spinn 1, la spinn 2 være i fred!»)</h4>
+<p>Hva gjør identitetsmatrisen <span class="math inline">\(I = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}\)</span> i lineær algebra? Den gjør ingenting! Så <span class="math inline">\(\sigma^x \otimes I\)</span> betyr bokstavelig talt: «Gjør en bit-flip på spinn 1, og ikke rør spinn 2.»</p>
+<p><span class="math display">\[
+\sigma^x \otimes I = \begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix} \otimes \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix} = \begin{bmatrix} 0 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 1 \\ 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; 0 \end{bmatrix}
+\]</span></p>
+<p>Test den mentalt på <span class="math inline">\(|\uparrow\uparrow\rangle = [1, 0, 0, 0]^T\)</span>: du henter ut kolonne 1, som er <span class="math inline">\([0, 0, 1, 0]^T = |\downarrow\uparrow\rangle\)</span>. Spinn 1 flippet fra <span class="math inline">\(\uparrow\)</span> til <span class="math inline">\(\downarrow\)</span>, mens spinn 2 ble stående som <span class="math inline">\(\uparrow\)</span>!</p>
+</section>
+<section id="feltet-på-spinn-2-i-otimes-sigmax-la-spinn-1-være-i-fred-flipp-spinn-2" class="level4">
+<h4 class="anchored" data-anchor-id="feltet-på-spinn-2-i-otimes-sigmax-la-spinn-1-være-i-fred-flipp-spinn-2">3. Feltet på spinn 2: <span class="math inline">\(I \otimes \sigma^x\)</span> («La spinn 1 være i fred, flipp spinn 2!»)</h4>
+<p>Her står <span class="math inline">\(I\)</span> til venstre og <span class="math inline">\(\sigma^x\)</span> til høyre – altså «ikke rør spinn 1, men flipp spinn 2»:</p>
+<p><span class="math display">\[
+I \otimes \sigma^x = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix} \otimes \begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix} = \begin{bmatrix} 0 &amp; 1 &amp; 0 &amp; 0 \\ 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 1 &amp; 0 \end{bmatrix}
+\]</span></p>
+<p>Tester du den på <span class="math inline">\(|\uparrow\uparrow\rangle = [1, 0, 0, 0]^T\)</span>, får du kolonne 1, som er <span class="math inline">\([0, 1, 0, 0]^T = |\uparrow\downarrow\rangle\)</span>. Spinn 1 forble <span class="math inline">\(\uparrow\)</span>, mens spinn 2 flippet til <span class="math inline">\(\downarrow\)</span>!</p>
+<hr>
+</section>
+</section>
+</section>
+<section id="steg-5-slik-klikker-alle-brikkene-sammen-til-hamilton-matrisen-h" class="level2">
+<h2 class="anchored" data-anchor-id="steg-5-slik-klikker-alle-brikkene-sammen-til-hamilton-matrisen-h">Steg 5: Slik klikker alle brikkene sammen til Hamilton-matrisen <span class="math inline">\(H\)</span></h2>
+<p>Nå legger vi rett og slett sammen de tre <span class="math inline">\(4 \times 4\)</span>-matrisene med vektene <span class="math inline">\(-J\)</span> og <span class="math inline">\(-g\)</span>:</p>
+<p><span class="math display">\[
+\hat{H} = -J(\sigma^z \otimes \sigma^z) - g(\sigma^x \otimes I + I \otimes \sigma^x)
+\]</span></p>
+<p><span class="math display">\[
+H = \begin{bmatrix} -J &amp; -g &amp; -g &amp; 0 \\ -g &amp; +J &amp; 0 &amp; -g \\ -g &amp; 0 &amp; +J &amp; -g \\ 0 &amp; -g &amp; -g &amp; -J \end{bmatrix}
+\]</span></p>
 <p>Se på den ferdige matrisen med helt nye øyne nå – hvert eneste tall i denne <span class="math inline">\(4 \times 4\)</span>-matrisen har en helt konkret fysisk mening:</p>
-<p>Langs hoveddiagonalen står det <span class="math inline">\(-J, +J, +J, -J\)</span>. Det er energien til hver av de fire tilstandene <span class="math inline">\(\vert\uparrow\uparrow\rangle, \vert\uparrow\downarrow\rangle, \vert\downarrow\uparrow\rangle, \vert\downarrow\downarrow\rangle\)</span> når magnetfeltet <span class="math inline">\(g\)</span> er skrudd av (<span class="math inline">\(g = 0\)</span>). Da er matrisen allerede diagonal, så du kan lese av egenverdiene rett fra diagonalen!Utenfor diagonalen står det <span class="math inline">\(-g\)</span> på alle plassene som kobler to tilstander som bare er ett spinn-flipp unna hverandre (for eksempel mellom <span class="math inline">\(\vert\uparrow\uparrow\rangle\)</span> og <span class="math inline">\(\vert\uparrow\downarrow\rangle\)</span>, eller mellom <span class="math inline">\(\vert\uparrow\uparrow\rangle\)</span> og <span class="math inline">\(\vert\downarrow\uparrow\rangle\)</span>).Nullene i hjørnene (øverst til høyre og nederst til venstre) er null fordi <span class="math inline">\(\vert\uparrow\uparrow\rangle\)</span> og <span class="math inline">\(\vert\downarrow\downarrow\rangle\)</span> er to spinn-flipp unna hverandre – og <span class="math inline">\(\sigma^x \otimes I + I \otimes \sigma^x\)</span> kan bare flippe ett spinn om gangen.</p>
-<p>Å finne egenverdiene</p>
-<p>For å finne egenverdiene <span class="math inline">\(\lambda\)</span> løser vi den karakteristiske ligningen <span class="math inline">\(\det(H - \lambda I) = 0\)</span>, der vi trekker <span class="math inline">\(\lambda\)</span> fra hvert element langs hoveddiagonalen:<span class="math display">\[H - \lambda I = \begin{bmatrix} -J - \lambda &amp; -g &amp; -g &amp; 0 \\ -g &amp; J - \lambda &amp; 0 &amp; -g \\ -g &amp; 0 &amp; J - \lambda &amp; -g \\ 0 &amp; -g &amp; -g &amp; -J - \lambda \end{bmatrix}\]</span></p>
-<p>De fire egenverdiene til <span class="math inline">\(4 \times 4\)</span>-Hamilton-matrisen <span class="math inline">\(H\)</span> i to-spinn-modellen (TFIM) er <span class="math inline">\(\lambda = \pm J\)</span> og <span class="math inline">\(\lambda = \pm \sqrt{J^2 + 4g^2}\)</span>.</p>
-<p>Sortert fra laveste til høyeste energi for ferromagnetisk kobling (<span class="math inline">\(J &gt; 0\)</span>) er de:<span class="math display">\[E_0 = -\sqrt{J^2 + 4g^2}, \qquad E_1 = -J, \qquad E_2 = +J, \qquad E_3 = +\sqrt{J^2 + 4g^2}\]</span></p>
-<p>Fire viktige ting disse egenverdiene avslører1.</p>
-<p>To «faste» nivåer og to «levende» nivåer</p>
-<p>Hvis du ser for deg grafen med <span class="math inline">\(g\)</span> langs <span class="math inline">\(x\)</span>-aksen og energi langs <span class="math inline">\(y\)</span>-aksen, har de fire egenverdiene en veldig ryddig geometri:De to midterste nivåene (<span class="math inline">\(E_1 = -J\)</span> og <span class="math inline">\(E_2 = +J\)</span>) er helt rette, vannrette linjer. Magnetfeltet <span class="math inline">\(g\)</span> dukker ikke opp i formlene deres i det hele tatt. Grunnen er at de tilhørende egenvektorene (<span class="math inline">\(\frac{1}{\sqrt{2}}(\vert\uparrow\uparrow\rangle - \vert\downarrow\downarrow\rangle)\)</span> og <span class="math inline">\(\frac{1}{\sqrt{2}}(\vert\uparrow\downarrow\rangle - \vert\downarrow\uparrow\rangle)\)</span>) har motsatte fortegn som gjør at spinn-flippene fra feltet kansellerer hverandre ut.</p>
-<p>De to ytterste nivåene (<span class="math inline">\(E_0\)</span> og <span class="math inline">\(E_3\)</span>) er speilsymmetriske hyperbler. Så snart du skrur på <span class="math inline">\(g &gt; 0\)</span>, bøyer <span class="math inline">\(E_0\)</span> jevnt nedover og <span class="math inline">\(E_3\)</span> nøyaktig like mye oppover.</p>
-<ol start="2" type="1">
-<li>Grunntilstanden <span class="math inline">\(E_0\)</span> i de to yttergrenseneVed å trekke <span class="math inline">\(J\)</span> utenfor rottegnet får vi uttrykket <span class="math inline">\(E_0 = -J\sqrt{1 + 4(g/J)^2}\)</span>. Fra denne ene formelen kan du lese av begge de fysiske ytterlighetene direkte:</li>
-</ol>
-<p>Svakt magnetfelt (<span class="math inline">\(g/J \to 0\)</span>): Leddet <span class="math inline">\(4(g/J)^2\)</span> blir nesten null, slik at <span class="math inline">\(\sqrt{1 + 4(g/J)^2} \approx 1\)</span>, og dermed <span class="math inline">\(E_0 \approx -J\)</span>. Ising-koblingen dominerer og systemet foretrekker ferromagnetisk orden (<span class="math inline">\(\vert\uparrow\uparrow\rangle\)</span> og <span class="math inline">\(\vert\downarrow\downarrow\rangle\)</span>).</p>
-<p>Sterkt magnetfelt (<span class="math inline">\(g/J \to \infty\)</span>): Nå drukner <span class="math inline">\(1\)</span>-tallet fullstendig ved siden av <span class="math inline">\(4(g/J)^2\)</span>, slik at <span class="math inline">\(\sqrt{1 + 4(g/J)^2} \approx 2g/J\)</span>, og dermed <span class="math inline">\(E_0 \approx -2g\)</span>. Energien faller lineært med <span class="math inline">\(g\)</span>, og hvert av de to spinnene legger seg langs <span class="math inline">\(x\)</span>-aksen (<span class="math inline">\(\vert +\rangle \otimes \vert +\rangle\)</span>, paramagnetisk orden).</p>
-<p>Overgangen imellom:</p>
-<p>Fordi rotuttrykket <span class="math inline">\(\sqrt{1 + 4(g/J)^2}\)</span> er en helt glatt funksjon uten knekkpunkter for alle verdier av <span class="math inline">\(g\)</span>, går et isolert to-spinn-system helt mykt og gradvis fra den ene fasen til den andre – en ekte, skarp kvantefaseovergang ved <span class="math inline">\(g/J = 1\)</span> oppstår først når antall spinn blir makroskopisk stort.3. Degenerasjon og energigapet <span class="math inline">\(\Delta = E_1 - E_0\)</span></p>
-<p>Et nyttig begrep fra kvantefysikk (og lineær algebra) er degenerasjon, som bare betyr at én egenverdi har multiplisitet større enn 1 – altså at flere ulike tilstander har eksakt samme energi.</p>
-<p>Ved <span class="math inline">\(g = 0\)</span> er spekteret dobbelt degenerert: Da får vi <span class="math inline">\(E_0 = E_1 = -J\)</span> (fordi både <span class="math inline">\(\vert\uparrow\uparrow\rangle\)</span> og <span class="math inline">\(\vert\downarrow\downarrow\rangle\)</span> har samme laveste energi) og <span class="math inline">\(E_2 = E_3 = +J\)</span> (fordi både <span class="math inline">\(\vert\uparrow\downarrow\rangle\)</span> og <span class="math inline">\(\vert\downarrow\uparrow\rangle\)</span> har samme høyeste energi).Så snart <span class="math inline">\(g &gt; 0\)</span> løftes degenerasjonen: Alle fire egenverdiene blir strengt ulike, og energigapet mellom grunntilstanden og første eksiterte tilstand vokser jevnt ut fra null etter formelen:<span class="math display">\[\Delta = E_1 - E_0 = \sqrt{J^2 + 4g^2} - J\]</span>Med <span class="math inline">\(J = 1\)</span> og <span class="math inline">\(g = 1\)</span> er gapet <span class="math inline">\(\Delta = \sqrt{5} - 1 \approx 1{,}24\)</span>.</p>
-<ol start="4" type="1">
-<li>Hva som skjer hvis <span class="math inline">\(J\)</span> blir negativ (<span class="math inline">\(J = -1\)</span> vs.&nbsp;<span class="math inline">\(J = +1\)</span>)</li>
-</ol>
-<p>Selve mengden av de fire egenverdiene er 100 % identisk uansett om <span class="math inline">\(J = +1\)</span> eller <span class="math inline">\(J = -1\)</span>, fordi:i <span class="math inline">\(\pm \sqrt{J^2 + 4g^2}\)</span> står <span class="math inline">\(J\)</span> opphøyd i andre potens, og <span class="math inline">\((-1)^2 = (+1)^2 = 1\)</span>,i paret <span class="math inline">\(\lambda_1 = J\)</span> og <span class="math inline">\(\lambda_2 = -J\)</span> bytter de to verdiene bare plass slik at settet fortsatt er <span class="math inline">\(\{-1, +1\}\)</span>.</p>
-<p>Generelt (for både positiv og negativ <span class="math inline">\(J\)</span>) kan de fire sorterte energinivåene derfor skrives samlet som:<span class="math display">\[E_0 = -\sqrt{J^2 + 4g^2}, \qquad E_1 = -\vert J\vert, \qquad E_2 = +\vert J\vert, \qquad E_3 = +\sqrt{J^2 + 4g^2}\]</span></p>
+<ul>
+<li><strong>Langs hoveddiagonalen</strong> står det <span class="math inline">\(-J, +J, +J, -J\)</span>. Det er energien til hver av de fire tilstandene <span class="math inline">\(|\uparrow\uparrow\rangle, |\uparrow\downarrow\rangle, |\downarrow\uparrow\rangle, |\downarrow\downarrow\rangle\)</span> når magnetfeltet <span class="math inline">\(g\)</span> er skrudd av (<span class="math inline">\(g = 0\)</span>). Da er matrisen allerede diagonal, så du kan lese av egenverdiene rett fra diagonalen!</li>
+<li><strong>Utenfor diagonalen</strong> står det <span class="math inline">\(-g\)</span> på alle plassene som kobler to tilstander som bare er ett spinn-flipp unna hverandre (for eksempel mellom <span class="math inline">\(|\uparrow\uparrow\rangle\)</span> og <span class="math inline">\(|\uparrow\downarrow\rangle\)</span>, eller mellom <span class="math inline">\(|\uparrow\uparrow\rangle\)</span> og <span class="math inline">\(|\downarrow\uparrow\rangle\)</span>).</li>
+<li><strong>Nullene i hjørnene</strong> (øverst til høyre og nederst til venstre) er null fordi <span class="math inline">\(|\uparrow\uparrow\rangle\)</span> og <span class="math inline">\(|\downarrow\downarrow\rangle\)</span> er to spinn-flipp unna hverandre – og <span class="math inline">\(\sigma^x \otimes I + I \otimes \sigma^x\)</span> kan bare flippe ett spinn om gangen.</li>
+</ul>
+<hr>
+</section>
+<section id="å-finne-egenverdiene" class="level2">
+<h2 class="anchored" data-anchor-id="å-finne-egenverdiene">Å finne egenverdiene</h2>
+<p>Utgangspunktet vårt er matrisen:</p>
+<p><span class="math display">\[
+H = \begin{bmatrix} -J &amp; -g &amp; -g &amp; 0 \\ -g &amp; J &amp; 0 &amp; -g \\ -g &amp; 0 &amp; J &amp; -g \\ 0 &amp; -g &amp; -g &amp; -J \end{bmatrix}
+\]</span></p>
+<p>For å finne egenverdiene <span class="math inline">\(\lambda\)</span> løser vi den karakteristiske ligningen <span class="math inline">\(\det(H - \lambda I) = 0\)</span>, der vi trekker <span class="math inline">\(\lambda\)</span> fra hvert element langs hoveddiagonalen:</p>
+<p><span class="math display">\[
+H - \lambda I = \begin{bmatrix} -J - \lambda &amp; -g &amp; -g &amp; 0 \\ -g &amp; J - \lambda &amp; 0 &amp; -g \\ -g &amp; 0 &amp; J - \lambda &amp; -g \\ 0 &amp; -g &amp; -g &amp; -J - \lambda \end{bmatrix}
+\]</span></p>
+<p>De fire egenverdiene til <span class="math inline">\(4 \times 4\)</span>-Hamilton-matrisen <span class="math inline">\(H\)</span> i to-spinn-modellen (TFIM) er <span class="math inline">\(\lambda = \pm J\)</span> og <span class="math inline">\(\lambda = \pm \sqrt{J^2 + 4g^2}\)</span>. Sortert fra laveste til høyeste energi for ferromagnetisk kobling (<span class="math inline">\(J &gt; 0\)</span>) er de:</p>
+<p><span class="math display">\[
+E_0 = -\sqrt{J^2 + 4g^2}, \qquad E_1 = -J, \qquad E_2 = +J, \qquad E_3 = +\sqrt{J^2 + 4g^2}
+\]</span></p>
+<hr>
+</section>
+<section id="fire-viktige-ting-disse-egenverdiene-avslører" class="level2">
+<h2 class="anchored" data-anchor-id="fire-viktige-ting-disse-egenverdiene-avslører">Fire viktige ting disse egenverdiene avslører</h2>
+<section id="to-faste-nivåer-og-to-levende-nivåer" class="level3">
+<h3 class="anchored" data-anchor-id="to-faste-nivåer-og-to-levende-nivåer">1. To «faste» nivåer og to «levende» nivåer</h3>
+<p>Hvis du ser for deg grafen med <span class="math inline">\(g\)</span> langs x-aksen og energi langs y-aksen, har de fire egenverdiene en veldig ryddig geometri:</p>
+<ul>
+<li><strong>De to midterste nivåene (<span class="math inline">\(E_1 = -J\)</span> og <span class="math inline">\(E_2 = +J\)</span>) er helt rette, vannrette linjer.</strong> Magnetfeltet <span class="math inline">\(g\)</span> dukker ikke opp i formlene deres i det hele tatt. Grunnen er at de tilhørende egenvektorene (<span class="math inline">\(\frac{1}{\sqrt{2}}(|\uparrow\uparrow\rangle - |\downarrow\downarrow\rangle)\)</span> og <span class="math inline">\(\frac{1}{\sqrt{2}}(|\uparrow\downarrow\rangle - |\downarrow\uparrow\rangle)\)</span>) har motsatte fortegn som gjør at spinn-flippene fra feltet kansellerer hverandre ut.</li>
+<li><strong>De to ytterste nivåene (<span class="math inline">\(E_0\)</span> og <span class="math inline">\(E_3\)</span>) er speilsymmetriske hyperbler.</strong> Så snart du skrur på <span class="math inline">\(g &gt; 0\)</span>, bøyer <span class="math inline">\(E_0\)</span> jevnt nedover og <span class="math inline">\(E_3\)</span> nøyaktig like mye oppover.</li>
+</ul>
+</section>
+<section id="grunntilstanden-e_0-i-de-to-yttergrensene" class="level3">
+<h3 class="anchored" data-anchor-id="grunntilstanden-e_0-i-de-to-yttergrensene">2. Grunntilstanden <span class="math inline">\(E_0\)</span> i de to yttergrensene</h3>
+<p>Ved å trekke <span class="math inline">\(J\)</span> utenfor rottegnet får vi uttrykket <span class="math inline">\(E_0 = -J\sqrt{1 + 4(g/J)^2}\)</span>. Fra denne ene formelen kan du lese av begge de fysiske ytterlighetene direkte:</p>
+<ul>
+<li><strong>Svakt magnetfelt (<span class="math inline">\(g/J \to 0\)</span>):</strong> Leddet <span class="math inline">\(4(g/J)^2\)</span> blir nesten null, slik at <span class="math inline">\(\sqrt{1 + 4(g/J)^2} \approx 1\)</span>, og dermed <span class="math inline">\(E_0 \approx -J\)</span>. Ising-koblingen dominerer og systemet foretrekker ferromagnetisk orden (<span class="math inline">\(|\uparrow\uparrow\rangle\)</span> og <span class="math inline">\(|\downarrow\downarrow\rangle\)</span>).</li>
+<li><strong>Sterkt magnetfelt (<span class="math inline">\(g/J \to \infty\)</span>):</strong> Nå drukner <span class="math inline">\(1\)</span>-tallet fullstendig ved siden av <span class="math inline">\(4(g/J)^2\)</span>, slik at <span class="math inline">\(\sqrt{1 + 4(g/J)^2} \approx 2g/J\)</span>, og dermed <span class="math inline">\(E_0 \approx -2g\)</span>. Energien faller lineært med <span class="math inline">\(g\)</span>, og hvert av de to spinnene legger seg langs x-aksen (<span class="math inline">\(|+\rangle \otimes |+\rangle\)</span>, paramagnetisk orden).</li>
+<li><strong>Overgangen imellom:</strong> Fordi rotuttrykket <span class="math inline">\(\sqrt{1 + 4(g/J)^2}\)</span> er en helt glatt funksjon uten knekkpunkter for alle verdier av <span class="math inline">\(g\)</span>, går et isolert to-spinn-system helt mykt og gradvis fra den ene fasen til den andre – en ekte, skarp kvantefaseovergang ved <span class="math inline">\(g/J = 1\)</span> oppstår først når antall spinn blir makroskopisk stort.</li>
+</ul>
+</section>
+<section id="degenerasjon-og-energigapet-delta-e_1---e_0" class="level3">
+<h3 class="anchored" data-anchor-id="degenerasjon-og-energigapet-delta-e_1---e_0">3. Degenerasjon og energigapet <span class="math inline">\(\Delta = E_1 - E_0\)</span></h3>
+<p>Et nyttig begrep fra kvantefysikk (og lineær algebra) er <strong>degenerasjon</strong>, som bare betyr at én egenverdi har multiplisitet større enn 1 – altså at flere ulike tilstander har eksakt samme energi.</p>
+<ul>
+<li><strong>Ved <span class="math inline">\(g = 0\)</span> er spekteret dobbelt degenerert:</strong> Da får vi <span class="math inline">\(E_0 = E_1 = -J\)</span> (fordi både <span class="math inline">\(|\uparrow\uparrow\rangle\)</span> og <span class="math inline">\(|\downarrow\downarrow\rangle\)</span> har samme laveste energi) og <span class="math inline">\(E_2 = E_3 = +J\)</span> (fordi både <span class="math inline">\(|\uparrow\downarrow\rangle\)</span> og <span class="math inline">\(|\downarrow\uparrow\rangle\)</span> har samme høyeste energi).</li>
+<li><strong>Så snart <span class="math inline">\(g &gt; 0\)</span> løftes degenerasjonen:</strong> Alle fire egenverdiene blir strengt ulike, og energigapet mellom grunntilstanden og første eksiterte tilstand vokser jevnt ut fra null etter formelen:</li>
+</ul>
+<p><span class="math display">\[
+\Delta = E_1 - E_0 = \sqrt{J^2 + 4g^2} - J
+\]</span></p>
+<p>Med <span class="math inline">\(J = 1\)</span> og <span class="math inline">\(g = 1\)</span> er gapet <span class="math inline">\(\Delta = \sqrt{5} - 1 \approx 1{,}24\)</span>.</p>
+</section>
+<section id="hva-som-skjer-hvis-j-blir-negativ-j--1-vs.-j-1" class="level3">
+<h3 class="anchored" data-anchor-id="hva-som-skjer-hvis-j-blir-negativ-j--1-vs.-j-1">4. Hva som skjer hvis <span class="math inline">\(J\)</span> blir negativ (<span class="math inline">\(J = -1\)</span> vs.&nbsp;<span class="math inline">\(J = +1\)</span>)</h3>
+<p>Selve mengden av de fire egenverdiene er 100 % identisk uansett om <span class="math inline">\(J = +1\)</span> eller <span class="math inline">\(J = -1\)</span>, fordi:</p>
+<ul>
+<li>i <span class="math inline">\(\pm \sqrt{J^2 + 4g^2}\)</span> står <span class="math inline">\(J\)</span> opphøyd i andre potens, og <span class="math inline">\((-1)^2 = (+1)^2 = 1\)</span>,</li>
+<li>i paret <span class="math inline">\(\lambda_1 = J\)</span> og <span class="math inline">\(\lambda_2 = -J\)</span> bytter de to verdiene bare plass slik at settet fortsatt er <span class="math inline">\(\{-1, +1\}\)</span>.</li>
+</ul>
+<p>Generelt (for både positiv og negativ <span class="math inline">\(J\)</span>) kan de fire sorterte energinivåene derfor skrives samlet som:</p>
+<p><span class="math display">\[
+E_0 = -\sqrt{J^2 + 4g^2}, \qquad E_1 = -|J|, \qquad E_2 = +|J|, \qquad E_3 = +\sqrt{J^2 + 4g^2}
+\]</span></p>
 <p>Det er nettopp derfor det ikke holder å bare se på egenverdiene når du sammenligner <span class="math inline">\(+J\)</span> og <span class="math inline">\(-J\)</span> – energikurvene ligger helt oppå hverandre, mens hele den fysiske forskjellen mellom ferromagnetisk orden (like nabospinn) og antiferromagnetisk orden (motsatte nabospinn) gjemmer seg i egenvektorene.</p>
+<hr>
+<p><a href="./ising-modellen.html">← Tilbake til Prøveforskning på den transverse Ising-modellen</a> | <a href="./fag.html">Tilbake til Fagene mine</a></p>
 
 
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
