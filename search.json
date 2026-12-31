@@ -188,7 +188,7 @@
     "href": "diffligning-forberedelse.html",
     "title": "Differensialligninger – Del 1: Separable differensialligninger",
     "section": "",
-    "text": "En differensialligning er rett og slett en ligning der den ukjente ikke er et tall (som \\(x = 5\\)), men en hel funksjon \\(y(x)\\) – og der ligningen inneholder én eller flere deriverte av funksjonen, som \\(\\frac{dy}{dx}\\).\nI stedet for å fortelle deg verdien til funksjonen direkte, forteller ligningen deg hvordan funksjonen endrer seg. Jobben vår er å regne oss baklengs (ved hjelp av integrasjon) for å finne funksjonen \\(y(x)\\) selv.\nI dette notatet ser vi på den aller første – og mest takknemlige – typen: separable differensialligninger."
+    "text": "Eksemplene på denne siden er basert på gjennomganger og oppgaver jeg har jobbet meg gjennom hos CalcWorkshop og det er Gemini som har gått gjennom notatene mine og forklart på en pedagogisk måte.\nEn differensialligning er rett og slett en ligning der den ukjente ikke er et tall (som \\(x = 5\\)), men en hel funksjon \\(y(x)\\) – og der ligningen inneholder én eller flere deriverte av funksjonen, som \\(\\frac{dy}{dx}\\).\nI stedet for å fortelle deg verdien til funksjonen direkte, forteller ligningen deg hvordan funksjonen endrer seg. Jobben vår er å regne oss baklengs (ved hjelp av integrasjon) for å finne funksjonen \\(y(x)\\) selv.\nI dette notatet ser vi på den aller første – og mest takknemlige – typen: separable differensialligninger."
   },
   {
     "objectID": "diffligning-forberedelse.html#del-1-hva-er-en-separabel-differensialligning",
