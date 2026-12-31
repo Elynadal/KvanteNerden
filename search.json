@@ -2,13 +2,13 @@
   {
     "objectID": "posts/forste-innlegg.html",
     "href": "posts/forste-innlegg.html",
-    "title": "Velkommen til Kvantenerden",
+    "title": "Velkommen til KvanteNerden",
     "section": "",
     "text": "Her starter reisen! Jeg har ikke kommet til de rene kvantefagene ennå, men grunnmuren bygges steg for steg.\nEn av de kuleste ligningene jeg gleder meg til å forstå helt til bunns, er Schrödinger-ligningen:\n\\[\\hat{H}\\psi = E\\psi\\]\n\n\n\n\n\n\nNoteHvorfor denne siden finnes\n\n\n\nÅ forklare det man lærer med egne ord er en av de beste måtene å faktisk forstå faget på.",
     "crumbs": [
       "Blogg",
       "Blogginnlegg",
-      "Velkommen til Kvantenerden"
+      "Velkommen til KvanteNerden"
     ]
   },
   {
@@ -30,7 +30,7 @@
     "href": "matematikk-forberedelse.html#differensialligninger",
     "title": "Matematikkforberedelse",
     "section": "Differensialligninger",
-    "text": "Differensialligninger\nDifferensialligninger er selve språket fysikken bruker for å beskrive forandring over tid og rom – alt fra bevegelsesligninger i klassisk mekanikk til bølgeligninger i kvantemekanikk.\nJeg starter fra bunnen av med den første og mest grunnleggende typen: separable differensialligninger. I gjennomgangen ser vi på fem-stegs-oppskriften, forskjellen på implisitt og eksplisitt løsning, startverdiproblemer (IVP) og tre fullt utregnede eksempler med delvis integrasjon, faktorisering ved gruppering, polynomdivisjon og \\(u\\)-substitusjon:\nGå til Del 1: Separable differensialligninger →"
+    "text": "Differensialligninger\nDifferensialligninger er selve språket fysikken bruker for å beskrive forandring over tid og rom – alt fra bevegelsesligninger i klassisk mekanikk til bølgeligninger i kvantemekanikk.\nJeg starter fra bunnen av med den første og mest grunnleggende typen: separable differensialligninger. I gjennomgangen ser vi på fem-stegs-oppskriften, forskjellen på implisitt og eksplisitt løsning, startverdiproblemer (IVP), gyldighetsintervall, singulære løsninger og syv fullt utregnede eksempler med delvis integrasjon, faktorisering ved gruppering, polynomdivisjon, \\(u\\)-substitusjon og andregradsformelen:\nGå til Del 1: Separable differensialligninger →"
   },
   {
     "objectID": "matematikk-forberedelse.html#taylorpolynomer-og-trygg-algebra",
@@ -44,7 +44,7 @@
     "href": "matematikk-forberedelse.html#oversikt-over-temaer-og-notater",
     "title": "Matematikkforberedelse",
     "section": "Oversikt over temaer og notater",
-    "text": "Oversikt over temaer og notater\n\nDifferensialligninger – Del 1: Separable differensialligninger\nDifferensialligninger – Del 2: Lineære førsteordens ligninger og integrerende faktor (kommer)\nTaylorpolynomer og funksjonstilnærming (kommer)\n\n← Tilbake til Fagene mine"
+    "text": "Oversikt over temaer og notater\n\nDifferensialligninger – Del 1: Separable differensialligninger\nDifferensialligninger – Del 2: Lineære førsteordens ligninger og integrerende faktor (kommer)\nTaylorpolynomer og funksjonstilnærming (kommer)\n\n\n← Tilbake til Fagene mine"
   },
   {
     "objectID": "ising-modellen.html",
@@ -79,7 +79,7 @@
     "href": "ising-modellen-forberedelse.html",
     "title": "Den transverse Ising-modellen: Fra lineær algebra til kvantefysikk",
     "section": "",
-    "text": "I dette prosjektet skal vi bruke KI og informasjonen nedenfor kommer fra Gemini\nI den transverse Ising-modellen ser vi på bittesmå kvantepartikler med spinn (som en mikroskopisk pil). Hvis vi måler spinnet langs den loddrette aksen (z-aksen), finnes det bare to mulige utfall: spinn opp eller spinn ned.\nI lineær algebra er disse to mulighetene representert med standardbasisvektorene i \\(\\mathbb{R}^2\\):\n\\[\n|\\uparrow\\rangle = \\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix} \\quad (\\text{spinn opp}), \\qquad |\\downarrow\\rangle = \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix} \\quad (\\text{spinn ned})\n\\]\nSymbolet \\(|\\dots\\rangle\\) heter en ket og betyr at det er en kolonnevektor.\nDet spesielle i kvantefysikk er at et spinn ikke bare kan være rent opp eller rent ned – det kan være i en lineærkombinasjon (kalt superposisjon) av de to vektorene:\n\\[\n|\\psi\\rangle = a|\\uparrow\\rangle + b|\\downarrow\\rangle = \\begin{bmatrix} a \\\\ b \\end{bmatrix}\n\\]\nHvis lengden av vektoren er \\(1\\) (altså \\(a^2 + b^2 = 1\\) for reelle tall), betyr det at:\nFor eksempel har tilstanden \\(\\frac{1}{\\sqrt{2}}\\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix}\\) sannsynlighet \\(\\left(\\frac{1}{\\sqrt{2}}\\right)^2 = \\frac{1}{2} = 50\\,\\%\\) for opp og \\(50\\,\\%\\) for ned."
+    "text": "Om kilder og arbeidsmåte: I dette prosjektet skal vi bruke KI og informasjonen nedenfor kommer fra Gemini.\nI den transverse Ising-modellen ser vi på bittesmå kvantepartikler med spinn (som en mikroskopisk pil). Hvis vi måler spinnet langs den loddrette aksen (z-aksen), finnes det bare to mulige utfall: spinn opp eller spinn ned.\nI lineær algebra er disse to mulighetene representert med standardbasisvektorene i \\(\\mathbb{R}^2\\):\n\\[\n|\\uparrow\\rangle = \\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix} \\quad (\\text{spinn opp}), \\qquad |\\downarrow\\rangle = \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix} \\quad (\\text{spinn ned})\n\\]\nSymbolet \\(|\\dots\\rangle\\) heter en ket og betyr at det er en kolonnevektor.\nDet spesielle i kvantefysikk er at et spinn ikke bare kan være rent opp eller rent ned – det kan være i en lineærkombinasjon (kalt superposisjon) av de to vektorene:\n\\[\n|\\psi\\rangle = a|\\uparrow\\rangle + b|\\downarrow\\rangle = \\begin{bmatrix} a \\\\ b \\end{bmatrix}\n\\]\nHvis lengden av vektoren er \\(1\\) (altså \\(a^2 + b^2 = 1\\) for reelle tall), betyr det at:\nFor eksempel har tilstanden \\(\\frac{1}{\\sqrt{2}}\\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix}\\) sannsynlighet \\(\\left(\\frac{1}{\\sqrt{2}}\\right)^2 = \\frac{1}{2} = 50\\,\\%\\) for opp og \\(50\\,\\%\\) for ned."
   },
   {
     "objectID": "ising-modellen-forberedelse.html#steg-1-hva-er-en-hamilton-hamilton-operatoren-hath",
@@ -170,7 +170,7 @@
     "href": "blogg.html",
     "title": "Kvantebloggen",
     "section": "",
-    "text": "Her skriver jeg om veien mot kvanteteknologi – små og store aha-øyeblikk, studiehverdag og nerdete digresjoner.\n\n\n\n\n\n\n\n\n\nSiden er oppe og går\n\n\n\nEt kort testinnlegg for å bekrefte at bloggflyten i Quarto og GitHub Pages fungerer.\n\n\n\n\n\n\n30.desember.2026\n\n\n\n\n\n\n\nVelkommen til Kvantenerden\n\n\n\n\n\n\n\n\n\n\n28.desember.2026\n\n\n\n\n\nIngen resultater",
+    "text": "Her skriver jeg om veien mot kvanteteknologi – små og store aha-øyeblikk, studiehverdag og nerdete digresjoner.\n\n\n\n\n\n\n\n\n\nSiden er oppe og går\n\n\n\nStudiehverdag\n\nOppstart\n\n\n\n\nEt kort testinnlegg for å bekrefte at bloggflyten i Quarto og GitHub Pages fungerer.\n\n\n\n\n\n\n30.desember.2026\n\n\n\n\n\n\n\nVelkommen til KvanteNerden\n\n\n\nStudiehverdag\n\nOppstart\n\n\n\n\nFørste bloggpost.\n\n\n\n\n\n\n28.desember.2026\n\n\n\n\n\nIngen resultater",
     "crumbs": [
       "Blogg",
       "Alle innlegg"
@@ -356,7 +356,7 @@
     "href": "klassisk-mekanikk-forberedelse.html#hurtigoppsummering",
     "title": "Klassisk mekanikk – Del 1: Vektorer, derivasjon og Newtons lover",
     "section": "Hurtigoppsummering",
-    "text": "Hurtigoppsummering\n\n\n\n\n\n\n\n\nBegrep\nSymbol / Formel\nEnkel tolkning\n\n\n\n\nPosisjonsvektor\n\\(\\mathbf{r} = x\\hat{x} + y\\hat{y} + z\\hat{z}\\)\nPil fra origo til der partikkelen er\n\n\nPrikkprodukt\n\\(\\mathbf{r} \\cdot \\mathbf{s} = rs\\cos\\theta = \\sum r_i s_i\\)\nGir et tall – måler hvor parallelle vektorene er (brukes i arbeid \\(W = \\mathbf{F} \\cdot d\\mathbf{r}\\))\n\n\nKryssprodukt\n\\(\\mathbf{r} \\times \\mathbf{s}\\) (via \\(3 \\times 3\\)-determinant)\nGir en vektor vinkelrett på begge (brukes i kraftmoment \\(\\boldsymbol{\\tau} = \\mathbf{r} \\times \\mathbf{F}\\))\n\n\nFart og akselerasjon\n\\(\\mathbf{v} = \\dot{\\mathbf{r}}\\), \\(\\quad \\mathbf{a} = \\dot{\\mathbf{v}} = \\ddot{\\mathbf{r}}\\)\nFørste- og andrederivert av posisjon med hensyn på tid\n\n\nNewtons 1. lov (N1L)\n\\(\\mathbf{F}_{\\text{net}} = \\mathbf{0} \\implies \\mathbf{v} = \\text{konstant}\\)\nIngen nettokraft gir uendret bevegelse (treghet)\n\n\nNewtons 2. lov (N2L)\n\\(\\mathbf{F}_{\\text{net}} = m\\mathbf{a} = \\dot{\\mathbf{p}}\\)\nNettokraft endrer bevegelsesmengden \\(\\mathbf{p} = m\\mathbf{v}\\)\n\n\n\n\n← Tilbake til Fagene mine"
+    "text": "Hurtigoppsummering\n\n\n\n\n\n\n\n\nBegrep\nSymbol / Formel\nEnkel tolkning\n\n\n\n\nPosisjonsvektor\n\\(\\mathbf{r} = x\\hat{x} + y\\hat{y} + z\\hat{z}\\)\nPil fra origo til der partikkelen er\n\n\nPrikkprodukt\n\\(\\mathbf{r} \\cdot \\mathbf{s} = rs\\cos\\theta = \\sum r_i s_i\\)\nGir et tall – måler hvor parallelle vektorene er (brukes i arbeid \\(W = \\mathbf{F} \\cdot d\\mathbf{r}\\))\n\n\nKryssprodukt\n\\(\\mathbf{r} \\times \\mathbf{s}\\) (via \\(3 \\times 3\\)-determinant)\nGir en vektor vinkelrett på begge (brukes i kraftmoment \\(\\boldsymbol{\\tau} = \\mathbf{r} \\times \\mathbf{F}\\))\n\n\nFart og akselerasjon\n\\(\\mathbf{v} = \\dot{\\mathbf{r}}\\), \\(\\quad \\mathbf{a} = \\dot{\\mathbf{v}} = \\ddot{\\mathbf{r}}\\)\nFørste- og andrederivert av posisjon med hensyn på tid\n\n\nNewtons 1. lov (N1L)\n\\(\\mathbf{F}_{\\text{net}} = \\mathbf{0} \\implies \\mathbf{v} = \\text{konstant}\\)\nIngen nettokraft gir uendret bevegelse (treghet)\n\n\nNewtons 2. lov (N2L)\n\\(\\mathbf{F}_{\\text{net}} = m\\mathbf{a} = \\dot{\\mathbf{p}}\\)\nNettokraft endrer bevegelsesmengden \\(\\mathbf{p} = m\\mathbf{v}\\)\n\n\n\n\n← Tilbake til Klassisk mekanikk (FYS1105) | Tilbake til Fagene mine"
   },
   {
     "objectID": "posts/andre-innlegg.html",
