@@ -1,10 +1,11 @@
 ---
 title: "Differensialligninger – Del 1: Separable differensialligninger"
-description: "En pedagogisk steg-for-steg-gjennomgang av separable differensialligninger: oppskriften, implisitt og eksplisitt løsning, startverdiproblemer (IVP) og tre fullt utregnede eksempler med delvis integrasjon, faktorisering ved gruppering, polynomdivisjon og u-substitusjon."
- 
-image: images/diffligning-bilde.jpg
+description: "En pedagogisk steg-for-steg-gjennomgang av separable differensialligninger: oppskriften, implisitt og eksplisitt løsning, startverdiproblemer (IVP), gyldighetsintervall, singulære løsninger og syv fullt utregnede eksempler." 
+image: images/diff-likning-forberedelse-bilde.jpg
 image-alt: "Illustrasjon til differensialligninger."
+
 ---
+![](images/diff-likning-forberedelse-bilde.jpg){fig-alt="Fantasikart over den separable reisen fra dy/dx til y = f(x) med y-verdenen, x-verdenen, integrasjonsportalen, gyldighetsintervall og den singulære løsningen y = 3." width="100%"}
 
 En **differensialligning** er rett og slett en ligning der den ukjente ikke er et tall (som $x = 5$), men en **hel funksjon** $y(x)$ – og der ligningen inneholder én eller flere deriverte av funksjonen, som $\frac{dy}{dx}$.
 
@@ -341,6 +342,381 @@ $$
 
 Akkurat som i Eksempel 2 står $y$ både utenfor og inni logaritmen, så her lar vi svaret stå som en ryddig implisitt løsning.
 
+
+---
+
+## Del 4: Startverdiproblemer (IVP), gyldighetsintervall og singulære løsninger
+
+I Eksempel 1–3 fant vi generelle løsningsfamilier med en fri konstant $C$. Nå tar vi neste steg og øver på tre av de viktigste detaljene i differensialligninger:
+
+- hvordan vi bruker en **startbetingelse** (IVP) til å låse fast verdien av $C$ og velge riktig gren av løsningen,
+- hvordan vi finner det eksakte **gyldighetsintervallet** (*interval of validity*) – altså det største åpne intervallet som inneholder startpunktet og der funksjonen både er kontinuerlig og deriverbar,
+- og hvordan vi fanger opp **singulære løsninger** som vi uforvarende kan ha «kastet bort» da vi delte under separasjonen.
+
+---
+
+### Eksempel 4: Startverdiproblem (IVP) og gyldighetsintervall ved brøk
+
+Løs startverdiproblemet og finn gyldighetsintervallet:
+
+$$
+\frac{dy}{dx} = 6y^2 x, \qquad y(1) = \frac{1}{25}
+$$
+
+#### Steg 1: Separer variablene
+Vi deler begge sider på $y^2$ (forutsatt $y \neq 0$) og ganger med $dx$:
+
+$$
+\frac{1}{y^2}\,dy = 6x\,dx
+$$
+
+#### Steg 2: Integrer begge sider
+For å integrere $\frac{1}{y^2}$ på venstre side skriver vi den om som negativ potens $y^{-2}$ og bruker vanlig potensregel ($\int y^n\,dy = \frac{y^{n+1}}{n+1}$):
+
+$$
+\int \frac{1}{y^2}\,dy = \int 6x\,dx
+$$
+
+$$
+\int y^{-2}\,dy = \int 6x\,dx
+$$
+
+På venstre side får vi $\frac{y^{-1}}{-1} = -\frac{1}{y}$, og på høyre side får vi $6 \cdot \frac{1}{2}x^2 + C = 3x^2 + C$:
+
+$$
+-\frac{1}{y} = 3x^2 + C
+$$
+
+Dette er den generelle **implisitte løsningen**.
+
+#### Steg 3: Bruk startbetingelsen (IVP) til å finne $C$
+Startbetingelsen $y(1) = \frac{1}{25}$ betyr at når $x = 1$, skal $y = \frac{1}{25}$ – altså punktet $\left(1, \frac{1}{25}\right)$. Vi setter dette rett inn i den implisitte løsningen:
+
+$$
+-\frac{1}{\frac{1}{25}} = 3(1)^2 + C
+$$
+
+Å dele $1$ på $\frac{1}{25}$ er det samme som å gange med $25$, så venstre side blir $-25$:
+
+$$
+-25 = 3 + C \quad \implies \quad C = -28
+$$
+
+#### Steg 4: Løs for $y$ (eksplisitt løsning)
+Vi setter $C = -28$ inn i den implisitte løsningen:
+
+$$
+-\frac{1}{y} = 3x^2 - 28
+$$
+
+Først ganger vi hele ligningen med $-1$ for å bli kvitt minustegnet på venstre side:
+
+$$
+\frac{1}{y} = -3x^2 + 28 = 28 - 3x^2
+$$
+
+Deretter snur vi begge sider opp-ned (tar den inverse) for å få $y$ alene:
+
+$$
+y = \frac{1}{28 - 3x^2}
+$$
+
+Dette er den **eksplisitte løsningen** på startverdiproblemet!
+
+#### Steg 5: Finn gyldighetsintervallet (*interval of validity*)
+Siden løsningen er en brøk, kan nevneren aldri være lik null:
+
+$$
+28 - 3x^2 \neq 0
+$$
+
+$$
+-3x^2 \neq -28 \quad \implies \quad x^2 \neq \frac{28}{3} \quad \implies \quad x \neq \pm\sqrt{\frac{28}{3}}
+$$
+
+Tallmessig er $\sqrt{\frac{28}{3}} \approx 3{,}06$. Disse to forbudte punktene deler hele tallinjen (definisjonsmengden) i tre atskilte, åpne intervaller:
+
+1. $\left(-\infty,\ -\sqrt{\frac{28}{3}}\right)$
+2. $\left(-\sqrt{\frac{28}{3}},\ \sqrt{\frac{28}{3}}\right)$
+3. $\left(\sqrt{\frac{28}{3}},\ \infty\right)$
+
+Hvilket av de tre intervallene inneholder startbetingelsen vår $x = 1$? Siden $-3{,}06 < 1 < 3{,}06$, ligger $x = 1$ i det midterste intervallet.
+
+> **Gyldighetsintervall:** $\left(-\sqrt{\frac{28}{3}},\ \sqrt{\frac{28}{3}}\right)$
+
+---
+
+### Eksempel 5: «Crazy technique» – eksplisitt løsning med andregradsformelen
+
+Løs startverdiproblemet og finn betingelsen for gyldighetsintervallet:
+
+$$
+\frac{dy}{dx} = y' = \frac{3x^2 + 4x - 4}{2y - 4}, \qquad y(1) = 3
+$$
+
+#### Steg 1: Separer variablene
+Vi kryssmultipliserer (ganger med $2y - 4$ og med $dx$):
+
+$$
+(2y - 4)\,dy = (3x^2 + 4x - 4)\,dx
+$$
+
+#### Steg 2: Integrer begge sider
+Vi integrerer ledd for ledd på begge sider og legger til $+ C$ på høyre side:
+
+$$
+\int (2y - 4)\,dy = \int (3x^2 + 4x - 4)\,dx
+$$
+
+$$
+y^2 - 4y = x^3 + 2x^2 - 4x + C
+$$
+
+Dette er den generelle **implisitte løsningen**.
+
+#### Steg 3: Finn konstanten $C$ med startbetingelsen $(1, 3)$
+Vi setter inn $x = 1$ og $y = 3$:
+
+$$
+3^2 - 4(3) = 1^3 + 2(1)^2 - 4(1) + C
+$$
+
+$$
+9 - 12 = 1 + 2 - 4 + C
+$$
+
+$$
+-3 = -1 + C \quad \implies \quad C = -2
+$$
+
+Setter vi inn $C = -2$, har vi den spesielle implisitte løsningen:
+
+$$
+y^2 - 4y = x^3 + 2x^2 - 4x - 2
+$$
+
+#### Steg 4: Løs for $y$ med andregradsformelen («crazy technique»)
+Ved første øyekast ser det vanskelig ut å få $y$ alene når vi både har $y^2$ og $-4y$. Men her kommer et kjempesmart triks: vi flytter hele høyresiden over på venstre side og behandler ligningen som en vanlig **andregradsligning i $y$** på formen $ay^2 + by + c = 0$:
+
+$$
+y^2 - 4y - (x^3 + 2x^2 - 4x - 2) = 0
+$$
+
+Her leser vi av koeffisientene (og passer ekstra godt på **minustegnet** foran hele $c$!):
+
+- $a = 1$
+- $b = -4$
+- $c = -(x^3 + 2x^2 - 4x - 2)$
+
+Nå setter vi $a$, $b$ og $c$ rett inn i andregradsformelen $y = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$:
+
+$$
+y = \frac{-(-4) \pm \sqrt{(-4)^2 - 4(1)\big(-(x^3 + 2x^2 - 4x - 2)\big)}}{2(1)}
+$$
+
+Pass på dobbelt minus under rottegnet: $-4 \cdot (-(\dots)) = +4(\dots)$!
+
+$$
+y = \frac{4 \pm \sqrt{16 + 4x^3 + 8x^2 - 16x - 8}}{2}
+$$
+
+Slår vi sammen konstantene $16 - 8 = 8$ inni roten, får vi:
+
+$$
+y = \frac{4 \pm \sqrt{4x^3 + 8x^2 - 16x + 8}}{2}
+$$
+
+Alle leddene under rottegnet er delelige med $4$, så vi kan trekke $\sqrt{4} = 2$ utenfor rottegnet og forkorte hele brøken med $2$:
+
+$$
+y = \frac{4 \pm 2\sqrt{x^3 + 2x^2 - 4x + 2}}{2} = 2 \pm \sqrt{x^3 + 2x^2 - 4x + 2}
+$$
+
+*(Kjapp dobbeltsjekk ved å fullføre kvadratet: legger du til $4$ på begge sider av $y^2 - 4y = x^3 + 2x^2 - 4x - 2$, får du $(y - 2)^2 = x^3 + 2x^2 - 4x + 2$, som med én gang gir $y = 2 \pm \sqrt{x^3 + 2x^2 - 4x + 2}$ – nøyaktig det samme!)*
+
+**Hvilket fortegn ($+$ eller $-$) gjelder for vår startbetingelse?**
+En funksjon kan bare ha én $y$-verdi for hver $x$, så vi må teste startbetingelsen $y(1) = 3$:
+
+- Med $+$: $y(1) = 2 + \sqrt{1^3 + 2(1)^2 - 4(1) + 2} = 2 + \sqrt{1} = 3$ *(stemmer på prikken!)*
+- Med $-$: $y(1) = 2 - \sqrt{1} = 1 \neq 3$
+
+Dermed er den **eksplisitte løsningen**:
+
+$$
+y = 2 + \sqrt{x^3 + 2x^2 - 4x + 2}
+$$
+
+#### Steg 5: Gyldighetsintervall (*interval of validity*)
+Her må vi tenke på to ting samtidig:
+
+1. For at kvadratroten skal gi et reelt tall, må uttrykket under rottegnet være $\ge 0$.
+2. For at løsningen også skal være **deriverbar** (husk at den opprinnelige differensialligningen deler på $2y - 4$, som blir null når $y = 2$ – altså nøyaktig der rotuttrykket blir lik $0$!), må uttrykket under rottegnet være **strengt større enn null**:
+
+$$
+x^3 + 2x^2 - 4x + 2 > 0
+$$
+
+Dette tredjegradspolynomet **lar seg ikke faktorisere ved gruppering** eller med pene heltall for hånd. Bruker vi kalkulator eller Python til å finne det reelle nullpunktet, får vi $x \approx -3{,}37$ (og uttrykket holder seg positivt for alle $x > -3{,}37$).
+
+> **Gyldighetsintervall:** Omtrent $(-3{,}37,\ \infty)$, som trygt inneholder startpunktet $x = 1$.
+
+---
+
+### Eksempel 6: Absoluttverdi og hvorfor knekkpunkter kutter gyldighetsintervallet
+
+Løs startverdiproblemet og finn gyldighetsintervallet (her heter variabelen $t$ i stedet for $x$, akkurat som tid i fysikk!):
+
+$$
+t\,\frac{dy}{dt} = y, \qquad y(1) = e
+$$
+
+#### Steg 1: Separer variablene
+Vi deler begge sider på $y$ og på $t$, og ganger med $dt$:
+
+$$
+\frac{1}{y}\,dy = \frac{1}{t}\,dt
+$$
+
+#### Steg 2: Integrer begge sider
+Begge sidene har det velkjente $\ln$-integralet (husk absoluttverditegnene!):
+
+$$
+\int \frac{1}{y}\,dy = \int \frac{1}{t}\,dt
+$$
+
+$$
+\ln|y| = \ln|t| + C
+$$
+
+Dette er den generelle **implisitte løsningen**.
+
+#### Steg 3: Finn konstanten $C$ med startbetingelsen $(1, e)$
+Vi setter inn $t = 1$ og $y = e$:
+
+$$
+\ln|e| = \ln|1| + C
+$$
+
+Vi husker at $\ln e = 1$ og $\ln 1 = 0$:
+
+$$
+1 = 0 + C \quad \implies \quad C = 1
+$$
+
+Den spesielle implisitte løsningen er altså:
+
+$$
+\ln|y| = \ln|t| + 1
+$$
+
+#### Steg 4: Løs for $y$ (eksplisitt løsning)
+Vi tar $e$ opphøyd i hver side for å fjerne logaritmene, og bruker potensregelen $e^{a + b} = e^a \cdot e^b$:
+
+$$
+e^{\ln|y|} = e^{\ln|t| + 1} = e^{\ln|t|} \cdot e^1
+$$
+
+$$
+|y| = |t| \cdot e = e|t|
+$$
+
+Siden startbetingelsen krever at $y(1) = e > 0$, velger vi den positive grenen:
+
+$$
+y = e|t|
+$$
+
+#### Steg 5: Finn gyldighetsintervallet (*interval of validity*)
+Her er en klassisk felle som det er kjempenyttig å se én gang for alle!
+
+Tenk på hvordan grafen til en vanlig absoluttverdifunksjon ser ut (for eksempel $y = 3|x|$, eller vår $y = e|t|$): den danner en skarp **V-form** med spissen nede i $t = 0$.
+
+- I $t = 0$ er funksjonen **kontinuerlig** (grafen henger sammen),
+- **men den er IKKE deriverbar i $t = 0$** fordi den har et skarpt knekkpunkt! (I tillegg ville den opprinnelige differensialligningen $\frac{dy}{dt} = \frac{y}{t}$ delt på $0$ i $t = 0$.)
+
+Husk at gyldighetsintervallet krever at løsningen er både **kontinuerlig og deriverbar** på hele intervallet. Derfor kuttes tallinjen ved $t = 0$ i to deler: $(-\infty, 0)$ og $(0, \infty)$.
+
+Siden startbetingelsen vår er oppgitt ved $t = 1$ (som er større enn $0$), er det den høyre halvdelen som gjelder:
+
+> **Gyldighetsintervall:** $(0,\ \infty)$
+>
+> *(Fin bonus: Siden $t > 0$ på hele gyldighetsintervallet, er $|t| = t$, så på dette intervallet kan den eksplisitte løsningen forenkles helt ned til den rette linjen $y = et$!)*
+
+---
+
+### Eksempel 7: Singulære løsninger – løsningen vi «mistet» da vi delte
+
+Finn både den generelle eksplisitte løsningen og eventuelle **singulære løsninger** til:
+
+$$
+\frac{dy}{dx} = (y - 3)^2
+$$
+
+#### Steg 1: Separer variablene (og merk deg hva vi deler på!)
+Vi deler begge sider på $(y - 3)^2$ og ganger med $dx$:
+
+$$
+\frac{1}{(y - 3)^2}\,dy = dx
+$$
+
+> **Viktig varsellampe:** I det øyeblikket vi deler på $(y - 3)^2$, forutsetter vi automatisk at $y \neq 3$ gjennom hele resten av regningen! Vi noterer oss $y = 3$ i margen, så vi kan sjekke den separat til slutt.
+
+#### Steg 2: Integrer begge sider med $u$-substitusjon
+Vi setter opp integralene:
+
+$$
+\int \frac{1}{(y - 3)^2}\,dy = \int dx
+$$
+
+På venstre side gjør vi en rask **$u$-substitusjon**:
+
+- $u = y - 3 \quad \implies \quad du = 1\,dy = dy$
+
+Da blir integralet kjempeenkelt med vanlig potensregel:
+
+$$
+\int \frac{1}{u^2}\,du = \int 1\,dx \quad \implies \quad \int u^{-2}\,du = \int 1\,dx
+$$
+
+$$
+-\frac{1}{u} = x + C
+$$
+
+Setter vi tilbake $u = y - 3$, får vi den **implisitte løsningen**:
+
+$$
+-\frac{1}{y - 3} = x + C
+$$
+
+#### Steg 3: Løs for $y$ (generell eksplisitt løsning)
+Vi snur brøken (ganger med $y - 3$ og deler på $-(x + C)$):
+
+$$
+y - 3 = -\frac{1}{x + C}
+$$
+
+Flytter vi $-3$ over på høyre side, får vi den **generelle eksplisitte løsningen**:
+
+$$
+y = 3 - \frac{1}{x + C}
+$$
+
+#### Steg 4: Sjekk for singulær løsning (*singular solution*)
+Nå går vi tilbake til varsellampen vår fra steg 1: *Hvilken verdi av $y$ fikk $\frac{1}{(y - 3)^2}\,dy = dx$ til å «eksplodere» (dele på null)?*
+
+Svaret var **$y = 3$**. La oss teste den konstante funksjonen $y(x) = 3$ direkte i den **opprinnelige** differensialligningen $\frac{dy}{dx} = (y - 3)^2$:
+
+- **Venstre side:** $\frac{d}{dx}(3) = 0$ (den deriverte av en konstant er alltid $0$).
+- **Høyre side:** $(3 - 3)^2 = 0^2 = 0$.
+
+Venstre side er lik høyre side ($0 = 0$), så **$y = 3$ er faktisk en 100 % gyldig løsning!**
+
+Men kan vi få $y = 3$ ut av den generelle formelen $y = 3 - \frac{1}{x + C}$ ved å velge et vanlig tall for $C$? **Nei**, for brøken $-\frac{1}{x + C}$ kan aldri bli eksakt lik $0$ for noen endelig verdi av $C$.
+
+> **Singulær løsning:** $y = 3$
+>
+> En *singulær løsning* er altså en ekte løsning av differensialligningen som ikke lar seg fange opp av den generelle løsningsfamilien (ingen verdi av $C$ gir den). I separable ligninger finner du dem alltid ved å sjekke hvilke $y$-verdier som gjør uttrykket vi delte på lik null!
+
 ---
 
 ## Hurtigoppsummering
@@ -348,13 +724,16 @@ Akkurat som i Eksempel 2 står $y$ både utenfor og inni logaritmen, så her lar
 | Begrep / Teknikk | Hva det er | Når bruker du det? |
 | :--- | :--- | :--- |
 | **Separabel ligning** | $\frac{dy}{dx} = g(x)h(y)$ | Når du klarer å samle alle $y$ på venstre side og alle $x$ på høyre side |
-| **Implisitt løsning** | $H(y) = G(x) + C$ | Når $y$ ikke står alene (ofte sluttresultatet hvis $y$ både står inni og utenfor f.eks. $\ln y$) |
-| **Eksplisitt løsning** | $y = f(x)$ | Når du klarer å løse ligningen for $y$ helt alene |
-| **Startverdiproblem (IVP)** | Diffligning + punkt $(x_0, y_0)$ | Når du skal finne den eksakte verdien til $C$ og oppgi gyldighetsintervallet |
+| **Implisitt løsning** | $H(y) = G(x) + C$ | Når $y$ ikke står alene (ofte mellomsteg før du finner $C$ eller løser for $y$) |
+| **Eksplisitt løsning** | $y = f(x)$ | Når du klarer å rydde $y$ helt alene på venstre side |
+| **Startverdiproblem (IVP)** | Diffligning + punkt $(x_0, y_0)$ | Når du skal finne den eksakte verdien til $C$ (og velge riktig $\pm$-gren) |
+| **Gyldighetsintervall** | Største åpne intervall rundt $x_0$ | Der løsningen er både **kontinuerlig** og **deriverbar** (pass på brøker, røtter og knekkpunkter som $|t|$!) |
 | **Delvis integrasjon** | $\int u\,dv = uv - \int v\,du$ | På produkter som $y^2 \ln y$ der én faktor blir enklere av å deriveres |
 | **Faktorisering ved gruppering** | $x(y+3) - 1(y+3) = (y+3)(x-1)$ | Når telleren har fire ledd og ser «umulig» å separere ved første øyekast |
 | **Polynomdivisjon** | $\frac{y - 2}{y + 3} = 1 - \frac{5}{y + 3}$ | Når graden i telleren er større enn eller lik graden i nevneren |
-| **$u$-substitusjon** | $u = y + 3 \implies du = dy$ | Når du har en enkel kjerne inni f.eks. $\frac{1}{y + 3}$ |
+| **$u$-substitusjon** | $u = y - 3 \implies du = dy$ | Når du har en enkel kjerne inni en brøk eller potens |
+| **Andregradsformelen på $y$** | $ay^2 + by + c = 0$ | Når den implisitte løsningen inneholder både $y^2$ og $y$ («crazy technique») |
+| **Singulær løsning** | F.eks. $y = 3$ for $y' = (y - 3)^2$ | En gyldig løsning som ble «mistet» da vi delte på $h(y) = 0$, og som ingen $C$ kan gi |
 
 ---
 

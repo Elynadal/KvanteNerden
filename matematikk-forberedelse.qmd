@@ -5,9 +5,7 @@ description: "Repetisjon, steg-for-steg-eksempler og matematisk verktøykasse fo
 # image: images/matematikk-forberedelse.jpg
 # image-alt: "Illustrasjon til matematikkforberedelse."
 ---
-
-<!-- Fjern kommentartegnene rundt linjen under når du har lagt til et forsidebilde i images/-mappen: -->
-<!-- ![](images/matematikk-forberedelse.jpg){fig-alt="Illustrasjon til matematikkforberedelse med formler for differensialligninger og Taylorpolynomer." width="100%"} -->
+![](images/difflikning-bilde.jpg){fig-alt="Illustrasjon til matematikkforberedelse med formler for differensialligninger og Taylorpolynomer." width="100%"}
 
 Her samler jeg matematiske repetisjoner, utledninger og fullt utregnede eksempler som bygger verktøykassen jeg trenger i fysikk og kvanteteknologi.
 
