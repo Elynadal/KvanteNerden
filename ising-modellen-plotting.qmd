@@ -1,0 +1,236 @@
+---
+title: "Plotting av den transverse Ising-modellen: Egenverdier og egenvektorer for to spinn"
+description: "Python-simulering og grafisk analyse av to-spinn 1D TFIM: hvordan egenverdiene lambda og grunntilstandens egenvektor endrer seg med magnetfeltet g for J = +1 og J = -1."
+image: images/plot-1.jpeg
+image-alt: "Tre grafer side ved side for 2-spinn TFIM: egenverdier lambda mot magnetfeltet g for J = ±1, samt sannsynlighetene i grunntilstandens egenvektor for J = +1 og J = -1."
+---
+
+## Hva oppgaven går ut på
+
+Oppgaven går ut på å ta $4 \times 4$-Hamilton-matrisen $H$ vi nettopp regnet ut for to spinn, skrive et Python-program som løser egenverdiproblemet $H\mathbf{v} = \lambda \mathbf{v}$ for mange ulike verdier av magnetfeltet $g$, og deretter **plotte egenverdiene $\lambda$ som funksjon av $g$**, undersøke hvordan **grunntilstandens egenvektor** roterer over i tilstanden $\vert{}+\rangle \otimes \vert{}+\rangle$, og sammenligne hva som skjer når du snur koblingen fra **$J = +1$ til $J = -1$**.
+
+Her er de fire byggesteinene i eksperimentet:
+
+- **$J = 1$ (energiskalaen):** I den ferdige formelen for grunntilstanden, $E_0 = -J\sqrt{1 + 4(g/J)^2}$, ser du at fysikken egentlig bare styres av *forholdet* mellom feltet $g$ og nabokoblingen $J$. Ved å låse $J = 1$ bestemmer vi målestokken vår, slik at tallet $g$ du sender inn i Python er nøyaktig det samme som forholdet $g/J$, og alle energiene måles i enheter av $J$.
+
+- **Sende inn verdier av $g$:** I stedet for å bare regne ut matrisen $H$ for ett enkelt tall, lager du en lang rekke med $g$-verdier i Python (for eksempel 200 punkter jevnt fordelt fra $g = 0$ til $g = 3$). For hver eneste $g$ bygger du en ny $4 \times 4$-matrise $H$ og finner alle fire egenverdiene $\lambda$ og de fire egenvektorene.
+
+- **Se på energi og egenvektor – samt Ket $\vert{}+\rangle$ og Bra $\langle +\vert{}$:** Energiene alene viser bare *hvor mye* energi systemet har, mens **egenvektoren** $\mathbf{v}_0 = [v_1, v_2, v_3, v_4]^T$ til den laveste energien $E_0$ forteller *hva spinnene faktisk gjør*. Her kommer også begrepene **Ket $\vert{}+\rangle$** og **Bra $\langle +\vert{}$** til sin rett! Fra [forberedelsen](ising-modellen-forberedelse.qmd) vet vi at ved sterkt magnetfelt ($g \to \infty$) legger begge spinnene seg langs x-aksen i tilstanden $\vert{}+\rangle \otimes \vert{}+\rangle = \frac{1}{2}[1, 1, 1, 1]^T$. Ved å ta det helt vanlige indreproduktet (prikkproduktet) mellom **Bra-en** $\langle ++\vert{}$ (radvektoren) og **Ket-en** $\vert{}\psi_0\rangle$ (kolonnevektoren fra Python) og kvadrere svaret, får du et tall mellom $0\,\%$ og $100\,\%$ som måler *hvor mye* av grunntilstanden som har blitt til $\vert{}+\rangle \otimes \vert{}+\rangle$:
+
+  $$P(++) = \big\vert{}\langle ++ \mid \psi_0 \rangle\big\vert{}^2 = \big(\mathbf{u}_{++}^T \mathbf{v}_0\big)^2$$
+
+- **Hva skjer hvis $J$ er negativ ($+$ vs. negativ $J$):** Til slutt gjør du nøyaktig samme kjøring med $J = -1$ i stedet for $J = +1$, og sammenligner både energigrafene og egenvektorene.
+
+---
+
+## Python-koden
+
+Her er et rent og godt kommentert Python-skript som gjør **nøyaktig** alle punktene over. Det lager en figur med tre paneler side ved side:
+
+1. **Panel 1:** Alle fire egenverdiene $\lambda$ ($E_0, E_1, E_2, E_3$) plottet mot $g$ (sammen med asymptoten $-2g$).
+2. **Panel 2:** Grunntilstandens egenvektor for $J = +1$ (ferromagnetisk) – sannsynlighet for like spinn, motsatte spinn, og Bra-Ket-overlappet $\vert{}\langle ++ \mid \psi_0 \rangle\vert{}^2$.
+3. **Panel 3:** Grunntilstandens egenvektor for $J = -1$ (antiferromagnetisk) – slik at du ser med egne øyne hvordan egenvektoren snur seg helt rundt selv om energikurvene i Panel 1 er identiske.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+# === 1. BYGGEKLOSSENE FRA LINEÆR ALGEBRA ===
+sigma_z = np.array([[1.0, 0.0], [0.0, -1.0]])
+sigma_x = np.array([[0.0, 1.0], [1.0, 0.0]])
+I = np.eye(2)
+
+# Kronecker-produktene (de tre 4x4-matrisene fra forberedelsen)
+ZZ = np.kron(sigma_z, sigma_z)
+XI = np.kron(sigma_x, I)
+IX = np.kron(I, sigma_x)
+
+# Ket |+> for ett spinn, og |++> = |+> ⊗ |+> for to spinn (paramagnetisk grense)
+ket_pluss = np.array([1.0, 1.0]) / np.sqrt(2)
+ket_pluss_pluss = np.kron(ket_pluss, ket_pluss)  # = [0.5, 0.5, 0.5, 0.5]
+
+
+def bygg_H(J, g):
+    """Bygger den 4x4 symmetriske (hermitiske) Hamilton-matrisen for to spinn."""
+    return -J * ZZ - g * (XI + IX)
+
+
+def analyser_modell(J, g_verdier):
+    """
+    Regner ut alle fire egenverdiene lambda og grunntilstandens egenvektor
+    for hver verdi av magnetfeltet g.
+    """
+    n = len(g_verdier)
+    energier = np.zeros((n, 4))
+    p_lik = np.zeros(n)          # P(↑↑) + P(↓↓)
+    p_motsatt = np.zeros(n)      # P(↑↓) + P(↓↑)
+    p_pluss_pluss = np.zeros(n)  # |<++ | psi_0>|^2 (Bra-Ket-overlapp)
+
+    for i, g in enumerate(g_verdier):
+        H = bygg_H(J, g)
+        # np.linalg.eigh utnytter at H er hermitisk/symmetrisk og sorterer fra laveste energi
+        egenverdier, egenvektorer = np.linalg.eigh(H)
+        energier[i] = egenverdier
+
+        # Kolonne 0 er grunntilstanden |psi_0> (hører til laveste egenverdi E_0)
+        psi_0 = egenvektorer[:, 0]
+        sannsynligheter = psi_0 ** 2  # [P(↑↑), P(↑↓), P(↓↑), P(↓↓)]
+
+        p_lik[i] = sannsynligheter[0] + sannsynligheter[3]
+        p_motsatt[i] = sannsynligheter[1] + sannsynligheter[2]
+
+        # Bra <++| ganget med Ket |psi_0> er vanlig prikkprodukt i R^4
+        bra_ket = np.dot(ket_pluss_pluss, psi_0)
+        p_pluss_pluss[i] = bra_ket ** 2
+
+    return energier, p_lik, p_motsatt, p_pluss_pluss
+
+
+# === 2. SETT ENERGISKALAEN J = 1 OG SEND INN VERDIER AV g ===
+# Starter på en bitteliten g (1e-6) så Python velger den symmetriske grunntilstanden ved g ≈ 0
+g_verdier = np.linspace(1e-6, 3.0, 200)
+
+E_pos, lik_pos, mot_pos, pp_pos = analyser_modell(J=+1.0, g_verdier=g_verdier)
+E_neg, lik_neg, mot_neg, pp_neg = analyser_modell(J=-1.0, g_verdier=g_verdier)
+
+# Valgfri bryter: sett til True hvis du vil speile grafen og plotte -lambda i stedet for lambda
+PLOT_MINUS_LAMBDA = False
+fortegn = -1.0 if PLOT_MINUS_LAMBDA else 1.0
+y_tekst = "Negativ egenverdi ($-\\lambda$)" if PLOT_MINUS_LAMBDA else "Energi / egenverdi ($\\lambda$)"
+
+
+# === 3. PLOT RESULTATENE ===
+fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(16, 4.8))
+
+# Panel 1: Alle fire egenverdiene lambda mot g (for J = +1 og J = -1)
+navn = [
+    "$E_0 = -\\sqrt{J^2 + 4g^2}$",
+    "$E_1 = -|J|$",
+    "$E_2 = +|J|$",
+    "$E_3 = +\\sqrt{J^2 + 4g^2}$",
+]
+for k in range(4):
+    ax1.plot(g_verdier, fortegn * E_pos[:, k], linewidth=2.2, label=navn[k])
+
+# Legger J = -1 oppå som prikker for å vise at egenverdiene er 100 % identiske
+ax1.plot(g_verdier[::12], fortegn * E_neg[::12, 0], "ko", markersize=3.5, alpha=0.6, label="$E_0$ for $J = -1$")
+ax1.plot(g_verdier, fortegn * (-2 * g_verdier), "k--", alpha=0.45, label="Asymptote $-2g$")
+ax1.set_title("Egenverdier $\\lambda$ mot $g$ ($J = \\pm 1$)")
+ax1.set_xlabel("Magnetfelt $g$ (energiskala $|J| = 1$)")
+ax1.set_ylabel(y_tekst)
+ax1.legend(fontsize=8)
+ax1.grid(True, alpha=0.3)
+
+# Panel 2: Grunntilstandens egenvektor for J = +1 (ferromagnetisk)
+ax2.plot(g_verdier, lik_pos * 100, linewidth=2.2, label="$P(\\uparrow\\uparrow) + P(\\downarrow\\downarrow)$ (lik)")
+ax2.plot(g_verdier, mot_pos * 100, linewidth=2.2, label="$P(\\uparrow\\downarrow) + P(\\downarrow\\uparrow)$ (motsatt)")
+ax2.plot(g_verdier, pp_pos * 100, "k--", linewidth=2, label="$|\\langle ++ | \\psi_0 \\rangle|^2$ (langs x)")
+ax2.set_title("Grunntilstandens egenvektor ($J = +1$)")
+ax2.set_xlabel("Magnetfelt $g$")
+ax2.set_ylabel("Sannsynlighet (%)")
+ax2.set_ylim(-3, 105)
+ax2.legend(fontsize=8)
+ax2.grid(True, alpha=0.3)
+
+# Panel 3: Grunntilstandens egenvektor for J = -1 (antiferromagnetisk)
+ax3.plot(g_verdier, lik_neg * 100, linewidth=2.2, label="$P(\\uparrow\\uparrow) + P(\\downarrow\\downarrow)$ (lik)")
+ax3.plot(g_verdier, mot_neg * 100, linewidth=2.2, label="$P(\\uparrow\\downarrow) + P(\\downarrow\\uparrow)$ (motsatt)")
+ax3.plot(g_verdier, pp_neg * 100, "k--", linewidth=2, label="$|\\langle ++ | \\psi_0 \\rangle|^2$ (langs x)")
+ax3.set_title("Grunntilstandens egenvektor ($J = -1$)")
+ax3.set_xlabel("Magnetfelt $g$")
+ax3.set_ylabel("Sannsynlighet (%)")
+ax3.set_ylim(-3, 105)
+ax3.legend(fontsize=8)
+ax3.grid(True, alpha=0.3)
+
+plt.tight_layout()
+# Fjern #-tegnet under hvis du vil lagre figuren direkte som bildefil:
+# plt.savefig("images/plot-1.jpeg", dpi=200, bbox_inches="tight")
+plt.show()
+
+
+# === 4. SKRIV UT TALLSAMMENLIGNING I TERMINALEN ===
+maks_forskjell = np.max(np.abs(E_pos - E_neg))
+print(f"Største forskjell i egenverdier mellom J = +1 og J = -1: {maks_forskjell:.2e}")
+
+for J_test, navn_type in [(+1.0, "Ferromagnetisk"), (-1.0, "Antiferromagnetisk")]:
+    H = bygg_H(J_test, g=0.2)
+    verdier, vektorer = np.linalg.eigh(H)
+    v0 = vektorer[:, 0]
+    if v0[np.argmax(np.abs(v0))] < 0:
+        v0 = -v0  # Gir pent plussfortegn i utskriften
+    print(f"\n=== J = {J_test:+.0f} ({navn_type}), g = 0.2 ===")
+    print("Egenverdier [E0, E1, E2, E3]:      ", np.round(verdier, 4))
+    print("Grunntilstand [↑↑, ↑↓, ↓↑, ↓↓]:    ", np.round(v0, 4))
+    print("Sannsynligheter |v0|^2 (%):        ", np.round((v0 ** 2) * 100, 1))
+    print(f"Bra-Ket overlapp |<++|psi0>|^2:     {(np.dot(ket_pluss_pluss, v0) ** 2) * 100:.1f} %")
+```
+
+---
+
+## Tre konkrete ting å legge merke til når du kjører skriptet
+
+1. **Hvorfor vi starter på `g = 1e-6` i stedet for eksakt `0.0`:**
+   Ved eksakt $g = 0$ har $E_0 = -1$ og $E_1 = -1$ nøyaktig samme verdi (degenerasjon), så `np.linalg.eigh` står fritt til å velge en hvilken som helst blanding av $|\uparrow\uparrow\rangle$ og $|\downarrow\downarrow\rangle$ som første egenvektor. Ved å starte på bittelille $g = 0{,}000001$ brytes degenerasjonen ørlite, og Python velger alltid den rette, symmetriske grunntilstanden $\frac{1}{\sqrt{2}}(|\uparrow\uparrow\rangle + |\downarrow\downarrow\rangle)$ slik at grafen starter helt pent og glatt.
+
+2. **De svarte prikkene oppå den blå linjen i Panel 1:**
+   De svarte prikkene er grunntilstandsenergien $E_0$ for **$J = -1$**, tegnet rett oppå kurven for **$J = +1$**. At de lander *midt på* den blå linjen hele veien, viser visuelt at egenverdiene ikke skiller mellom ferromagnetisk og antiferromagnetisk kobling.
+
+3. **Bytte mellom $\lambda$ og $-\lambda$ med ett ord:**
+   Skulle du ha lyst til å se hvordan grafen ser ut hvis man bokstavelig talt plotter $-\lambda$, endrer du bare `PLOT_MINUS_LAMBDA = False` til `True` i skriptet og kjører på nytt – da snus hele Panel 1 opp-ned.
+
+---
+
+## Resultatet: Grafene fra simuleringen
+
+![Resultat fra Python-simuleringen for to spinn i 1D TFIM: egenverdiene $\lambda$ mot magnetfeltet $g$ til venstre, og sannsynlighetene i grunntilstandens egenvektor for $J = +1$ (midten) og $J = -1$ (høyre).](images/plot-1.jpeg){fig-alt="Tre grafer side ved side for 2-spinn TFIM: til venstre egenverdiene lambda mot magnetfeltet g for J = ±1, i midten sannsynlighetene i grunntilstandens egenvektor for J = +1, og til høyre sannsynlighetene i grunntilstandens egenvektor for J = -1." width="100%"}
+
+---
+
+## Analyse av grafene
+
+### Graf 1 (til venstre): Energinivåene – egenverdiene $\lambda$ mot $g$
+
+Den venstre grafen viser alle de fire mulige energinivåene (egenverdiene $\lambda$ til $4 \times 4$-matrisen $H$) når vi låser styrken på nabokoblingen til $|J| = 1$ og gradvis øker magnetfeltet $g$ fra $0$ til $3{,}0$.
+
+- **To helt flate linjer ($E_1$ i oransje og $E_2$ i grønt):** Disse to nivåene ligger bom stille på $-1$ og $+1$ uansett hvor sterkt magnetfeltet blir. Grunnen er at egenvektorene deres ($\frac{1}{\sqrt{2}}(|\uparrow\uparrow\rangle - |\downarrow\downarrow\rangle)$ og $\frac{1}{\sqrt{2}}(|\uparrow\downarrow\rangle - |\downarrow\uparrow\rangle)$) har motsatte fortegn, slik at spinn-flippene fra $\sigma^x$-leddet kansellerer hverandre til null.
+
+- **To buede, speilsymmetriske kurver ($E_0$ i blått og $E_3$ i rødt):** Ved $g = 0$ starter grunntilstanden $E_0$ helt inntil $E_1$ på $-1$, og den øverste tilstanden $E_3$ starter helt inntil $E_2$ på $+1$. Så snart magnetfeltet skrus på ($g > 0$), løftes denne dobbelt-degenerasjonen: $E_0 = -\sqrt{J^2 + 4g^2}$ synker jevnt nedover, mens $E_3 = +\sqrt{J^2 + 4g^2}$ stiger nøyaktig like mye oppover.
+
+- **Den grå, stiplede asymptoten ($-2g$):** Når $g$ blir stor, drukner nabokoblingen $J^2$ ved siden av $4g^2$ under rottegnet, slik at $E_0 \approx -2g$. Du ser visuelt hvordan den blå kurven legger seg tettere og tettere inntil den rette, stiplede linjen jo lenger til høyre du kommer – et tegn på at de to spinnene i praksis bare merker det ytre feltet.
+
+- **De svarte prikkene oppå den blå linjen ($E_0$ for $J = -1$):** Dette er grafens første store poeng. Prikkene som representerer negativ kobling ($J = -1$) lander **midt oppå** kurven for positiv kobling ($J = +1$). Fordi $J$ står i andre potens under rottegnet (og $\pm|J|$ bare bytter plass), gir $J = +1$ og $J = -1$ **100 % identiske energinivåer**. Ser man bare på egenverdiene, ser de to modellene helt like ut.
+
+### Graf 2 (i midten): Grunntilstandens egenvektor for $J = +1$ (ferromagnetisk)
+
+For å se hva spinnene faktisk *gjør* i tilstanden med lavest energi ($E_0$), må vi kikke inn i selve egenvektoren $|\psi_0\rangle$ og se på sannsynlighetene for å måle ulike spinn-mønstre.
+
+- **Blå kurve – like spinn ($P(\uparrow\uparrow) + P(\downarrow\downarrow)$):** Når $J = +1$, belønnes nabospinn som peker samme vei langs z-aksen. Ved $g = 0$ starter derfor den blå kurven på **$100\,\%$** (spinnene er helt enige langs z-aksen). Når vi skrur opp magnetfeltet $g$, faller den gradvis ned mot rundt $58\,\%$ ved $g = 3{,}0$ og nærmer seg $50\,\%$ i grensen mot uendelig.
+
+- **Oransje kurve – motsatte spinn ($P(\uparrow\downarrow) + P(\downarrow\uparrow)$):** Ved $g = 0$ starter denne på **$0\,\%$**, fordi det koster ekstra energi å peke motsatt vei. Etter hvert som magnetfeltet vipper spinnene rundt, klatrer den jevnt oppover mot rundt $42\,\%$ ved $g = 3{,}0$ (og nærmer seg $50\,\%$).
+
+- **Svart, stiplet kurve – overlapp med x-aksen ($|\langle ++ \mid \psi_0 \rangle|^2$):** Denne måler hvor mye av grunntilstanden som har lagt seg sideveis langs x-aksen i den paramagnetiske tilstanden $|+\rangle \otimes |+\rangle$. Den starter på **$50\,\%$** ved $g = 0$ (fordi $\frac{1}{\sqrt{2}}(|\uparrow\uparrow\rangle + |\downarrow\downarrow\rangle)$ allerede har 50 % overlapp med $\frac{1}{2}(|\uparrow\uparrow\rangle + |\uparrow\downarrow\rangle + |\downarrow\uparrow\rangle + |\downarrow\downarrow\rangle)$), krysser den blå kurven akkurat ved **$g = 0{,}5$** (der begge er $\approx 85{,}4\,\%$), og stiger helt opp til over **$99\,\%$** ved $g = 3{,}0$.
+
+Når spinnene legger seg langs x-aksen (svart kurve nær $100\,\%$), oppfører hvert spinn seg som et 50/50-myntkast hvis du måler det langs z-aksen. Det er grunnen til at sannsynligheten for like spinn (blå) og motsatte spinn (oransje) begge nærmer seg **$50\,\%$** helt til høyre i grafen.
+
+### Graf 3 (til høyre): Grunntilstandens egenvektor for $J = -1$ (antiferromagnetisk)
+
+Den høyre grafen løser mysteriet fra Graf 1: selv om energiene var kliss like for $J = +1$ og $J = -1$, har **blå og oransje kurve byttet plass fullstendig**!
+
+- **Oransje kurve dominerer ved lav $g$:** Når $J = -1$, snus fortegnet på nabokoblingen, slik at systemet tjener energi på at nabospinn peker i **motsatt retning** (antiferromagnetisk orden). Derfor starter $P(\uparrow\downarrow) + P(\downarrow\uparrow)$ på **$100\,\%$** ved $g = 0$, mens sannsynligheten for like spinn (blå) starter på **$0\,\%$**.
+
+- **Den svarte, stiplede kurven er uendret:** Uansett om nabospinnene startet med å ville være like eller motsatte langs z-aksen, tvinger et sterkt nok sideveis magnetfelt $g$ begge spinnene over langs x-aksen i akkurat samme takt. Ved $g = 0{,}5$ krysser den svarte kurven den oransje på rundt $85{,}4\,\%$, og ved $g = 3{,}0$ er også dette systemet over $99\,\%$ i tilstanden $|+\rangle \otimes |+\rangle$.
+
+---
+
+## Det viktigste du leser ut av figuren som helhet
+
+Sett under ett illustrerer de tre panelene to sentrale poenger i både lineær algebra og kvantefysikk:
+
+1. **Energiene alene forteller ikke hele sannheten:** Graf 1 viser identiske egenverdier for $J = +1$ og $J = -1$, men Graf 2 og 3 avslører at de tilhørende egenvektorene beskriver to helt ulike fysiske ordener ved svakt felt (ferromagnetisk mot antiferromagnetisk).
+
+2. **Ingen skarp faseovergang for to spinn:** Alle kurvene i figuren bøyer seg mykt og kontinuerlig uten brå knekkpunkter. For bare to spinn glir systemet gradvis fra z-orden til x-orden – det er først når vi øker antall spinn (slik som mot $N = 8$ og videre) at overgangen rundt $g/|J| = 1$ begynner å skarpne til en ekte kvantefaseovergang.
+
+---
+
+[← Forrige: Forberedelse og teori](ising-modellen-forberedelse.qmd) | [Tilbake til Ising-modellen](ising-modellen.qmd) | [Fagene mine](fag.qmd)

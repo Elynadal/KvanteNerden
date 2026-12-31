@@ -13,4 +13,4 @@ Her samler jeg notater og forklaringer etter hvert som jeg jobber meg gjennom st
 
 - [**Introduksjon til Kvanteteknologi (FYS1140)**](fys1140.qmd) *(kommer snart)*
 - [**Klassisk mekanikk (FYS1105)**](fys1105.qmd) *(kommer snart)*
-- [**Prøveforskning på den transverse Ising-modellen**](ising-modellen.qmd) *(kommer snart)*
+- [**Prøveforskning på den transverse Ising-modellen**](ising-modellen.qmd) 

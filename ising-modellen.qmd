@@ -7,7 +7,8 @@ image-alt: "Humoristisk illustrasjon av en 1D transvers Ising-kjede med spinn-fi
 
 ![](images/ising-modellen.jpg){fig-alt="Humoristisk illustrasjon av en 1D transvers Ising-kjede der små spinn-figurer forsøker å stå på linje i ferromagnetisk orden (J > 0) mens en stor kobberspole skyter ut et transversalt felt hx som skaper superposisjon, kvantefluktuasjoner og kvantefaseovergang til kaos" width="100%"}
 
-Her dokumenterer jeg egne eksperimenter, simuleringer og forståelse av den transverse Ising-modellen (TFIM).
+Jeg deltar på forskningserfaring med den transverse Ising-modellen og jeg skal bruke KI som 
+studiepartner. Så mye på denne siden kommer fra Gemini eller Claude.
 
 ## Målet med prosjektet
 
@@ -27,10 +28,15 @@ Er du nysgjerrig på hva disse symbolene faktisk betyr i praksis – helt uten f
 
 ## Logg og simuleringer
 
+Når matematikken for to spinn er på plass, er neste steg å la Python løse egenverdiproblemet for mange ulike verdier av magnetfeltet $g$ og visualisere resultatene. Her finner du koden, grafene og analysen av både egenverdiene $\lambda$ og grunntilstandens egenvektor for $J = +1$ og $J = -1$:
+
+**[Gå til plottingen: Egenverdier, egenvektorer og grafanalyse for to spinn →](ising-modellen-plotting.qmd)**
+
+### Oversikt over stegene i prosjektet
+
 - [Forberedelse: Spinn, Pauli-matriser, tensorprodukt og egenverdier](ising-modellen-forberedelse.qmd)
-- Oppsett av modell og parametere
-- Numeriske forsøk i Python
-- Observasjoner og faseoverganger
+- [Plottingen: Python-simulering, grafer og analyse for to spinn ($J = +1$ vs. $J = -1$)](ising-modellen-plotting.qmd)
+- Videre utforskning: Flere spinn ($N = 8$) og observasjoner av kvantefaseoverganger
 
 ---
 
