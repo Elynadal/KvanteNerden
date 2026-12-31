@@ -1,0 +1,250 @@
+---
+title: "Klassisk mekanikk – Del 1: Vektorer, derivasjon og Newtons lover"
+description: "En pedagogisk gjennomgang av grunnmuren i klassisk mekanikk: rom, tid, vektorregning, kraftmoment, derivasjon av vektorer, masse, punktmasse, bevegelsesmengde og Newtons lover."
+# Fjern #-tegnet under når du har lagt inn et eget bilde i images/-mappen:
+# image: images/klassisk-mekanikk.jpg
+# image-alt: "Illustrasjon til klassisk mekanikk."
+---
+
+For å forberede meg til dette faget, har jeg begynt fra starten på Classical Mechanics av Taylor. 
+Jeg skriver notater og får Gemini til å renskrive dem og skrive koden for å få det fint på nettsiden.
+
+Klassisk mekanikk handler i bunn og grunn om å beskrive og forutsi hvordan fysiske gjenstander beveger seg – alt fra en kaffekopp på et bord til planeter i bane rundt solen.
+
+Hele faget hviler på fire grunnleggende byggesteiner: **rom** (hvor er tingen?), **tid** (når er den der?), **masse** (hvor tung er den å dytte i gang?) og **kraft** (hva dytter eller drar i den?). I dette notatet går vi gjennom den matematiske verktøykassen som binder disse fire begrepene sammen.
+
+---
+
+## Del 1: Posisjon og vektorer i rommet
+
+For å fortelle nøyaktig hvor en partikkel befinner seg i et tredimensjonalt rom, holder det ikke med ett enkelt tall – vi trenger en **posisjonsvektor** $\mathbf{r}$ som peker fra origo $(0, 0, 0)$ til punktet der partikkelen er.
+
+Vi kan skrive denne vektoren på to helt likeverdige måter ved hjelp av tre enhetsvektorer (piler med lengde $1$ som peker langs $x$-, $y$- og $z$-aksen):
+
+$$
+\mathbf{r} = x\hat{x} + y\hat{y} + z\hat{z}
+$$
+
+$$
+\mathbf{r} = x\hat{i} + y\hat{j} + z\hat{k}
+$$
+
+Her betyr $\hat{x}$ og $\hat{i}$ nøyaktig det samme (enhetsvektoren langs $x$-aksen), $\hat{y}$ og $\hat{j}$ peker langs $y$-aksen, og $\hat{z}$ og $\hat{k}$ peker langs $z$-aksen. Den lille «hatten» ($\hat{\ }$) betyr alltid i fysikk at vektoren har **lengde lik $1$** – den forteller bare *retning*.
+
+### Lengden (størrelsen) til en vektor
+
+Hvor langt unna origo er partikkelen egentlig? Da bruker vi Pytagoras' setning i tre dimensjoner. Skriver vi komponentene som $(r_1, r_2, r_3)$ (det samme som $(x, y, z)$), blir lengden $|\mathbf{r}|$:
+
+$$
+|\mathbf{r}| = \sqrt{r_1^2 + r_2^2 + r_3^2} = \sqrt{\mathbf{r} \cdot \mathbf{r}}
+$$
+
+At lengden også kan skrives som $\sqrt{\mathbf{r} \cdot \mathbf{r}}$, henger direkte sammen med prikkproduktet under.
+
+---
+
+## Del 2: To måter å gange vektorer på
+
+Når vi har to vektorer $\mathbf{r}$ og $\mathbf{s}$, finnes det to helt ulike måter å «gange» dem sammen på i fysikk. Den ene gir oss et vanlig **tall** (en skalar), mens den andre gir oss en **ny vektor**.
+
+### 1. Prikkproduktet (skalarproduktet): $\mathbf{r} \cdot \mathbf{s}$
+
+Prikkproduktet måler i hvor stor grad to vektorer peker i **samme retning**. Det kan regnes ut på to måter – enten geometrisk med vinkelen $\theta$ mellom dem, eller algebraisk ved å gange sammen komponent for komponent:
+
+$$
+\mathbf{r} \cdot \mathbf{s} = r s \cos\theta = r_1 s_1 + r_2 s_2 + r_3 s_3
+$$
+
+*(Her er $r = |\mathbf{r}|$ og $s = |\mathbf{s}|$ lengdene til de to vektorene.)*
+
+- Peker vektorene i **samme retning** ($\theta = 0^\circ$), er $\cos 0^\circ = 1$, og prikkproduktet er så stort som mulig.
+- Står de **vinkelrett på hverandre** ($\theta = 90^\circ$), er $\cos 90^\circ = 0$, og prikkproduktet blir nøyaktig $0$.
+- Tar du prikkproduktet av en vektor med seg selv ($\mathbf{r} \cdot \mathbf{r}$), får du $r_1^2 + r_2^2 + r_3^2 = |\mathbf{r}|^2$.
+
+#### Fysisk eksempel: Arbeid ($W$)
+
+Et av de viktigste eksemplene på prikkprodukt i fysikk er **arbeid** – altså hvor mye energi en kraft overfører når den flytter noe et lite stykke $d\mathbf{r}$:
+
+$$
+dW = \mathbf{F} \cdot d\mathbf{r} \qquad (\text{eller skrevet kort: } W = \mathbf{F} \cdot d\mathbf{r})
+$$
+
+Tenk på å dra en tung kjelke bortover snøen: det er bare den delen av kraften $\mathbf{F}$ som faktisk peker i bevegelsesretningen $d\mathbf{r}$ som gjør arbeid. Hvis du bare løfter rett oppover mens kjelken står stille eller glir rett frem (vinkel $90^\circ$), gjør løftekraften null arbeid i bevegelsesretningen.
+
+---
+
+### 2. Kryssproduktet (vektorproduktet): $\mathbf{r} \times \mathbf{s}$
+
+Mens prikkproduktet måler hvor *parallelle* to vektorer er og gir et tall, måler kryssproduktet hvor *vinkelrette* de er og gir en **helt ny vektor**.
+
+Vi regner ut kryssproduktet ved hjelp av en $3 \times 3$-determinant:
+
+$$
+\mathbf{r} \times \mathbf{s} = \det \begin{bmatrix} \hat{x} & \hat{y} & \hat{z} \\ r_x & r_y & r_z \\ s_x & s_y & s_z \end{bmatrix}
+$$
+
+Utvider vi determinanten langs øverste rad, får vi komponentene rett ut:
+
+$$
+\mathbf{r} \times \mathbf{s} = (r_y s_z - r_z s_y)\hat{x} - (r_x s_z - r_z s_x)\hat{y} + (r_x s_y - r_y s_x)\hat{z}
+$$
+
+Den viktigste geometriske egenskapen til kryssproduktet er enkel å huske:
+
+> **Vektoren $\mathbf{r} \times \mathbf{s}$ står alltid vinkelrett ($\perp$) på både $\mathbf{r}$ og $\mathbf{s}$ samtidig.**
+
+Retningen finner du med **høyrehåndsregelen**: pek fingrene langs den første vektoren ($\mathbf{r}$), bøy dem mot den andre vektoren ($\mathbf{s}$), og tommelen din peker i retningen til $\mathbf{r} \times \mathbf{s}$.
+
+#### Fysisk eksempel: Kraftmoment (Torque, $\boldsymbol{\tau}$)
+
+Når du åpner en dør eller strammer en mutter med skiftenøkkel, handler det ikke bare om hvor hardt du dytter (kraften $\mathbf{F}$), men også *hvor langt fra hengselet* du dytter (posisjonsvektoren $\mathbf{r}$ fra omdreiningspunktet til punktet der kraften virker) og i hvilken vinkel:
+
+$$
+\boldsymbol{\tau} = \mathbf{r} \times \mathbf{F}
+$$
+
+- Dytter du **vinkelrett** på døra helt ytterst ved dørhåndtaket (stor $\mathbf{r}$), får du maksimalt kraftmoment og døra går lett opp.
+- Prøver du å dytte rett *inn mot hengselet* (parallelt med $\mathbf{r}$), blir kryssproduktet null – døra rikker seg ikke.
+- Selve vektoren $\boldsymbol{\tau}$ peker langs rotasjonsaksen (for eksempel oppover eller nedover langs dørhengselet).
+
+---
+
+## Del 3: Bevegelse over tid – derivasjon og prikknotasjon
+
+Fysikk blir først ordentlig levende når ting **flytter på seg** over tid $t$. Da er posisjonen ikke lenger et fast punkt, men en funksjon av tid: $x(t)$ i én dimensjon, eller $\mathbf{r}(t)$ i tre dimensjoner.
+
+### Hva den deriverte faktisk betyr
+
+Den deriverte måler **hvor fort noe endrer seg akkurat nå** (øyeblikksfarten). Vi ser på hvor langt posisjonen har flyttet seg ($\Delta x$) i løpet av et bittelite tidssteg ($\Delta t$), og lar tidssteget krympe mot null:
+
+$$
+\frac{dx}{dt} = \lim_{\Delta t \to 0} \frac{\Delta x}{\Delta t}, \qquad \text{der } \Delta x = x(t + \Delta t) - x(t)
+$$
+
+For en hel posisjonsvektor $\mathbf{r}(t)$ i rommet gjelder nøyaktig samme definisjon:
+
+$$
+\frac{d\mathbf{r}}{dt} = \lim_{\Delta t \to 0} \frac{\Delta \mathbf{r}}{\Delta t}
+$$
+
+I praksis betyr det noe veldig hyggelig: **å derivere en vektor betyr bare å derivere hver av de tre komponentene for seg!** Dermed får vi de tre fartskomponentene:
+
+$$
+v_x = \frac{dx}{dt}, \qquad v_y = \frac{dy}{dt}, \qquad v_z = \frac{dz}{dt}
+$$
+
+### To nyttige derivasjonsregler for vektorer
+
+De vanlige regnereglene du kjenner fra kalkulus, fungerer heldigvis helt likt for vektorer:
+
+1. **Sumregelen:** Den deriverte av en sum er summen av de deriverte:
+
+   $$
+   \frac{d}{dt}(\mathbf{r} + \mathbf{s}) = \frac{d\mathbf{r}}{dt} + \frac{d\mathbf{s}}{dt}
+   $$
+
+2. **Produktregelen (skalar ganget med vektor):** Hvis $f(t)$ er en vanlig tallfunksjon (skalar) og $\mathbf{r}(t)$ er en vektorfunksjon, deriverer vi én faktor av gangen akkurat som vanlig:
+
+   $$
+   \frac{d}{dt}\big(f\mathbf{r}\big) = f\frac{d\mathbf{r}}{dt} + \frac{df}{dt}\mathbf{r}
+   $$
+
+### Newtons prikknotasjon – fysikernes snarvei
+
+Fordi vi deriverer med hensyn på tid $t$ *hele tiden* i klassisk mekanikk, bruker fysikere en kompakt og ryddig snarvei kalt **prikknotasjon** (én prikk per tidsderivasjon):
+
+- **Fart ($\mathbf{v}$)** er posisjon derivert én gang med hensyn på tid:
+
+  $$
+  \mathbf{v} = \frac{d\mathbf{r}}{dt} \equiv \dot{\mathbf{r}}
+  $$
+
+- **Akselerasjon ($\mathbf{a}$)** er fart derivert én gang (eller posisjon derivert to ganger) med hensyn på tid:
+
+  $$
+  \mathbf{a} = \frac{d\mathbf{v}}{dt} \equiv \dot{\mathbf{v}} = \frac{d^2\mathbf{r}}{dt^2} \equiv \ddot{\mathbf{r}}
+  $$
+
+Alle disse skrivemåtene er altså 100 % ekvivalente – $\dot{\mathbf{v}}$ og $\ddot{\mathbf{r}}$ sparer bare masse blekk når ligningene blir lengre!
+
+---
+
+## Del 4: Masse, kraft og punktmasse
+
+Før vi setter opp selve naturlovene, må vi være helt tydelige på hva tre sentrale ord betyr i fysikkens verden:
+
+- **Masse ($m$) – et objekts treghet (*inertia*):**
+  Masse er ikke bare «hvor mye stoff» noe inneholder; i mekanikken er masse først og fremst et mål på **gjenstandens motstand mot å bli akselerert**. En lastebil har stor masse og er tung å få opp i fart (og tung å bremse), mens en tennisball har liten masse og endrer fart med et lite knips.
+
+- **Kraft ($\mathbf{F}$) – et dytt eller et drag (*push or pull*):**
+  Kraft er enhver påvirkning som prøver å endre bevegelsen til et objekt.
+  - Kraft er en **vektor** – den har alltid både en **størrelse** (hvor hardt?) og en **retning** (hvilken vei?).
+  - SI-enheten for kraft er **newton ($\text{N}$)**, der $1\,\text{N} = 1\,\text{kg} \cdot \frac{\text{m}}{\text{s}^2}$ (kraften som trengs for å gi en masse på $1\,\text{kg}$ en akselerasjon på $1\,\text{m}/\text{s}^2$).
+
+- **Punktmasse (partikkel):**
+  I starten av klassisk mekanikk forenkler vi ofte virkelige gjenstander til en **punktmasse** – en tenkt partikkel som har **masse, men ingen utstrekning (null størrelse)**. Hvorfor er det så nyttig? Fordi et matematisk punkt ikke kan spinne rundt sin egen akse! En punktmasse kan derfor bare flytte seg fra sted til sted, og har kun **translasjonsenergi** (bevegelsesenergi knyttet til forflytning: $K = \frac{1}{2}mv^2$), uten at vi trenger å bekymre oss for rotasjon ennå.
+
+---
+
+## Del 5: Newtons lover og bevegelsesmengde
+
+Nå har vi alle brikkene på plass til å formulere reglene som styrer bevegelse i klassisk mekanikk.
+
+### Newtons 1. lov (N1L) – Treghetsloven (*Law of Inertia*)
+
+> **Hvis det ikke virker noen nettokraft på et objekt ($\mathbf{F}_{\text{net}} = \mathbf{0}$), holder det konstant hastighet $\mathbf{v}$.**
+
+Det betyr to ting samtidig:
+- Står tingen stille ($\mathbf{v} = \mathbf{0}$), blir den stående stille.
+- Er den allerede i bevegelse, fortsetter den rett frem med nøyaktig samme fart og retning – helt til en kraft griper inn. (Grunnen til at ting stopper i hverdagen, er ikke at de «går tom for fart», men at friksjon og luftmotstand virker som bremsekrefter!)
+
+### Newtons 2. lov (N2L) – Kraftloven
+
+Hvis kreftene som virker på et objekt *ikke* utligner hverandre, får vi en resulterende nettokraft ($\mathbf{F}_{\text{net}}$) som skaper akselerasjon:
+
+$$
+\mathbf{F}_{\text{net}} = m\mathbf{a} = m\dot{\mathbf{v}} = m\ddot{\mathbf{r}}
+$$
+
+Jo større nettokraft du dytter med, desto større blir akselerasjonen – og jo større masse (treghet) objektet har, desto mindre akselerasjon får du for samme kraft.
+
+### Bevegelsesmengde (Momentum, $\mathbf{p}$) og den mest generelle formen av N2L
+
+I fysikk definerer vi **bevegelsesmengde** (på engelsk *momentum*) som masse ganget med hastighetsvektor:
+
+$$
+\mathbf{p} = m\mathbf{v}
+$$
+
+Bevegelsesmengde er en vektor som fanger opp «hvor mye futt» en gjenstand har i bevegelsen sin – en tung lastebil i lav fart kan ha like mye bevegelsesmengde som en lett kule i enorm fart.
+
+Deriverer vi bevegelsesmengden $\mathbf{p}$ med hensyn på tid (for en konstant masse $m$), får vi:
+
+$$
+\dot{\mathbf{p}} = \frac{d}{dt}(m\mathbf{v}) = m\dot{\mathbf{v}} = m\mathbf{a}
+$$
+
+Siden $\mathbf{F}_{\text{net}} = m\mathbf{a}$, kan vi skrive Newtons 2. lov på en enda renere og mer generell form:
+
+$$
+\mathbf{F} = \dot{\mathbf{p}}
+$$
+
+Med ord betyr dette: **Nettokraften på et objekt er lik endringsraten til bevegelsesmengden over tid.** Denne versjonen er faktisk enda sterkere enn $\mathbf{F} = m\mathbf{a}$, fordi den også fungerer når massen endrer seg underveis (for eksempel i en rakett som brenner drivstoff mens den flyr!).
+
+---
+
+## Hurtigoppsummering
+
+| Begrep | Symbol / Formel | Enkel tolkning |
+| :--- | :--- | :--- |
+| **Posisjonsvektor** | $\mathbf{r} = x\hat{x} + y\hat{y} + z\hat{z}$ | Pil fra origo til der partikkelen er |
+| **Prikkprodukt** | $\mathbf{r} \cdot \mathbf{s} = rs\cos\theta = \sum r_i s_i$ | Gir et **tall** – måler hvor parallelle vektorene er (brukes i arbeid $W = \mathbf{F} \cdot d\mathbf{r}$) |
+| **Kryssprodukt** | $\mathbf{r} \times \mathbf{s}$ (via $3 \times 3$-determinant) | Gir en **vektor** vinkelrett på begge (brukes i kraftmoment $\boldsymbol{\tau} = \mathbf{r} \times \mathbf{F}$) |
+| **Fart og akselerasjon** | $\mathbf{v} = \dot{\mathbf{r}}$, $\quad \mathbf{a} = \dot{\mathbf{v}} = \ddot{\mathbf{r}}$ | Første- og andrederivert av posisjon med hensyn på tid |
+| **Newtons 1. lov (N1L)** | $\mathbf{F}_{\text{net}} = \mathbf{0} \implies \mathbf{v} = \text{konstant}$ | Ingen nettokraft gir uendret bevegelse (treghet) |
+| **Newtons 2. lov (N2L)** | $\mathbf{F}_{\text{net}} = m\mathbf{a} = \dot{\mathbf{p}}$ | Nettokraft endrer bevegelsesmengden $\mathbf{p} = m\mathbf{v}$ |
+
+---
+
+[← Tilbake til Fagene mine](fag.qmd)

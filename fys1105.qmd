@@ -13,8 +13,15 @@ Her samler jeg notater, utledninger og intuisjon fra FYS1105.
 
 *(Kommer snart – oversikt over pensum og viktige sammenhenger.)*
 
+## Forberedelse til faget
+
+Før vi dykker ned i mer avansert mekanikk, lønner det seg å ha grunnmuren helt på plass. Jeg har laget en pedagogisk steg-for-steg-gjennomgang av de første notatene mine – fra posisjonsvektorer, prikk- og kryssprodukt og kraftmoment til derivasjon av vektorer, masse, bevegelsesmengde og Newtons lover:
+
+**[Gå til forberedelsen: Vektorer, derivasjon og Newtons lover →](klassisk-mekanikk-forberedelse.qmd)**
+
 ## Sentrale temaer og notater
 
+- [Forberedelse: Vektorer, kraftmoment, derivasjon og Newtons lover](klassisk-mekanikk-forberedelse.qmd)
 - Newtons lover og bevaringslover
 - Lagrange-mekanikk
 - Hamilton-formalisme og svingninger
