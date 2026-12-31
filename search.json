@@ -188,7 +188,7 @@
     "href": "diffligning-forberedelse.html",
     "title": "Differensialligninger – Del 1: Separable differensialligninger",
     "section": "",
-    "text": "Eksemplene på denne siden er basert på gjennomganger og oppgaver jeg har jobbet meg gjennom hos CalcWorkshop og det er Gemini som har gått gjennom notatene mine og forklart på en pedagogisk måte.\nEn differensialligning er rett og slett en ligning der den ukjente ikke er et tall (som \\(x = 5\\)), men en hel funksjon \\(y(x)\\) – og der ligningen inneholder én eller flere deriverte av funksjonen, som \\(\\frac{dy}{dx}\\).\nI stedet for å fortelle deg verdien til funksjonen direkte, forteller ligningen deg hvordan funksjonen endrer seg. Jobben vår er å regne oss baklengs (ved hjelp av integrasjon) for å finne funksjonen \\(y(x)\\) selv.\nI dette notatet ser vi på den aller første – og mest takknemlige – typen: separable differensialligninger."
+    "text": "En differensialligning er rett og slett en ligning der den ukjente ikke er et tall (som \\(x = 5\\)), men en hel funksjon \\(y(x)\\) – og der ligningen inneholder én eller flere deriverte av funksjonen, som \\(\\frac{dy}{dx}\\).\nI stedet for å fortelle deg verdien til funksjonen direkte, forteller ligningen deg hvordan funksjonen endrer seg. Jobben vår er å regne oss baklengs (ved hjelp av integrasjon) for å finne funksjonen \\(y(x)\\) selv.\nI dette notatet ser vi på den aller første – og mest takknemlige – typen: separable differensialligninger."
   },
   {
     "objectID": "diffligning-forberedelse.html#del-1-hva-er-en-separabel-differensialligning",
@@ -314,7 +314,7 @@
     "href": "klassisk-mekanikk-forberedelse.html",
     "title": "Klassisk mekanikk – Del 1: Vektorer, derivasjon og Newtons lover",
     "section": "",
-    "text": "For å forberede meg til dette faget, har jeg begynt fra starten på Classical Mechanics av Taylor. Jeg skriver notater og får Gemini til å renskrive dem og skrive koden for å få det fint på nettsiden.\nKlassisk mekanikk handler i bunn og grunn om å beskrive og forutsi hvordan fysiske gjenstander beveger seg – alt fra en kaffekopp på et bord til planeter i bane rundt solen.\nHele faget hviler på fire grunnleggende byggesteiner: rom (hvor er tingen?), tid (når er den der?), masse (hvor tung er den å dytte i gang?) og kraft (hva dytter eller drar i den?). I dette notatet går vi gjennom den matematiske verktøykassen som binder disse fire begrepene sammen."
+    "text": "Om kilder og arbeidsmåte: For å forberede meg til dette faget, har jeg begynt fra starten på Classical Mechanics av Taylor. Jeg skriver notater og får Gemini til å renskrive dem og skrive koden for å få det fint på nettsiden.\nKlassisk mekanikk handler i bunn og grunn om å beskrive og forutsi hvordan fysiske gjenstander beveger seg – alt fra en kaffekopp på et bord til planeter i bane rundt solen.\nHele faget hviler på fire grunnleggende byggesteiner: rom (hvor er tingen?), tid (når er den der?), masse (hvor tung er den å dytte i gang?) og kraft (hva dytter eller drar i den?). I dette notatet går vi gjennom den matematiske verktøykassen som binder disse fire begrepene sammen."
   },
   {
     "objectID": "klassisk-mekanikk-forberedelse.html#del-1-posisjon-og-vektorer-i-rommet",
