@@ -15,14 +15,15 @@ Her samler jeg notater, utledninger og intuisjon fra FYS1105.
 
 ## Forberedelse til faget
 
-Før vi dykker ned i mer avansert mekanikk, lønner det seg å ha grunnmuren helt på plass. Jeg har laget en pedagogisk steg-for-steg-gjennomgang av de første notatene mine – fra posisjonsvektorer, prikk- og kryssprodukt og kraftmoment til derivasjon av vektorer, masse, bevegelsesmengde og Newtons lover:
+Før vi dykker ned i mer avansert mekanikk, lønner det seg å ha grunnmuren helt på plass. Jeg jobber meg gjennom starten av *Classical Mechanics* av Taylor og samler steg-for-steg-gjennomganger av notatene mine:
 
-**[Gå til forberedelsen: Vektorer, derivasjon og Newtons lover →](klassisk-mekanikk-forberedelse.qmd)**
+- **[Del 1: Vektorer, kraftmoment, derivasjon og Newtons lover →](klassisk-mekanikk-forberedelse.qmd)**
+- **[Del 2: Differensialligninger, inertialsystemer, N3L og bevaring av bevegelsesmengde →](klassisk-mekanikk-forberedelse-2.qmd)**
 
 ## Sentrale temaer og notater
 
-- [Forberedelse: Vektorer, kraftmoment, derivasjon og Newtons lover](klassisk-mekanikk-forberedelse.qmd)
-- Newtons lover og bevaringslover
+- [Forberedelse – Del 1: Vektorer, kraftmoment, derivasjon og Newtons lover](klassisk-mekanikk-forberedelse.qmd)
+- [Forberedelse – Del 2: Differensialligninger, inertialsystemer og bevaring av bevegelsesmengde](klassisk-mekanikk-forberedelse-2.qmd)
 - Lagrange-mekanikk
 - Hamilton-formalisme og svingninger
 

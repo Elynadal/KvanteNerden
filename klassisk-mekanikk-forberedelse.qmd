@@ -247,5 +247,4 @@ Med ord betyr dette: **Nettokraften på et objekt er lik endringsraten til beveg
 | **Newtons 2. lov (N2L)** | $\mathbf{F}_{\text{net}} = m\mathbf{a} = \dot{\mathbf{p}}$ | Nettokraft endrer bevegelsesmengden $\mathbf{p} = m\mathbf{v}$ |
 
 ---
-
-[← Tilbake til Klassisk mekanikk (FYS1105)](fys1105.qmd) | [Tilbake til Fagene mine](fag.qmd)
+[← Tilbake til Klassisk mekanikk (FYS1105)](fys1105.qmd) | [Neste: Del 2 – Differensialligninger, inertialsystemer og bevaring av bevegelsesmengde →](klassisk-mekanikk-forberedelse-2.qmd) | [Tilbake til Fagene mine](fag.qmd)

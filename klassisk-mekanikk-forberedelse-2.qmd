@@ -1,0 +1,196 @@
+---
+title: "Klassisk mekanikk – Del 2: Differensialligninger, inertialsystemer og bevaring av bevegelsesmengde"
+description: "En pedagogisk gjennomgang av Newtons 2. lov som differensialligning, inertialsystemer, Newtons 3. lov, sentralkrefter og beviset for bevaring av bevegelsesmengde i et to-partikkelsystem."
+image: images/fys1105-bilde.jpg
+image-alt: "Klassisk fysikklaboratorium med gyroskop i messing, fjærpendler, skråplan, notatbøker og krittavle med formler som L = T - V."
+---
+
+::: {.callout-note appearance="simple"}
+**Om kilder og arbeidsmåte:** For å forberede meg til dette faget, har jeg begynt fra starten på *Classical Mechanics* av John R. Taylor. Jeg skriver notater underveis og får Gemini til å renskrive dem på en pedagogisk måte og lage koden for å få det fint på nettsiden.
+:::
+
+I [Del 1](klassisk-mekanikk-forberedelse.qmd) bygget vi grunnmuren: vektorer, prikk- og kryssprodukt, prikknotasjon for derivasjon, bevegelsesmengde og Newtons to første lover.
+
+Nå tar vi neste steg og ser hvordan disse lovene faktisk *brukes* til å forutsi bevegelse i virkeligheten. Vi skal se på tre store ideer fra starten av klassisk mekanikk: hvordan Newtons 2. lov egentlig er en **differensialligning**, hvilke «utkikksposter» (**inertialsystemer**) Newtons lover faktisk gjelder fra, og hvordan **Newtons 3. lov** direkte fører til en av fysikkens aller viktigste naturlover: **bevaring av bevegelsesmengde**.
+
+---
+
+## Del 1: Newtons 2. lov som differensialligning
+
+Når vi skriver Newtons 2. lov med prikknotasjon, ser den slik ut:
+
+$$m\ddot{\mathbf{r}} = \mathbf{F}$$
+
+Ved første øyekast ser dette kanskje ut som en helt vanlig formel der du bare setter inn tall. Men se nærmere på $\ddot{\mathbf{r}}$: det er den **andrederiverte** av posisjonen $\mathbf{r}(t)$ med hensyn på tid!
+
+Det betyr at Newtons 2. lov i virkeligheten er en **andreordens differensialligning** for partikkelens posisjon $\mathbf{r}(t)$ som funksjon av tid $t$ (akkurat som i [notatet om differensialligninger](diffligning-forberedelse.qmd), der den ukjente vi leter etter ikke er et tall, men en hel funksjon!).
+
+- **Det vi kjenner:** Kraften $\mathbf{F}$ som virker på partikkelen, og massen $m$.
+- **Det vi vil finne:** Hele banen $\mathbf{r}(t)$ – altså nøyaktig hvor partikkelen er til ethvert fremtidig tidspunkt $t$.
+
+### Et konkret eksempel: Konstant kraft i én dimensjon
+
+La oss se på det aller enkleste tilfellet: en partikkel med masse $m$ som bare beveger seg langs $x$-aksen under påvirkning av én helt **konstant kraft** $F_0$ (for eksempel en stein som faller fritt uten luftmotstand, eller en bil som akselererer helt jevnt rett frem).
+
+Vi deler Newtons 2. lov på massen $m$, og får en andreordens differensialligning for posisjonen $x(t)$:
+
+$$\ddot{x}(t) = \frac{F_0}{m}$$
+
+Hvorfor er dette en *andreordens* differensialligning? Fordi posisjonen $x(t)$ er derivert **to ganger** med hensyn på tid. Og hvordan regner vi oss baklengs når noe er derivert to ganger? **Vi integrerer to ganger!**
+
+#### Første integrasjon: Fra akselerasjon til fart $\dot{x}(t)$
+
+Vi integrerer begge sider med hensyn på tiden $t$. Siden både $F_0$ og $m$ er konstanter, blir integralet av $\frac{F_0}{m}$ bare $\frac{F_0}{m}t$ pluss en integrasjonskonstant $C$:
+
+$$\dot{x}(t) = \int \ddot{x}(t)\,dt = \int \frac{F_0}{m}\,dt = v_0 + \frac{F_0}{m}t$$
+
+Her er integrasjonskonstanten rett og slett **startfarten** $v_0$! Du kan sjekke det ved å sette inn $t = 0$: da forsvinner leddet $\frac{F_0}{m}t$, og du står igjen med $\dot{x}(0) = v_0$.
+
+#### Andre integrasjon: Fra fart til posisjon $x(t)$
+
+Nå kjenner vi farten $\dot{x}(t)$ til ethvert tidspunkt, så vi integrerer én gang til med hensyn på $t$ for å finne selve posisjonen $x(t)$:
+
+$$\begin{aligned} x(t) &= \int \dot{x}(t)\,dt = \int \left(v_0 + \frac{F_0}{m}t\right)\,dt \\ &= x_0 + v_0 t + \frac{F_0}{2m}t^2 \end{aligned}$$
+
+*(Husk at integralet av $t$ er $\frac{1}{2}t^2$, og derfor dukker $2$-tallet opp i nevneren som $\frac{F_0}{2m}t^2$!)*
+
+Her er den nye integrasjonskonstanten **startposisjonen** $x_0$ – setter du inn $t = 0$, får du $x(0) = x_0$.
+
+> **Aha-øyeblikk fra videregående:** Kjenner du igjen formelen? Siden konstant akselerasjon er $a = \frac{F_0}{m}$, er $x(t) = x_0 + v_0 t + \frac{F_0}{2m}t^2$ nøyaktig den samme veiligningen som $s = v_0 t + \frac{1}{2}at^2$ – bare utledet helt fra bunnen av ved å løse Newtons 2. lov som en differensialligning!
+
+Og legg merke til noe viktig: fordi Newtons 2. lov er en **andreordens** differensialligning, trenger vi alltid **to startbetingelser** – startposisjonen $x_0$ og startfarten $v_0$ – for å bestemme bevegelsen helt entydig.
+
+---
+
+## Del 2: Inertialsystemer – hvor gjelder egentlig Newtons lover?
+
+I [Del 1](klassisk-mekanikk-forberedelse.qmd) så vi på **Newtons 1. lov (N1L)**: hvis det ikke virker noen nettokraft på et objekt ($\mathbf{F} = \mathbf{0}$), har det null akselerasjon ($\mathbf{a} = \mathbf{0}$) og fortsetter med konstant hastighet.
+
+Men vent litt – stemmer egentlig det *alltid*, uansett hvor du står og ser på?
+
+Tenk deg at du setter en kaffekopp på et glatt bord inne på en buss som kjører i jevn fart. Så bråbremser sjåføren plutselig! Fra ditt perspektiv inne i bussen ser det ut som om kaffekoppen plutselig skyter fart fremover av seg selv – selv om ingen dyttet borti den! Eller tenk deg at du sitter på en snurrende karusell og slipper en ball: ballen ser ut til å svinge til siden ut av det blå.
+
+Her virker det som om Newtons 1. lov blir brutt: ingen fysisk kraft dyttet koppen fremover, og likevel akselererte den! Hvorfor? Fordi **selve referansesystemet ditt** (bussen som bremser, eller karusellen som snurrer) akselererer eller roterer.
+
+Dette gir oss den skarpe definisjonen på et **inertialsystem** (*inertial reference frame*):
+
+> **Et inertialsystem er et referansesystem som verken akselererer eller roterer – og der Newtons 1. lov gjelder.**
+
+Vi deler derfor verden inn i to typer referansesystemer:
+
+- **Inertialsystemer (ikke-akselererende, ikke-roterende):** For eksempel en stasjonær lab, eller et tog som glir rett frem i helt jevn hastighet uten å svinge eller bremse. Her holder Newtons 1. lov ($\mathbf{F} = \mathbf{0} \implies \mathbf{a} = \mathbf{0}$).
+- **Ikke-inertiale referansesystemer:** Referansesystemer som akselererer, bremser eller roterer (som den bremsende bussen eller den snurrende karusellen). Her **gjelder ikke** Newtons 1. lov i sin vanlige form! *(Hvis man likevel vil regne inne i slike systemer senere i faget, må man innføre såkalte fiktive krefter som sentrifugalkraft og corioliskraft.)*
+
+### Hvorfor trengs egentlig Newtons 1. lov hvis vi har Newtons 2. lov?
+
+Mange lurer på om N1L bare er et spesialtilfelle av N2L (sett $\mathbf{F} = \mathbf{0}$ inn i $\mathbf{F} = m\mathbf{a}$, så får du jo $\mathbf{a} = \mathbf{0}$). Men N1L har en egen, helt avgjørende jobb: **N1L definerer hvilke referansesystemer (inertialsystemene) som er «gyldige scener» for fysikken.**
+
+Innenfor den **klassiske fysikkens modell av naturen** – når vi holder oss til inertialsystemer (og hastigheter langt under lysfarten, samt gjenstander langt større enn atomer) – er samspillet mellom **Newtons 1. lov og Newtons 2. lov eksakt**.
+
+---
+
+## Del 3: Newtons 3. lov (N3L) og sentralkrefter
+
+Mens Newtons 1. og 2. lov handler om **én** gjenstand og kreftene som virker på den, handler **Newtons 3. lov (N3L)** om hvordan **to** gjenstander dytter og drar i hverandre.
+
+> **Newtons 3. lov (kraft og motkraft):** Hvis objekt 1 virker med en kraft på objekt 2, vil objekt 2 samtidig virke tilbake på objekt 1 med en kraft som er **like stor og motsatt rettet**.
+
+For å holde tunga rett i munnen med indeksene, bruker Taylor denne faste skrivemåten:
+
+- $\mathbf{F}_{12}$ = kraften **på partikkel 1** fra partikkel 2.
+- $\mathbf{F}_{21}$ = kraften **på partikkel 2** fra partikkel 1.
+
+*(Husketriks: Les indeksene fra venstre mot høyre som «på den første, fra den andre» – så $\mathbf{F}_{12}$ er kraften **på 1 fra 2**!)*
+
+Da kan hele Newtons 3. lov skrives i én sylskarp vektorligning:
+
+$$\mathbf{F}_{12} = -\mathbf{F}_{21}$$
+
+Tenk deg at du og en venn står på skøyter på glatt is, og du dytter vennen din rett fremover. Vennen din glir bakover – men du selv glir øyeblikkelig i motsatt retning med nøyaktig like stor motkraft! Det finnes ikke noe slikt som en ensidig kraft i naturen; krefter oppstår alltid i par.
+
+### Hva er en sentralkraft (*central force*)?
+
+De aller fleste fundamentale kreftene vi møter i klassisk mekanikk – som **tyngdekraften** mellom to planeter og den **elektriske kraften** mellom to ladninger – har en ekstra, veldig pen egenskap: de er **sentralkrefter**.
+
+En **sentralkraft** virker alltid rett langs den rette linjen som forbinder sentrene til de to partiklene (enten rett mot hverandre som tiltrekning, eller rett fra hverandre som frastøting). Ikke bare er $\mathbf{F}_{12}$ og $\mathbf{F}_{21}$ like store og motsatt rettet – de ligger også på nøyaktig samme rette linje mellom de to objektene.
+
+---
+
+## Del 4: Beviset for bevaring av bevegelsesmengde (to-partikkelsystem)
+
+Her kommer ett av de fineste og reneste resultatene i hele fysikken: **Newtons 3. lov er direkte koblet til bevaring av bevegelsesmengde!** La oss følge utledningen steg for steg for et system som består av to partikler (partikkel 1 og partikkel 2).
+
+### Steg 1: Del opp kreftene i indre og ytre krefter
+
+Hver av de to partiklene kan bli påvirket av to typer krefter:
+
+1. **Indre krefter** – kreftene de to partiklene utøver *på hverandre* ($\mathbf{F}_{12}$ og $\mathbf{F}_{21}$).
+2. **Ytre krefter** – krefter som kommer *utenfra* systemet vårt ($\mathbf{F}_1^{\text{ext}}$ på partikkel 1 og $\mathbf{F}_2^{\text{ext}}$ på partikkel 2, der *ext* står for *external*).
+
+Da blir den totale nettokraften på hver partikkel:
+
+$$\mathbf{F}_1 = \mathbf{F}_{12} + \mathbf{F}_1^{\text{ext}}$$
+
+$$\mathbf{F}_2 = \mathbf{F}_{21} + \mathbf{F}_2^{\text{ext}}$$
+
+### Steg 2: Bruk Newtons 2. lov på hver partikkel
+
+Fra [Del 1](klassisk-mekanikk-forberedelse.qmd) vet vi at den mest generelle formen av Newtons 2. lov er $\dot{\mathbf{p}} = \mathbf{F}$ (endringsraten til bevegelsesmengden er lik nettokraften). Bruker vi N2L på hver av de to partiklene, får vi:
+
+$$\dot{\mathbf{p}}_1 = \mathbf{F}_1 = \mathbf{F}_{12} + \mathbf{F}_1^{\text{ext}}$$
+
+$$\dot{\mathbf{p}}_2 = \mathbf{F}_2 = \mathbf{F}_{21} + \mathbf{F}_2^{\text{ext}}$$
+
+### Steg 3: Definer den totale bevegelsesmengden $\mathbf{P}$
+
+Nå zoomer vi ut og ser på hele to-partikkelsystemet under ett. Den **totale bevegelsesmengden** $\mathbf{P}$ (stor $\mathbf{P}$!) er rett og slett summen av de to individuelle bevegelsesmengdene:
+
+$$\mathbf{P} = \mathbf{p}_1 + \mathbf{p}_2$$
+
+### Steg 4: Deriver $\mathbf{P}$ og se magien i Newtons 3. lov!
+
+Hvor fort endrer den totale bevegelsesmengden $\mathbf{P}$ seg over tid? Vi deriverer begge sider (ved hjelp av sumregelen for vektorer) og setter inn uttrykkene fra Steg 2:
+
+$$\begin{aligned} \dot{\mathbf{P}} &= \dot{\mathbf{p}}_1 + \dot{\mathbf{p}}_2 \\ &= \big(\mathbf{F}_{12} + \mathbf{F}_1^{\text{ext}}\big) + \big(\mathbf{F}_{21} + \mathbf{F}_2^{\text{ext}}\big) \\ &= \underbrace{\big(\mathbf{F}_{12} + \mathbf{F}_{21}\big)}_{=\,\mathbf{0}\text{ (N3L)}} + \mathbf{F}_1^{\text{ext}} + \mathbf{F}_2^{\text{ext}} \end{aligned}$$
+
+Se hva som skjer med de indre kreftene! Fordi Newtons 3. lov sier at $\mathbf{F}_{12} = -\mathbf{F}_{21}$, blir summen deres $\mathbf{F}_{12} + \mathbf{F}_{21} = \mathbf{0}$ – **de indre kreftene kansellerer hverandre fullstendig!**
+
+Dermed står vi igjen med et utrolig rent resultat:
+
+$$\dot{\mathbf{P}} = \mathbf{F}_1^{\text{ext}} + \mathbf{F}_2^{\text{ext}} = \mathbf{F}^{\text{ext}}$$
+
+der $\mathbf{F}^{\text{ext}}$ er den **totale ytre kraften** som virker på systemet.
+
+### Steg 5: Konklusjonen – Prinsippet om bevaring av bevegelsesmengde
+
+Denne ene ligningen forteller oss to kjempeviktige ting om naturen:
+
+1. **Indre krefter har null effekt på den totale bevegelsesmengden.** Uansett hvor voldsomt to partikler kolliderer, dytter eller trekker i hverandre, kan de aldri endre sin *samlede* bevegelsesmengde $\mathbf{P}$. *(Det er også derfor du aldri kan løfte deg selv opp i lufta ved å dra hardt i dine egne skolisser – du er bare én indre kraft mot deg selv!)*
+2. **Hvis det ikke virker noen ytre krefter på systemet ($\mathbf{F}^{\text{ext}} = \mathbf{0}$):**
+
+$$\mathbf{F}^{\text{ext}} = \mathbf{0} \quad \implies \quad \dot{\mathbf{P}} = \mathbf{0} \quad \implies \quad \mathbf{P} = \text{konstant}$$
+
+> **Prinsippet om bevaring av bevegelsesmengde (*Conservation of Momentum*):**
+> Når ingen ytre nettokraft virker på et to-partikkelsystem, forblir den totale bevegelsesmengden $\mathbf{P} = \mathbf{p}_1 + \mathbf{p}_2$ helt **konstant** over tid – uansett hva som skjer mellom de to partiklene inne i systemet.
+
+Tenk tilbake på deg og vennen din på skøyteisen (der friksjonen er nesten null, så $\mathbf{F}^{\text{ext}} = \mathbf{0}$). Før dere dytter fra hverandre, står dere stille og har total bevegelsesmengde $\mathbf{P} = \mathbf{0}$. I det øyeblikket du dytter, glir vennen din én vei med bevegelsesmengde $\mathbf{p}_2$, og du glir motsatt vei med $\mathbf{p}_1 = -\mathbf{p}_2$. Legger vi dem sammen, er summen fortsatt $\mathbf{P} = \mathbf{p}_1 + \mathbf{p}_2 = \mathbf{0}$!
+
+*(Og det fine er at nøyaktig det samme beviset fungerer for tre, ti eller en milliard partikler – alle indre kraftpar mellom hvert par av partikler kansellerer hverandre parvis takket være Newtons 3. lov!)*
+
+---
+
+## Hurtigoppsummering
+
+| Begrep | Symbol / Formel | Enkel tolkning |
+| :--- | :--- | :--- |
+| **N2L som diffligning** | $m\ddot{\mathbf{r}} = \mathbf{F}$ | En andreordens differensialligning for posisjonen $\mathbf{r}(t)$ |
+| **Konstant kraft i 1D** | $\ddot{x} = \frac{F_0}{m} \implies x(t) = x_0 + v_0 t + \frac{F_0}{2m}t^2$ | Integreres **to ganger** – trenger både startfart $v_0$ og startposisjon $x_0$ |
+| **Inertialsystem** | $\mathbf{F} = \mathbf{0} \implies \mathbf{a} = \mathbf{0}$ | Referansesystem som verken akselererer eller roterer; her gjelder N1L og N2L eksakt i klassisk fysikk |
+| **Newtons 3. lov (N3L)** | $\mathbf{F}_{12} = -\mathbf{F}_{21}$ | Kraft og motkraft er alltid like store og motsatt rettet |
+| **Sentralkraft** | Langs linjen mellom sentrene | Kraft som virker rett langs linjen mellom de to partiklene (f.eks. tyngdekraft) |
+| **Total bevegelsesmengde** | $\mathbf{P} = \mathbf{p}_1 + \mathbf{p}_2, \quad \dot{\mathbf{P}} = \mathbf{F}^{\text{ext}}$ | Indre krefter kansellerer hverandre ($\mathbf{F}_{12} + \mathbf{F}_{21} = \mathbf{0}$) |
+| **Bevaring av bevegelsesmengde** | $\mathbf{F}^{\text{ext}} = \mathbf{0} \implies \mathbf{P} = \text{konstant}$ | Uten ytre krefter er systemets totale bevegelsesmengde alltid bevart |
+
+---
+
+[← Forrige: Del 1 – Vektorer, derivasjon og Newtons lover](klassisk-mekanikk-forberedelse.qmd) | [Tilbake til Klassisk mekanikk (FYS1105)](fys1105.qmd) | [Fagene mine](fag.qmd)
