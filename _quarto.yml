@@ -40,6 +40,7 @@ website:
 
 format:
   html:
+    html-math-method: katex
     link-external-newwindow: true
     link-external-icon: true
     theme:
