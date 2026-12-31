@@ -1,6 +1,6 @@
 ---
 title: "Siden er oppe og går"
-description: "Et kort testinnlegg for å bekrefte at bloggflyten i Quarto og GitHub Pages fungerer."
+description: "Nå er jeg veldig glad for at nettsiden er oppe og går."
 date: 2026-12-30
 categories: [Studiehverdag, Oppstart]
 ---

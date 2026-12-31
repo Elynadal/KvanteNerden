@@ -4,4 +4,5 @@ _site/
 kvantenerden-sjekk.zip
 images_backup/
 krymp_bilder.py
+lag_zip.py
 /.quarto/

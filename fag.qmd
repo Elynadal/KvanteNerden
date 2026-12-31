@@ -5,13 +5,60 @@ image: images/fagene-mine-bilde.jpg
 image-alt: "Skrivebord i et stjerneklart bibliotek med fysikknotater, spinn-gitter for Ising-modellen, Bloch-kule og en gyllen kvantedatamaskin."
 ---
 
-![](images/fagene-mine-bilde.jpg){fig-alt="Fantasifull illustrasjon av et skrivebord i et stjerneklart bibliotek med åpne fysikknotater, spinn-gitter for Ising-modellen, Bloch-kule og en gyllen kvantedatamaskin i bakgrunnen" width="100%"}
+![](images/fagene-mine-bilde.jpg){fig-alt="Fantasifull illustrasjon av et skrivebord i et stjerneklart bibliotek med åpne fysikknotater, spinn-gitter for Ising-modellen, Bloch-kule og en gyllen kvantedatamaskin i bakgrunnen" width="75%" fig-align="center"}
 
-Her samler jeg notater og forklaringer etter hvert som jeg jobber meg gjennom studiet.
+Her samler jeg notater, steg-for-steg-forklaringer, matematiske forberedelser og Python-simuleringer etter hvert som jeg jobber meg gjennom studiet.
 
 ## Grunnmuren
 
-- [**Introduksjon til Kvanteteknologi (FYS1140)**](fys1140.qmd) *(kommer snart)*
-- [**Klassisk mekanikk (FYS1105)**](fys1105.qmd)
-- [**Prøveforskning på den transverse Ising-modellen**](ising-modellen.qmd)
-- [**Matematikkforberedelse**](matematikk-forberedelse.qmd) *(differensialligninger, Taylorpolynomer og algebra)*
+::: {.forside-kort-grid}
+
+::: {.forside-kort}
+![](images/fys1105-bilde.jpg){fig-alt="Klassisk fysikklaboratorium med gyroskop i messing, fjærpendler, skråplan, notatbøker og krittavle med formler som L = T - V." class="kort-bilde"}
+
+[FYS1105 · Forberedelse klar]{.kort-tag}
+
+[Klassisk mekanikk (FYS1105)](fys1105.qmd){.kort-tittel}
+
+Vektorregning, prikk- og kryssprodukt, kraftmoment, derivasjon av vektorer og Newtons lover – grunnmuren før bevaringslover, Lagrange- og Hamilton-formalisme.
+
+[Åpne FYS1105 →](fys1105.qmd){.kort-knapp}
+:::
+
+::: {.forside-kort}
+![](images/difflikning-bilde.jpg){fig-alt="Krittavle i et lyst studierom med formler og grafer for Taylorpolynomer, separable differensialligninger, retningsfelt og delvis integrasjon." class="kort-bilde"}
+
+[Verktøykasse · Del 1 klar]{.kort-tag}
+
+[Matematikkforberedelse](matematikk-forberedelse.qmd){.kort-tittel}
+
+Matematisk repetisjon med syv fullt utregnede eksempler i separable differensialligninger – og etter hvert lineære diffligninger, Taylorpolynomer og trygg algebra.
+
+[Åpne matteforberedelsen →](matematikk-forberedelse.qmd){.kort-knapp}
+:::
+
+::: {.forside-kort}
+![](images/ising-modellen.jpg){fig-alt="Humoristisk illustrasjon av en 1D transvers Ising-kjede med spinn-figurer i ferromagnetisk orden, kobberspole med transversalt felt og kvantefaseovergang." class="kort-bilde"}
+
+[Prøveforskning · 3 deler]{.kort-tag}
+
+[Den transverse Ising-modellen](ising-modellen.qmd){.kort-tittel}
+
+Start med en enkel forklaring helt uten formler, eller dykk ned i Pauli-matriser, tensorprodukter, egenverdier og Python-plotting for to spinn.
+
+[Utforsk Ising-modellen →](ising-modellen.qmd){.kort-knapp}
+:::
+
+::: {.forside-kort}
+![](images/fys1140-bilde.jpg){fig-alt="Kvanteteknologisk laboratorium med optisk bord, laserstråler, svevende Bloch-kule for qubits, sammenfiltrede lyspartikler og kvanteporter." class="kort-bilde"}
+
+[FYS1140 · Kommer snart]{.kort-tag .kort-tag-snart}
+
+[Introduksjon til Kvanteteknologi (FYS1140)](fys1140.qmd){.kort-tittel}
+
+Notater, nøkkelbegreper og forklaringer om qubits, superposisjon, sammenfiltring (entanglement), kvanteporter og måling etter hvert som emnet starter.
+
+[Se emneoversikten →](fys1140.qmd){.kort-knapp}
+:::
+
+:::

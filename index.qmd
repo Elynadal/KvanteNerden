@@ -11,3 +11,27 @@ Jeg er en student på Bachelor i Kvanteteknologi.
 
 Dette er min reise gjennom studiene og jeg vil vise både studiehverdagen og
 det jeg lærer i de forskjellige emnene.
+
+::: {.forside-kort-grid}
+
+::: {.forside-kort}
+![](images/fagene-mine-bilde.jpg){fig-alt="Skrivebord i et stjerneklart bibliotek med fysikknotater, spinn-gitter for Ising-modellen, Bloch-kule og en gyllen kvantedatamaskin." class="kort-bilde"}
+
+[Fagene mine](fag.qmd){.kort-tittel}
+
+Studienotater, steg-for-steg-utledninger, Python-simuleringer og matematikkforberedelse – fra klassisk mekanikk og differensialligninger til den transverse Ising-modellen.
+
+[Utforsk fagene →]{.kort-knapp}
+:::
+
+::: {.forside-kort}
+![](images/blogg-forside.jpg){fig-alt="Koselig studieplass ved et vindu mot campus med laptop, åpne notatbøker, kalkulator, dampende kopp og lærebøker i kvantemekanikk og klassisk mekanikk." class="kort-bilde"}
+
+[Kvantebloggen](blogg.qmd){.kort-tittel}
+
+Små og store aha-øyeblikk, studiehverdag, realfagsglede og nerdete digresjoner på veien mot en bachelor i kvanteteknologi.
+
+[Les bloggen →]{.kort-knapp}
+:::
+
+:::

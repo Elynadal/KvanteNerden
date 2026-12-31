@@ -505,3 +505,192 @@ body.quarto-light .katex-display::-webkit-scrollbar-thumb {
     -webkit-overflow-scrolling: touch;
   }
 }
+
+/* === KOMPAKTE NORDLYS-KORT (FORSIDEN OG FAGENE MINE) === */
+.forside-kort-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.forside-kort {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  border-radius: 16px;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+/* Lys modus – matcher det lyse Nordlys-temaet */
+body.quarto-light .forside-kort {
+  background: linear-gradient(160deg, #F6F4FF 0%, #FFFFFF 55%, #ECF9FB 100%);
+  border: 1px solid rgba(91, 53, 181, 0.2);
+  box-shadow: 0 8px 22px rgba(46, 26, 107, 0.08);
+  color: #1E2030;
+}
+
+body.quarto-light .forside-kort:hover {
+  transform: translateY(-4px);
+  border-color: rgba(14, 116, 144, 0.55);
+  box-shadow: 0 14px 30px rgba(46, 26, 107, 0.14);
+}
+
+/* Mørk modus – dypt Nordlys-skjær som løfter kortet fra bakgrunnen */
+body.quarto-dark .forside-kort {
+  background: linear-gradient(160deg, rgba(46, 26, 107, 0.42) 0%, rgba(28, 34, 66, 0.88) 55%, rgba(14, 116, 144, 0.26) 100%);
+  border: 1px solid rgba(196, 181, 253, 0.22);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+  color: #E8ECF8;
+}
+
+body.quarto-dark .forside-kort:hover {
+  transform: translateY(-4px);
+  border-color: rgba(124, 238, 255, 0.65);
+  box-shadow: 0 14px 30px rgba(124, 238, 255, 0.14);
+}
+
+/* Mindre, skarpe kortbilder (overstyrer standard bildemarger i main.content) */
+.forside-kort p:first-child {
+  margin: 0 0 0.85rem 0;
+}
+
+main.content .forside-kort img,
+main.content .forside-kort img.kort-bilde {
+  display: block;
+  width: 100%;
+  height: 145px;
+  object-fit: cover;
+  object-position: center;
+  margin: 0 !important;
+  border-radius: 10px;
+  box-shadow: none !important;
+}
+
+/* Små statusmerker inne i fagkortene */
+.forside-kort p:has(.kort-tag) {
+  margin-bottom: 0.4rem;
+  line-height: 1;
+}
+
+.forside-kort .kort-tag {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 0.24rem 0.62rem;
+  border-radius: 999px;
+}
+
+body.quarto-light .forside-kort .kort-tag {
+  background-color: rgba(14, 116, 144, 0.11);
+  color: #0E7490;
+}
+
+body.quarto-dark .forside-kort .kort-tag {
+  background-color: rgba(124, 238, 255, 0.14);
+  color: #90E0EF;
+}
+
+body.quarto-light .forside-kort .kort-tag.kort-tag-snart {
+  background-color: rgba(91, 53, 181, 0.07);
+  color: #5B35B5;
+  border: 1px dashed rgba(91, 53, 181, 0.38);
+}
+
+body.quarto-dark .forside-kort .kort-tag.kort-tag-snart {
+  background-color: rgba(196, 181, 253, 0.1);
+  color: #C4B5FD;
+  border: 1px dashed rgba(196, 181, 253, 0.38);
+}
+
+/* Tittel – gjør også hele kortet klikkbart via ::after */
+.forside-kort p:has(a.kort-tittel) {
+  margin-bottom: 0.4rem;
+}
+
+body.quarto-light main .forside-kort a.kort-tittel,
+body.quarto-dark main .forside-kort a.kort-tittel {
+  display: inline-block;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none !important;
+}
+
+body.quarto-light main .forside-kort a.kort-tittel {
+  color: #2E1A6B;
+}
+
+body.quarto-dark main .forside-kort a.kort-tittel {
+  color: #90E0EF;
+}
+
+.forside-kort a.kort-tittel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* Beskrivelsestekst */
+.forside-kort p {
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+/* Ekte klikkbar knapp nederst – justeres likt på bunnlinjen i begge kort */
+.forside-kort p:last-child {
+  margin-top: auto;
+  margin-bottom: 0;
+  padding-top: 0.75rem;
+}
+
+body.quarto-light main .forside-kort a.kort-knapp,
+body.quarto-dark main .forside-kort a.kort-knapp {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  text-decoration: none !important;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+body.quarto-light main .forside-kort a.kort-knapp {
+  background-color: rgba(91, 53, 181, 0.11);
+  color: #5B35B5;
+}
+
+body.quarto-light .forside-kort:hover a.kort-knapp {
+  background-color: #0E7490;
+  color: #FFFFFF;
+}
+
+body.quarto-dark main .forside-kort a.kort-knapp {
+  background-color: rgba(196, 181, 253, 0.16);
+  color: #C4B5FD;
+}
+
+body.quarto-dark .forside-kort:hover a.kort-knapp {
+  background-color: #7CEEFF;
+  color: #0D1025;
+}
+
+/* Stabler kortene pent over hverandre på mobil */
+@media (max-width: 768px) {
+  .forside-kort-grid {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+    margin-top: 1.25rem;
+  }
+
+  main.content .forside-kort img,
+  main.content .forside-kort img.kort-bilde {
+    height: 160px;
+  }
+}
