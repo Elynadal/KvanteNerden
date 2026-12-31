@@ -1,0 +1,47 @@
+---
+title: "Matematikkforberedelse"
+description: "Repetisjon, steg-for-steg-eksempler og matematisk verktøykasse for fysikk og kvanteteknologi – fra separable differensialligninger til Taylorpolynomer og trygg algebra."
+# Fjern #-tegnet under når du har lagt inn et eget bilde i images/-mappen:
+# image: images/matematikk-forberedelse.jpg
+# image-alt: "Illustrasjon til matematikkforberedelse."
+---
+
+<!-- Fjern kommentartegnene rundt linjen under når du har lagt til et forsidebilde i images/-mappen: -->
+<!-- ![](images/matematikk-forberedelse.jpg){fig-alt="Illustrasjon til matematikkforberedelse med formler for differensialligninger og Taylorpolynomer." width="100%"} -->
+
+Her samler jeg matematiske repetisjoner, utledninger og fullt utregnede eksempler som bygger verktøykassen jeg trenger i fysikk og kvanteteknologi.
+
+## Hvorfor en egen matteforberedelse?
+
+Når man studerer klassisk mekanikk og kvantefysikk, er det sjelden selve fysikkideen som stopper deg først – ofte er det et kronglete integral, en differensialligning eller et litt «stygt» algebraisk uttrykk som skaper friksjon midt i en utledning.
+
+Målet med denne siden er å avvæpne akkurat disse verktøyene på forhånd. Ved å skrive ut hvert steg rolig, forklare *hvorfor* hvert regnetriks er lov, og samle alt på ett sted, blir matematikken en trygg støttespiller i stedet for en terskel.
+
+---
+
+## Differensialligninger
+
+Differensialligninger er selve språket fysikken bruker for å beskrive forandring over tid og rom – alt fra bevegelsesligninger i klassisk mekanikk til bølgeligninger i kvantemekanikk.
+
+Jeg starter fra bunnen av med den første og mest grunnleggende typen: **separable differensialligninger**. I gjennomgangen ser vi på fem-stegs-oppskriften, forskjellen på implisitt og eksplisitt løsning, startverdiproblemer (IVP) og tre fullt utregnede eksempler med delvis integrasjon, faktorisering ved gruppering, polynomdivisjon og $u$-substitusjon:
+
+**[Gå til Del 1: Separable differensialligninger →](diffligning-forberedelse.qmd)**
+
+---
+
+## Taylorpolynomer og trygg algebra
+
+I fysikk bruker vi Taylorpolynomer hele tiden for å erstatte kompliserte funksjoner (som $\sin x$, $\cos x$ eller $e^x$) med enkle polynomer som faktisk lar seg regne på. For å bli helt komfortabel med dette handler det både om å forstå ideen bak tilnærmingen og å trene på å håndtere litt lange, uoversiktlige uttrykk uten å miste roen.
+
+*(Kommer snart – steg-for-steg-notater om Taylorpolynomer, rekkeutviklinger og algebratrening.)*
+
+---
+
+## Oversikt over temaer og notater
+
+- [Differensialligninger – Del 1: Separable differensialligninger](diffligning-forberedelse.qmd)
+- Differensialligninger – Del 2: Lineære førsteordens ligninger og integrerende faktor *(kommer)*
+- Taylorpolynomer og funksjonstilnærming *(kommer)*
+---
+
+[← Tilbake til Fagene mine](fag.qmd)
