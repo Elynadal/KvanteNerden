@@ -113,7 +113,7 @@ $$
 \ln|y| = -\frac{1}{5}\cos(5x) + C
 $$
 
-Dette er den **implisitte løsningen**. Her er det lett å få $y$ helt alene, så vi går videre til steg 4!
+Dette er den **implisitte løsningen**. Her er det lett å få $y$ helt alene, så vi går videre til steg 3!
 
 #### Steg 3: Løs for $y$ (eksplisitt løsning)
 For å få vekk $\ln$ tar vi eksponentialfunksjonen ($e$ opphøyd i hver side):
