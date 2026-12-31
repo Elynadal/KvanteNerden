@@ -42,7 +42,7 @@ Lærebøker og forelesninger jeg bruker til forberedelse og fordypning i klassis
 
 ## Slik bygger jeg KvanteNerden (skriving, LaTeX og publisering)
 
-Nysgjerrig på hva som ligger under panseret på selve nettsiden? Alt er bygget med åpne og gratis verktøy og med assistanse fra Gemini:
+Nysgjerrig på hva som ligger under panseret på selve nettsiden? Alt er bygget med åpne og gratis verktøy:
 
 - **[Quarto](https://quarto.org)** – Publiseringssystemet som gjør vanlige tekstfiler (`.qmd`) med Markdown, LaTeX-formler og Python-kode om til ferdige nettsider.
 - **[Visual Studio Code](https://code.visualstudio.com)** – Redigeringsprogrammet jeg skriver både nettsiden og Python-kode i, med innebygd forhåndsvisning og terminal.
@@ -56,3 +56,5 @@ Metoder og verktøy som hjelper meg å organisere kunnskapen slik at den faktisk
 
 - **Skriving som læringsmetode** – Å tvinge seg selv til å forklare et tema med egne ord og vise hvert steg på nettsiden avslører umiddelbart hvor det fortsatt er hull i forståelsen.
 - **[iCanStudy](https://icanstudy.com)** – Studieteknikker og mestring av studiehverdagen.
+- **[Obsidian](https://obsidian.md)** – Fleksibelt notatverktøy basert på vanlige Markdown-filer (akkurat som Quarto!) som gjør det enkelt å bygge et Zettelkasten-nettverk og koble sammen ideer på tvers av matematikk, fysikk og programmering.
+- **[RemNote](https://www.remnote.com)** – Kombinerer notatskriving med innebygde spørrekort og *spaced repetition* (tidsstyrt repetisjon), slik at viktige definisjoner, formler og begreper faktisk fester seg i langtidsminnet.
