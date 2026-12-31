@@ -1,6 +1,7 @@
-
 .quarto/
 _site/
-
-/.quarto/
 **/*.quarto_ipynb
+kvantenerden-sjekk.zip
+images_backup/
+krymp_bilder.py
+/.quarto/

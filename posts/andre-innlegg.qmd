@@ -2,6 +2,7 @@
 title: "Siden er oppe og går"
 description: "Et kort testinnlegg for å bekrefte at bloggflyten i Quarto og GitHub Pages fungerer."
 date: 2026-12-30
+categories: [Studiehverdag, Oppstart]
 ---
 
 Nå har jeg fått nettsiden KvanteNerden opp og jeg tror alt fungerer.

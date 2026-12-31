@@ -1,6 +1,8 @@
 ---
-title: "Velkommen til Kvantenerden"
+title: "Velkommen til KvanteNerden"
+description: "Første bloggpost."
 date: 2026-12-28
+categories: [Studiehverdag, Oppstart]
 ---
 
 Her starter reisen! Jeg har ikke kommet til de rene kvantefagene ennå, men grunnmuren bygges steg for steg.

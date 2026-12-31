@@ -1,10 +1,10 @@
 ---
 title: "Differensialligninger – Del 1: Separable differensialligninger"
-description: "En pedagogisk steg-for-steg-gjennomgang av separable differensialligninger: oppskriften, implisitt og eksplisitt løsning, startverdiproblemer (IVP), gyldighetsintervall, singulære løsninger og syv fullt utregnede eksempler." 
+description: "En pedagogisk steg-for-steg-gjennomgang av separable differensialligninger: oppskriften, implisitt og eksplisitt løsning, startverdiproblemer (IVP), gyldighetsintervall, singulære løsninger og syv fullt utregnede eksempler."
 image: images/diff-likning-forberedelse-bilde.jpg
-image-alt: "Illustrasjon til differensialligninger."
-
+image-alt: "Fantasikart over den separable reisen fra dy/dx til y = f(x) med y-verdenen, x-verdenen, integrasjonsportalen, gyldighetsintervall og den singulære løsningen y = 3."
 ---
+
 ![](images/diff-likning-forberedelse-bilde.jpg){fig-alt="Fantasikart over den separable reisen fra dy/dx til y = f(x) med y-verdenen, x-verdenen, integrasjonsportalen, gyldighetsintervall og den singulære løsningen y = 3." width="100%"}
 
 ::: {.callout-note appearance="simple"}

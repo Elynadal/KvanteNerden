@@ -1,11 +1,11 @@
 ---
 title: "Matematikkforberedelse"
 description: "Repetisjon, steg-for-steg-eksempler og matematisk verktøykasse for fysikk og kvanteteknologi – fra separable differensialligninger til Taylorpolynomer og trygg algebra."
-# Fjern #-tegnet under når du har lagt inn et eget bilde i images/-mappen:
-# image: images/matematikk-forberedelse.jpg
-# image-alt: "Illustrasjon til matematikkforberedelse."
+image: images/difflikning-bilde.jpg
+image-alt: "Krittavle i et lyst studierom med formler og grafer for Taylorpolynomer, separable differensialligninger, retningsfelt og delvis integrasjon."
 ---
-![](images/difflikning-bilde.jpg){fig-alt="Illustrasjon til matematikkforberedelse med formler for differensialligninger og Taylorpolynomer." width="100%"}
+
+![](images/difflikning-bilde.jpg){fig-alt="Krittavle i et lyst studierom med formler og grafer for Taylorpolynomer, separable differensialligninger, retningsfelt og delvis integrasjon." width="100%"}
 
 Her samler jeg matematiske repetisjoner, utledninger og fullt utregnede eksempler som bygger verktøykassen jeg trenger i fysikk og kvanteteknologi.
 
@@ -21,7 +21,7 @@ Målet med denne siden er å avvæpne akkurat disse verktøyene på forhånd. Ve
 
 Differensialligninger er selve språket fysikken bruker for å beskrive forandring over tid og rom – alt fra bevegelsesligninger i klassisk mekanikk til bølgeligninger i kvantemekanikk.
 
-Jeg starter fra bunnen av med den første og mest grunnleggende typen: **separable differensialligninger**. I gjennomgangen ser vi på fem-stegs-oppskriften, forskjellen på implisitt og eksplisitt løsning, startverdiproblemer (IVP) og tre fullt utregnede eksempler med delvis integrasjon, faktorisering ved gruppering, polynomdivisjon og $u$-substitusjon:
+Jeg starter fra bunnen av med den første og mest grunnleggende typen: **separable differensialligninger**. I gjennomgangen ser vi på fem-stegs-oppskriften, forskjellen på implisitt og eksplisitt løsning, startverdiproblemer (IVP), gyldighetsintervall, singulære løsninger og syv fullt utregnede eksempler med delvis integrasjon, faktorisering ved gruppering, polynomdivisjon, $u$-substitusjon og andregradsformelen:
 
 **[Gå til Del 1: Separable differensialligninger →](diffligning-forberedelse.qmd)**
 
@@ -40,6 +40,7 @@ I fysikk bruker vi Taylorpolynomer hele tiden for å erstatte kompliserte funksj
 - [Differensialligninger – Del 1: Separable differensialligninger](diffligning-forberedelse.qmd)
 - Differensialligninger – Del 2: Lineære førsteordens ligninger og integrerende faktor *(kommer)*
 - Taylorpolynomer og funksjonstilnærming *(kommer)*
+
 ---
 
 [← Tilbake til Fagene mine](fag.qmd)

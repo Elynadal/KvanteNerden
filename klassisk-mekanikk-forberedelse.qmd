@@ -1,9 +1,8 @@
 ---
 title: "Klassisk mekanikk – Del 1: Vektorer, derivasjon og Newtons lover"
 description: "En pedagogisk gjennomgang av grunnmuren i klassisk mekanikk: rom, tid, vektorregning, kraftmoment, derivasjon av vektorer, masse, punktmasse, bevegelsesmengde og Newtons lover."
-# Fjern #-tegnet under når du har lagt inn et eget bilde i images/-mappen:
-# image: images/klassisk-mekanikk.jpg
-# image-alt: "Illustrasjon til klassisk mekanikk."
+image: images/fys1105-bilde.jpg
+image-alt: "Klassisk fysikklaboratorium med gyroskop i messing, fjærpendler, skråplan, notatbøker og krittavle med formler som L = T - V."
 ---
 
 ::: {.callout-note appearance="simple"}
@@ -249,4 +248,4 @@ Med ord betyr dette: **Nettokraften på et objekt er lik endringsraten til beveg
 
 ---
 
-[← Tilbake til Fagene mine](fag.qmd)
+[← Tilbake til Klassisk mekanikk (FYS1105)](fys1105.qmd) | [Tilbake til Fagene mine](fag.qmd)

@@ -5,7 +5,10 @@ image: images/ising-modellen.jpg
 image-alt: "Illustrasjon av den transverse Ising-modellen med kvantespinn og magnetfelt."
 ---
 
-I dette prosjektet skal vi bruke KI og informasjonen nedenfor kommer fra Gemini
+::: {.callout-note appearance="simple"}
+**Om kilder og arbeidsmåte:** I dette prosjektet skal vi bruke KI og informasjonen nedenfor kommer fra Gemini.
+:::
+
 
 I den transverse Ising-modellen ser vi på bittesmå kvantepartikler med **spinn** (som en mikroskopisk pil). Hvis vi måler spinnet langs den loddrette aksen (z-aksen), finnes det bare to mulige utfall: **spinn opp** eller **spinn ned**.
 
