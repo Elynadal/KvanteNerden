@@ -38,6 +38,8 @@ website:
 
 format:
   html:
+    link-external-newwindow: true
+    link-external-icon: true
     theme:
       dark: darkly
       light: united
