@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="nb" xml:lang="nb"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="En grundig og visuell steg-for-steg-gjennomgang av Newtons 2. lov i kartesiske og todimensjonale polarkoordinater: enhetsvektorer som roterer, derivasjon av r-hatt og phi-hatt, fart, akselerasjon, sentripetal- og coriolisakselerasjon, samt en enkel og visuell gjennomgang av skateboardet i half-pipen (Taylor Eksempel 1.2).">
+
+<title>Klassisk mekanikk: Kartesiske og polare koordinater (Taylor 1.6–1.7) – KvanteNerden</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-a1e6d6f4cd7d3f3257769471fb45e658.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-f48fb05cf36c7d3a21b32e8ede64a95a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Ingen resultater",
+    "search-matching-documents-text": "Samsvarende dokumenter",
+    "search-copy-link-title": "Kopier link for å søke",
+    "search-hide-matches-text": "Skjul ytterlige resultater",
+    "search-more-match-text": "annet resultat i dette dokumentet",
+    "search-more-matches-text": "andre resultater i dette dokumentet",
+    "search-clear-button-title": "Tøm",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Avbryt",
+    "search-submit-button-title": "Send inn",
+    "search-label": "Søk"
+  }
+}</script>
+<script defer="" src="https://cloud.umami.is/script.js" data-website-id="caa7f47a-922f-44a0-9b31-29705d9df697"></script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+<meta property="og:title" content="Klassisk mekanikk: Kartesiske og polare koordinater (Taylor 1.6–1.7) – KvanteNerden">
+<meta property="og:description" content="En grundig og visuell steg-for-steg-gjennomgang av Newtons 2. lov i kartesiske og todimensjonale polarkoordinater: enhetsvektorer som roterer, derivasjon av r-hatt og phi-hatt, fart, akselerasjon, sentripetal- og coriolisakselerasjon, samt en enkel og visuell gjennomgang av skateboardet i half-pipen (Taylor Eksempel 1.2).">
+<meta property="og:image" content="https://kvantenerden.no/images/fys1105-bilde.jpg">
+<meta property="og:site_name" content="KvanteNerden">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:image:height" content="900">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:alt" content="Klassisk fysikklaboratorium med gyroskop i messing, fjærpendler, skråplan, notatbøker og krittavle med formler som L = T - V.">
+<meta name="twitter:title" content="Klassisk mekanikk: Kartesiske og polare koordinater (Taylor 1.6–1.7) – KvanteNerden">
+<meta name="twitter:description" content="En grundig og visuell steg-for-steg-gjennomgang av Newtons 2. lov i kartesiske og todimensjonale polarkoordinater: enhetsvektorer som roterer, derivasjon av r-hatt og phi-hatt, fart, akselerasjon, sentripetal- og coriolisakselerasjon, samt en enkel og visuell gjennomgang av skateboardet i half-pipen (Taylor Eksempel 1.2).">
+<meta name="twitter:image" content="https://kvantenerden.no/images/fys1105-bilde.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="Klassisk fysikklaboratorium med gyroskop i messing, fjærpendler, skråplan, notatbøker og krittavle med formler som L = T - V.">
+</head>
+
+<body class="nav-fixed quarto-dark"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Nettsted">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">KvanteNerden</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Slå på navigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Hjem</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./fag.html"> 
+<span class="menu-text">Fagene</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./blogg.html"> 
+<span class="menu-text">Blogg</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./ressurser.html"> 
+<span class="menu-text">Ressurser</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">Om meg</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Bytt mørk modus" aria-label="Bytt mørk modus"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Søk"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">På denne siden</h2>
+   
+  <ul>
+  <li><a href="#del-1-newtons-2.-lov-i-kartesiske-koordinater-taylor-1.6" id="toc-del-1-newtons-2.-lov-i-kartesiske-koordinater-taylor-1.6" class="nav-link active" data-scroll-target="#del-1-newtons-2.-lov-i-kartesiske-koordinater-taylor-1.6">Del 1: Newtons 2. lov i kartesiske koordinater (Taylor 1.6)</a>
+  <ul class="collapse">
+  <li><a href="#hvorfor-er-kartesiske-koordinater-så-lette-å-derivere" id="toc-hvorfor-er-kartesiske-koordinater-så-lette-å-derivere" class="nav-link" data-scroll-target="#hvorfor-er-kartesiske-koordinater-så-lette-å-derivere">Hvorfor er kartesiske koordinater så lette å derivere?</a></li>
+  </ul></li>
+  <li><a href="#del-2-todimensjonale-polarkoordinater-r-phi-taylor-1.7" id="toc-del-2-todimensjonale-polarkoordinater-r-phi-taylor-1.7" class="nav-link" data-scroll-target="#del-2-todimensjonale-polarkoordinater-r-phi-taylor-1.7">Del 2: Todimensjonale polarkoordinater <span class="math inline">(r, \phi)</span> (Taylor 1.7)</a>
+  <ul class="collapse">
+  <li><a href="#de-to-nye-enhetsvektorene-hatmathbfr-og-hatboldsymbolphi" id="toc-de-to-nye-enhetsvektorene-hatmathbfr-og-hatboldsymbolphi" class="nav-link" data-scroll-target="#de-to-nye-enhetsvektorene-hatmathbfr-og-hatboldsymbolphi">De to nye enhetsvektorene: <span class="math inline">\hat{\mathbf{r}}</span> og <span class="math inline">\hat{\boldsymbol{\phi}}</span></a></li>
+  </ul></li>
+  <li><a href="#del-3-det-store-tvistet-hvordan-deriverer-vi-hatmathbfr-og-hatboldsymbolphi" id="toc-del-3-det-store-tvistet-hvordan-deriverer-vi-hatmathbfr-og-hatboldsymbolphi" class="nav-link" data-scroll-target="#del-3-det-store-tvistet-hvordan-deriverer-vi-hatmathbfr-og-hatboldsymbolphi">Del 3: Det store tvistet – hvordan deriverer vi <span class="math inline">\hat{\mathbf{r}}</span> og <span class="math inline">\hat{\boldsymbol{\phi}}</span>?</a>
+  <ul class="collapse">
+  <li><a href="#den-deriverte-av-hatmathbfr" id="toc-den-deriverte-av-hatmathbfr" class="nav-link" data-scroll-target="#den-deriverte-av-hatmathbfr">1. Den deriverte av <span class="math inline">\hat{\mathbf{r}}</span></a></li>
+  <li><a href="#den-deriverte-av-hatboldsymbolphi-hvorfor-blir-det-et-minustegn" id="toc-den-deriverte-av-hatboldsymbolphi-hvorfor-blir-det-et-minustegn" class="nav-link" data-scroll-target="#den-deriverte-av-hatboldsymbolphi-hvorfor-blir-det-et-minustegn">2. Den deriverte av <span class="math inline">\hat{\boldsymbol{\phi}}</span> – hvorfor blir det et minustegn?</a></li>
+  </ul></li>
+  <li><a href="#del-4-fart-og-akselerasjon-i-polarkoordinater-hvert-eneste-steg-forklart" id="toc-del-4-fart-og-akselerasjon-i-polarkoordinater-hvert-eneste-steg-forklart" class="nav-link" data-scroll-target="#del-4-fart-og-akselerasjon-i-polarkoordinater-hvert-eneste-steg-forklart">Del 4: Fart og akselerasjon i polarkoordinater – hvert eneste steg forklart!</a>
+  <ul class="collapse">
+  <li><a href="#fart-mathbfv-dotmathbfr" id="toc-fart-mathbfv-dotmathbfr" class="nav-link" data-scroll-target="#fart-mathbfv-dotmathbfr">Fart <span class="math inline">\mathbf{v} = \dot{\mathbf{r}}</span></a></li>
+  <li><a href="#akselerasjon-mathbfa-ddotmathbfr-steg-for-steg-uten-hopp" id="toc-akselerasjon-mathbfa-ddotmathbfr-steg-for-steg-uten-hopp" class="nav-link" data-scroll-target="#akselerasjon-mathbfa-ddotmathbfr-steg-for-steg-uten-hopp">Akselerasjon <span class="math inline">\mathbf{a} = \ddot{\mathbf{r}}</span> – steg for steg uten hopp!</a></li>
+  <li><a href="#slik-temmer-vi-det-forferdelige-resultatet" id="toc-slik-temmer-vi-det-forferdelige-resultatet" class="nav-link" data-scroll-target="#slik-temmer-vi-det-forferdelige-resultatet">Slik temmer vi det «forferdelige resultatet»!</a></li>
+  <li><a href="#newtons-2.-lov-i-polarkoordinater" id="toc-newtons-2.-lov-i-polarkoordinater" class="nav-link" data-scroll-target="#newtons-2.-lov-i-polarkoordinater">Newtons 2. lov i polarkoordinater</a></li>
+  </ul></li>
+  <li><a href="#del-5-eksempel-1.2-taylor-skateboardet-i-en-half-pipe-forklart-superenkelt" id="toc-del-5-eksempel-1.2-taylor-skateboardet-i-en-half-pipe-forklart-superenkelt" class="nav-link" data-scroll-target="#del-5-eksempel-1.2-taylor-skateboardet-i-en-half-pipe-forklart-superenkelt">Del 5: Eksempel 1.2 (Taylor) – Skateboardet i en half-pipe, forklart superenkelt!</a>
+  <ul class="collapse">
+  <li><a href="#steg-1-tegn-problemet-og-finn-kreftene-langs-hatmathbfr-og-hatboldsymbolphi" id="toc-steg-1-tegn-problemet-og-finn-kreftene-langs-hatmathbfr-og-hatboldsymbolphi" class="nav-link" data-scroll-target="#steg-1-tegn-problemet-og-finn-kreftene-langs-hatmathbfr-og-hatboldsymbolphi">Steg 1: Tegn problemet og finn kreftene langs <span class="math inline">\hat{\mathbf{r}}</span> og <span class="math inline">\hat{\boldsymbol{\phi}}</span></a></li>
+  <li><a href="#steg-2-sett-inn-i-newtons-2.-lov-i-polarkoordinater" id="toc-steg-2-sett-inn-i-newtons-2.-lov-i-polarkoordinater" class="nav-link" data-scroll-target="#steg-2-sett-inn-i-newtons-2.-lov-i-polarkoordinater">Steg 2: Sett inn i Newtons 2. lov i polarkoordinater</a></li>
+  <li><a href="#steg-3-småvinkeltilnærmingen-fra-umulig-til-kjempeenkel" id="toc-steg-3-småvinkeltilnærmingen-fra-umulig-til-kjempeenkel" class="nav-link" data-scroll-target="#steg-3-småvinkeltilnærmingen-fra-umulig-til-kjempeenkel">Steg 3: Småvinkeltilnærmingen – fra «umulig» til kjempeenkel!</a></li>
+  <li><a href="#steg-4-hvordan-løser-vi-ddotphi--omega2-phi-enklere-enn-i-boka" id="toc-steg-4-hvordan-løser-vi-ddotphi--omega2-phi-enklere-enn-i-boka" class="nav-link" data-scroll-target="#steg-4-hvordan-løser-vi-ddotphi--omega2-phi-enklere-enn-i-boka">Steg 4: Hvordan løser vi <span class="math inline">\ddot{\phi} = -\omega^2 \phi</span>? (Enklere enn i boka!)</a></li>
+  <li><a href="#steg-5-hvor-lang-tid-tar-det-å-komme-tilbake-til-start-perioden-tau" id="toc-steg-5-hvor-lang-tid-tar-det-å-komme-tilbake-til-start-perioden-tau" class="nav-link" data-scroll-target="#steg-5-hvor-lang-tid-tar-det-å-komme-tilbake-til-start-perioden-tau">Steg 5: Hvor lang tid tar det å komme tilbake til start? (Perioden <span class="math inline">\tau</span>)</a></li>
+  </ul></li>
+  <li><a href="#hurtigoppsummering" id="toc-hurtigoppsummering" class="nav-link" data-scroll-target="#hurtigoppsummering">Hurtigoppsummering</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Klassisk mekanikk: Kartesiske og polare koordinater (Taylor 1.6–1.7)</h1>
+</div>
+
+<div>
+  <div class="description">
+    En grundig og visuell steg-for-steg-gjennomgang av Newtons 2. lov i kartesiske og todimensjonale polarkoordinater: enhetsvektorer som roterer, derivasjon av r-hatt og phi-hatt, fart, akselerasjon, sentripetal- og coriolisakselerasjon, samt en enkel og visuell gjennomgang av skateboardet i half-pipen (Taylor Eksempel 1.2).
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Om kilder og arbeidsmåte:</strong> Dette notatet bygger videre på <a href="./klassisk-mekanikk-forberedelse.html">Del 1</a> og <a href="./klassisk-mekanikk-forberedelse-2.html">Del 2</a> og går steg for steg gjennom seksjon 1.6 og 1.7 i <em>Classical Mechanics</em> av John R. Taylor – fra kartesiske koordinater til polarkoordinater og det klassiske skateboard-eksemplet i en half-pipe.</p>
+</div>
+</div>
+</div>
+<p>I <a href="./klassisk-mekanikk-forberedelse.html">Del 1</a> og <a href="./klassisk-mekanikk-forberedelse-2.html">Del 2</a> skrev vi Newtons 2. lov som én kompakt vektorligning: <span class="math inline">\mathbf{F} = m\ddot{\mathbf{r}}</span>. Det ser utrolig pent og ryddig ut på papiret – men når vi faktisk skal <strong>regne ut</strong> banen til en stein, en planet eller et skateboard, må vi oversette vektorligningen til vanlige tall og komponenter i et <strong>koordinatsystem</strong>.</p>
+<p>I denne gjennomgangen ser vi først hvor superenkelt dette er i vanlige <strong>kartesiske koordinater</strong> <span class="math inline">(x, y, z)</span>, og deretter bygger vi opp <strong>todimensjonale polarkoordinater</strong> <span class="math inline">(r, \phi)</span> helt fra bunnen av – steg for steg, uten å hoppe over én eneste mellomregning!</p>
+<hr>
+<section id="del-1-newtons-2.-lov-i-kartesiske-koordinater-taylor-1.6" class="level2">
+<h2 class="anchored" data-anchor-id="del-1-newtons-2.-lov-i-kartesiske-koordinater-taylor-1.6">Del 1: Newtons 2. lov i kartesiske koordinater (Taylor 1.6)</h2>
+<p>Utgangspunktet vårt er Newtons 2. lov som en <strong>andreordens differensialligning</strong> for posisjonsvektoren <span class="math inline">\mathbf{r}(t)</span>:</p>
+<p><span class="math display">
+\mathbf{F} = m\ddot{\mathbf{r}}
+</span></p>
+<p>Som regel er jobben vår å kjenne kraften <span class="math inline">\mathbf{F}</span> og løse ligningen for å finne banen <span class="math inline">\mathbf{r}(t)</span> – men av og til går det motsatt vei: vi vet hvordan noe beveger seg (<span class="math inline">\mathbf{r}(t)</span>), og deriverer to ganger for å finne hvilken kraft <span class="math inline">\mathbf{F}</span> som må til!</p>
+<p>I vanlige <strong>kartesiske koordinater</strong> (vanlige <span class="math inline">x</span>-, <span class="math inline">y</span>- og <span class="math inline">z</span>-akser) deler vi både posisjonen <span class="math inline">\mathbf{r}</span> og kraften <span class="math inline">\mathbf{F}</span> opp i tre komponenter:</p>
+<p><span class="math display">
+\mathbf{r} = x\hat{x} + y\hat{y} + z\hat{z}
+</span></p>
+<p><span class="math display">
+\mathbf{F} = F_x\hat{x} + F_y\hat{y} + F_z\hat{z}
+</span></p>
+<section id="hvorfor-er-kartesiske-koordinater-så-lette-å-derivere" class="level3">
+<h3 class="anchored" data-anchor-id="hvorfor-er-kartesiske-koordinater-så-lette-å-derivere">Hvorfor er kartesiske koordinater så lette å derivere?</h3>
+<p>Hemmeligheten er én eneste setning: <strong>Enhetsvektorene <span class="math inline">\hat{x}</span>, <span class="math inline">\hat{y}</span> og <span class="math inline">\hat{z}</span> er helt konstante!</strong> De har alltid lengde <span class="math inline">1</span> og peker alltid i nøyaktig samme retning, uansett hvor partikkelen flytter seg. Derfor er de tidsderiverte deres null (<span class="math inline">\dot{\hat{x}} = \dot{\hat{y}} = \dot{\hat{z}} = \mathbf{0}</span>).</p>
+<p>Når vi deriverer <span class="math inline">\mathbf{r}(t)</span> én og to ganger med hensyn på tid, følger <span class="math inline">\hat{x}</span>, <span class="math inline">\hat{y}</span> og <span class="math inline">\hat{z}</span> bare rolig med på lasset:</p>
+<p><span class="math display">
+\mathbf{v} = \dot{\mathbf{r}} = \dot{x}\hat{x} + \dot{y}\hat{y} + \dot{z}\hat{z}
+</span></p>
+<p><span class="math display">
+\mathbf{a} = \ddot{\mathbf{r}} = \ddot{x}\hat{x} + \ddot{y}\hat{y} + \ddot{z}\hat{z}
+</span></p>
+<p>Setter vi dette inn i <span class="math inline">\mathbf{F} = m\ddot{\mathbf{r}}</span>, får vi:</p>
+<p><span class="math display">
+F_x\hat{x} + F_y\hat{y} + F_z\hat{z} = m\ddot{x}\hat{x} + m\ddot{y}\hat{y} + m\ddot{z}\hat{z}
+</span></p>
+<p>For at to vektorer skal være helt like, må hver komponent matche hver for seg. Dermed sprekker én vektorligning opp i <strong>tre helt vanlige, enkle skalarligninger</strong>:</p>
+<p><span class="math display">
+F_x = m\ddot{x}, \qquad F_y = m\ddot{y}, \qquad F_z = m\ddot{z}
+</span></p>
+<p><em>(Det er akkurat derfor et skrått kast uten luftmotstand er så greit: <span class="math inline">x</span>-bevegelsen og <span class="math inline">y</span>-bevegelsen kan løses hver for seg!)</em></p>
+<hr>
+</section>
+</section>
+<section id="del-2-todimensjonale-polarkoordinater-r-phi-taylor-1.7" class="level2">
+<h2 class="anchored" data-anchor-id="del-2-todimensjonale-polarkoordinater-r-phi-taylor-1.7">Del 2: Todimensjonale polarkoordinater <span class="math inline">(r, \phi)</span> (Taylor 1.7)</h2>
+<p>Så lenge ting beveger seg rett frem eller langs rette skråplan, er kartesiske koordinater helt topp. Men hva når noe beveger seg i <strong>sirkler, buer eller baner rundt et sentrum</strong> – som en planet rundt solen, en pendel eller et skateboard i en half-pipe? Prøver du å bruke <span class="math inline">(x, y)</span> da, blir ligningene et eneste flokete kaos.</p>
+<p>Da bytter vi til <strong>todimensjonale polarkoordinater</strong> <span class="math inline">(r, \phi)</span>:</p>
+<ul>
+<li><strong><span class="math inline">r = |\mathbf{r}| = \sqrt{x^2 + y^2}</span></strong> er avstanden fra origo <span class="math inline">O</span> ut til partikkelen (alltid <span class="math inline">\ge 0</span>).</li>
+<li><strong><span class="math inline">\phi</span></strong> (gresk «fi») er vinkelen målt <strong>mot klokka</strong> fra den positive <span class="math inline">x</span>-aksen.</li>
+</ul>
+<p>Sammenhengen mellom kartesiske koordinater <span class="math inline">(x, y)</span> og polarkoordinater <span class="math inline">(r, \phi)</span> kommer rett fra en rettvinklet trekant:</p>
+<p><span class="math display">
+x = r\cos\phi, \qquad y = r\sin\phi
+</span></p>
+<p><span class="math display">
+r = \sqrt{x^2 + y^2}, \qquad \tan\phi = \frac{y}{x} \implies \phi = \arctan\left(\frac{y}{x}\right)
+</span></p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advarsel</span>Kvadrant-fellen med <span class="math inline">\arctan(y/x)</span>!
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Kalkulatoren gir alltid svar fra <span class="math inline">\arctan</span> mellom <span class="math inline">-90^\circ</span> og <span class="math inline">+90^\circ</span> (1. og 4. kvadrant), så du <strong>må alltid tegne punktet og sjekke hvilken kvadrant <span class="math inline">\phi</span> faktisk ligger i</strong>!</p>
+<ul>
+<li><strong>Eksempel:</strong> Punktet <span class="math inline">(1, 1)</span> gir <span class="math inline">\frac{y}{x} = \frac{1}{1} = 1</span>, som gir <span class="math inline">\phi = 45^\circ</span> (1. kvadrant – riktig!).</li>
+<li>Men punktet <span class="math inline">(-1, -1)</span> gir <em>også</em> <span class="math inline">\frac{y}{x} = \frac{-1}{-1} = 1</span>, så kalkulatoren svarer fortsatt <span class="math inline">45^\circ</span> – selv om <span class="math inline">(-1, -1)</span> ligger rett motsatt vei i <strong>3. kvadrant</strong> (<span class="math inline">\phi = 45^\circ + 180^\circ = 225^\circ</span>, eller <span class="math inline">-135^\circ</span>)!</li>
+</ul>
+</div>
+</div>
+<section id="de-to-nye-enhetsvektorene-hatmathbfr-og-hatboldsymbolphi" class="level3">
+<h3 class="anchored" data-anchor-id="de-to-nye-enhetsvektorene-hatmathbfr-og-hatboldsymbolphi">De to nye enhetsvektorene: <span class="math inline">\hat{\mathbf{r}}</span> og <span class="math inline">\hat{\boldsymbol{\phi}}</span></h3>
+<p>For en hvilken som helst vektor <span class="math inline">\mathbf{a}</span> lager vi en <strong>enhetsvektor</strong> (lengde <span class="math inline">1</span> i samme retning) ved å dele vektoren på lengden sin:</p>
+<p><span class="math display">
+\hat{\mathbf{a}} = \frac{\mathbf{a}}{|\mathbf{a}|}
+</span></p>
+<p>I polarkoordinater definerer vi to lokale enhetsvektorer <strong>akkurat der partikkelen befinner seg</strong>:</p>
+<ol type="1">
+<li><strong><span class="math inline">\hat{\mathbf{r}} = \dfrac{\mathbf{r}}{|\mathbf{r}|}</span> (radial enhetsvektor):</strong> Peker i retningen du beveger deg hvis <strong><span class="math inline">r</span> øker mens <span class="math inline">\phi</span> holdes fast</strong> – altså rett <strong>utover</strong> fra origo.</li>
+<li><strong><span class="math inline">\hat{\boldsymbol{\phi}}</span> (tangentiell/asimutal enhetsvektor):</strong> Peker i retningen du beveger deg hvis <strong><span class="math inline">\phi</span> øker mens <span class="math inline">r</span> holdes fast</strong> – altså langs sirkelen <strong>mot klokka</strong>.</li>
+</ol>
+<div style="margin: 1.5rem 0; text-align: center;">
+<p><svg viewbox="0 0 680 340" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram over todimensjonale polarkoordinater med avstand r, vinkel phi, projeksjonene x = r cos phi og y = r sin phi, og de to vinkelrette enhetsvektorene r-hatt og phi-hatt."> <defs> <lineargradient id="polarBg" x1="0%" y1="0%" x2="100%" y2="100%"> <stop offset="0%" stop-color="#171436"></stop> <stop offset="55%" stop-color="#1A1E42"></stop> <stop offset="100%" stop-color="#10253B"></stop> </lineargradient> <marker id="pAxis" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"></path> </marker> <marker id="pCyan" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6.5" markerheight="6.5" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="#7CEEFF"></path> </marker> <marker id="pPink" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6.5" markerheight="6.5" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="#F472B6"></path> </marker> <marker id="pLilac" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6.5" markerheight="6.5" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="#C4B5FD"></path> </marker> </defs> <rect x="1" y="1" width="678" height="338" rx="14" fill="url(#polarBg)" stroke="#7CEEFF" stroke-opacity="0.32" stroke-width="1.5"></rect> <text x="230" y="28" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" text-anchor="middle">POLARKOORDINATER (r, φ) OG ENHETSVEKTORENE</text> <!-- Sirkelbue med konstant r gjennom P --> <path d="M 360 270 A 190 190 0 0 0 170 80" fill="none" stroke="rgba(196, 181, 253, 0.28)" stroke-dasharray="5 5" stroke-width="1.5"></path> <!-- Akser --> <line x1="70" y1="270" x2="430" y2="270" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#pAxis)"></line> <line x1="170" y1="312" x2="170" y2="48" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#pAxis)"></line> <text x="438" y="275" fill="#CBD5E1" font-family="Georgia, serif" font-size="16" font-style="italic">x</text> <text x="170" y="40" fill="#CBD5E1" font-family="Georgia, serif" font-size="16" font-style="italic" text-anchor="middle">y</text> <text x="154" y="288" fill="#94A3B8" font-family="Georgia, serif" font-size="15">O</text> <!-- Stiplede projeksjoner --> <line x1="326" y1="161" x2="326" y2="270" stroke="rgba(148, 163, 184, 0.55)" stroke-dasharray="4 4" stroke-width="1.4"></line> <text x="248" y="293" fill="#CBD5E1" font-family="Georgia, serif" font-size="14.5" text-anchor="middle">x = r cos φ</text> <text x="334" y="222" fill="#CBD5E1" font-family="Georgia, serif" font-size="14.5">y = r sin φ</text> <!-- Vinkelbue phi --> <path d="M 222 270 A 52 52 0 0 0 213 240" fill="none" stroke="#FBBF24" stroke-width="2"></path> <text x="234" y="257" fill="#FBBF24" font-family="Georgia, serif" font-size="16" font-weight="700">φ</text> <!-- Posisjonsvektor r --> <line x1="170" y1="270" x2="321" y2="164" stroke="#7CEEFF" stroke-width="2.8" marker-end="url(#pCyan)"></line> <text x="236" y="205" fill="#7CEEFF" font-family="Georgia, serif" font-size="18" font-weight="700">r</text> <!-- Enhetsvektor r-hatt og phi-hatt ved P(326, 161) --> <line x1="326" y1="161" x2="387" y2="118" stroke="#F472B6" stroke-width="2.8" marker-end="url(#pPink)"></line> <text x="396" y="114" fill="#F472B6" font-family="Georgia, serif" font-size="18" font-weight="700">r̂</text> <line x1="326" y1="161" x2="283" y2="100" stroke="#C4B5FD" stroke-width="2.8" marker-end="url(#pLilac)"></line> <text x="266" y="96" fill="#C4B5FD" font-family="Georgia, serif" font-size="18" font-weight="700">φ̂</text> <!-- 90-graders vinkelmerke mellom r-hatt og phi-hatt --> <path d="M 337.5 153 L 329.5 141.5 L 318 149.5" fill="none" stroke="#FBBF24" stroke-width="1.6"></path> <!-- Partikkelen P --> <circle cx="326" cy="161" r="5.5" fill="#FFFFFF" stroke="#171436" stroke-width="1.5"></circle> <!-- Forklaringsboks til høyre --> <rect x="462" y="54" width="198" height="224" rx="12" fill="rgba(255, 255, 255, 0.05)" stroke="rgba(144, 224, 239, 0.3)" stroke-width="1.3"></rect> <text x="561" y="80" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="middle">DET VIKTIGSTE Å HUSKE</text> <text x="476" y="108" fill="#F472B6" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">r̂ (radial):</text> <text x="476" y="126" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="12">Peker rett ut fra O</text> <text x="476" y="142" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="12">(øker r, fast φ)</text> <text x="476" y="172" fill="#C4B5FD" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">φ̂ (tangentiell):</text> <text x="476" y="190" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="12">Peker mot klokka langs</text> <text x="476" y="206" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="12">sirkelen (øker φ, fast r)</text> <text x="476" y="238" fill="#FBBF24" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700">Alltid vinkelrette (r̂ ⊥ φ̂)</text> <text x="476" y="256" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="12">– men de snur seg når</text> <text x="476" y="271" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="12">partikkelen flytter seg!</text> </svg></p>
+</div>
+<p>Fordi <span class="math inline">\hat{\mathbf{r}}</span> og <span class="math inline">\hat{\boldsymbol{\phi}}</span> alltid står <strong>vinkelrett på hverandre</strong> (<span class="math inline">\hat{\mathbf{r}} \perp \hat{\boldsymbol{\phi}}</span>), danner de et komplett 2D-koordinatsystem i hvert punkt! Det betyr at enhver kraft <span class="math inline">\mathbf{F}</span> kan deles opp i én del som drar utover/innover (<span class="math inline">F_r</span>) og én del som dytter sideveis langs sirkelen (<span class="math inline">F_\phi</span>):</p>
+<p><span class="math display">
+\mathbf{F} = F_r\hat{\mathbf{r}} + F_\phi\hat{\boldsymbol{\phi}}
+</span></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tips</span>Et konkret eksempel på <span class="math inline">\mathbf{F} = F_r\hat{\mathbf{r}} + F_\phi\hat{\boldsymbol{\phi}}</span>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Se for deg at du svinger en stein rundt i en sirkel i enden av en snor (eller at en bil kjører rundt en rundkjøring og gir litt gass samtidig):</p>
+<ul>
+<li><strong>Snorkraften</strong> drar steinen rett inn mot hånden din i midten – altså i retning <span class="math inline">-\hat{\mathbf{r}}</span>. Den har derfor bare en radial komponent: <span class="math inline">F_r = -T</span>.</li>
+<li><strong>Luftmotstanden</strong> bremser steinen bakover langs sirkelen – altså i retning <span class="math inline">-\hat{\boldsymbol{\phi}}</span>. Den har derfor bare en tangentiell komponent: <span class="math inline">F_\phi = -f_{\text{luft}}</span>.</li>
+<li>Den totale kraften blir da kjempeenkel å skrive i polarkoordinater: <span class="math display">
+\mathbf{F} = (-T)\hat{\mathbf{r}} + (-f_{\text{luft}})\hat{\boldsymbol{\phi}}
+</span></li>
+</ul>
+<p>Prøv å tenke på hvor kronglete den samme kraften ville vært i <span class="math inline">(x, y)</span>-koordinater der <span class="math inline">\cos\phi</span> og <span class="math inline">\sin\phi</span> skifter hele tiden!</p>
+</div>
+</div>
+<p>Og selve posisjonsvektoren <span class="math inline">\mathbf{r}</span> ser utrolig uskyldig og enkel ut i polarkoordinater:</p>
+<p><span class="math display">
+\mathbf{r} = r\hat{\mathbf{r}}
+</span></p>
+<p><em>(Posisjonsvektoren har jo lengde <span class="math inline">r</span> og peker alltid i retningen <span class="math inline">\hat{\mathbf{r}}</span>!)</em></p>
+<hr>
+</section>
+</section>
+<section id="del-3-det-store-tvistet-hvordan-deriverer-vi-hatmathbfr-og-hatboldsymbolphi" class="level2">
+<h2 class="anchored" data-anchor-id="del-3-det-store-tvistet-hvordan-deriverer-vi-hatmathbfr-og-hatboldsymbolphi">Del 3: Det store tvistet – hvordan deriverer vi <span class="math inline">\hat{\mathbf{r}}</span> og <span class="math inline">\hat{\boldsymbol{\phi}}</span>?</h2>
+<p>Når vi nå skal finne fart (<span class="math inline">\mathbf{v} = \dot{\mathbf{r}}</span>) og akselerasjon (<span class="math inline">\mathbf{a} = \ddot{\mathbf{r}}</span>), møter vi den ene tingen som skiller polarkoordinater fra kartesiske koordinater:</p>
+<blockquote class="blockquote">
+<p><strong>I polarkoordinater er IKKE <span class="math inline">\hat{\mathbf{r}}</span> og <span class="math inline">\hat{\boldsymbol{\phi}}</span> konstante!</strong> Lengden deres er alltid <span class="math inline">1</span>, men når vinkelen <span class="math inline">\phi</span> endrer seg over tid, <strong>roterer pilene</strong> sammen med partikkelen! Derfor er verken <span class="math inline">\frac{d\hat{\mathbf{r}}}{dt}</span> eller <span class="math inline">\frac{d\hat{\boldsymbol{\phi}}}{dt}</span> lik null.</p>
+</blockquote>
+<p>La oss finne begge to så enkelt og visuelt som mulig!</p>
+<div style="margin: 1.5rem 0; text-align: center;">
+<p><svg viewbox="0 0 680 315" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="To paneler side ved side som viser hvorfor den tidsderiverte av r-hatt peker i retning pluss phi-hatt, mens den tidsderiverte av phi-hatt peker innover i retning minus r-hatt."> <defs> <lineargradient id="derBg" x1="0%" y1="0%" x2="100%" y2="100%"> <stop offset="0%" stop-color="#171436"></stop> <stop offset="55%" stop-color="#1A1E42"></stop> <stop offset="100%" stop-color="#10253B"></stop> </lineargradient> <marker id="dPink" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="#F472B6"></path> </marker> <marker id="dLilac" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="#C4B5FD"></path> </marker> <marker id="dGold" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="#FBBF24"></path> </marker> <marker id="dRef" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="5.5" markerheight="5.5" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"></path> </marker> </defs> <rect x="1" y="1" width="678" height="313" rx="14" fill="url(#derBg)" stroke="#7CEEFF" stroke-opacity="0.32" stroke-width="1.5"></rect> <!-- Midtlinje --> <line x1="340" y1="22" x2="340" y2="292" stroke="rgba(144, 224, 239, 0.22)" stroke-dasharray="4 4" stroke-width="1.4"></line> <!-- VENSTRE PANEL: dr-hatt / dt --> <text x="170" y="34" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">1. ENDRINGEN I r̂</text> <!-- Referansepil +phi-hatt --> <line x1="105" y1="225" x2="62" y2="132" stroke="rgba(196, 181, 253, 0.45)" stroke-dasharray="4 4" stroke-width="1.6" marker-end="url(#dRef)"></line> <text x="48" y="124" fill="#C4B5FD" font-family="Georgia, serif" font-size="14">+φ̂</text> <!-- r-hatt(t) og r-hatt(t+dt) --> <line x1="105" y1="225" x2="214" y2="174" stroke="#F472B6" stroke-width="2.6" marker-end="url(#dPink)"></line> <text x="225" y="182" fill="#F472B6" font-family="Georgia, serif" font-size="14">r̂(t)</text> <line x1="105" y1="225" x2="182" y2="133" stroke="#F472B6" stroke-opacity="0.7" stroke-width="2.6" marker-end="url(#dPink)"></line> <text x="176" y="121" fill="#F472B6" font-family="Georgia, serif" font-size="14" text-anchor="middle">r̂(t + Δt)</text> <!-- Vinkel Delta phi --> <path d="M 152 203 A 52 52 0 0 0 138 185" fill="none" stroke="#FBBF24" stroke-width="1.8"></path> <text x="156" y="185" fill="#FBBF24" font-family="Georgia, serif" font-size="13.5">Δφ</text> <!-- Delta r-hatt pil --> <line x1="214" y1="174" x2="186" y2="138" stroke="#FBBF24" stroke-width="2.8" marker-end="url(#dGold)"></line> <text x="214" y="149" fill="#FBBF24" font-family="Georgia, serif" font-size="14.5" font-weight="700">Δr̂</text> <!-- Bunnforklaring venstre --> <text x="170" y="266" fill="#FFFFFF" font-family="Georgia, serif" font-size="15.5" text-anchor="middle">Δr̂ ≈ Δφ · φ̂ ⇒ dr̂/dt = +φ̇ φ̂</text> <text x="170" y="288" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="12" text-anchor="middle">Peker mot klokka – i samme retning som +φ̂!</text> <!-- HØYRE PANEL: dphi-hatt / dt --> <text x="510" y="34" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">2. ENDRINGEN I φ̂ (hvorfor minustegn?)</text> <!-- Referansepiler +r-hatt og -r-hatt --> <line x1="535" y1="225" x2="622" y2="184" stroke="rgba(244, 114, 182, 0.45)" stroke-dasharray="4 4" stroke-width="1.6" marker-end="url(#dRef)"></line> <text x="633" y="185" fill="#F472B6" font-family="Georgia, serif" font-size="14">+r̂</text> <line x1="535" y1="225" x2="452" y2="264" stroke="rgba(244, 114, 182, 0.55)" stroke-dasharray="4 4" stroke-width="1.6" marker-end="url(#dRef)"></line> <text x="434" y="272" fill="#F472B6" font-family="Georgia, serif" font-size="14">−r̂</text> <!-- phi-hatt(t) og phi-hatt(t+dt) --> <line x1="535" y1="225" x2="484" y2="116" stroke="#C4B5FD" stroke-width="2.6" marker-end="url(#dLilac)"></line> <text x="488" y="106" fill="#C4B5FD" font-family="Georgia, serif" font-size="14" text-anchor="middle">φ̂(t)</text> <line x1="535" y1="225" x2="443" y2="148" stroke="#C4B5FD" stroke-opacity="0.7" stroke-width="2.6" marker-end="url(#dLilac)"></line> <text x="404" y="148" fill="#C4B5FD" font-family="Georgia, serif" font-size="14" text-anchor="middle">φ̂(t + Δt)</text> <!-- Vinkel Delta phi --> <path d="M 513 178 A 52 52 0 0 0 495 192" fill="none" stroke="#FBBF24" stroke-width="1.8"></path> <text x="487" y="176" fill="#FBBF24" font-family="Georgia, serif" font-size="13.5">Δφ</text> <!-- Delta phi-hatt pil --> <line x1="484" y1="116" x2="448" y2="144" stroke="#FBBF24" stroke-width="2.8" marker-end="url(#dGold)"></line> <text x="444" y="122" fill="#FBBF24" font-family="Georgia, serif" font-size="14.5" font-weight="700">Δφ̂</text> <!-- Bunnforklaring høyre --> <text x="510" y="266" fill="#FFFFFF" font-family="Georgia, serif" font-size="15.5" text-anchor="middle">Δφ̂ ≈ −Δφ · r̂ ⇒ dφ̂/dt = −φ̇ r̂</text> <text x="510" y="288" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="12" text-anchor="middle">Peker innover – stikk motsatt av +r̂ (derfor minus!)</text> </svg></p>
+</div>
+<section id="den-deriverte-av-hatmathbfr" class="level3">
+<h3 class="anchored" data-anchor-id="den-deriverte-av-hatmathbfr">1. Den deriverte av <span class="math inline">\hat{\mathbf{r}}</span></h3>
+<p>Tenk deg at vinkelen øker med et bittelite steg <span class="math inline">\Delta\phi</span> i løpet av tiden <span class="math inline">\Delta t</span>:</p>
+<ul>
+<li><strong>Lengden til endringen <span class="math inline">|\Delta\hat{\mathbf{r}}|</span>:</strong> Siden <span class="math inline">\hat{\mathbf{r}}</span> har lengde <span class="math inline">1</span>, sveiper tuppen av pilen langs en sirkelbue med radius <span class="math inline">1</span> og vinkel <span class="math inline">\Delta\phi</span>. Buelengden på en enhetssirkel er rett og slett lik vinkelen i radianer: <span class="math inline">|\Delta\hat{\mathbf{r}}| \approx 1 \cdot \Delta\phi = \Delta\phi</span>.</li>
+<li><strong>Retningen til <span class="math inline">\Delta\hat{\mathbf{r}}</span>:</strong> Når <span class="math inline">\Delta\phi</span> er bitteliten, står den gule pilen <span class="math inline">\Delta\hat{\mathbf{r}}</span> vinkelrett på <span class="math inline">\hat{\mathbf{r}}</span> og peker mot klokka – altså <strong>nøyaktig i retning <span class="math inline">+\hat{\boldsymbol{\phi}}</span></strong>!</li>
+</ul>
+<p>Derfor har vi <span class="math inline">\Delta\hat{\mathbf{r}} \approx \Delta\phi\,\hat{\boldsymbol{\phi}}</span>. Deler vi på <span class="math inline">\Delta t</span> og lar <span class="math inline">\Delta t \to 0</span>, får vi vår første nøkkelformel:</p>
+<p><span class="math display">
+\frac{d\hat{\mathbf{r}}}{dt} = \dot{\phi}\,\hat{\boldsymbol{\phi}}
+</span></p>
+</section>
+<section id="den-deriverte-av-hatboldsymbolphi-hvorfor-blir-det-et-minustegn" class="level3">
+<h3 class="anchored" data-anchor-id="den-deriverte-av-hatboldsymbolphi-hvorfor-blir-det-et-minustegn">2. Den deriverte av <span class="math inline">\hat{\boldsymbol{\phi}}</span> – hvorfor blir det et minustegn?</h3>
+<p>Se på høyre panel i figuren over! Når vinkelen øker med <span class="math inline">\Delta\phi</span>, roterer <strong>også</strong> <span class="math inline">\hat{\boldsymbol{\phi}}</span> den samme lille vinkelen <span class="math inline">\Delta\phi</span> mot klokka:</p>
+<ul>
+<li><strong>Lengden</strong> til den gule endringspilen er igjen <span class="math inline">|\Delta\hat{\boldsymbol{\phi}}| \approx 1 \cdot \Delta\phi = \Delta\phi</span>.</li>
+<li><strong>Retningen:</strong> Men se hvilken vei tuppen av <span class="math inline">\hat{\boldsymbol{\phi}}</span> vipper når den svinger mot klokka! Den vipper <strong>innover mot sentrum</strong> – altså stikk motsatt av <span class="math inline">+\hat{\mathbf{r}}</span>, i retningen <strong><span class="math inline">-\hat{\mathbf{r}}</span></strong>! <em>(Tenk på å kjøre bil i en venstresving: retningen du kjører i, <span class="math inline">\hat{\boldsymbol{\phi}}</span>, dreier alltid inn mot midten av svingen!)</em></li>
+</ul>
+<p>Derfor er <span class="math inline">\Delta\hat{\boldsymbol{\phi}} \approx -\Delta\phi\,\hat{\mathbf{r}}</span>. Deler vi på <span class="math inline">\Delta t</span> og lar <span class="math inline">\Delta t \to 0</span>, får vi vår andre nøkkelformel:</p>
+<p><span class="math display">
+\frac{d\hat{\boldsymbol{\phi}}}{dt} = -\dot{\phi}\,\hat{\mathbf{r}}
+</span></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Ekstra trygghetssjekk med vanlig kalkulus (uten å stole bare på tegning!)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Hvis du vil se at disse to formlene stemmer 100 % algebraisk også, kan du skrive <span class="math inline">\hat{\mathbf{r}}</span> og <span class="math inline">\hat{\boldsymbol{\phi}}</span> ved hjelp av de faste, konstante vektorene <span class="math inline">\hat{x}</span> og <span class="math inline">\hat{y}</span>:</p>
+<p><span class="math display">
+\hat{\mathbf{r}} = \cos\phi\,\hat{x} + \sin\phi\,\hat{y}, \qquad \hat{\boldsymbol{\phi}} = -\sin\phi\,\hat{x} + \cos\phi\,\hat{y}
+</span></p>
+<p>Deriver begge med kjerneregelen (<span class="math inline">\frac{d}{dt}\cos\phi = -\sin\phi\,\dot{\phi}</span> og <span class="math inline">\frac{d}{dt}\sin\phi = \cos\phi\,\dot{\phi}</span>):</p>
+<ul>
+<li><span class="math inline">\dfrac{d\hat{\mathbf{r}}}{dt} = (-\sin\phi\,\dot{\phi})\hat{x} + (\cos\phi\,\dot{\phi})\hat{y} = \dot{\phi}(-\sin\phi\,\hat{x} + \cos\phi\,\hat{y}) = +\dot{\phi}\,\hat{\boldsymbol{\phi}}</span></li>
+<li><span class="math inline">\dfrac{d\hat{\boldsymbol{\phi}}}{dt} = (-\cos\phi\,\dot{\phi})\hat{x} + (-\sin\phi\,\dot{\phi})\hat{y} = -\dot{\phi}(\cos\phi\,\hat{x} + \sin\phi\,\hat{y}) = -\dot{\phi}\,\hat{\mathbf{r}}</span></li>
+</ul>
+<p>Begge stemmer på prikken!</p>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="del-4-fart-og-akselerasjon-i-polarkoordinater-hvert-eneste-steg-forklart" class="level2">
+<h2 class="anchored" data-anchor-id="del-4-fart-og-akselerasjon-i-polarkoordinater-hvert-eneste-steg-forklart">Del 4: Fart og akselerasjon i polarkoordinater – hvert eneste steg forklart!</h2>
+<p>Nå har vi de to byggeklossene <span class="math inline">\dot{\hat{\mathbf{r}}} = \dot{\phi}\hat{\boldsymbol{\phi}}</span> og <span class="math inline">\dot{\hat{\boldsymbol{\phi}}} = -\dot{\phi}\hat{\mathbf{r}}</span> på plass, og kan derivere posisjonsvektoren <span class="math inline">\mathbf{r} = r\hat{\mathbf{r}}</span> én gang for fart og én gang til for akselerasjon.</p>
+<section id="fart-mathbfv-dotmathbfr" class="level3">
+<h3 class="anchored" data-anchor-id="fart-mathbfv-dotmathbfr">Fart <span class="math inline">\mathbf{v} = \dot{\mathbf{r}}</span></h3>
+<p>Siden både <span class="math inline">r(t)</span> og <span class="math inline">\hat{\mathbf{r}}(t)</span> endrer seg med tiden, bruker vi <strong>produktregelen</strong> på <span class="math inline">\mathbf{r} = r\hat{\mathbf{r}}</span>:</p>
+<p><span class="math display">
+\mathbf{v} = \frac{d}{dt}(r\hat{\mathbf{r}}) = \dot{r}\hat{\mathbf{r}} + r\frac{d\hat{\mathbf{r}}}{dt}
+</span></p>
+<p>Nå setter vi inn <span class="math inline">\frac{d\hat{\mathbf{r}}}{dt} = \dot{\phi}\hat{\boldsymbol{\phi}}</span>:</p>
+<p><span class="math display">
+\mathbf{v} = \dot{r}\hat{\mathbf{r}} + r\dot{\phi}\hat{\boldsymbol{\phi}}
+</span></p>
+<p>Her leser vi rett av de to polare fartskomponentene:</p>
+<ul>
+<li><strong>Radial fart (utover/innover):</strong> <span class="math inline">v_r = \dot{r}</span></li>
+<li><strong>Tangentiell fart (rundt sirkelen):</strong> <span class="math inline">v_\phi = r\dot{\phi} = r\omega</span>, der <span class="math inline">\omega = \dot{\phi}</span> er <strong>vinkelfarten</strong> (<em>angular velocity</em>).</li>
+</ul>
+<p><em>(Merk hvor naturlig det er: Selv om <span class="math inline">\dot{\phi}</span> er den samme på en karusell, går du dobbelt så fort i <span class="math inline">\text{m/s}</span> hvis du står dobbelt så langt ut fra midten – derfor faktoren <span class="math inline">r</span> i <span class="math inline">v_\phi = r\dot{\phi}</span>!)</em></p>
+<hr>
+</section>
+<section id="akselerasjon-mathbfa-ddotmathbfr-steg-for-steg-uten-hopp" class="level3">
+<h3 class="anchored" data-anchor-id="akselerasjon-mathbfa-ddotmathbfr-steg-for-steg-uten-hopp">Akselerasjon <span class="math inline">\mathbf{a} = \ddot{\mathbf{r}}</span> – steg for steg uten hopp!</h3>
+<p>Nå skal vi derivere <span class="math inline">\mathbf{v} = \dot{r}\hat{\mathbf{r}} + r\dot{\phi}\hat{\boldsymbol{\phi}}</span> én gang til med hensyn på tid. Det ser skummelt ut i boka fordi Taylor gjør mye på én linje, så la oss ta <strong>hvert av de to leddene helt for seg selv</strong>:</p>
+<section id="første-ledd-fracddtdotrhatmathbfr" class="level4">
+<h4 class="anchored" data-anchor-id="første-ledd-fracddtdotrhatmathbfr">1. Første ledd: <span class="math inline">\frac{d}{dt}(\dot{r}\hat{\mathbf{r}})</span></h4>
+<p>Dette er et produkt av <strong>to</strong> ting (<span class="math inline">\dot{r}</span> og <span class="math inline">\hat{\mathbf{r}}</span>), så vi bruker vanlig produktregel <span class="math inline">(u \cdot v)' = u'v + uv'</span>:</p>
+<p><span class="math display">
+\frac{d}{dt}(\dot{r}\hat{\mathbf{r}}) = \ddot{r}\hat{\mathbf{r}} + \dot{r}\frac{d\hat{\mathbf{r}}}{dt}
+</span></p>
+</section>
+<section id="andre-ledd-fracddtrdotphihatboldsymbolphi" class="level4">
+<h4 class="anchored" data-anchor-id="andre-ledd-fracddtrdotphihatboldsymbolphi">2. Andre ledd: <span class="math inline">\frac{d}{dt}(r\dot{\phi}\hat{\boldsymbol{\phi}})</span></h4>
+<p>Her er det <strong>tre</strong> faktorer som alle avhenger av tid: <span class="math inline">r</span>, <span class="math inline">\dot{\phi}</span> og <span class="math inline">\hat{\boldsymbol{\phi}}</span>! Produktregelen for tre faktorer er superenkel: <strong>deriver én faktor om gangen mens de to andre står i ro, og legg sammen</strong>: <span class="math inline">(fgh)' = f'gh + fg'h + fgh'</span>!</p>
+<p><span class="math display">
+\frac{d}{dt}\big(r \cdot \dot{\phi} \cdot \hat{\boldsymbol{\phi}}\big) = \underbrace{\dot{r}\dot{\phi}\hat{\boldsymbol{\phi}}}_{\text{deriver } r} + \underbrace{r\ddot{\phi}\hat{\boldsymbol{\phi}}}_{\text{deriver } \dot{\phi}} + \underbrace{r\dot{\phi}\frac{d\hat{\boldsymbol{\phi}}}{dt}}_{\text{deriver } \hat{\boldsymbol{\phi}}}
+</span></p>
+<p><em>(Det er akkurat det samme som Taylors parentes <span class="math inline">\big((\dot{r}\dot{\phi} + r\ddot{\phi})\hat{\boldsymbol{\phi}} + r\dot{\phi}\frac{d\hat{\boldsymbol{\phi}}}{dt}\big)</span>!)</em></p>
+</section>
+<section id="sett-inn-fracdhatmathbfrdt-dotphihatboldsymbolphi-og-fracdhatboldsymbolphidt--dotphihatmathbfr" class="level4">
+<h4 class="anchored" data-anchor-id="sett-inn-fracdhatmathbfrdt-dotphihatboldsymbolphi-og-fracdhatboldsymbolphidt--dotphihatmathbfr">3. Sett inn <span class="math inline">\frac{d\hat{\mathbf{r}}}{dt} = \dot{\phi}\hat{\boldsymbol{\phi}}</span> og <span class="math inline">\frac{d\hat{\boldsymbol{\phi}}}{dt} = -\dot{\phi}\hat{\mathbf{r}}</span></h4>
+<p>Nå legger vi sammen alle fem leddene og bytter ut de to deriverte enhetsvektorene:</p>
+<p><span class="math display">
+\begin{aligned}
+\mathbf{a} &amp;= \ddot{r}\hat{\mathbf{r}} + \dot{r}\big(\dot{\phi}\hat{\boldsymbol{\phi}}\big) + \dot{r}\dot{\phi}\hat{\boldsymbol{\phi}} + r\ddot{\phi}\hat{\boldsymbol{\phi}} + r\dot{\phi}\big(-\dot{\phi}\hat{\mathbf{r}}\big) \\
+&amp;= \ddot{r}\hat{\mathbf{r}} + \dot{r}\dot{\phi}\hat{\boldsymbol{\phi}} + \dot{r}\dot{\phi}\hat{\boldsymbol{\phi}} + r\ddot{\phi}\hat{\boldsymbol{\phi}} - r\dot{\phi}^2\hat{\mathbf{r}}
+\end{aligned}
+</span></p>
+</section>
+<section id="samle-alle-hatmathbfr-ledd-sammen-og-alle-hatboldsymbolphi-ledd-sammen" class="level4">
+<h4 class="anchored" data-anchor-id="samle-alle-hatmathbfr-ledd-sammen-og-alle-hatboldsymbolphi-ledd-sammen">4. Samle alle <span class="math inline">\hat{\mathbf{r}}</span>-ledd sammen og alle <span class="math inline">\hat{\boldsymbol{\phi}}</span>-ledd sammen!</h4>
+<p>Legg merke til at <span class="math inline">\dot{r}\dot{\phi}\hat{\boldsymbol{\phi}}</span> dukker opp <strong>to ganger</strong> – én gang fra første ledd og én gang fra andre ledd! Når vi legger dem sammen, får vi <span class="math inline">2\dot{r}\dot{\phi}\hat{\boldsymbol{\phi}}</span>. Dermed lander vi på den ferdige akselerasjonsformelen i polarkoordinater:</p>
+<p><span class="math display">
+\mathbf{a} = \big(\ddot{r} - r\dot{\phi}^2\big)\hat{\mathbf{r}} + \big(r\ddot{\phi} + 2\dot{r}\dot{\phi}\big)\hat{\boldsymbol{\phi}}
+</span></p>
+</section>
+</section>
+<section id="slik-temmer-vi-det-forferdelige-resultatet" class="level3">
+<h3 class="anchored" data-anchor-id="slik-temmer-vi-det-forferdelige-resultatet">Slik temmer vi det «forferdelige resultatet»!</h3>
+<p>Ved første øyekast ser den formelen skikkelig uvennlig ut – men se hva som skjer når vi deler den opp og gir hvert av de fire leddene et tydelig navn!</p>
+<section id="spesialtilfellet-sirkelbevegelse-med-konstant-radius-r-textkonstant" class="level4">
+<h4 class="anchored" data-anchor-id="spesialtilfellet-sirkelbevegelse-med-konstant-radius-r-textkonstant">Spesialtilfellet: Sirkelbevegelse med konstant radius (<span class="math inline">r = \text{konstant}</span>)</h4>
+<p>Hvis avstanden <span class="math inline">r</span> ikke endrer seg (for eksempel en pendel, en stein i en snor eller et skateboard i en half-pipe), er <span class="math inline">\dot{r} = 0</span> og <span class="math inline">\ddot{r} = 0</span>. Da dør to av de fire leddene momentant, og vi står igjen med noe kjempekjent:</p>
+<p><span class="math display">
+\mathbf{a} = -r\dot{\phi}^2\hat{\mathbf{r}} + r\ddot{\phi}\hat{\boldsymbol{\phi}} = -r\omega^2\hat{\mathbf{r}} + r\alpha\hat{\boldsymbol{\phi}}
+</span></p>
+<p>der <span class="math inline">\omega = \dot{\phi}</span> er <strong>vinkelfarten</strong> og <span class="math inline">\alpha = \ddot{\phi}</span> er <strong>vinkelakselerasjonen</strong>:</p>
+<ul>
+<li><strong><span class="math inline">-r\omega^2\hat{\mathbf{r}}</span>:</strong> Dette er gamle, gode <strong>sentripetalakselerasjonen</strong> (<span class="math inline">r\omega^2 = \frac{v^2}{r}</span>), og minustegnet forteller at den alltid peker <strong>innover mot sentrum</strong> (<span class="math inline">-\hat{\mathbf{r}}</span>)!</li>
+<li><strong><span class="math inline">+r\alpha\hat{\boldsymbol{\phi}}</span>:</strong> Dette er rett og slett hvor fort farten langs sirkelen øker eller minker (tangentiell akselerasjon).</li>
+</ul>
+</section>
+<section id="det-generelle-tilfellet-når-r-også-endrer-seg-alle-fire-leddene-forklart" class="level4">
+<h4 class="anchored" data-anchor-id="det-generelle-tilfellet-når-r-også-endrer-seg-alle-fire-leddene-forklart">Det generelle tilfellet (når <span class="math inline">r</span> også endrer seg): Alle fire leddene forklart</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Ledd</th>
+<th style="text-align: left;">Retning</th>
+<th style="text-align: left;">Navn</th>
+<th style="text-align: left;">Hva det betyr fysisk</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong><span class="math inline">\ddot{r}</span></strong></td>
+<td style="text-align: left;"><span class="math inline">\hat{\mathbf{r}}</span></td>
+<td style="text-align: left;">Radial akselerasjon</td>
+<td style="text-align: left;">Hvor fort bevegelsen rett utover/innover akselererer</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><span class="math inline">-r\dot{\phi}^2</span></strong></td>
+<td style="text-align: left;"><span class="math inline">-\hat{\mathbf{r}}</span></td>
+<td style="text-align: left;">Sentripetalakselerasjon</td>
+<td style="text-align: left;">Akselerasjonen innover som må til bare for å bøye banen rundt i en sving</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><span class="math inline">r\ddot{\phi}</span></strong></td>
+<td style="text-align: left;"><span class="math inline">\hat{\boldsymbol{\phi}}</span></td>
+<td style="text-align: left;">Tangentiell (vinkel-) akselerasjon</td>
+<td style="text-align: left;">Hvor fort selve rotasjonen (<span class="math inline">\dot{\phi}</span>) øker eller bremser</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><span class="math inline">2\dot{r}\dot{\phi}</span></strong></td>
+<td style="text-align: left;"><span class="math inline">\hat{\boldsymbol{\phi}}</span></td>
+<td style="text-align: left;">Coriolis-leddet</td>
+<td style="text-align: left;">Ekstra sideveis akselerasjon når du både roterer (<span class="math inline">\dot{\phi}</span>) <em>og</em> flytter deg utover/innover (<span class="math inline">\dot{r}</span>) samtidig – kommer tilbake for fullt senere i faget!</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="newtons-2.-lov-i-polarkoordinater" class="level3">
+<h3 class="anchored" data-anchor-id="newtons-2.-lov-i-polarkoordinater">Newtons 2. lov i polarkoordinater</h3>
+<p>Setter vi <span class="math inline">\mathbf{F} = F_r\hat{\mathbf{r}} + F_\phi\hat{\boldsymbol{\phi}}</span> lik <span class="math inline">m\mathbf{a}</span>, får vi de to hovedligningene for Newtons 2. lov i 2D polarkoordinater:</p>
+<p><span class="math display">
+F_r = m\big(\ddot{r} - r\dot{\phi}^2\big)
+</span></p>
+<p><span class="math display">
+F_\phi = m\big(r\ddot{\phi} + 2\dot{r}\dot{\phi}\big)
+</span></p>
+<hr>
+</section>
+</section>
+<section id="del-5-eksempel-1.2-taylor-skateboardet-i-en-half-pipe-forklart-superenkelt" class="level2">
+<h2 class="anchored" data-anchor-id="del-5-eksempel-1.2-taylor-skateboardet-i-en-half-pipe-forklart-superenkelt">Del 5: Eksempel 1.2 (Taylor) – Skateboardet i en half-pipe, forklart superenkelt!</h2>
+<blockquote class="blockquote">
+<p><strong>Oppgaven:</strong> En half-pipe i en skateboardpark har form som en halvsirkel med radius <strong><span class="math inline">R = 5\text{ m}</span></strong>. Du holder et friksjonsfritt skateboard litt opp på høyre side av half-pipen og slipper det fra ro.</p>
+<ol type="1">
+<li>Bruk Newtons 2. lov i polarkoordinater til å finne bevegelsesligningen til skateboardet.</li>
+<li>Hvis du slipper skateboardet bare et lite stykke opp fra bunnen, <strong>hvor lang tid tar det før skateboardet er tilbake nøyaktig der du slapp det?</strong></li>
+</ol>
+</blockquote>
+<hr>
+<section id="steg-1-tegn-problemet-og-finn-kreftene-langs-hatmathbfr-og-hatboldsymbolphi" class="level3">
+<h3 class="anchored" data-anchor-id="steg-1-tegn-problemet-og-finn-kreftene-langs-hatmathbfr-og-hatboldsymbolphi">Steg 1: Tegn problemet og finn kreftene langs <span class="math inline">\hat{\mathbf{r}}</span> og <span class="math inline">\hat{\boldsymbol{\phi}}</span></h3>
+<p>Hele trikset i denne oppgaven er å plassere <strong>origo <span class="math inline">O</span> i sentrum av halvsirkelen</strong> (midt oppe mellom de to kantene av half-pipen), og måle vinkelen <strong><span class="math inline">\phi</span> opp fra bunnen</strong> (<span class="math inline">\phi = 0</span> er helt nederst i midten, <span class="math inline">\phi &gt; 0</span> er opp på høyre vegg, og <span class="math inline">\phi &lt; 0</span> er opp på venstre vegg).</p>
+<p>Se på tegningen under – den avslører hele geometrien i ett øyekast:</p>
+<div style="margin: 1.5rem 0; text-align: center;">
+<p><svg viewbox="0 0 680 390" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram over et skateboard i en halvsirkelformet half-pipe med radius R = 5 m, origo O i midten oppe, vinkel phi målt fra bunnen, normalkraft N rett innover og tyngdekraft mg dekomponert i mg cos phi langs r-hatt og minus mg sin phi tilbake mot bunnen."> <defs> <lineargradient id="skBg" x1="0%" y1="0%" x2="100%" y2="100%"> <stop offset="0%" stop-color="#171436"></stop> <stop offset="55%" stop-color="#1A1E42"></stop> <stop offset="100%" stop-color="#10253B"></stop> </lineargradient> <marker id="sCyan" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6.5" markerheight="6.5" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="#7CEEFF"></path> </marker> <marker id="sPink" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6.5" markerheight="6.5" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="#F472B6"></path> </marker> <marker id="sLilac" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6.5" markerheight="6.5" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="#C4B5FD"></path> </marker> <marker id="sGold" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6.5" markerheight="6.5" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="#FBBF24"></path> </marker> </defs> <rect x="1" y="1" width="678" height="388" rx="14" fill="url(#skBg)" stroke="#7CEEFF" stroke-opacity="0.32" stroke-width="1.5"></rect> <text x="245" y="30" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" text-anchor="middle">SKATEBOARD I EN HALF-PIPE (R = 5 m)</text> <!-- Half-pipen (halvsirkel sentrum O=(245,70), radius 175) --> <path d="M 70 70 A 175 175 0 0 0 420 70" fill="none" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"></path> <path d="M 70 70 A 175 175 0 0 0 420 70" fill="none" stroke="rgba(124, 238, 255, 0.35)" stroke-width="1.5"></path> <!-- Topplinje gjennom O --> <line x1="65" y1="70" x2="425" y2="70" stroke="rgba(148, 163, 184, 0.32)" stroke-dasharray="4 4" stroke-width="1.3"></line> <!-- Loddrett referanselinje til bunnen (phi = 0) --> <line x1="245" y1="70" x2="245" y2="245" stroke="rgba(148, 163, 184, 0.55)" stroke-dasharray="5 5" stroke-width="1.5"></line> <text x="245" y="266" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="12" text-anchor="middle">Bunn (φ = 0)</text> <!-- Radius R til skateboardet S=(348, 212) --> <line x1="245" y1="70" x2="348" y2="212" stroke="rgba(144, 224, 239, 0.55)" stroke-width="1.8"></line> <text x="310" y="133" fill="#90E0EF" font-family="Georgia, serif" font-size="14.5" font-weight="700">R</text> <!-- Origo O --> <circle cx="245" cy="70" r="4.5" fill="#90E0EF"></circle> <text x="245" y="58" fill="#FFFFFF" font-family="Georgia, serif" font-size="14" font-weight="700" text-anchor="middle">O (sentrum)</text> <!-- Vinkel phi ved O --> <path d="M 245 125 A 55 55 0 0 0 277 114" fill="none" stroke="#FBBF24" stroke-width="2"></path> <text x="263" y="140" fill="#FBBF24" font-family="Georgia, serif" font-size="15" font-weight="700">φ</text> <!-- Skateboard-brett tangent på kurven ved S(348, 212) --> <g transform="translate(348, 212) rotate(-36)"> <rect x="-18" y="-7" width="36" height="6" rx="3" fill="#E2E8F0" stroke="#0F172A" stroke-width="1"></rect> <circle cx="-11" cy="1" r="3.2" fill="#FBBF24"></circle> <circle cx="11" cy="1" r="3.2" fill="#FBBF24"></circle> </g> <!-- Enhetsvektor +phi-hatt (opp langs rampa) --> <line x1="348" y1="212" x2="405" y2="171" stroke="#C4B5FD" stroke-dasharray="4 3" stroke-width="2.2" marker-end="url(#sLilac)"></line> <text x="415" y="168" fill="#C4B5FD" font-family="Georgia, serif" font-size="15" font-weight="700">+φ̂</text> <!-- Normalkraft N (rett innover mot O, langs -r-hatt) --> <line x1="348" y1="212" x2="300" y2="146" stroke="#7CEEFF" stroke-width="3" marker-end="url(#sCyan)"></line> <text x="284" y="155" fill="#7CEEFF" font-family="Georgia, serif" font-size="16" font-weight="700" text-anchor="end">N</text> <!-- Dekomponeringsrektangel for mg --> <line x1="405" y1="290.5" x2="348" y2="332" stroke="rgba(255, 255, 255, 0.25)" stroke-dasharray="3 3" stroke-width="1.3"></line> <line x1="291" y1="253.5" x2="348" y2="332" stroke="rgba(255, 255, 255, 0.25)" stroke-dasharray="3 3" stroke-width="1.3"></line> <!-- Radial komponent +mg cos phi (langs +r-hatt) --> <line x1="348" y1="212" x2="402" y2="287" stroke="#90E0EF" stroke-width="2.4" marker-end="url(#sCyan)"></line> <text x="412" y="294" fill="#90E0EF" font-family="Georgia, serif" font-size="13.5">+mg cos φ (+r̂)</text> <!-- Tangentiell komponent -mg sin phi (langs -phi-hatt, ned mot bunnen!) --> <line x1="348" y1="212" x2="294" y2="251" stroke="#FBBF24" stroke-width="3" marker-end="url(#sGold)"></line> <text x="285" y="246" fill="#FBBF24" font-family="Georgia, serif" font-size="14" font-weight="700" text-anchor="end">−mg sin φ</text> <text x="285" y="261" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="11" text-anchor="end">(drar tilbake!)</text> <!-- Total tyngdekraft mg rett ned --> <line x1="348" y1="212" x2="348" y2="328" stroke="#F472B6" stroke-width="3" marker-end="url(#sPink)"></line> <text x="348" y="352" fill="#F472B6" font-family="Georgia, serif" font-size="16" font-weight="700" text-anchor="middle">mg</text> <!-- Liten vinkel phi mellom mg og +r-hatt --> <path d="M 348 250 A 38 38 0 0 0 370 243" fill="none" stroke="#FBBF24" stroke-width="1.8"></path> <text x="364" y="266" fill="#FBBF24" font-family="Georgia, serif" font-size="13.5" font-weight="700">φ</text> <!-- Oppsummeringsboks til høyre --> <rect x="462" y="48" width="200" height="205" rx="12" fill="rgba(255, 255, 255, 0.05)" stroke="rgba(144, 224, 239, 0.3)" stroke-width="1.3"></rect> <text x="562" y="74" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">HVORFOR ER DETTE SÅ SMART?</text> <text x="476" y="100" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="12">1. Radius er fast: r = R</text> <text x="476" y="116" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11.5">⇒ ṙ = 0 og r̈ = 0!</text> <text x="476" y="144" fill="#7CEEFF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">2. Langs r̂ (ut/inn):</text> <text x="476" y="162" fill="#E2E8F0" font-family="Georgia, serif" font-size="12.5">mg cos φ − N = −mR φ̇²</text> <text x="476" y="192" fill="#FBBF24" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">3. Langs φ̂ (langs rampa):</text> <text x="476" y="210" fill="#FFFFFF" font-family="Georgia, serif" font-size="13" font-weight="700">−mg sin φ = mR φ̈</text> <text x="476" y="232" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11.5">Normalkraften N forsvinner</text> <text x="476" y="246" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11.5">helt fra φ-ligningen!</text> </svg></p>
+</div>
+<p><strong>Hvorfor er vinkelen mellom <span class="math inline">m\mathbf{g}</span> og <span class="math inline">+\hat{\mathbf{r}}</span> også lik <span class="math inline">\phi</span>?</strong> Se på den loddrette stiplede linjen gjennom <span class="math inline">O</span> og tyngdekraftpilen <span class="math inline">m\mathbf{g}</span>: begge peker <strong>rett ned</strong> (de er parallelle!), og radiuslinjen fra <span class="math inline">O</span> gjennom skateboardet skjærer begge to. Dermed er de to gule <span class="math inline">\phi</span>-vinklene <em>samsvarende vinkler</em> – altså eksakt like store!</p>
+<p>Nå splitter vi de to kreftene langs <span class="math inline">\hat{\mathbf{r}}</span> (utover) og <span class="math inline">\hat{\boldsymbol{\phi}}</span> (oppover rampa):</p>
+<ul>
+<li><strong>Normalkraften <span class="math inline">\mathbf{N}</span>:</strong> Betongen dytter skateboardet rett innover mot sentrum <span class="math inline">O</span> (langs <span class="math inline">-\hat{\mathbf{r}}</span>) og ingenting langs rampa:
+<ul>
+<li><span class="math inline">N_r = -N</span></li>
+<li><span class="math inline">N_\phi = 0</span></li>
+</ul></li>
+<li><strong>Tyngdekraften <span class="math inline">m\mathbf{g}</span>:</strong> Den har hosliggende katet langs <span class="math inline">+\hat{\mathbf{r}}</span> og motstående katet <strong>bakover</strong> langs <span class="math inline">-\hat{\boldsymbol{\phi}}</span>:
+<ul>
+<li><span class="math inline">(mg)_r = +mg\cos\phi</span></li>
+<li><span class="math inline">(mg)_\phi = -mg\sin\phi</span> <em>(minustegnet er superviktig: når <span class="math inline">\phi &gt; 0</span>, drar tyngdekraften skateboardet <strong>ned mot bunnen</strong>, altså i retning mindre <span class="math inline">\phi</span>!)</em></li>
+</ul></li>
+</ul>
+<hr>
+</section>
+<section id="steg-2-sett-inn-i-newtons-2.-lov-i-polarkoordinater" class="level3">
+<h3 class="anchored" data-anchor-id="steg-2-sett-inn-i-newtons-2.-lov-i-polarkoordinater">Steg 2: Sett inn i Newtons 2. lov i polarkoordinater</h3>
+<p>Fordi skateboardet ruller oppå betongbuen hele tiden, er avstanden fra <span class="math inline">O</span> <strong>helt konstant</strong>: <span class="math inline">r = R</span>. Det betyr at <span class="math inline">\dot{r} = 0</span> og <span class="math inline">\ddot{r} = 0</span>, slik at Newtons 2. lov forenkles enormt:</p>
+<p><span class="math display">
+F_r = -mR\dot{\phi}^2 \qquad \text{og} \qquad F_\phi = mR\ddot{\phi}
+</span></p>
+<p>Setter vi inn kreftene våre, får vi to ligninger:</p>
+<ol type="1">
+<li><strong>Radial ligning (<span class="math inline">\hat{\mathbf{r}}</span>):</strong> <span class="math inline">mg\cos\phi - N = -mR\dot{\phi}^2</span> <em>(denne er kjekk hvis noen spør hvor stor normalkraften <span class="math inline">N</span> er, men vi trenger den faktisk ikke for å finne bevegelsen <span class="math inline">\phi(t)</span>!)</em></li>
+<li><strong>Tangentiell ligning (<span class="math inline">\hat{\boldsymbol{\phi}}</span>):</strong> <span class="math display">
+-mg\sin\phi = mR\ddot{\phi}
+</span></li>
+</ol>
+<p>Her skjer noe kjempefint: <strong>massen <span class="math inline">m</span> står på begge sider og kan forkortes bort!</strong> <em>(Et tungt og et lett skateboard ruller nøyaktig like fort i half-pipen!)</em> Deler vi på <span class="math inline">mR</span>, får vi selve bevegelsesligningen:</p>
+<p><span class="math display">
+\ddot{\phi} = -\frac{g}{R}\sin\phi
+</span></p>
+<p><strong>Hva forteller denne ligningen oss helt uten å regne?</strong></p>
+<ul>
+<li><strong>Ved bunnen (<span class="math inline">\phi = 0</span>):</strong> Da er <span class="math inline">\sin 0 = 0 \implies \ddot{\phi} = 0</span>. Legger du brettet i ro i bunnen, blir det liggende der (<strong>likevektspunkt</strong>).</li>
+<li><strong>På høyre side (<span class="math inline">\phi &gt; 0</span>):</strong> Da er <span class="math inline">\sin\phi &gt; 0 \implies \ddot{\phi} &lt; 0</span>. Akselerasjonen peker mot venstre, tilbake mot bunnen!</li>
+<li><strong>På venstre side (<span class="math inline">\phi &lt; 0</span>):</strong> Da er <span class="math inline">\sin\phi &lt; 0 \implies \ddot{\phi} &gt; 0</span>. Akselerasjonen peker mot høyre, tilbake mot bunnen!</li>
+</ul>
+<p>Skateboardet er altså dømt til å <strong>svinge (oscillere) frem og tilbake</strong> gjennom bunnen – akkurat som en vanlig pendel!</p>
+<hr>
+</section>
+<section id="steg-3-småvinkeltilnærmingen-fra-umulig-til-kjempeenkel" class="level3">
+<h3 class="anchored" data-anchor-id="steg-3-småvinkeltilnærmingen-fra-umulig-til-kjempeenkel">Steg 3: Småvinkeltilnærmingen – fra «umulig» til kjempeenkel!</h3>
+<p>Ligningen <span class="math inline">\ddot{\phi} = -\frac{g}{R}\sin\phi</span> lar seg dessverre ikke løse med vanlige skolefunksjoner (man trenger datamaskin eller spesielle elliptiske funksjoner).</p>
+<p><strong>Men!</strong> Oppgaven sier at vi slipper skateboardet <strong>bare et lite stykke opp fra bunnen</strong> – altså er vinkelen <span class="math inline">\phi</span> liten! Og for små vinkler (målt i radianer) er <span class="math inline">\sin\phi</span> nesten helt lik <span class="math inline">\phi</span> selv:</p>
+<p><span class="math display">
+\sin\phi \approx \phi
+</span></p>
+<p><em>(Sjekk på kalkulator: for <span class="math inline">\phi = 0{,}1\text{ rad} \approx 5{,}7^\circ</span> er <span class="math inline">\sin(0{,}1) = 0{,}09983</span> – under <span class="math inline">0{,}2\,\%</span> feil!)</em></p>
+<p>Bytter vi ut <span class="math inline">\sin\phi</span> med <span class="math inline">\phi</span>, blir differensialligningen mye snillere:</p>
+<p><span class="math display">
+\ddot{\phi} = -\frac{g}{R}\phi
+</span></p>
+<p>For å slippe å drasse på brøken <span class="math inline">\frac{g}{R}</span> hele tiden, gir vi kvadratroten av den et kort kallenavn – <strong><span class="math inline">\omega</span></strong> (slik at <span class="math inline">\omega^2 = \frac{g}{R}</span>):</p>
+<p><span class="math display">
+\omega = \sqrt{\frac{g}{R}} \qquad \implies \qquad \ddot{\phi} = -\omega^2 \phi
+</span></p>
+<blockquote class="blockquote">
+<p><strong>Pass på en klassisk Taylor-felle med bokstaven <span class="math inline">\omega</span>!</strong> Tidligere i kapittelet betydde <span class="math inline">\omega = \dot{\phi}</span> den <em>varierende</em> vinkelfarten til en partikkel i sirkel. Her i skateboard-oppgaven bruker Taylor <span class="math inline">\omega = \sqrt{g/R}</span> som en <strong>fast konstant</strong> (svingningens <em>vinkelfrekvens</em>, målt i <span class="math inline">\text{rad/s}</span>). Selve farten til skateboardet er fortsatt <span class="math inline">\dot{\phi}(t)</span>!</p>
+</blockquote>
+<hr>
+</section>
+<section id="steg-4-hvordan-løser-vi-ddotphi--omega2-phi-enklere-enn-i-boka" class="level3">
+<h3 class="anchored" data-anchor-id="steg-4-hvordan-løser-vi-ddotphi--omega2-phi-enklere-enn-i-boka">Steg 4: Hvordan løser vi <span class="math inline">\ddot{\phi} = -\omega^2 \phi</span>? (Enklere enn i boka!)</h3>
+<p>I boka bruker Taylor tre lange avsnitt på å forklare dette. Her er hele ideen kokt ned til tre superenkle spørsmål:</p>
+<section id="hvilken-funksjon-blir-til-minus-seg-selv-når-vi-deriverer-den-to-ganger" class="level4">
+<h4 class="anchored" data-anchor-id="hvilken-funksjon-blir-til-minus-seg-selv-når-vi-deriverer-den-to-ganger">1. «Hvilken funksjon blir til minus seg selv når vi deriverer den to ganger?»</h4>
+<p>Ligningen <span class="math inline">\ddot{\phi} = -\omega^2\phi</span> spør egentlig bare om én ting: <em>Finn en funksjon <span class="math inline">\phi(t)</span> som – når du deriverer den to ganger – gir deg tilbake den samme funksjonen, bare ganget med <span class="math inline">-\omega^2</span>!</em></p>
+<p>Det finnes bare to kjente funksjoner fra kalkulus som gjør akkurat det trikset: <strong><span class="math inline">\sin(\omega t)</span></strong> og <strong><span class="math inline">\cos(\omega t)</span></strong>! La oss teste begge to rett på papiret:</p>
+<ul>
+<li><strong>Test 1:</strong> <span class="math inline">\phi(t) = \sin(\omega t)</span>
+<ul>
+<li><ol type="1">
+<li>derivert: <span class="math inline">\dot{\phi}(t) = \omega\cos(\omega t)</span></li>
+</ol></li>
+<li><ol start="2" type="1">
+<li>derivert: <span class="math inline">\ddot{\phi}(t) = -\omega^2\sin(\omega t) = -\omega^2\phi(t)</span> — <strong>full klaff!</strong></li>
+</ol></li>
+</ul></li>
+<li><strong>Test 2:</strong> <span class="math inline">\phi(t) = \cos(\omega t)</span>
+<ul>
+<li><ol type="1">
+<li>derivert: <span class="math inline">\dot{\phi}(t) = -\omega\sin(\omega t)</span></li>
+</ol></li>
+<li><ol start="2" type="1">
+<li>derivert: <span class="math inline">\ddot{\phi}(t) = -\omega^2\cos(\omega t) = -\omega^2\phi(t)</span> — <strong>full klaff!</strong></li>
+</ol></li>
+</ul></li>
+</ul>
+<p>Og hvis vi ganger dem med hvert sitt tall <span class="math inline">A</span> og <span class="math inline">B</span> og legger dem sammen, fungerer blandingen fortsatt like perfekt:</p>
+<p><span class="math display">
+\phi(t) = A\sin(\omega t) + B\cos(\omega t)
+</span></p>
+</section>
+<section id="vent-litt-hvordan-vet-vi-at-det-ikke-finnes-noen-andre-skjulte-løsninger" class="level4">
+<h4 class="anchored" data-anchor-id="vent-litt-hvordan-vet-vi-at-det-ikke-finnes-noen-andre-skjulte-løsninger">2. «Vent litt – hvordan vet vi at det ikke finnes noen andre skjulte løsninger?»</h4>
+<p>Husker du <a href="./klassisk-mekanikk-forberedelse-2.html">Del 2</a> da vi løste <span class="math inline">\ddot{x} = \frac{F_0}{m}</span> ved å integrere to ganger og fikk <strong>nøyaktig to ukjente konstanter</strong> (<span class="math inline">x_0</span> og <span class="math inline">v_0</span>)?</p>
+<p>Det gjelder en stor setning for <strong>alle</strong> slike andreordens differensialligninger: <em>Den generelle løsningen har alltid nøyaktig <strong>to</strong> frie konstanter</em> (én for startposisjon og én for startfart). Siden vi allerede har funnet en løsning <span class="math inline">\phi(t) = A\sin(\omega t) + B\cos(\omega t)</span> som inneholder to uavhengige konstanter <span class="math inline">A</span> og <span class="math inline">B</span>, garanterer matematikken at vi har funnet <strong>alle mulige løsninger</strong>! Vi trenger ikke lete etter flere.</p>
+</section>
+<section id="hvordan-finner-vi-tallene-a-og-b-for-akkurat-vårt-skateboard" class="level4">
+<h4 class="anchored" data-anchor-id="hvordan-finner-vi-tallene-a-og-b-for-akkurat-vårt-skateboard">3. «Hvordan finner vi tallene <span class="math inline">A</span> og <span class="math inline">B</span> for akkurat vårt skateboard?»</h4>
+<p>Vi bruker de <strong>to startbetingelsene</strong> våre ved starttidspunktet <span class="math inline">t = 0</span>:</p>
+<ol type="1">
+<li><strong>Startvinkel:</strong> Vi slipper skateboardet fra en liten startvinkel <span class="math inline">\phi_0</span>, altså <span class="math inline">\phi(0) = \phi_0</span>. Vi setter <span class="math inline">t = 0</span> inn i <span class="math inline">\phi(t) = A\sin(\omega t) + B\cos(\omega t)</span> (og husker at <span class="math inline">\sin 0 = 0</span> og <span class="math inline">\cos 0 = 1</span>): <span class="math display">
+\phi(0) = A\sin(0) + B\cos(0) = A \cdot 0 + B \cdot 1 = B \quad \implies \quad B = \phi_0
+</span></li>
+<li><strong>Startfart:</strong> Vi slipper skateboardet <strong>fra ro</strong>, altså <span class="math inline">\dot{\phi}(0) = 0</span>. Først deriverer vi <span class="math inline">\phi(t)</span> én gang for å få vinkelfarten: <span class="math display">
+\dot{\phi}(t) = \omega A\cos(\omega t) - \omega B\sin(\omega t)
+</span> Så setter vi inn <span class="math inline">t = 0</span>: <span class="math display">
+\dot{\phi}(0) = \omega A\cos(0) - \omega B\sin(0) = \omega A \cdot 1 - 0 = \omega A
+</span> Siden <span class="math inline">\dot{\phi}(0) = 0</span> (og <span class="math inline">\omega \neq 0</span>), må <strong><span class="math inline">A = 0</span></strong>!</li>
+</ol>
+<p>Setter vi <span class="math inline">A = 0</span> og <span class="math inline">B = \phi_0</span> inn i formelen, blir hele bevegelsen til skateboardet bare én ren kosinusbølge:</p>
+<p><span class="math display">
+\phi(t) = \phi_0\cos(\omega t)
+</span></p>
+<hr>
+</section>
+</section>
+<section id="steg-5-hvor-lang-tid-tar-det-å-komme-tilbake-til-start-perioden-tau" class="level3">
+<h3 class="anchored" data-anchor-id="steg-5-hvor-lang-tid-tar-det-å-komme-tilbake-til-start-perioden-tau">Steg 5: Hvor lang tid tar det å komme tilbake til start? (Perioden <span class="math inline">\tau</span>)</h3>
+<p>Se på grafen til <span class="math inline">\phi(t) = \phi_0\cos(\omega t)</span> nedenfor – da ser du svaret med egne øyne:</p>
+<div style="margin: 1.5rem 0; text-align: center;">
+<p><svg viewbox="0 0 680 275" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Graf av kosinusbølgen phi(t) = phi_0 cos(omega t) over én hel periode tau = 4,5 sekunder, som viser start på høyre side, bunnen, venstre side, bunnen igjen og retur til start."> <defs> <lineargradient id="oscBg" x1="0%" y1="0%" x2="100%" y2="100%"> <stop offset="0%" stop-color="#171436"></stop> <stop offset="55%" stop-color="#1A1E42"></stop> <stop offset="100%" stop-color="#10253B"></stop> </lineargradient> <marker id="oAxis" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"></path> </marker> </defs> <rect x="1" y="1" width="678" height="273" rx="14" fill="url(#oscBg)" stroke="#7CEEFF" stroke-opacity="0.32" stroke-width="1.5"></rect> <!-- Periode-klamme øverst --> <line x1="75" y1="36" x2="555" y2="36" stroke="#FBBF24" stroke-width="1.8"></line> <line x1="75" y1="29" x2="75" y2="43" stroke="#FBBF24" stroke-width="1.8"></line> <line x1="555" y1="29" x2="555" y2="43" stroke="#FBBF24" stroke-width="1.8"></line> <text x="315" y="26" fill="#FBBF24" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Én hel periode τ = 2π / ω ≈ 4,5 s (tilbake til start!)</text> <!-- Akser --> <line x1="65" y1="145" x2="625" y2="145" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#oAxis)"></line> <line x1="75" y1="235" x2="75" y2="55" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#oAxis)"></line> <text x="635" y="150" fill="#CBD5E1" font-family="Georgia, serif" font-size="15" font-style="italic">t</text> <text x="56" y="79" fill="#CBD5E1" font-family="Georgia, serif" font-size="14" text-anchor="end">+φ₀</text> <text x="56" y="150" fill="#94A3B8" font-family="Georgia, serif" font-size="13.5" text-anchor="end">0</text> <text x="56" y="219" fill="#CBD5E1" font-family="Georgia, serif" font-size="14" text-anchor="end">−φ₀</text> <!-- Stiplede topplinjer --> <line x1="75" y1="75" x2="590" y2="75" stroke="rgba(148, 163, 184, 0.2)" stroke-dasharray="4 4" stroke-width="1.2"></line> <line x1="75" y1="215" x2="590" y2="215" stroke="rgba(148, 163, 184, 0.2)" stroke-dasharray="4 4" stroke-width="1.2"></line> <!-- Kosinusbølgen: periode 480 px (x=75 til x=555), amplitude 70 px --> <path d="M 75 75 C 119 75, 151 105, 195 145 C 239 185, 271 215, 315 215 C 359 215, 391 185, 435 145 C 479 105, 511 75, 555 75" fill="none" stroke="#7CEEFF" stroke-width="3.2"></path> <!-- Punkter og forklaringer --> <circle cx="75" cy="75" r="5.5" fill="#FBBF24"></circle> <text x="86" y="64" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700">t = 0 (slipp høyre)</text> <circle cx="195" cy="145" r="5" fill="#C4B5FD"></circle> <text x="195" y="131" fill="#C4B5FD" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" text-anchor="middle">Bunnen (ωt = π/2)</text> <circle cx="315" cy="215" r="5.5" fill="#F472B6"></circle> <text x="315" y="240" fill="#F472B6" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Venstre topp (ωt = π)</text> <circle cx="435" cy="145" r="5" fill="#C4B5FD"></circle> <text x="435" y="168" fill="#C4B5FD" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" text-anchor="middle">Bunnen igjen (ωt = 3π/2)</text> <circle cx="555" cy="75" r="5.5" fill="#FBBF24"></circle> <text x="555" y="61" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Tilbake! (ωt = 2π)</text> <line x1="555" y1="75" x2="555" y2="145" stroke="rgba(251, 191, 36, 0.45)" stroke-dasharray="4 4" stroke-width="1.4"></line> <text x="555" y="164" fill="#FBBF24" font-family="Georgia, serif" font-size="13.5" font-weight="700" text-anchor="middle">t = τ</text> </svg></p>
+</div>
+<p>Kosinusfunksjonen <span class="math inline">\cos(\omega t)</span> starter på toppen <span class="math inline">+1</span> når <span class="math inline">\omega t = 0</span>, og kommer tilbake til toppen <span class="math inline">+1</span> første gang når vinkelen inni kosinus har gått én hel runde, altså <strong><span class="math inline">\omega t = 2\pi</span></strong>!</p>
+<p>Tiden <span class="math inline">\tau</span> (gresk «tau») for én hel svingning fram og tilbake kalles <strong>perioden</strong>:</p>
+<p><span class="math display">
+\omega \tau = 2\pi \quad \implies \quad \tau = \frac{2\pi}{\omega}
+</span></p>
+<p>Setter vi inn <span class="math inline">\omega = \sqrt{\frac{g}{R}}</span> (å dele på <span class="math inline">\sqrt{g/R}</span> er det samme som å snu brøken til <span class="math inline">\sqrt{R/g}</span>!), får vi den berømte pendelformelen:</p>
+<p><span class="math display">
+\tau = 2\pi\sqrt{\frac{R}{g}}
+</span></p>
+<p>Nå setter vi inn tallene fra oppgaven: <span class="math inline">R = 5\text{ m}</span> og <span class="math inline">g = 9{,}8\text{ m/s}^2</span>:</p>
+<p><span class="math display">
+\tau = 2\pi\sqrt{\frac{5}{9{,}8}} = 2\pi\sqrt{\frac{25}{49}} = 2\pi \cdot \frac{5}{7} \approx 4{,}5\text{ s}
+</span></p>
+<p><em>(Se så pent tallene gikk opp: <span class="math inline">\frac{5}{9{,}8} = \frac{50}{98} = \frac{25}{49}</span>, som har eksakt kvadratrot <span class="math inline">\frac{5}{7}</span>!)</em></p>
+<blockquote class="blockquote">
+<p><strong>Svar:</strong> Skateboardet bruker omtrent <strong><span class="math inline">4{,}5</span> sekunder</strong> på å rulle ned gjennom bunnen, opp på venstre side og helt tilbake til punktet der du slapp det – <strong>uavhengig av både massen på skateboardet og (så lenge vinkelen er liten) hvor høyt opp du slapp det!</strong></p>
+</blockquote>
+<hr>
+</section>
+</section>
+<section id="hurtigoppsummering" class="level2">
+<h2 class="anchored" data-anchor-id="hurtigoppsummering">Hurtigoppsummering</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Begrep / Formel</th>
+<th style="text-align: left;">Uttrykk</th>
+<th style="text-align: left;">Det viktigste å huske</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Kartesiske koordinater</strong></td>
+<td style="text-align: left;"><span class="math inline">F_x = m\ddot{x},\; F_y = m\ddot{y},\; F_z = m\ddot{z}</span></td>
+<td style="text-align: left;">Enhetsvektorene <span class="math inline">\hat{x}, \hat{y}, \hat{z}</span> er konstante <span class="math inline">\implies</span> enkelt å derivere</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Polarkoordinater</strong></td>
+<td style="text-align: left;"><span class="math inline">x = r\cos\phi,\; y = r\sin\phi,\; \mathbf{r} = r\hat{\mathbf{r}}</span></td>
+<td style="text-align: left;"><span class="math inline">\hat{\mathbf{r}}</span> peker utover, <span class="math inline">\hat{\boldsymbol{\phi}}</span> peker mot klokka (<span class="math inline">\hat{\mathbf{r}} \perp \hat{\boldsymbol{\phi}}</span>); husk kvadrant på <span class="math inline">\arctan(y/x)</span>!</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Deriverte enhetsvektorer</strong></td>
+<td style="text-align: left;"><span class="math inline">\dot{\hat{\mathbf{r}}} = +\dot{\phi}\hat{\boldsymbol{\phi}}</span>, <span class="math inline">\quad \dot{\hat{\boldsymbol{\phi}}} = -\dot{\phi}\hat{\mathbf{r}}</span></td>
+<td style="text-align: left;">Begge snur med farten <span class="math inline">\dot{\phi}</span>; <span class="math inline">\hat{\boldsymbol{\phi}}</span> vipper <em>innover</em> mot <span class="math inline">-\hat{\mathbf{r}}</span> (derfor minus!)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Fart i polar</strong></td>
+<td style="text-align: left;"><span class="math inline">\mathbf{v} = \dot{r}\hat{\mathbf{r}} + r\dot{\phi}\hat{\boldsymbol{\phi}}</span></td>
+<td style="text-align: left;"><span class="math inline">v_r = \dot{r}</span> (ut/inn), <span class="math inline">v_\phi = r\dot{\phi} = r\omega</span> (langs sirkel)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Akselerasjon i polar</strong></td>
+<td style="text-align: left;"><span class="math inline">\mathbf{a} = (\ddot{r} - r\dot{\phi}^2)\hat{\mathbf{r}} + (r\ddot{\phi} + 2\dot{r}\dot{\phi})\hat{\boldsymbol{\phi}}</span></td>
+<td style="text-align: left;">For fast <span class="math inline">r</span>: <span class="math inline">\mathbf{a} = -r\omega^2\hat{\mathbf{r}} + r\alpha\hat{\boldsymbol{\phi}}</span> (sentripetal + tangentiell)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>N2L i polar</strong></td>
+<td style="text-align: left;"><span class="math inline">F_r = m(\ddot{r} - r\dot{\phi}^2)</span>, <span class="math inline">\quad F_\phi = m(r\ddot{\phi} + 2\dot{r}\dot{\phi})</span></td>
+<td style="text-align: left;">Fantastisk for sirkler og buer – normalkraften forsvinner ofte fra <span class="math inline">F_\phi</span>!</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Skateboard / Pendel</strong></td>
+<td style="text-align: left;"><span class="math inline">\ddot{\phi} = -\frac{g}{R}\sin\phi \approx -\omega^2\phi \implies \tau = 2\pi\sqrt{\frac{R}{g}}</span></td>
+<td style="text-align: left;">Generell løsning <span class="math inline">\phi(t) = A\sin(\omega t) + B\cos(\omega t)</span>; fra ro gir <span class="math inline">\phi(t) = \phi_0\cos(\omega t)</span></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<p><a href="./klassisk-mekanikk-forberedelse-2.html">← Forrige: Del 2 – Differensialligninger og bevegelsesmengde</a> | <a href="./klassisk-mekanikk-forberedelse-forste-forelesning.html">Neste: Første forelesning – Strategi, statikk og dreieimpuls →</a> | <a href="./fys1105.html">Tilbake til Klassisk mekanikk (FYS1105)</a></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Bytt mørk modus");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Bytt mørk modus");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopiert!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopiert!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/kvantenerden\.no");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+            // default icon
+            link.classList.add("external");
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Rullbar kode","output":"Rullbare utdata"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
