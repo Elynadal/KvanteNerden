@@ -1,6 +1,6 @@
 ---
 title: "Differensialligninger – Del 2: Lineære førsteordens differensialligninger"
-description: "En pedagogisk steg-for-steg-gjennomgang av lineære førsteordens differensialligninger: overgangen fra separable ligninger, standardform, homogen vs. inhomogen, fem-stegs-oppskriften med integrerende faktor, gyldighetsintervall og to fullt utregnede oppgaver."
+description: "En pedagogisk steg-for-steg-gjennomgang av lineære førsteordens differensialligninger: overgangen fra separable ligninger, standardform, homogen vs. inhomogen, fem-stegs-oppskriften med integrerende faktor, gyldighetsintervall og flere fullt utregnede oppgaver."
 image: images/diff-likning-del2-bilde.jpg
 image-alt: "Fantasikart over reisen gjennom lineære førsteordens differensialligninger med Standardformens port, Fortegnsvokteren, Alkymistens tårn for integrerende faktor, Produktregelbroen, Integrasjonsportalen og gyldighetsintervallene for Oppgave 1 og 2."
 ---
@@ -374,15 +374,388 @@ $$
 
 ---
 
+## Oppgave 3: Integrerende faktor og tabellmetoden (*Tabular Method*)
+
+Løs differensialligningen og finn gyldighetsintervallet:
+
+$$
+y' = 2y + x^2 + 5
+$$
+
+### Steg 1: Skriv ligningen på standardform
+
+Her står $2y$ på høyresiden i stedet for venstresiden. For å få ligningen over på standardformen $\frac{dy}{dx} + P(x)y = Q(x)$, trekker vi $2y$ fra begge sider – og vi skriver gjerne $y'$ som $\frac{dy}{dx}$ slik at mønsteret blir helt tydelig:
+
+$$
+\frac{dy}{dx} - 2y = x^2 + 5
+$$
+
+Koeffisienten foran $\frac{dy}{dx}$ er allerede $1$, så ligningen er nå helt klar på standardform, og vi kan lese rett av:
+
+* $P(x) = -2$ *(superviktig å få med minustegnet!)*
+* $Q(x) = x^2 + 5$
+
+### Steg 2: Finn den integrerende faktoren $\mu(x)$
+
+Vi setter $P(x) = -2$ rett inn i formelen $\mu(x) = e^{\int P(x)\,dx}$:
+
+$$
+\mu(x) = e^{\int (-2)\,dx} = e^{-2x}
+$$
+
+*(Husk at $\int (-2)\,dx = -2x$, og at vi ikke tar med $+C$ i den integrerende faktoren.)*
+
+### Steg 3: Gang hele ligningen med $\mu(x)$ og verifiser produktregelen
+
+Vi multipliserer hvert eneste ledd i standardformen med $e^{-2x}$:
+
+$$
+e^{-2x}\frac{dy}{dx} - 2e^{-2x}y = (x^2 + 5)e^{-2x}
+$$
+
+Så tar vi den faste **kvalitetssjekken** for å være 100 % sikre på at venstresiden faktisk er den deriverte av produktet $\big[e^{-2x} \cdot y\big]$. Med produktregelen $(u \cdot v)' = u \cdot v' + v \cdot u'$ og kjerneregelen på $e^{-2x}$ får vi:
+
+$$
+\frac{d}{dx}\big[e^{-2x}y\big] = e^{-2x}\left(\frac{dy}{dx}\right) + y\left(-2e^{-2x}\right) = e^{-2x}\frac{dy}{dx} - 2e^{-2x}y
+$$
+
+Venstresiden matcher på prikken! Da kan vi pakke hele venstresiden kompakt sammen til én derivert:
+
+$$
+\frac{d}{dx}\big[e^{-2x}y\big] = (x^2 + 5)e^{-2x}
+$$
+
+### Steg 4: Integrer begge sider – med tabellmetoden (*Tabular Method*)
+
+Vi setter integraltegn på begge sider med hensyn på $x$:
+
+$$
+\int \frac{d}{dx}\big[e^{-2x}y\big]\,dx = \int (x^2 + 5)e^{-2x}\,dx
+$$
+
+* **Venstre side:** Integrasjon og derivasjon opphever hverandre (Fundamentalteoremet i kalkulus, del 2), så venstresiden blir rett og slett bare:
+  $$
+  e^{-2x}y
+  $$
+* **Høyre side:** Her skal vi regne ut $\int (x^2 + 5)e^{-2x}\,dx$ – et andregradspolynom ganget med en eksponentialfunksjon. Hvis vi skulle løst dette med vanlig delvis integrasjon ($\int u\,dv = uv - \int v\,du$), måtte vi gjort delvis integrasjon **to ganger på rad** (først for å få $x^2$ ned til $x$, og deretter én gang til for å få $x$ ned til en konstant). Da er det veldig fort gjort å gjøre en fortegnsfeil i alle parentesene!
+
+I stedet bruker vi en kjempesmart og mye mer oversiktlig snarvei: **tabellmetoden** (*tabular method*).
+
+::: {.callout-tip title="Slik fungerer tabellmetoden – steg for steg"}
+
+**Når kan du bruke tabellmetoden?**
+Tabellmetoden erstatter vanlig delvis integrasjon når du må gjøre delvis integrasjon **to eller flere ganger på rad**, og integralet er et produkt $u \cdot dv$ der:
+
+1. **Den første faktoren ($u$)** er et polynom som til slutt blir **$0$** når du deriverer den nok ganger.
+2. **Den andre faktoren ($dv$)** er enkel å integrere om og om igjen (typisk $e^{kx}$, $\sin(kx)$ eller $\cos(kx)$).
+
+**Slik setter du opp de tre kolonnene:**
+
+1. **Kolonne 1 – Fortegn:** Skriv annenhver gang $+$, $-$, $+$, $-$ nedover (start alltid med $+$ på øverste rad). Denne kolonnen holder automatisk styr på alle minustegnene som ellers dukker opp i delvis integrasjon.
+2. **Kolonne 2 – Deriver ($u$):** Start med $u = x^2 + 5$ øverst, og deriver rad for rad nedover helt til du treffer **$0$** – da stopper du!
+   * Rad 1: $x^2 + 5$
+   * Rad 2: $\frac{d}{dx}(x^2 + 5) = 2x$ *(konstanten $5$ forsvinner når vi deriverer)*
+   * Rad 3: $\frac{d}{dx}(2x) = 2$
+   * Rad 4: $\frac{d}{dx}(2) = 0$ *(stopp!)*
+3. **Kolonne 3 – Integrer ($dv$):** Start med $e^{-2x}$ øverst, og integrer rad for rad nedover til du er på høyde med $0$-tallet i kolonne 2. Siden $\int e^{-2x}\,dx = -\frac{1}{2}e^{-2x}$, betyr hvert nytt integral nedover bare at vi **ganger med $-\frac{1}{2}$** (fortegnet skifter hver gang, og nevneren dobles):
+   * Rad 1 (start): $e^{-2x}$
+   * Rad 2 (1. integrasjon): $-\frac{1}{2}e^{-2x}$
+   * Rad 3 (2. integrasjon): $\left(-\frac{1}{2}\right)\left(-\frac{1}{2}\right)e^{-2x} = +\frac{1}{4}e^{-2x}$
+   * Rad 4 (3. integrasjon): $\left(+\frac{1}{4}\right)\left(-\frac{1}{2}\right)e^{-2x} = -\frac{1}{8}e^{-2x}$
+4. **Slik kombinerer du boksene («bort og på skrå nedover»):** Start i en fortegnsboks, følg pilen **rett bort** til $u$-boksen på samme rad, og deretter **på skrå ned én rad** til integralboksen. Gang sammen de tre boksene langs hver farget sti, legg alle stiene sammen, og husk **$+ C$** til slutt!
+
+:::
+
+Figuren under viser hele tabellen med bokser og fargede piler, slik at du ser nøyaktig hvilke tre bokser som skal ganges sammen i hvert ledd:
+
+<div style="margin: 1.5rem 0; text-align: center;">
+  <svg viewBox="0 0 680 330" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tabellmetoden for integralet av (x^2 + 5) e^(-2x) med tre kolonner for fortegn, derivasjon og integrasjon, og fargede piler som går rett bort og på skrå nedover.">
+    <defs>
+      <linearGradient id="tabBg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#171436"/>
+        <stop offset="55%" stop-color="#1A1E42"/>
+        <stop offset="100%" stop-color="#10253B"/>
+      </linearGradient>
+      <marker id="arrCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#7CEEFF"/>
+      </marker>
+      <marker id="arrPink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#F472B6"/>
+      </marker>
+      <marker id="arrLilac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#C4B5FD"/>
+      </marker>
+    </defs>
+    <rect x="1" y="1" width="678" height="328" rx="14" fill="url(#tabBg)" stroke="#7CEEFF" stroke-opacity="0.32" stroke-width="1.5"/>
+    <text x="80" y="30" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" letter-spacing="0.5">FORTEGN</text>
+    <text x="255" y="30" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" letter-spacing="0.5">DERIVER (u)</text>
+    <text x="505" y="30" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" letter-spacing="0.5">INTEGRER (dv)</text>
+    <line x1="115" y1="68" x2="181" y2="68" stroke="#7CEEFF" stroke-width="2.4" marker-end="url(#arrCyan)"/>
+    <line x1="325" y1="68" x2="409" y2="128" stroke="#7CEEFF" stroke-width="2.4" marker-end="url(#arrCyan)"/>
+    <line x1="115" y1="130" x2="181" y2="130" stroke="#F472B6" stroke-width="2.4" marker-end="url(#arrPink)"/>
+    <line x1="325" y1="130" x2="409" y2="190" stroke="#F472B6" stroke-width="2.4" marker-end="url(#arrPink)"/>
+    <line x1="115" y1="192" x2="181" y2="192" stroke="#C4B5FD" stroke-width="2.4" marker-end="url(#arrLilac)"/>
+    <line x1="325" y1="192" x2="409" y2="252" stroke="#C4B5FD" stroke-width="2.4" marker-end="url(#arrLilac)"/>
+    <rect x="45" y="46" width="70" height="44" rx="10" fill="rgba(124, 238, 255, 0.14)" stroke="#7CEEFF" stroke-width="1.8"/>
+    <text x="80" y="75" fill="#7CEEFF" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" text-anchor="middle">+</text>
+    <rect x="185" y="46" width="140" height="44" rx="10" fill="rgba(124, 238, 255, 0.14)" stroke="#7CEEFF" stroke-width="1.8"/>
+    <text x="255" y="74" fill="#FFFFFF" font-family="Georgia, serif" font-size="18" text-anchor="middle">x<tspan dy="-6" font-size="12">2</tspan><tspan dy="6"> + 5</tspan></text>
+    <rect x="415" y="46" width="180" height="44" rx="10" fill="rgba(255, 255, 255, 0.05)" stroke="rgba(232, 236, 248, 0.25)" stroke-dasharray="4 3" stroke-width="1.4"/>
+    <text x="505" y="74" fill="#94A3B8" font-family="Georgia, serif" font-size="18" text-anchor="middle">e<tspan dy="-6" font-size="12">−2x</tspan></text>
+    <rect x="45" y="108" width="70" height="44" rx="10" fill="rgba(244, 114, 182, 0.14)" stroke="#F472B6" stroke-width="1.8"/>
+    <text x="80" y="137" fill="#F472B6" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" text-anchor="middle">−</text>
+    <rect x="185" y="108" width="140" height="44" rx="10" fill="rgba(244, 114, 182, 0.14)" stroke="#F472B6" stroke-width="1.8"/>
+    <text x="255" y="136" fill="#FFFFFF" font-family="Georgia, serif" font-size="18" text-anchor="middle">2x</text>
+    <rect x="415" y="108" width="180" height="44" rx="10" fill="rgba(124, 238, 255, 0.14)" stroke="#7CEEFF" stroke-width="1.8"/>
+    <text x="505" y="136" fill="#FFFFFF" font-family="Georgia, serif" font-size="18" text-anchor="middle">−1/2 · e<tspan dy="-6" font-size="12">−2x</tspan></text>
+    <circle cx="628" cy="130" r="13" fill="rgba(124, 238, 255, 0.18)" stroke="#7CEEFF" stroke-width="1.5"/>
+    <text x="628" y="135" fill="#7CEEFF" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="middle">1</text>
+    <rect x="45" y="170" width="70" height="44" rx="10" fill="rgba(196, 181, 253, 0.15)" stroke="#C4B5FD" stroke-width="1.8"/>
+    <text x="80" y="199" fill="#C4B5FD" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" text-anchor="middle">+</text>
+    <rect x="185" y="170" width="140" height="44" rx="10" fill="rgba(196, 181, 253, 0.15)" stroke="#C4B5FD" stroke-width="1.8"/>
+    <text x="255" y="198" fill="#FFFFFF" font-family="Georgia, serif" font-size="18" text-anchor="middle">2</text>
+    <rect x="415" y="170" width="180" height="44" rx="10" fill="rgba(244, 114, 182, 0.14)" stroke="#F472B6" stroke-width="1.8"/>
+    <text x="505" y="198" fill="#FFFFFF" font-family="Georgia, serif" font-size="18" text-anchor="middle">+1/4 · e<tspan dy="-6" font-size="12">−2x</tspan></text>
+    <circle cx="628" cy="192" r="13" fill="rgba(244, 114, 182, 0.18)" stroke="#F472B6" stroke-width="1.5"/>
+    <text x="628" y="197" fill="#F472B6" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="middle">2</text>
+    <rect x="45" y="232" width="70" height="44" rx="10" fill="rgba(255, 255, 255, 0.04)" stroke="rgba(232, 236, 248, 0.22)" stroke-dasharray="4 3" stroke-width="1.4"/>
+    <text x="80" y="261" fill="#64748B" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" text-anchor="middle">−</text>
+    <rect x="185" y="232" width="140" height="44" rx="10" fill="rgba(255, 255, 255, 0.04)" stroke="rgba(232, 236, 248, 0.22)" stroke-dasharray="4 3" stroke-width="1.4"/>
+    <text x="255" y="260" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="15" text-anchor="middle">0 (stopp!)</text>
+    <rect x="415" y="232" width="180" height="44" rx="10" fill="rgba(196, 181, 253, 0.15)" stroke="#C4B5FD" stroke-width="1.8"/>
+    <text x="505" y="260" fill="#FFFFFF" font-family="Georgia, serif" font-size="18" text-anchor="middle">−1/8 · e<tspan dy="-6" font-size="12">−2x</tspan></text>
+    <circle cx="628" cy="254" r="13" fill="rgba(196, 181, 253, 0.18)" stroke="#C4B5FD" stroke-width="1.5"/>
+    <text x="628" y="259" fill="#C4B5FD" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="middle">3</text>
+    <text x="340" y="308" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" text-anchor="middle">Følg hver farget pil (bort og på skrå nedover), gang de tre boksene sammen, og legg på + C til slutt!</text>
+  </svg>
+</div>
+
+La oss lese rett av de tre fargede stiene i figuren og forenkle hvert ledd for seg:
+
+1. **Sti 1 (blå):** $+(x^2 + 5)\left(-\frac{1}{2}e^{-2x}\right) = -\frac{1}{2}(x^2 + 5)e^{-2x}$
+2. **Sti 2 (rosa):** $-(2x)\left(+\frac{1}{4}e^{-2x}\right) = -\frac{2}{4}xe^{-2x} = -\frac{1}{2}xe^{-2x}$
+3. **Sti 3 (lilla):** $+(2)\left(-\frac{1}{8}e^{-2x}\right) = -\frac{2}{8}e^{-2x} = -\frac{1}{4}e^{-2x}$
+
+Setter vi venstresiden lik summen av disse tre leddene pluss integrasjonskonstanten $+C$, har vi den **implisitte løsningen**:
+
+$$
+e^{-2x}y = -\frac{1}{2}(x^2 + 5)e^{-2x} - \frac{1}{2}xe^{-2x} - \frac{1}{4}e^{-2x} + C
+$$
+
+### Steg 5: Løs for $y(x)$ og oppgi gyldighetsintervallet
+
+Nå gjør vi den siste finmanøveren for å få $y$ helt alene: vi deler hvert eneste ledd på $e^{-2x}$:
+
+$$
+y = \frac{-\frac{1}{2}(x^2 + 5)e^{-2x}}{e^{-2x}} - \frac{\frac{1}{2}xe^{-2x}}{e^{-2x}} - \frac{\frac{1}{4}e^{-2x}}{e^{-2x}} + \frac{C}{e^{-2x}}
+$$
+
+* I de tre første leddene strykes $e^{-2x}$ pent mot $e^{-2x}$.
+* I det siste leddet flytter vi potensen fra nevneren opp i telleren ved å bytte fortegn på eksponenten: $\frac{1}{e^{-2x}} = e^{+2x}$.
+
+Dermed får vi vår ferdige **eksplisitte løsning**:
+
+$$
+y(x) = -\frac{1}{2}(x^2 + 5) - \frac{1}{2}x - \frac{1}{4} + Ce^{2x}
+$$
+
+*(Hvis du vil gange ut parentesen og trekke sammen konstantene helt til bunns, gir $-\frac{5}{2} - \frac{1}{4} = -\frac{11}{4}$, altså den helt likeverdige formen $y(x) = -\frac{1}{2}x^2 - \frac{1}{2}x - \frac{11}{4} + Ce^{2x}$.)*
+
+* **Gyldighetsintervall:** Både polynomleddene og eksponentialfunksjonen $e^{2x}$ er definert, kontinuerlige og deriverbare for alle reelle tall – ingen deling på null og ingen knekkpunkter. Gyldighetsintervallet er derfor hele tallinjen:
+
+$$
+(-\infty, \infty)
+$$
+
+---
+
+## Oppgave 4: Startverdiproblem (IVP) med trigonometri
+
+Løs startverdiproblemet og finn den eksakte partikulære løsningen:
+
+$$
+(\cos x)\frac{dy}{dx} + (\sin x)y = 2\cos^3 x \sin x - 1, \qquad y\left(\frac{\pi}{4}\right) = 3\sqrt{2}, \qquad 0 \le x < \frac{\pi}{2}
+$$
+
+*(Når vi har et startverdiproblem / IVP, følger vi nøyaktig de samme fem stegene som før – den eneste forskjellen er at vi bruker startbetingelsen til å finne den eksakte verdien til konstanten $C$ mot slutten!)*
+
+::: {.callout-tip title="Kjapp oppfriskning på sekans ($\sec x$)"}
+
+I amerikanske mattevideoer og lærebøker (som CalcWorkshop) brukes funksjonen **sekans** hele tiden. Den er rett og slett bare en kort skrivemåte for $1$ delt på kosinus:
+
+$$
+\sec x = \frac{1}{\cos x}
+$$
+
+Det gir tre nyttige huskeregler som gjør denne oppgaven kjempeenkel å følge:
+
+* $\dfrac{1}{\sec x} = \cos x$ *(å dele på $\sec x$ er akkurat det samme som å gange med $\cos x$!)*
+* $\dfrac{d}{dx}(\sec x) = \sec x \tan x$
+* $\displaystyle\int \sec^2 x\,dx = \tan x + C$ *(fordi den deriverte av $\tan x$ er $\sec^2 x$)*
+
+:::
+
+### Steg 1: Skriv ligningen på standardform
+
+Foran $\frac{dy}{dx}$ står det $\cos x$, men standardformen $\frac{dy}{dx} + P(x)y = Q(x)$ krever at koeffisienten foran $\frac{dy}{dx}$ er **$1$**. Derfor deler vi hvert eneste ledd på $\cos x$ *(dette krever at $\cos x \neq 0$, som stemmer for alle $0 \le x < \frac{\pi}{2}$, men utelukker endepunktet $x = \frac{\pi}{2}$ der $\cos\left(\frac{\pi}{2}\right) = 0$)*:
+
+$$
+\frac{dy}{dx} + \frac{\sin x}{\cos x}y = \frac{2\cos^3 x \sin x}{\cos x} - \frac{1}{\cos x}
+$$
+
+Nå forenkler vi hvert ledd for seg: $\frac{\sin x}{\cos x} = \tan x$, $\frac{\cos^3 x}{\cos x} = \cos^2 x$, og $\frac{1}{\cos x} = \sec x$:
+
+$$
+\frac{dy}{dx} + (\tan x)y = 2\cos^2 x \sin x - \sec x
+$$
+
+Ligningen står nå på perfekt standardform, og vi leser rett av:
+
+* $P(x) = \tan x$
+* $Q(x) = 2\cos^2 x \sin x - \sec x$
+
+### Steg 2: Finn den integrerende faktoren $\mu(x)$
+
+Vi setter $P(x) = \tan x = \frac{\sin x}{\cos x}$ inn i formelen $\mu(x) = e^{\int P(x)\,dx}$:
+
+$$
+\mu(x) = e^{\int \tan x\,dx} = e^{\int \frac{\sin x}{\cos x}\,dx}
+$$
+
+For å regne ut integralet $\int \frac{\sin x}{\cos x}\,dx$ oppe i eksponenten bruker vi **$u$-substitusjon**:
+
+* Sett $u = \cos x$.
+* Deriver: $\dfrac{du}{dx} = -\sin x \implies du = -\sin x\,dx \implies dx = \dfrac{du}{-\sin x}$.
+
+Setter vi dette inn i integralet, forkortes $\sin x$ mot $\sin x$:
+
+$$
+\int \frac{\sin x}{u} \cdot \frac{du}{-\sin x} = -\int \frac{1}{u}\,du = -\ln|u| = -\ln|\cos x|
+$$
+
+Nå setter vi resultatet tilbake i $\mu(x)$. Akkurat som i Oppgave 2 kan ikke $e$ og $\ln$ oppheve hverandre før vi flytter minustegnet ($-1$) opp som en eksponent inni logaritmen med regelen $a\ln b = \ln(b^a)$:
+
+$$
+\mu(x) = e^{-\ln|\cos x|} = e^{\ln|\cos x|^{-1}} = |\cos x|^{-1}
+$$
+
+Siden $\cos x > 0$ på hele intervallet $0 \le x < \frac{\pi}{2}$ (og faktisk på hele $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$), kan vi droppe absoluttverditegnene og skrive den integrerende faktoren helt rent som:
+
+$$
+\mu(x) = (\cos x)^{-1} = \frac{1}{\cos x} = \sec x
+$$
+
+### Steg 3: Gang hele ligningen med $\mu(x)$, verifiser produktregelen og rydd høyresiden
+
+Vi multipliserer hvert eneste ledd i **standardformen** med $\sec x$:
+
+$$
+(\sec x)\frac{dy}{dx} + (\sec x \tan x)y = (\sec x)(2\cos^2 x \sin x) - (\sec x)(\sec x)
+$$
+
+* **Kvalitetssjekk av venstresiden:** Siden den deriverte av $\sec x$ er $\sec x \tan x$, gir produktregelen på $\big[\sec x \cdot y\big]$:
+  $$
+  \frac{d}{dx}\big[\sec x \cdot y\big] = \sec x\left(\frac{dy}{dx}\right) + y(\sec x \tan x)
+  $$
+  Full klaff! Hele venstresiden kan pakkes sammen til $\frac{d}{dx}\big[\sec x \cdot y\big]$.
+* **Forenkling av høyresiden:** Vi bytter ut $\sec x$ med $\frac{1}{\cos x}$ i første ledd så én $\cos x$ forkortes bort, og skriver $(\sec x)(\sec x) = \sec^2 x$:
+  $$
+  \frac{1}{\cos x}(2\cos^2 x \sin x) - \sec^2 x = 2\cos x \sin x - \sec^2 x
+  $$
+
+Her kommer et nydelig trigonometri-triks! Husker du den doble vinkel-identiteten **$\sin(2x) = 2\sin x \cos x$**? Ved å skrive om $2\cos x \sin x$ til $\sin(2x)$ slipper vi både $u$-substitusjon og styr i neste steg, og hele ligningen blir superryddig:
+
+$$
+\frac{d}{dx}\big[\sec x \cdot y\big] = \sin(2x) - \sec^2 x
+$$
+
+### Steg 4: Integrer begge sider og finn $C$ med startbetingelsen
+
+Vi setter integraltegn på begge sider med hensyn på $x$:
+
+$$
+\int \frac{d}{dx}\big[\sec x \cdot y\big]\,dx = \int \big(\sin(2x) - \sec^2 x\big)\,dx
+$$
+
+* **Venstre side:** Integrasjon og derivasjon opphever hverandre (Fundamentalteoremet i kalkulus, del 2), og vi står igjen med $\sec x \cdot y$.
+* **Høyre side:** Vi integrerer hvert ledd for seg:
+  * $\displaystyle\int \sin(2x)\,dx = -\frac{1}{2}\cos(2x)$ *(vi deler på $2$ på grunn av kjerneregelen)*.
+  * $\displaystyle\int \sec^2 x\,dx = \tan x$ *(fordi $(\tan x)' = \sec^2 x$)*.
+  * Husk integrasjonskonstanten **$+ C$**!
+
+Dermed har vi den **generelle implisitte løsningen**:
+
+$$
+\sec x \cdot y = -\frac{1}{2}\cos(2x) - \tan x + C
+$$
+
+Nå setter vi inn **startbetingelsen** $y\left(\frac{\pi}{4}\right) = 3\sqrt{2}$ (altså $x = \frac{\pi}{4}$ og $y = 3\sqrt{2}$) for å finne den eksakte verdien til $C$:
+
+$$
+\sec\left(\frac{\pi}{4}\right) \cdot 3\sqrt{2} = -\frac{1}{2}\cos\left(2 \cdot \frac{\pi}{4}\right) - \tan\left(\frac{\pi}{4}\right) + C
+$$
+
+Vi regner ut eksaktverdiene fra enhetssirkelen én etter én:
+
+* $\cos\left(\frac{\pi}{4}\right) = \dfrac{\sqrt{2}}{2} \implies \sec\left(\frac{\pi}{4}\right) = \dfrac{1}{\cos(\pi/4)} = \dfrac{2}{\sqrt{2}}$
+* Dermed blir venstre side: $\left(\dfrac{2}{\sqrt{2}}\right)\left(3\sqrt{2}\right) = 2 \cdot 3 = 6$ *(her forkortes $\sqrt{2}$ rett bort!)*
+* $\cos\left(2 \cdot \frac{\pi}{4}\right) = \cos\left(\frac{\pi}{2}\right) = 0$
+* $\tan\left(\frac{\pi}{4}\right) = 1$
+
+Setter vi disse tallene rett inn i ligningen, faller $C$ pent ut:
+
+$$
+6 = 0 - 1 + C \quad \implies \quad C = 7
+$$
+
+Det gir oss den **implisitte partikulære løsningen**:
+
+$$
+\sec x \cdot y = -\frac{1}{2}\cos(2x) - \tan x + 7
+$$
+
+### Steg 5: Løs for $y(x)$ og oppgi gyldighetsintervallet
+
+For å få $y$ helt alene deler vi hvert ledd på $\sec x$ – som er nøyaktig det samme som å gange hvert ledd med $\frac{1}{\sec x} = \cos x$:
+
+$$
+y = -\frac{1}{2}\cos(2x)\left(\frac{1}{\sec x}\right) - \tan x\left(\frac{1}{\sec x}\right) + 7\left(\frac{1}{\sec x}\right)
+$$
+
+$$
+y = -\frac{1}{2}\cos(2x)\cos x - \left(\frac{\sin x}{\cos x}\right)\cos x + 7\cos x
+$$
+
+I det midterste leddet forkortes $\cos x$ mot $\cos x$, slik at vi bare står igjen med $-\sin x$. Dermed har vi den ferdige **eksplisitte partikulære løsningen**:
+
+$$
+y(x) = -\frac{1}{2}\cos(2x)\cos x - \sin x + 7\cos x
+$$
+
+> **Viktig felle – IKKE slå sammen $\cos(2x)$ og $\cos x$!**
+> Det kan være fristende å prøve å slå sammen $\cos(2x)\cos x$ til én kosinus, men uttrykkene inni parentesene er forskjellige ($2x$ og $x$). De kan **ikke** ganges sammen til $\cos(2x^2)$ eller $\cos^2(2x)$ – la produktet stå pent og ryddig akkurat slik det er!
+
+* **Gyldighetsintervall:** I standardformen i steg 1 delte vi på $\cos x$, som blir lik null ved $x = \pm\frac{\pi}{2}$. Det største åpne intervallet som inneholder startpunktet $x_0 = \frac{\pi}{4}$ uten at standardformen deler på null, er derfor:
+
+$$
+\left(-\frac{\pi}{2},\ \frac{\pi}{2}\right)
+$$
+
+*(Når oppgaven i tillegg avgrenser området til $0 \le x < \frac{\pi}{2}$, ser vi nøyaktig hvorfor endepunktet $x = \frac{\pi}{2}$ ikke kan tas med.)*
+
+---
+
 ## Hurtigoppsummering
 
 | Begrep / steg | Hva du må huske |
 | :--- | :--- |
 | **Standardform** | Alltid $\dfrac{dy}{dx} + P(x)y = Q(x)$ med **$1$** foran $\frac{dy}{dx}$. Ta alltid med fortegnet i $P(x)$! |
 | **Homogen vs. inhomogen** | Sjekk først når ligningen står på standardform: $Q(x) = 0$ er homogen, $Q(x) \neq 0$ er inhomogen. |
-| **Integrerende faktor** | $\mu(x) = e^{\int P(x)\,dx}$ (ingen $+C$ i eksponenten; flytt tall foran $\ln$ opp som eksponent før $e$ og $\ln$ strykes). |
+| **Integrerende faktor** | $\mu(x) = e^{\int P(x)\,dx}$ (ingen $+C$ i eksponenten; flytt tall eller $-1$ foran $\ln$ opp som eksponent før $e$ og $\ln$ strykes). |
 | **Produktregel-sjekken** | Gang *standardformen* med $\mu(x)$ og kontroller at venstresiden faktisk er $\frac{d}{dx}[\mu(x)y]$. |
-| **Siste finpuss** | Integrer, husk $+C$ på høyre side, del på $\mu(x)$ for å få $y(x)$ alene, og sjekk om noen $x$-verdier gir deling på null. |
+| **Tabellmetoden** | Super snarvei når høyre side krever delvis integrasjon 2+ ganger (f.eks. polynom $\cdot\, e^{kx}$): deriver ned til $0$, integrer kolonne 3, og kombiner bort + på skrå nedover! |
+| **Startverdiproblem (IVP)** | Bruk punktet $(x_0, y_0)$ etter integrasjon i steg 4 (eller 5) for å låse fast verdien av $C$, og bruk eksaktverdier som $\sec\left(\frac{\pi}{4}\right) = \frac{2}{\sqrt{2}}$. |
+| **Siste finpuss** | Del på $\mu(x)$ for å få $y(x)$ alene (husk $\frac{1}{\sec x} = \cos x$), ikke slå sammen $\cos(2x)\cos x$, og sjekk hvor standardformen eventuelt deler på null. |
 
 ---
 
