@@ -32,9 +32,8 @@ website:
       style: "floating"
       collapse-level: 2
       contents:
-        - href: blogg.qmd
-          text: "Alle innlegg"
         - section: "Blogginnlegg"
+          href: blogg.qmd
           contents:
             - auto: "posts/*.qmd"
 

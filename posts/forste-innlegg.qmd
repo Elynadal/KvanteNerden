@@ -2,6 +2,7 @@
 title: "Velkommen til KvanteNerden"
 description: "Første bloggpost."
 date: 2026-12-28
+order: -20261228
 categories: [Studiehverdag, Oppstart]
 ---
 

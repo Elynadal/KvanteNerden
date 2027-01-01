@@ -2,6 +2,7 @@
 title: "Siden er oppe og går"
 description: "Nå er jeg veldig glad for at nettsiden er oppe og går."
 date: 2026-12-30
+order: -20261230
 categories: [Studiehverdag, Oppstart]
 ---
 
