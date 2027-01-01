@@ -21,7 +21,8 @@ det jeg lærer i de forskjellige emnene.
 
 Studienotater, steg-for-steg-utledninger, Python-simuleringer og matematikkforberedelse – fra klassisk mekanikk og differensialligninger til den transverse Ising-modellen.
 
-[Utforsk fagene →]{.kort-knapp}
+[Utforsk fagene →](fag.qmd){.kort-knapp}
+
 :::
 
 ::: {.forside-kort}
@@ -31,7 +32,8 @@ Studienotater, steg-for-steg-utledninger, Python-simuleringer og matematikkforbe
 
 Små og store aha-øyeblikk, studiehverdag, realfagsglede og nerdete digresjoner på veien mot en bachelor i kvanteteknologi.
 
-[Les bloggen →]{.kort-knapp}
+[Les bloggen →](blogg.qmd){.kort-knapp}
+
 :::
 
 :::

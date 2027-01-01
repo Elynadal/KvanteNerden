@@ -1,6 +1,6 @@
 ---
 title: "Matematikkforberedelse"
-description: "Repetisjon, steg-for-steg-eksempler og matematisk verktøykasse for fysikk og kvanteteknologi – fra separable differensialligninger til Taylorpolynomer og trygg algebra."
+description: "Repetisjon, steg-for-steg-eksempler og matematisk verktøykasse for fysikk og kvanteteknologi – fra separable og lineære førsteordens differensialligninger til Taylorpolynomer og trygg algebra."
 image: images/difflikning-bilde.jpg
 image-alt: "Krittavle i et lyst studierom med formler og grafer for Taylorpolynomer, separable differensialligninger, retningsfelt og delvis integrasjon."
 ---
@@ -19,15 +19,35 @@ Målet med denne siden er å avvæpne akkurat disse verktøyene på forhånd. Ve
 
 ## Differensialligninger
 
-Differensialligninger er selve språket fysikken bruker for å beskrive forandring over tid og rom – alt fra bevegelsesligninger i klassisk mekanikk til bølgeligninger i kvantemekanikk.
+Differensialligninger er selve språket fysikken bruker for å beskrive forandring over tid og rom – alt fra bevegelsesligninger i klassisk mekanikk til bølgeligninger i kvantemekanikk. Her bygger jeg opp temaet del for del, med egne fantasikart, fem-stegs-oppskrifter og fullt utregnede oppgaver:
 
-Jeg starter fra bunnen av med den første og mest grunnleggende typen: **separable differensialligninger**. I gjennomgangen ser vi på fem-stegs-oppskriften, forskjellen på implisitt og eksplisitt løsning, startverdiproblemer (IVP), gyldighetsintervall, singulære løsninger og syv fullt utregnede eksempler med delvis integrasjon, faktorisering ved gruppering, polynomdivisjon, $u$-substitusjon og andregradsformelen:
+::: {.forside-kort-grid}
 
-**[Gå til Del 1: Separable differensialligninger →](diffligning-forberedelse.qmd)**
+::: {.forside-kort}
+![](images/diff-likning-forberedelse-bilde.jpg){fig-alt="Fantasikart over den separable reisen fra dy/dx til y = f(x) med y-verdenen, x-verdenen, integrasjonsportalen, gyldighetsintervall og den singulære løsningen y = 3." class="kort-bilde"}
 
-Neste steg er **lineære førsteordens differensialligninger** – typen vi bruker når $x$ og $y$ ikke lar seg skille fra hverandre. I gjennomgangen ser vi på forskjellen fra separable ligninger, standardform, homogen vs. inhomogen, fem-stegs-oppskriften med integrerende faktor og fullt utregnede eksempler med $u$-substitusjon, logaritmetriks og gyldighetsintervall:
+[Del 1 · Separable]{.kort-tag}
 
-**[Gå til Del 2: Lineære førsteordens differensialligninger →](lineare-foersteordens-differensialligninger.qmd)**
+[Separable differensialligninger](diffligning-forberedelse.qmd){.kort-tittel}
+
+Fem-stegs-oppskriften, implisitt og eksplisitt løsning, startverdiproblemer (IVP), gyldighetsintervall, singulære løsninger og syv fullt utregnede eksempler.
+
+[Åpne Del 1 →](diffligning-forberedelse.qmd){.kort-knapp}
+:::
+
+::: {.forside-kort}
+![](images/diff-likning-del2-bilde.jpg){fig-alt="Fantasikart over reisen gjennom lineære førsteordens differensialligninger med Standardformens port, Fortegnsvokteren, Alkymistens tårn for integrerende faktor, Produktregelbroen, Integrasjonsportalen og gyldighetsintervallene for Oppgave 1 og 2." class="kort-bilde"}
+
+[Del 2 · Integrerende faktor]{.kort-tag}
+
+[Lineære førsteordens differensialligninger](lineare-foersteordens-differensialligninger.qmd){.kort-tittel}
+
+Overgangen fra separable ligninger, standardform, homogen vs. inhomogen, fem-stegs-oppskriften med integrerende faktor, gyldighetsintervall og to utregnede oppgaver.
+
+[Åpne Del 2 →](lineare-foersteordens-differensialligninger.qmd){.kort-knapp}
+:::
+
+:::
 
 ---
 
@@ -43,8 +63,6 @@ I fysikk bruker vi Taylorpolynomer hele tiden for å erstatte kompliserte funksj
 
 - [Differensialligninger – Del 1: Separable differensialligninger](diffligning-forberedelse.qmd)
 - [Differensialligninger – Del 2: Lineære førsteordens differensialligninger og integrerende faktor](lineare-foersteordens-differensialligninger.qmd)
-
-
 - Taylorpolynomer og funksjonstilnærming *(kommer)*
 
 ---

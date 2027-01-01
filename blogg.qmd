@@ -8,7 +8,7 @@ listing:
   sort: "date desc"
   type: default
   categories: true
-  date-format: "DD.MMMM.YYYY"
+  date-format: "DD.MM.YYYY"
   fields: [date, title, description, categories]
 ---
 

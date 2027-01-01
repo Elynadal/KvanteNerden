@@ -90,7 +90,7 @@ Når ligningen er skrevet på standardformen $\frac{dy}{dx} + P(x)y = Q(x)$, ski
 
 ---
 
-## Del 2: Fem-stegs-oppskriften med integrerende faktor
+## Fem-stegs-oppskriften med integrerende faktor
 
 Hvorfor fungerer egentlig en **integrerende faktor** $\mu(x)$? Tenk på produktregelen for derivasjon:
 
@@ -386,4 +386,4 @@ $$
 
 ---
 
-[← Tilbake til Del 1: Separable differensialligninger](diffligning-forberedelse.qmd) · [Tilbake til Matematikkforberedelse](matematikk-forberedelse.qmd)
+[← Tilbake til Del 1: Separable differensialligninger](diffligning-forberedelse.qmd) | [Tilbake til Matematikkforberedelse](matematikk-forberedelse.qmd) | [Tilbake til Fagene mine](fag.qmd)
