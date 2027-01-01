@@ -1,0 +1,745 @@
+---
+title: "Klassisk mekanikk: Kartesiske og polare koordinater (Taylor 1.6–1.7)"
+description: "En grundig og visuell steg-for-steg-gjennomgang av Newtons 2. lov i kartesiske og todimensjonale polarkoordinater: enhetsvektorer som roterer, derivasjon av r-hatt og phi-hatt, fart, akselerasjon, sentripetal- og coriolisakselerasjon, samt en enkel og visuell gjennomgang av skateboardet i half-pipen (Taylor Eksempel 1.2)."
+image: images/fys1105-bilde.jpg
+image-alt: "Klassisk fysikklaboratorium med gyroskop i messing, fjærpendler, skråplan, notatbøker og krittavle med formler som L = T - V."
+---
+
+::: {.callout-note appearance="simple"}
+**Om kilder og arbeidsmåte:** Dette notatet bygger videre på [Del 1](klassisk-mekanikk-forberedelse.qmd) og [Del 2](klassisk-mekanikk-forberedelse-2.qmd) og går steg for steg gjennom seksjon 1.6 og 1.7 i *Classical Mechanics* av John R. Taylor – fra kartesiske koordinater til polarkoordinater og det klassiske skateboard-eksemplet i en half-pipe.
+:::
+
+I [Del 1](klassisk-mekanikk-forberedelse.qmd) og [Del 2](klassisk-mekanikk-forberedelse-2.qmd) skrev vi Newtons 2. lov som én kompakt vektorligning: $\mathbf{F} = m\ddot{\mathbf{r}}$. Det ser utrolig pent og ryddig ut på papiret – men når vi faktisk skal **regne ut** banen til en stein, en planet eller et skateboard, må vi oversette vektorligningen til vanlige tall og komponenter i et **koordinatsystem**.
+
+I denne gjennomgangen ser vi først hvor superenkelt dette er i vanlige **kartesiske koordinater** $(x, y, z)$, og deretter bygger vi opp **todimensjonale polarkoordinater** $(r, \phi)$ helt fra bunnen av – steg for steg, uten å hoppe over én eneste mellomregning!
+
+---
+
+## Del 1: Newtons 2. lov i kartesiske koordinater (Taylor 1.6)
+
+Utgangspunktet vårt er Newtons 2. lov som en **andreordens differensialligning** for posisjonsvektoren $\mathbf{r}(t)$:
+
+$$
+\mathbf{F} = m\ddot{\mathbf{r}}
+$$
+
+Som regel er jobben vår å kjenne kraften $\mathbf{F}$ og løse ligningen for å finne banen $\mathbf{r}(t)$ – men av og til går det motsatt vei: vi vet hvordan noe beveger seg ($\mathbf{r}(t)$), og deriverer to ganger for å finne hvilken kraft $\mathbf{F}$ som må til!
+
+I vanlige **kartesiske koordinater** (vanlige $x$-, $y$- og $z$-akser) deler vi både posisjonen $\mathbf{r}$ og kraften $\mathbf{F}$ opp i tre komponenter:
+
+$$
+\mathbf{r} = x\hat{x} + y\hat{y} + z\hat{z}
+$$
+
+$$
+\mathbf{F} = F_x\hat{x} + F_y\hat{y} + F_z\hat{z}
+$$
+
+### Hvorfor er kartesiske koordinater så lette å derivere?
+
+Hemmeligheten er én eneste setning: **Enhetsvektorene $\hat{x}$, $\hat{y}$ og $\hat{z}$ er helt konstante!** De har alltid lengde $1$ og peker alltid i nøyaktig samme retning, uansett hvor partikkelen flytter seg. Derfor er de tidsderiverte deres null ($\dot{\hat{x}} = \dot{\hat{y}} = \dot{\hat{z}} = \mathbf{0}$).
+
+Når vi deriverer $\mathbf{r}(t)$ én og to ganger med hensyn på tid, følger $\hat{x}$, $\hat{y}$ og $\hat{z}$ bare rolig med på lasset:
+
+$$
+\mathbf{v} = \dot{\mathbf{r}} = \dot{x}\hat{x} + \dot{y}\hat{y} + \dot{z}\hat{z}
+$$
+
+$$
+\mathbf{a} = \ddot{\mathbf{r}} = \ddot{x}\hat{x} + \ddot{y}\hat{y} + \ddot{z}\hat{z}
+$$
+
+Setter vi dette inn i $\mathbf{F} = m\ddot{\mathbf{r}}$, får vi:
+
+$$
+F_x\hat{x} + F_y\hat{y} + F_z\hat{z} = m\ddot{x}\hat{x} + m\ddot{y}\hat{y} + m\ddot{z}\hat{z}
+$$
+
+For at to vektorer skal være helt like, må hver komponent matche hver for seg. Dermed sprekker én vektorligning opp i **tre helt vanlige, enkle skalarligninger**:
+
+$$
+F_x = m\ddot{x}, \qquad F_y = m\ddot{y}, \qquad F_z = m\ddot{z}
+$$
+
+*(Det er akkurat derfor et skrått kast uten luftmotstand er så greit: $x$-bevegelsen og $y$-bevegelsen kan løses hver for seg!)*
+
+---
+
+## Del 2: Todimensjonale polarkoordinater $(r, \phi)$ (Taylor 1.7)
+
+Så lenge ting beveger seg rett frem eller langs rette skråplan, er kartesiske koordinater helt topp. Men hva når noe beveger seg i **sirkler, buer eller baner rundt et sentrum** – som en planet rundt solen, en pendel eller et skateboard i en half-pipe? Prøver du å bruke $(x, y)$ da, blir ligningene et eneste flokete kaos.
+
+Da bytter vi til **todimensjonale polarkoordinater** $(r, \phi)$:
+
+* **$r = |\mathbf{r}| = \sqrt{x^2 + y^2}$** er avstanden fra origo $O$ ut til partikkelen (alltid $\ge 0$).
+* **$\phi$** (gresk «fi») er vinkelen målt **mot klokka** fra den positive $x$-aksen.
+
+Sammenhengen mellom kartesiske koordinater $(x, y)$ og polarkoordinater $(r, \phi)$ kommer rett fra en rettvinklet trekant:
+
+$$
+x = r\cos\phi, \qquad y = r\sin\phi
+$$
+
+$$
+r = \sqrt{x^2 + y^2}, \qquad \tan\phi = \frac{y}{x} \implies \phi = \arctan\left(\frac{y}{x}\right)
+$$
+
+::: {.callout-warning title="Kvadrant-fellen med $\arctan(y/x)$!"}
+
+Kalkulatoren gir alltid svar fra $\arctan$ mellom $-90^\circ$ og $+90^\circ$ (1. og 4. kvadrant), så du **må alltid tegne punktet og sjekke hvilken kvadrant $\phi$ faktisk ligger i**!
+
+* **Eksempel:** Punktet $(1, 1)$ gir $\frac{y}{x} = \frac{1}{1} = 1$, som gir $\phi = 45^\circ$ (1. kvadrant – riktig!).
+* Men punktet $(-1, -1)$ gir *også* $\frac{y}{x} = \frac{-1}{-1} = 1$, så kalkulatoren svarer fortsatt $45^\circ$ – selv om $(-1, -1)$ ligger rett motsatt vei i **3. kvadrant** ($\phi = 45^\circ + 180^\circ = 225^\circ$, eller $-135^\circ$)!
+
+:::
+
+### De to nye enhetsvektorene: $\hat{\mathbf{r}}$ og $\hat{\boldsymbol{\phi}}$
+
+For en hvilken som helst vektor $\mathbf{a}$ lager vi en **enhetsvektor** (lengde $1$ i samme retning) ved å dele vektoren på lengden sin:
+
+$$
+\hat{\mathbf{a}} = \frac{\mathbf{a}}{|\mathbf{a}|}
+$$
+
+I polarkoordinater definerer vi to lokale enhetsvektorer **akkurat der partikkelen befinner seg**:
+
+1. **$\hat{\mathbf{r}} = \dfrac{\mathbf{r}}{|\mathbf{r}|}$ (radial enhetsvektor):** Peker i retningen du beveger deg hvis **$r$ øker mens $\phi$ holdes fast** – altså rett **utover** fra origo.
+2. **$\hat{\boldsymbol{\phi}}$ (tangentiell/asimutal enhetsvektor):** Peker i retningen du beveger deg hvis **$\phi$ øker mens $r$ holdes fast** – altså langs sirkelen **mot klokka**.
+
+<div style="margin: 1.5rem 0; text-align: center;">
+  <svg viewBox="0 0 680 340" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram over todimensjonale polarkoordinater med avstand r, vinkel phi, projeksjonene x = r cos phi og y = r sin phi, og de to vinkelrette enhetsvektorene r-hatt og phi-hatt.">
+    <defs>
+      <linearGradient id="polarBg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#171436"/>
+        <stop offset="55%" stop-color="#1A1E42"/>
+        <stop offset="100%" stop-color="#10253B"/>
+      </linearGradient>
+      <marker id="pAxis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"/>
+      </marker>
+      <marker id="pCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#7CEEFF"/>
+      </marker>
+      <marker id="pPink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#F472B6"/>
+      </marker>
+      <marker id="pLilac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#C4B5FD"/>
+      </marker>
+    </defs>
+    <rect x="1" y="1" width="678" height="338" rx="14" fill="url(#polarBg)" stroke="#7CEEFF" stroke-opacity="0.32" stroke-width="1.5"/>
+    <text x="230" y="28" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" text-anchor="middle">POLARKOORDINATER (r, φ) OG ENHETSVEKTORENE</text>
+    <!-- Sirkelbue med konstant r gjennom P -->
+    <path d="M 360 270 A 190 190 0 0 0 170 80" fill="none" stroke="rgba(196, 181, 253, 0.28)" stroke-dasharray="5 5" stroke-width="1.5"/>
+    <!-- Akser -->
+    <line x1="70" y1="270" x2="430" y2="270" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#pAxis)"/>
+    <line x1="170" y1="312" x2="170" y2="48" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#pAxis)"/>
+    <text x="438" y="275" fill="#CBD5E1" font-family="Georgia, serif" font-size="16" font-style="italic">x</text>
+    <text x="170" y="40" fill="#CBD5E1" font-family="Georgia, serif" font-size="16" font-style="italic" text-anchor="middle">y</text>
+    <text x="154" y="288" fill="#94A3B8" font-family="Georgia, serif" font-size="15">O</text>
+    <!-- Stiplede projeksjoner -->
+    <line x1="326" y1="161" x2="326" y2="270" stroke="rgba(148, 163, 184, 0.55)" stroke-dasharray="4 4" stroke-width="1.4"/>
+    <text x="248" y="293" fill="#CBD5E1" font-family="Georgia, serif" font-size="14.5" text-anchor="middle">x = r cos φ</text>
+    <text x="334" y="222" fill="#CBD5E1" font-family="Georgia, serif" font-size="14.5">y = r sin φ</text>
+    <!-- Vinkelbue phi -->
+    <path d="M 222 270 A 52 52 0 0 0 213 240" fill="none" stroke="#FBBF24" stroke-width="2"/>
+    <text x="234" y="257" fill="#FBBF24" font-family="Georgia, serif" font-size="16" font-weight="700">φ</text>
+    <!-- Posisjonsvektor r -->
+    <line x1="170" y1="270" x2="321" y2="164" stroke="#7CEEFF" stroke-width="2.8" marker-end="url(#pCyan)"/>
+    <text x="236" y="205" fill="#7CEEFF" font-family="Georgia, serif" font-size="18" font-weight="700">r</text>
+    <!-- Enhetsvektor r-hatt og phi-hatt ved P(326, 161) -->
+    <line x1="326" y1="161" x2="387" y2="118" stroke="#F472B6" stroke-width="2.8" marker-end="url(#pPink)"/>
+    <text x="396" y="114" fill="#F472B6" font-family="Georgia, serif" font-size="18" font-weight="700">r̂</text>
+    <line x1="326" y1="161" x2="283" y2="100" stroke="#C4B5FD" stroke-width="2.8" marker-end="url(#pLilac)"/>
+    <text x="266" y="96" fill="#C4B5FD" font-family="Georgia, serif" font-size="18" font-weight="700">φ̂</text>
+    <!-- 90-graders vinkelmerke mellom r-hatt og phi-hatt -->
+    <path d="M 337.5 153 L 329.5 141.5 L 318 149.5" fill="none" stroke="#FBBF24" stroke-width="1.6"/>
+    <!-- Partikkelen P -->
+    <circle cx="326" cy="161" r="5.5" fill="#FFFFFF" stroke="#171436" stroke-width="1.5"/>
+    <!-- Forklaringsboks til høyre -->
+    <rect x="462" y="54" width="198" height="224" rx="12" fill="rgba(255, 255, 255, 0.05)" stroke="rgba(144, 224, 239, 0.3)" stroke-width="1.3"/>
+    <text x="561" y="80" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="middle">DET VIKTIGSTE Å HUSKE</text>
+    <text x="476" y="108" fill="#F472B6" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">r̂ (radial):</text>
+    <text x="476" y="126" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="12">Peker rett ut fra O</text>
+    <text x="476" y="142" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="12">(øker r, fast φ)</text>
+    <text x="476" y="172" fill="#C4B5FD" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">φ̂ (tangentiell):</text>
+    <text x="476" y="190" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="12">Peker mot klokka langs</text>
+    <text x="476" y="206" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="12">sirkelen (øker φ, fast r)</text>
+    <text x="476" y="238" fill="#FBBF24" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700">Alltid vinkelrette (r̂ ⊥ φ̂)</text>
+    <text x="476" y="256" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="12">– men de snur seg når</text>
+    <text x="476" y="271" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="12">partikkelen flytter seg!</text>
+  </svg>
+</div>
+
+Fordi $\hat{\mathbf{r}}$ og $\hat{\boldsymbol{\phi}}$ alltid står **vinkelrett på hverandre** ($\hat{\mathbf{r}} \perp \hat{\boldsymbol{\phi}}$), danner de et komplett 2D-koordinatsystem i hvert punkt! Det betyr at enhver kraft $\mathbf{F}$ kan deles opp i én del som drar utover/innover ($F_r$) og én del som dytter sideveis langs sirkelen ($F_\phi$):
+
+$$
+\mathbf{F} = F_r\hat{\mathbf{r}} + F_\phi\hat{\boldsymbol{\phi}}
+$$
+
+::: {.callout-tip title="Et konkret eksempel på $\mathbf{F} = F_r\hat{\mathbf{r}} + F_\phi\hat{\boldsymbol{\phi}}$"}
+
+Se for deg at du svinger en stein rundt i en sirkel i enden av en snor (eller at en bil kjører rundt en rundkjøring og gir litt gass samtidig):
+
+* **Snorkraften** drar steinen rett inn mot hånden din i midten – altså i retning $-\hat{\mathbf{r}}$. Den har derfor bare en radial komponent: $F_r = -T$.
+* **Luftmotstanden** bremser steinen bakover langs sirkelen – altså i retning $-\hat{\boldsymbol{\phi}}$. Den har derfor bare en tangentiell komponent: $F_\phi = -f_{\text{luft}}$.
+* Den totale kraften blir da kjempeenkel å skrive i polarkoordinater:
+  $$
+  \mathbf{F} = (-T)\hat{\mathbf{r}} + (-f_{\text{luft}})\hat{\boldsymbol{\phi}}
+  $$
+
+Prøv å tenke på hvor kronglete den samme kraften ville vært i $(x, y)$-koordinater der $\cos\phi$ og $\sin\phi$ skifter hele tiden!
+
+:::
+
+Og selve posisjonsvektoren $\mathbf{r}$ ser utrolig uskyldig og enkel ut i polarkoordinater:
+
+$$
+\mathbf{r} = r\hat{\mathbf{r}}
+$$
+
+*(Posisjonsvektoren har jo lengde $r$ og peker alltid i retningen $\hat{\mathbf{r}}$!)*
+
+---
+
+## Del 3: Det store tvistet – hvordan deriverer vi $\hat{\mathbf{r}}$ og $\hat{\boldsymbol{\phi}}$?
+
+Når vi nå skal finne fart ($\mathbf{v} = \dot{\mathbf{r}}$) og akselerasjon ($\mathbf{a} = \ddot{\mathbf{r}}$), møter vi den ene tingen som skiller polarkoordinater fra kartesiske koordinater:
+
+> **I polarkoordinater er IKKE $\hat{\mathbf{r}}$ og $\hat{\boldsymbol{\phi}}$ konstante!**
+> Lengden deres er alltid $1$, men når vinkelen $\phi$ endrer seg over tid, **roterer pilene** sammen med partikkelen! Derfor er verken $\frac{d\hat{\mathbf{r}}}{dt}$ eller $\frac{d\hat{\boldsymbol{\phi}}}{dt}$ lik null.
+
+La oss finne begge to så enkelt og visuelt som mulig!
+
+<div style="margin: 1.5rem 0; text-align: center;">
+  <svg viewBox="0 0 680 315" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="To paneler side ved side som viser hvorfor den tidsderiverte av r-hatt peker i retning pluss phi-hatt, mens den tidsderiverte av phi-hatt peker innover i retning minus r-hatt.">
+    <defs>
+      <linearGradient id="derBg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#171436"/>
+        <stop offset="55%" stop-color="#1A1E42"/>
+        <stop offset="100%" stop-color="#10253B"/>
+      </linearGradient>
+      <marker id="dPink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#F472B6"/>
+      </marker>
+      <marker id="dLilac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#C4B5FD"/>
+      </marker>
+      <marker id="dGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#FBBF24"/>
+      </marker>
+      <marker id="dRef" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"/>
+      </marker>
+    </defs>
+    <rect x="1" y="1" width="678" height="313" rx="14" fill="url(#derBg)" stroke="#7CEEFF" stroke-opacity="0.32" stroke-width="1.5"/>
+    <!-- Midtlinje -->
+    <line x1="340" y1="22" x2="340" y2="292" stroke="rgba(144, 224, 239, 0.22)" stroke-dasharray="4 4" stroke-width="1.4"/>
+    <!-- VENSTRE PANEL: dr-hatt / dt -->
+    <text x="170" y="34" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">1. ENDRINGEN I r̂</text>
+    <!-- Referansepil +phi-hatt -->
+    <line x1="105" y1="225" x2="62" y2="132" stroke="rgba(196, 181, 253, 0.45)" stroke-dasharray="4 4" stroke-width="1.6" marker-end="url(#dRef)"/>
+    <text x="48" y="124" fill="#C4B5FD" font-family="Georgia, serif" font-size="14">+φ̂</text>
+    <!-- r-hatt(t) og r-hatt(t+dt) -->
+    <line x1="105" y1="225" x2="214" y2="174" stroke="#F472B6" stroke-width="2.6" marker-end="url(#dPink)"/>
+    <text x="225" y="182" fill="#F472B6" font-family="Georgia, serif" font-size="14">r̂(t)</text>
+    <line x1="105" y1="225" x2="182" y2="133" stroke="#F472B6" stroke-opacity="0.7" stroke-width="2.6" marker-end="url(#dPink)"/>
+    <text x="176" y="121" fill="#F472B6" font-family="Georgia, serif" font-size="14" text-anchor="middle">r̂(t + Δt)</text>
+    <!-- Vinkel Delta phi -->
+    <path d="M 152 203 A 52 52 0 0 0 138 185" fill="none" stroke="#FBBF24" stroke-width="1.8"/>
+    <text x="156" y="185" fill="#FBBF24" font-family="Georgia, serif" font-size="13.5">Δφ</text>
+    <!-- Delta r-hatt pil -->
+    <line x1="214" y1="174" x2="186" y2="138" stroke="#FBBF24" stroke-width="2.8" marker-end="url(#dGold)"/>
+    <text x="214" y="149" fill="#FBBF24" font-family="Georgia, serif" font-size="14.5" font-weight="700">Δr̂</text>
+    <!-- Bunnforklaring venstre -->
+    <text x="170" y="266" fill="#FFFFFF" font-family="Georgia, serif" font-size="15.5" text-anchor="middle">Δr̂ ≈ Δφ · φ̂   ⇒   dr̂/dt = +φ̇ φ̂</text>
+    <text x="170" y="288" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="12" text-anchor="middle">Peker mot klokka – i samme retning som +φ̂!</text>
+    <!-- HØYRE PANEL: dphi-hatt / dt -->
+    <text x="510" y="34" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">2. ENDRINGEN I φ̂ (hvorfor minustegn?)</text>
+    <!-- Referansepiler +r-hatt og -r-hatt -->
+    <line x1="535" y1="225" x2="622" y2="184" stroke="rgba(244, 114, 182, 0.45)" stroke-dasharray="4 4" stroke-width="1.6" marker-end="url(#dRef)"/>
+    <text x="633" y="185" fill="#F472B6" font-family="Georgia, serif" font-size="14">+r̂</text>
+    <line x1="535" y1="225" x2="452" y2="264" stroke="rgba(244, 114, 182, 0.55)" stroke-dasharray="4 4" stroke-width="1.6" marker-end="url(#dRef)"/>
+    <text x="434" y="272" fill="#F472B6" font-family="Georgia, serif" font-size="14">−r̂</text>
+    <!-- phi-hatt(t) og phi-hatt(t+dt) -->
+    <line x1="535" y1="225" x2="484" y2="116" stroke="#C4B5FD" stroke-width="2.6" marker-end="url(#dLilac)"/>
+    <text x="488" y="106" fill="#C4B5FD" font-family="Georgia, serif" font-size="14" text-anchor="middle">φ̂(t)</text>
+    <line x1="535" y1="225" x2="443" y2="148" stroke="#C4B5FD" stroke-opacity="0.7" stroke-width="2.6" marker-end="url(#dLilac)"/>
+    <text x="404" y="148" fill="#C4B5FD" font-family="Georgia, serif" font-size="14" text-anchor="middle">φ̂(t + Δt)</text>
+    <!-- Vinkel Delta phi -->
+    <path d="M 513 178 A 52 52 0 0 0 495 192" fill="none" stroke="#FBBF24" stroke-width="1.8"/>
+    <text x="487" y="176" fill="#FBBF24" font-family="Georgia, serif" font-size="13.5">Δφ</text>
+    <!-- Delta phi-hatt pil -->
+    <line x1="484" y1="116" x2="448" y2="144" stroke="#FBBF24" stroke-width="2.8" marker-end="url(#dGold)"/>
+    <text x="444" y="122" fill="#FBBF24" font-family="Georgia, serif" font-size="14.5" font-weight="700">Δφ̂</text>
+    <!-- Bunnforklaring høyre -->
+    <text x="510" y="266" fill="#FFFFFF" font-family="Georgia, serif" font-size="15.5" text-anchor="middle">Δφ̂ ≈ −Δφ · r̂   ⇒   dφ̂/dt = −φ̇ r̂</text>
+    <text x="510" y="288" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="12" text-anchor="middle">Peker innover – stikk motsatt av +r̂ (derfor minus!)</text>
+  </svg>
+</div>
+
+### 1. Den deriverte av $\hat{\mathbf{r}}$
+
+Tenk deg at vinkelen øker med et bittelite steg $\Delta\phi$ i løpet av tiden $\Delta t$:
+
+* **Lengden til endringen $|\Delta\hat{\mathbf{r}}|$:** Siden $\hat{\mathbf{r}}$ har lengde $1$, sveiper tuppen av pilen langs en sirkelbue med radius $1$ og vinkel $\Delta\phi$. Buelengden på en enhetssirkel er rett og slett lik vinkelen i radianer: $|\Delta\hat{\mathbf{r}}| \approx 1 \cdot \Delta\phi = \Delta\phi$.
+* **Retningen til $\Delta\hat{\mathbf{r}}$:** Når $\Delta\phi$ er bitteliten, står den gule pilen $\Delta\hat{\mathbf{r}}$ vinkelrett på $\hat{\mathbf{r}}$ og peker mot klokka – altså **nøyaktig i retning $+\hat{\boldsymbol{\phi}}$**!
+
+Derfor har vi $\Delta\hat{\mathbf{r}} \approx \Delta\phi\,\hat{\boldsymbol{\phi}}$. Deler vi på $\Delta t$ og lar $\Delta t \to 0$, får vi vår første nøkkelformel:
+
+$$
+\frac{d\hat{\mathbf{r}}}{dt} = \dot{\phi}\,\hat{\boldsymbol{\phi}}
+$$
+
+### 2. Den deriverte av $\hat{\boldsymbol{\phi}}$ – hvorfor blir det et minustegn?
+
+Se på høyre panel i figuren over! Når vinkelen øker med $\Delta\phi$, roterer **også** $\hat{\boldsymbol{\phi}}$ den samme lille vinkelen $\Delta\phi$ mot klokka:
+
+* **Lengden** til den gule endringspilen er igjen $|\Delta\hat{\boldsymbol{\phi}}| \approx 1 \cdot \Delta\phi = \Delta\phi$.
+* **Retningen:** Men se hvilken vei tuppen av $\hat{\boldsymbol{\phi}}$ vipper når den svinger mot klokka! Den vipper **innover mot sentrum** – altså stikk motsatt av $+\hat{\mathbf{r}}$, i retningen **$-\hat{\mathbf{r}}$**! *(Tenk på å kjøre bil i en venstresving: retningen du kjører i, $\hat{\boldsymbol{\phi}}$, dreier alltid inn mot midten av svingen!)*
+
+Derfor er $\Delta\hat{\boldsymbol{\phi}} \approx -\Delta\phi\,\hat{\mathbf{r}}$. Deler vi på $\Delta t$ og lar $\Delta t \to 0$, får vi vår andre nøkkelformel:
+
+$$
+\frac{d\hat{\boldsymbol{\phi}}}{dt} = -\dot{\phi}\,\hat{\mathbf{r}}
+$$
+
+::: {.callout-note title="Ekstra trygghetssjekk med vanlig kalkulus (uten å stole bare på tegning!)"}
+
+Hvis du vil se at disse to formlene stemmer 100 % algebraisk også, kan du skrive $\hat{\mathbf{r}}$ og $\hat{\boldsymbol{\phi}}$ ved hjelp av de faste, konstante vektorene $\hat{x}$ og $\hat{y}$:
+
+$$
+\hat{\mathbf{r}} = \cos\phi\,\hat{x} + \sin\phi\,\hat{y}, \qquad \hat{\boldsymbol{\phi}} = -\sin\phi\,\hat{x} + \cos\phi\,\hat{y}
+$$
+
+Deriver begge med kjerneregelen ($\frac{d}{dt}\cos\phi = -\sin\phi\,\dot{\phi}$ og $\frac{d}{dt}\sin\phi = \cos\phi\,\dot{\phi}$):
+
+* $\dfrac{d\hat{\mathbf{r}}}{dt} = (-\sin\phi\,\dot{\phi})\hat{x} + (\cos\phi\,\dot{\phi})\hat{y} = \dot{\phi}(-\sin\phi\,\hat{x} + \cos\phi\,\hat{y}) = +\dot{\phi}\,\hat{\boldsymbol{\phi}}$
+* $\dfrac{d\hat{\boldsymbol{\phi}}}{dt} = (-\cos\phi\,\dot{\phi})\hat{x} + (-\sin\phi\,\dot{\phi})\hat{y} = -\dot{\phi}(\cos\phi\,\hat{x} + \sin\phi\,\hat{y}) = -\dot{\phi}\,\hat{\mathbf{r}}$
+
+Begge stemmer på prikken!
+
+:::
+
+---
+
+## Del 4: Fart og akselerasjon i polarkoordinater – hvert eneste steg forklart!
+
+Nå har vi de to byggeklossene $\dot{\hat{\mathbf{r}}} = \dot{\phi}\hat{\boldsymbol{\phi}}$ og $\dot{\hat{\boldsymbol{\phi}}} = -\dot{\phi}\hat{\mathbf{r}}$ på plass, og kan derivere posisjonsvektoren $\mathbf{r} = r\hat{\mathbf{r}}$ én gang for fart og én gang til for akselerasjon.
+
+### Fart $\mathbf{v} = \dot{\mathbf{r}}$
+
+Siden både $r(t)$ og $\hat{\mathbf{r}}(t)$ endrer seg med tiden, bruker vi **produktregelen** på $\mathbf{r} = r\hat{\mathbf{r}}$:
+
+$$
+\mathbf{v} = \frac{d}{dt}(r\hat{\mathbf{r}}) = \dot{r}\hat{\mathbf{r}} + r\frac{d\hat{\mathbf{r}}}{dt}
+$$
+
+Nå setter vi inn $\frac{d\hat{\mathbf{r}}}{dt} = \dot{\phi}\hat{\boldsymbol{\phi}}$:
+
+$$
+\mathbf{v} = \dot{r}\hat{\mathbf{r}} + r\dot{\phi}\hat{\boldsymbol{\phi}}
+$$
+
+Her leser vi rett av de to polare fartskomponentene:
+
+* **Radial fart (utover/innover):** $v_r = \dot{r}$
+* **Tangentiell fart (rundt sirkelen):** $v_\phi = r\dot{\phi} = r\omega$, der $\omega = \dot{\phi}$ er **vinkelfarten** (*angular velocity*).
+
+*(Merk hvor naturlig det er: Selv om $\dot{\phi}$ er den samme på en karusell, går du dobbelt så fort i $\text{m/s}$ hvis du står dobbelt så langt ut fra midten – derfor faktoren $r$ i $v_\phi = r\dot{\phi}$!)*
+
+---
+
+### Akselerasjon $\mathbf{a} = \ddot{\mathbf{r}}$ – steg for steg uten hopp!
+
+Nå skal vi derivere $\mathbf{v} = \dot{r}\hat{\mathbf{r}} + r\dot{\phi}\hat{\boldsymbol{\phi}}$ én gang til med hensyn på tid. Det ser skummelt ut i boka fordi Taylor gjør mye på én linje, så la oss ta **hvert av de to leddene helt for seg selv**:
+
+#### 1. Første ledd: $\frac{d}{dt}(\dot{r}\hat{\mathbf{r}})$
+Dette er et produkt av **to** ting ($\dot{r}$ og $\hat{\mathbf{r}}$), så vi bruker vanlig produktregel $(u \cdot v)' = u'v + uv'$:
+
+$$
+\frac{d}{dt}(\dot{r}\hat{\mathbf{r}}) = \ddot{r}\hat{\mathbf{r}} + \dot{r}\frac{d\hat{\mathbf{r}}}{dt}
+$$
+
+#### 2. Andre ledd: $\frac{d}{dt}(r\dot{\phi}\hat{\boldsymbol{\phi}})$
+Her er det **tre** faktorer som alle avhenger av tid: $r$, $\dot{\phi}$ og $\hat{\boldsymbol{\phi}}$! Produktregelen for tre faktorer er superenkel: **deriver én faktor om gangen mens de to andre står i ro, og legg sammen**: $(fgh)' = f'gh + fg'h + fgh'$!
+
+$$
+\frac{d}{dt}\big(r \cdot \dot{\phi} \cdot \hat{\boldsymbol{\phi}}\big) = \underbrace{\dot{r}\dot{\phi}\hat{\boldsymbol{\phi}}}_{\text{deriver } r} + \underbrace{r\ddot{\phi}\hat{\boldsymbol{\phi}}}_{\text{deriver } \dot{\phi}} + \underbrace{r\dot{\phi}\frac{d\hat{\boldsymbol{\phi}}}{dt}}_{\text{deriver } \hat{\boldsymbol{\phi}}}
+$$
+
+*(Det er akkurat det samme som Taylors parentes $\big((\dot{r}\dot{\phi} + r\ddot{\phi})\hat{\boldsymbol{\phi}} + r\dot{\phi}\frac{d\hat{\boldsymbol{\phi}}}{dt}\big)$!)*
+
+#### 3. Sett inn $\frac{d\hat{\mathbf{r}}}{dt} = \dot{\phi}\hat{\boldsymbol{\phi}}$ og $\frac{d\hat{\boldsymbol{\phi}}}{dt} = -\dot{\phi}\hat{\mathbf{r}}$
+Nå legger vi sammen alle fem leddene og bytter ut de to deriverte enhetsvektorene:
+
+$$
+\begin{aligned}
+\mathbf{a} &= \ddot{r}\hat{\mathbf{r}} + \dot{r}\big(\dot{\phi}\hat{\boldsymbol{\phi}}\big) + \dot{r}\dot{\phi}\hat{\boldsymbol{\phi}} + r\ddot{\phi}\hat{\boldsymbol{\phi}} + r\dot{\phi}\big(-\dot{\phi}\hat{\mathbf{r}}\big) \\
+&= \ddot{r}\hat{\mathbf{r}} + \dot{r}\dot{\phi}\hat{\boldsymbol{\phi}} + \dot{r}\dot{\phi}\hat{\boldsymbol{\phi}} + r\ddot{\phi}\hat{\boldsymbol{\phi}} - r\dot{\phi}^2\hat{\mathbf{r}}
+\end{aligned}
+$$
+
+#### 4. Samle alle $\hat{\mathbf{r}}$-ledd sammen og alle $\hat{\boldsymbol{\phi}}$-ledd sammen!
+Legg merke til at $\dot{r}\dot{\phi}\hat{\boldsymbol{\phi}}$ dukker opp **to ganger** – én gang fra første ledd og én gang fra andre ledd! Når vi legger dem sammen, får vi $2\dot{r}\dot{\phi}\hat{\boldsymbol{\phi}}$. Dermed lander vi på den ferdige akselerasjonsformelen i polarkoordinater:
+
+$$
+\mathbf{a} = \big(\ddot{r} - r\dot{\phi}^2\big)\hat{\mathbf{r}} + \big(r\ddot{\phi} + 2\dot{r}\dot{\phi}\big)\hat{\boldsymbol{\phi}}
+$$
+
+### Slik temmer vi det «forferdelige resultatet»!
+
+Ved første øyekast ser den formelen skikkelig uvennlig ut – men se hva som skjer når vi deler den opp og gir hvert av de fire leddene et tydelig navn!
+
+#### Spesialtilfellet: Sirkelbevegelse med konstant radius ($r = \text{konstant}$)
+Hvis avstanden $r$ ikke endrer seg (for eksempel en pendel, en stein i en snor eller et skateboard i en half-pipe), er $\dot{r} = 0$ og $\ddot{r} = 0$. Da dør to av de fire leddene momentant, og vi står igjen med noe kjempekjent:
+
+$$
+\mathbf{a} = -r\dot{\phi}^2\hat{\mathbf{r}} + r\ddot{\phi}\hat{\boldsymbol{\phi}} = -r\omega^2\hat{\mathbf{r}} + r\alpha\hat{\boldsymbol{\phi}}
+$$
+
+der $\omega = \dot{\phi}$ er **vinkelfarten** og $\alpha = \ddot{\phi}$ er **vinkelakselerasjonen**:
+
+* **$-r\omega^2\hat{\mathbf{r}}$:** Dette er gamle, gode **sentripetalakselerasjonen** ($r\omega^2 = \frac{v^2}{r}$), og minustegnet forteller at den alltid peker **innover mot sentrum** ($-\hat{\mathbf{r}}$)!
+* **$+r\alpha\hat{\boldsymbol{\phi}}$:** Dette er rett og slett hvor fort farten langs sirkelen øker eller minker (tangentiell akselerasjon).
+
+#### Det generelle tilfellet (når $r$ også endrer seg): Alle fire leddene forklart
+
+| Ledd | Retning | Navn | Hva det betyr fysisk |
+| :--- | :--- | :--- | :--- |
+| **$\ddot{r}$** | $\hat{\mathbf{r}}$ | Radial akselerasjon | Hvor fort bevegelsen rett utover/innover akselererer |
+| **$-r\dot{\phi}^2$** | $-\hat{\mathbf{r}}$ | Sentripetalakselerasjon | Akselerasjonen innover som må til bare for å bøye banen rundt i en sving |
+| **$r\ddot{\phi}$** | $\hat{\boldsymbol{\phi}}$ | Tangentiell (vinkel-) akselerasjon | Hvor fort selve rotasjonen ($\dot{\phi}$) øker eller bremser |
+| **$2\dot{r}\dot{\phi}$** | $\hat{\boldsymbol{\phi}}$ | Coriolis-leddet | Ekstra sideveis akselerasjon når du både roterer ($\dot{\phi}$) *og* flytter deg utover/innover ($\dot{r}$) samtidig – kommer tilbake for fullt senere i faget! |
+
+### Newtons 2. lov i polarkoordinater
+
+Setter vi $\mathbf{F} = F_r\hat{\mathbf{r}} + F_\phi\hat{\boldsymbol{\phi}}$ lik $m\mathbf{a}$, får vi de to hovedligningene for Newtons 2. lov i 2D polarkoordinater:
+
+$$
+F_r = m\big(\ddot{r} - r\dot{\phi}^2\big)
+$$
+
+$$
+F_\phi = m\big(r\ddot{\phi} + 2\dot{r}\dot{\phi}\big)
+$$
+
+---
+
+## Del 5: Eksempel 1.2 (Taylor) – Skateboardet i en half-pipe, forklart superenkelt!
+
+> **Oppgaven:** En half-pipe i en skateboardpark har form som en halvsirkel med radius **$R = 5\text{ m}$**. Du holder et friksjonsfritt skateboard litt opp på høyre side av half-pipen og slipper det fra ro.
+>
+> 1. Bruk Newtons 2. lov i polarkoordinater til å finne bevegelsesligningen til skateboardet.
+> 2. Hvis du slipper skateboardet bare et lite stykke opp fra bunnen, **hvor lang tid tar det før skateboardet er tilbake nøyaktig der du slapp det?**
+
+---
+
+### Steg 1: Tegn problemet og finn kreftene langs $\hat{\mathbf{r}}$ og $\hat{\boldsymbol{\phi}}$
+
+Hele trikset i denne oppgaven er å plassere **origo $O$ i sentrum av halvsirkelen** (midt oppe mellom de to kantene av half-pipen), og måle vinkelen **$\phi$ opp fra bunnen** ($\phi = 0$ er helt nederst i midten, $\phi > 0$ er opp på høyre vegg, og $\phi < 0$ er opp på venstre vegg).
+
+Se på tegningen under – den avslører hele geometrien i ett øyekast:
+
+<div style="margin: 1.5rem 0; text-align: center;">
+  <svg viewBox="0 0 680 390" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram over et skateboard i en halvsirkelformet half-pipe med radius R = 5 m, origo O i midten oppe, vinkel phi målt fra bunnen, normalkraft N rett innover og tyngdekraft mg dekomponert i mg cos phi langs r-hatt og minus mg sin phi tilbake mot bunnen.">
+    <defs>
+      <linearGradient id="skBg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#171436"/>
+        <stop offset="55%" stop-color="#1A1E42"/>
+        <stop offset="100%" stop-color="#10253B"/>
+      </linearGradient>
+      <marker id="sCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#7CEEFF"/>
+      </marker>
+      <marker id="sPink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#F472B6"/>
+      </marker>
+      <marker id="sLilac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#C4B5FD"/>
+      </marker>
+      <marker id="sGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#FBBF24"/>
+      </marker>
+    </defs>
+    <rect x="1" y="1" width="678" height="388" rx="14" fill="url(#skBg)" stroke="#7CEEFF" stroke-opacity="0.32" stroke-width="1.5"/>
+    <text x="245" y="30" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" text-anchor="middle">SKATEBOARD I EN HALF-PIPE (R = 5 m)</text>
+    <!-- Half-pipen (halvsirkel sentrum O=(245,70), radius 175) -->
+    <path d="M 70 70 A 175 175 0 0 0 420 70" fill="none" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 70 70 A 175 175 0 0 0 420 70" fill="none" stroke="rgba(124, 238, 255, 0.35)" stroke-width="1.5"/>
+    <!-- Topplinje gjennom O -->
+    <line x1="65" y1="70" x2="425" y2="70" stroke="rgba(148, 163, 184, 0.32)" stroke-dasharray="4 4" stroke-width="1.3"/>
+    <!-- Loddrett referanselinje til bunnen (phi = 0) -->
+    <line x1="245" y1="70" x2="245" y2="245" stroke="rgba(148, 163, 184, 0.55)" stroke-dasharray="5 5" stroke-width="1.5"/>
+    <text x="245" y="266" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="12" text-anchor="middle">Bunn (φ = 0)</text>
+    <!-- Radius R til skateboardet S=(348, 212) -->
+    <line x1="245" y1="70" x2="348" y2="212" stroke="rgba(144, 224, 239, 0.55)" stroke-width="1.8"/>
+    <text x="310" y="133" fill="#90E0EF" font-family="Georgia, serif" font-size="14.5" font-weight="700">R</text>
+    <!-- Origo O -->
+    <circle cx="245" cy="70" r="4.5" fill="#90E0EF"/>
+    <text x="245" y="58" fill="#FFFFFF" font-family="Georgia, serif" font-size="14" font-weight="700" text-anchor="middle">O (sentrum)</text>
+    <!-- Vinkel phi ved O -->
+    <path d="M 245 125 A 55 55 0 0 0 277 114" fill="none" stroke="#FBBF24" stroke-width="2"/>
+    <text x="263" y="140" fill="#FBBF24" font-family="Georgia, serif" font-size="15" font-weight="700">φ</text>
+    <!-- Skateboard-brett tangent på kurven ved S(348, 212) -->
+    <g transform="translate(348, 212) rotate(-36)">
+      <rect x="-18" y="-7" width="36" height="6" rx="3" fill="#E2E8F0" stroke="#0F172A" stroke-width="1"/>
+      <circle cx="-11" cy="1" r="3.2" fill="#FBBF24"/>
+      <circle cx="11" cy="1" r="3.2" fill="#FBBF24"/>
+    </g>
+    <!-- Enhetsvektor +phi-hatt (opp langs rampa) -->
+    <line x1="348" y1="212" x2="405" y2="171" stroke="#C4B5FD" stroke-dasharray="4 3" stroke-width="2.2" marker-end="url(#sLilac)"/>
+    <text x="415" y="168" fill="#C4B5FD" font-family="Georgia, serif" font-size="15" font-weight="700">+φ̂</text>
+    <!-- Normalkraft N (rett innover mot O, langs -r-hatt) -->
+    <line x1="348" y1="212" x2="300" y2="146" stroke="#7CEEFF" stroke-width="3" marker-end="url(#sCyan)"/>
+    <text x="284" y="155" fill="#7CEEFF" font-family="Georgia, serif" font-size="16" font-weight="700" text-anchor="end">N</text>
+    <!-- Dekomponeringsrektangel for mg -->
+    <line x1="405" y1="290.5" x2="348" y2="332" stroke="rgba(255, 255, 255, 0.25)" stroke-dasharray="3 3" stroke-width="1.3"/>
+    <line x1="291" y1="253.5" x2="348" y2="332" stroke="rgba(255, 255, 255, 0.25)" stroke-dasharray="3 3" stroke-width="1.3"/>
+    <!-- Radial komponent +mg cos phi (langs +r-hatt) -->
+    <line x1="348" y1="212" x2="402" y2="287" stroke="#90E0EF" stroke-width="2.4" marker-end="url(#sCyan)"/>
+    <text x="412" y="294" fill="#90E0EF" font-family="Georgia, serif" font-size="13.5">+mg cos φ (+r̂)</text>
+    <!-- Tangentiell komponent -mg sin phi (langs -phi-hatt, ned mot bunnen!) -->
+    <line x1="348" y1="212" x2="294" y2="251" stroke="#FBBF24" stroke-width="3" marker-end="url(#sGold)"/>
+    <text x="285" y="246" fill="#FBBF24" font-family="Georgia, serif" font-size="14" font-weight="700" text-anchor="end">−mg sin φ</text>
+    <text x="285" y="261" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="11" text-anchor="end">(drar tilbake!)</text>
+    <!-- Total tyngdekraft mg rett ned -->
+    <line x1="348" y1="212" x2="348" y2="328" stroke="#F472B6" stroke-width="3" marker-end="url(#sPink)"/>
+    <text x="348" y="352" fill="#F472B6" font-family="Georgia, serif" font-size="16" font-weight="700" text-anchor="middle">mg</text>
+    <!-- Liten vinkel phi mellom mg og +r-hatt -->
+    <path d="M 348 250 A 38 38 0 0 0 370 243" fill="none" stroke="#FBBF24" stroke-width="1.8"/>
+    <text x="364" y="266" fill="#FBBF24" font-family="Georgia, serif" font-size="13.5" font-weight="700">φ</text>
+    <!-- Oppsummeringsboks til høyre -->
+    <rect x="462" y="48" width="200" height="205" rx="12" fill="rgba(255, 255, 255, 0.05)" stroke="rgba(144, 224, 239, 0.3)" stroke-width="1.3"/>
+    <text x="562" y="74" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">HVORFOR ER DETTE SÅ SMART?</text>
+    <text x="476" y="100" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="12">1. Radius er fast: r = R</text>
+    <text x="476" y="116" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11.5">⇒ ṙ = 0 og r̈ = 0!</text>
+    <text x="476" y="144" fill="#7CEEFF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">2. Langs r̂ (ut/inn):</text>
+    <text x="476" y="162" fill="#E2E8F0" font-family="Georgia, serif" font-size="12.5">mg cos φ − N = −mR φ̇²</text>
+    <text x="476" y="192" fill="#FBBF24" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">3. Langs φ̂ (langs rampa):</text>
+    <text x="476" y="210" fill="#FFFFFF" font-family="Georgia, serif" font-size="13" font-weight="700">−mg sin φ = mR φ̈</text>
+    <text x="476" y="232" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11.5">Normalkraften N forsvinner</text>
+    <text x="476" y="246" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11.5">helt fra φ-ligningen!</text>
+  </svg>
+</div>
+
+**Hvorfor er vinkelen mellom $m\mathbf{g}$ og $+\hat{\mathbf{r}}$ også lik $\phi$?**
+Se på den loddrette stiplede linjen gjennom $O$ og tyngdekraftpilen $m\mathbf{g}$: begge peker **rett ned** (de er parallelle!), og radiuslinjen fra $O$ gjennom skateboardet skjærer begge to. Dermed er de to gule $\phi$-vinklene *samsvarende vinkler* – altså eksakt like store!
+
+Nå splitter vi de to kreftene langs $\hat{\mathbf{r}}$ (utover) og $\hat{\boldsymbol{\phi}}$ (oppover rampa):
+
+* **Normalkraften $\mathbf{N}$:** Betongen dytter skateboardet rett innover mot sentrum $O$ (langs $-\hat{\mathbf{r}}$) og ingenting langs rampa:
+  * $N_r = -N$
+  * $N_\phi = 0$
+* **Tyngdekraften $m\mathbf{g}$:** Den har hosliggende katet langs $+\hat{\mathbf{r}}$ og motstående katet **bakover** langs $-\hat{\boldsymbol{\phi}}$:
+  * $(mg)_r = +mg\cos\phi$
+  * $(mg)_\phi = -mg\sin\phi$ *(minustegnet er superviktig: når $\phi > 0$, drar tyngdekraften skateboardet **ned mot bunnen**, altså i retning mindre $\phi$!)*
+
+---
+
+### Steg 2: Sett inn i Newtons 2. lov i polarkoordinater
+
+Fordi skateboardet ruller oppå betongbuen hele tiden, er avstanden fra $O$ **helt konstant**: $r = R$. Det betyr at $\dot{r} = 0$ og $\ddot{r} = 0$, slik at Newtons 2. lov forenkles enormt:
+
+$$
+F_r = -mR\dot{\phi}^2 \qquad \text{og} \qquad F_\phi = mR\ddot{\phi}
+$$
+
+Setter vi inn kreftene våre, får vi to ligninger:
+
+1. **Radial ligning ($\hat{\mathbf{r}}$):** $mg\cos\phi - N = -mR\dot{\phi}^2$ *(denne er kjekk hvis noen spør hvor stor normalkraften $N$ er, men vi trenger den faktisk ikke for å finne bevegelsen $\phi(t)$!)*
+2. **Tangentiell ligning ($\hat{\boldsymbol{\phi}}$):**
+   $$
+   -mg\sin\phi = mR\ddot{\phi}
+   $$
+
+Her skjer noe kjempefint: **massen $m$ står på begge sider og kan forkortes bort!** *(Et tungt og et lett skateboard ruller nøyaktig like fort i half-pipen!)* Deler vi på $mR$, får vi selve bevegelsesligningen:
+
+$$
+\ddot{\phi} = -\frac{g}{R}\sin\phi
+$$
+
+**Hva forteller denne ligningen oss helt uten å regne?**
+
+* **Ved bunnen ($\phi = 0$):** Da er $\sin 0 = 0 \implies \ddot{\phi} = 0$. Legger du brettet i ro i bunnen, blir det liggende der (**likevektspunkt**).
+* **På høyre side ($\phi > 0$):** Da er $\sin\phi > 0 \implies \ddot{\phi} < 0$. Akselerasjonen peker mot venstre, tilbake mot bunnen!
+* **På venstre side ($\phi < 0$):** Da er $\sin\phi < 0 \implies \ddot{\phi} > 0$. Akselerasjonen peker mot høyre, tilbake mot bunnen!
+
+Skateboardet er altså dømt til å **svinge (oscillere) frem og tilbake** gjennom bunnen – akkurat som en vanlig pendel!
+
+---
+
+### Steg 3: Småvinkeltilnærmingen – fra «umulig» til kjempeenkel!
+
+Ligningen $\ddot{\phi} = -\frac{g}{R}\sin\phi$ lar seg dessverre ikke løse med vanlige skolefunksjoner (man trenger datamaskin eller spesielle elliptiske funksjoner).
+
+**Men!** Oppgaven sier at vi slipper skateboardet **bare et lite stykke opp fra bunnen** – altså er vinkelen $\phi$ liten! Og for små vinkler (målt i radianer) er $\sin\phi$ nesten helt lik $\phi$ selv:
+
+$$
+\sin\phi \approx \phi
+$$
+
+*(Sjekk på kalkulator: for $\phi = 0{,}1\text{ rad} \approx 5{,}7^\circ$ er $\sin(0{,}1) = 0{,}09983$ – under $0{,}2\,\%$ feil!)*
+
+Bytter vi ut $\sin\phi$ med $\phi$, blir differensialligningen mye snillere:
+
+$$
+\ddot{\phi} = -\frac{g}{R}\phi
+$$
+
+For å slippe å drasse på brøken $\frac{g}{R}$ hele tiden, gir vi kvadratroten av den et kort kallenavn – **$\omega$** (slik at $\omega^2 = \frac{g}{R}$):
+
+$$
+\omega = \sqrt{\frac{g}{R}} \qquad \implies \qquad \ddot{\phi} = -\omega^2 \phi
+$$
+
+> **Pass på en klassisk Taylor-felle med bokstaven $\omega$!**
+> Tidligere i kapittelet betydde $\omega = \dot{\phi}$ den *varierende* vinkelfarten til en partikkel i sirkel. Her i skateboard-oppgaven bruker Taylor $\omega = \sqrt{g/R}$ som en **fast konstant** (svingningens *vinkelfrekvens*, målt i $\text{rad/s}$). Selve farten til skateboardet er fortsatt $\dot{\phi}(t)$!
+
+---
+
+### Steg 4: Hvordan løser vi $\ddot{\phi} = -\omega^2 \phi$? (Enklere enn i boka!)
+
+I boka bruker Taylor tre lange avsnitt på å forklare dette. Her er hele ideen kokt ned til tre superenkle spørsmål:
+
+#### 1. «Hvilken funksjon blir til minus seg selv når vi deriverer den to ganger?»
+Ligningen $\ddot{\phi} = -\omega^2\phi$ spør egentlig bare om én ting: *Finn en funksjon $\phi(t)$ som – når du deriverer den to ganger – gir deg tilbake den samme funksjonen, bare ganget med $-\omega^2$!*
+
+Det finnes bare to kjente funksjoner fra kalkulus som gjør akkurat det trikset: **$\sin(\omega t)$** og **$\cos(\omega t)$**! La oss teste begge to rett på papiret:
+
+* **Test 1:** $\phi(t) = \sin(\omega t)$
+  * 1. derivert: $\dot{\phi}(t) = \omega\cos(\omega t)$
+  * 2. derivert: $\ddot{\phi}(t) = -\omega^2\sin(\omega t) = -\omega^2\phi(t)$ — **full klaff!**
+* **Test 2:** $\phi(t) = \cos(\omega t)$
+  * 1. derivert: $\dot{\phi}(t) = -\omega\sin(\omega t)$
+  * 2. derivert: $\ddot{\phi}(t) = -\omega^2\cos(\omega t) = -\omega^2\phi(t)$ — **full klaff!**
+
+Og hvis vi ganger dem med hvert sitt tall $A$ og $B$ og legger dem sammen, fungerer blandingen fortsatt like perfekt:
+
+$$
+\phi(t) = A\sin(\omega t) + B\cos(\omega t)
+$$
+
+#### 2. «Vent litt – hvordan vet vi at det ikke finnes noen andre skjulte løsninger?»
+Husker du [Del 2](klassisk-mekanikk-forberedelse-2.qmd) da vi løste $\ddot{x} = \frac{F_0}{m}$ ved å integrere to ganger og fikk **nøyaktig to ukjente konstanter** ($x_0$ og $v_0$)?
+
+Det gjelder en stor setning for **alle** slike andreordens differensialligninger: *Den generelle løsningen har alltid nøyaktig **to** frie konstanter* (én for startposisjon og én for startfart). Siden vi allerede har funnet en løsning $\phi(t) = A\sin(\omega t) + B\cos(\omega t)$ som inneholder to uavhengige konstanter $A$ og $B$, garanterer matematikken at vi har funnet **alle mulige løsninger**! Vi trenger ikke lete etter flere.
+
+#### 3. «Hvordan finner vi tallene $A$ og $B$ for akkurat vårt skateboard?»
+Vi bruker de **to startbetingelsene** våre ved starttidspunktet $t = 0$:
+
+1. **Startvinkel:** Vi slipper skateboardet fra en liten startvinkel $\phi_0$, altså $\phi(0) = \phi_0$.
+   Vi setter $t = 0$ inn i $\phi(t) = A\sin(\omega t) + B\cos(\omega t)$ (og husker at $\sin 0 = 0$ og $\cos 0 = 1$):
+   $$
+   \phi(0) = A\sin(0) + B\cos(0) = A \cdot 0 + B \cdot 1 = B \quad \implies \quad B = \phi_0
+   $$
+2. **Startfart:** Vi slipper skateboardet **fra ro**, altså $\dot{\phi}(0) = 0$.
+   Først deriverer vi $\phi(t)$ én gang for å få vinkelfarten:
+   $$
+   \dot{\phi}(t) = \omega A\cos(\omega t) - \omega B\sin(\omega t)
+   $$
+   Så setter vi inn $t = 0$:
+   $$
+   \dot{\phi}(0) = \omega A\cos(0) - \omega B\sin(0) = \omega A \cdot 1 - 0 = \omega A
+   $$
+   Siden $\dot{\phi}(0) = 0$ (og $\omega \neq 0$), må **$A = 0$**!
+
+Setter vi $A = 0$ og $B = \phi_0$ inn i formelen, blir hele bevegelsen til skateboardet bare én ren kosinusbølge:
+
+$$
+\phi(t) = \phi_0\cos(\omega t)
+$$
+
+---
+
+### Steg 5: Hvor lang tid tar det å komme tilbake til start? (Perioden $\tau$)
+
+Se på grafen til $\phi(t) = \phi_0\cos(\omega t)$ nedenfor – da ser du svaret med egne øyne:
+
+<div style="margin: 1.5rem 0; text-align: center;">
+  <svg viewBox="0 0 680 275" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Graf av kosinusbølgen phi(t) = phi_0 cos(omega t) over én hel periode tau = 4,5 sekunder, som viser start på høyre side, bunnen, venstre side, bunnen igjen og retur til start.">
+    <defs>
+      <linearGradient id="oscBg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#171436"/>
+        <stop offset="55%" stop-color="#1A1E42"/>
+        <stop offset="100%" stop-color="#10253B"/>
+      </linearGradient>
+      <marker id="oAxis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"/>
+      </marker>
+    </defs>
+    <rect x="1" y="1" width="678" height="273" rx="14" fill="url(#oscBg)" stroke="#7CEEFF" stroke-opacity="0.32" stroke-width="1.5"/>
+    <!-- Periode-klamme øverst -->
+    <line x1="75" y1="36" x2="555" y2="36" stroke="#FBBF24" stroke-width="1.8"/>
+    <line x1="75" y1="29" x2="75" y2="43" stroke="#FBBF24" stroke-width="1.8"/>
+    <line x1="555" y1="29" x2="555" y2="43" stroke="#FBBF24" stroke-width="1.8"/>
+    <text x="315" y="26" fill="#FBBF24" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Én hel periode τ = 2π / ω ≈ 4,5 s (tilbake til start!)</text>
+    <!-- Akser -->
+    <line x1="65" y1="145" x2="625" y2="145" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#oAxis)"/>
+    <line x1="75" y1="235" x2="75" y2="55" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#oAxis)"/>
+    <text x="635" y="150" fill="#CBD5E1" font-family="Georgia, serif" font-size="15" font-style="italic">t</text>
+    <text x="56" y="79" fill="#CBD5E1" font-family="Georgia, serif" font-size="14" text-anchor="end">+φ₀</text>
+    <text x="56" y="150" fill="#94A3B8" font-family="Georgia, serif" font-size="13.5" text-anchor="end">0</text>
+    <text x="56" y="219" fill="#CBD5E1" font-family="Georgia, serif" font-size="14" text-anchor="end">−φ₀</text>
+    <!-- Stiplede topplinjer -->
+    <line x1="75" y1="75" x2="590" y2="75" stroke="rgba(148, 163, 184, 0.2)" stroke-dasharray="4 4" stroke-width="1.2"/>
+    <line x1="75" y1="215" x2="590" y2="215" stroke="rgba(148, 163, 184, 0.2)" stroke-dasharray="4 4" stroke-width="1.2"/>
+    <!-- Kosinusbølgen: periode 480 px (x=75 til x=555), amplitude 70 px -->
+    <path d="M 75 75 C 119 75, 151 105, 195 145 C 239 185, 271 215, 315 215 C 359 215, 391 185, 435 145 C 479 105, 511 75, 555 75" fill="none" stroke="#7CEEFF" stroke-width="3.2"/>
+    <!-- Punkter og forklaringer -->
+    <circle cx="75" cy="75" r="5.5" fill="#FBBF24"/>
+    <text x="86" y="64" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700">t = 0 (slipp høyre)</text>
+    <circle cx="195" cy="145" r="5" fill="#C4B5FD"/>
+    <text x="195" y="131" fill="#C4B5FD" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" text-anchor="middle">Bunnen (ωt = π/2)</text>
+    <circle cx="315" cy="215" r="5.5" fill="#F472B6"/>
+    <text x="315" y="240" fill="#F472B6" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Venstre topp (ωt = π)</text>
+    <circle cx="435" cy="145" r="5" fill="#C4B5FD"/>
+    <text x="435" y="168" fill="#C4B5FD" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" text-anchor="middle">Bunnen igjen (ωt = 3π/2)</text>
+    <circle cx="555" cy="75" r="5.5" fill="#FBBF24"/>
+    <text x="555" y="61" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Tilbake! (ωt = 2π)</text>
+    <line x1="555" y1="75" x2="555" y2="145" stroke="rgba(251, 191, 36, 0.45)" stroke-dasharray="4 4" stroke-width="1.4"/>
+    <text x="555" y="164" fill="#FBBF24" font-family="Georgia, serif" font-size="13.5" font-weight="700" text-anchor="middle">t = τ</text>
+  </svg>
+</div>
+
+Kosinusfunksjonen $\cos(\omega t)$ starter på toppen $+1$ når $\omega t = 0$, og kommer tilbake til toppen $+1$ første gang når vinkelen inni kosinus har gått én hel runde, altså **$\omega t = 2\pi$**!
+
+Tiden $\tau$ (gresk «tau») for én hel svingning fram og tilbake kalles **perioden**:
+
+$$
+\omega \tau = 2\pi \quad \implies \quad \tau = \frac{2\pi}{\omega}
+$$
+
+Setter vi inn $\omega = \sqrt{\frac{g}{R}}$ (å dele på $\sqrt{g/R}$ er det samme som å snu brøken til $\sqrt{R/g}$!), får vi den berømte pendelformelen:
+
+$$
+\tau = 2\pi\sqrt{\frac{R}{g}}
+$$
+
+Nå setter vi inn tallene fra oppgaven: $R = 5\text{ m}$ og $g = 9{,}8\text{ m/s}^2$:
+
+$$
+\tau = 2\pi\sqrt{\frac{5}{9{,}8}} = 2\pi\sqrt{\frac{25}{49}} = 2\pi \cdot \frac{5}{7} \approx 4{,}5\text{ s}
+$$
+
+*(Se så pent tallene gikk opp: $\frac{5}{9{,}8} = \frac{50}{98} = \frac{25}{49}$, som har eksakt kvadratrot $\frac{5}{7}$!)*
+
+> **Svar:** Skateboardet bruker omtrent **$4{,}5$ sekunder** på å rulle ned gjennom bunnen, opp på venstre side og helt tilbake til punktet der du slapp det – **uavhengig av både massen på skateboardet og (så lenge vinkelen er liten) hvor høyt opp du slapp det!**
+
+---
+
+## Hurtigoppsummering
+
+| Begrep / Formel | Uttrykk | Det viktigste å huske |
+| :--- | :--- | :--- |
+| **Kartesiske koordinater** | $F_x = m\ddot{x},\; F_y = m\ddot{y},\; F_z = m\ddot{z}$ | Enhetsvektorene $\hat{x}, \hat{y}, \hat{z}$ er konstante $\implies$ enkelt å derivere |
+| **Polarkoordinater** | $x = r\cos\phi,\; y = r\sin\phi,\; \mathbf{r} = r\hat{\mathbf{r}}$ | $\hat{\mathbf{r}}$ peker utover, $\hat{\boldsymbol{\phi}}$ peker mot klokka ($\hat{\mathbf{r}} \perp \hat{\boldsymbol{\phi}}$); husk kvadrant på $\arctan(y/x)$! |
+| **Deriverte enhetsvektorer** | $\dot{\hat{\mathbf{r}}} = +\dot{\phi}\hat{\boldsymbol{\phi}}$, $\quad \dot{\hat{\boldsymbol{\phi}}} = -\dot{\phi}\hat{\mathbf{r}}$ | Begge snur med farten $\dot{\phi}$; $\hat{\boldsymbol{\phi}}$ vipper *innover* mot $-\hat{\mathbf{r}}$ (derfor minus!) |
+| **Fart i polar** | $\mathbf{v} = \dot{r}\hat{\mathbf{r}} + r\dot{\phi}\hat{\boldsymbol{\phi}}$ | $v_r = \dot{r}$ (ut/inn), $v_\phi = r\dot{\phi} = r\omega$ (langs sirkel) |
+| **Akselerasjon i polar** | $\mathbf{a} = (\ddot{r} - r\dot{\phi}^2)\hat{\mathbf{r}} + (r\ddot{\phi} + 2\dot{r}\dot{\phi})\hat{\boldsymbol{\phi}}$ | For fast $r$: $\mathbf{a} = -r\omega^2\hat{\mathbf{r}} + r\alpha\hat{\boldsymbol{\phi}}$ (sentripetal + tangentiell) |
+| **N2L i polar** | $F_r = m(\ddot{r} - r\dot{\phi}^2)$, $\quad F_\phi = m(r\ddot{\phi} + 2\dot{r}\dot{\phi})$ | Fantastisk for sirkler og buer – normalkraften forsvinner ofte fra $F_\phi$! |
+| **Skateboard / Pendel** | $\ddot{\phi} = -\frac{g}{R}\sin\phi \approx -\omega^2\phi \implies \tau = 2\pi\sqrt{\frac{R}{g}}$ | Generell løsning $\phi(t) = A\sin(\omega t) + B\cos(\omega t)$; fra ro gir $\phi(t) = \phi_0\cos(\omega t)$ |
+
+---
+
+[← Forrige: Del 2 – Differensialligninger og bevegelsesmengde](klassisk-mekanikk-forberedelse-2.qmd) | [Neste: Første forelesning – Strategi, statikk og dreieimpuls →](klassisk-mekanikk-forberedelse-forste-forelesning.qmd) | [Tilbake til Klassisk mekanikk (FYS1105)](fys1105.qmd)

@@ -16,11 +16,11 @@ Her samler jeg notater, steg-for-steg-forklaringer, matematiske forberedelser og
 ::: {.forside-kort}
 ![](images/fys1105-bilde.jpg){fig-alt="Klassisk fysikklaboratorium med gyroskop i messing, fjærpendler, skråplan, notatbøker og krittavle med formler som L = T - V." class="kort-bilde"}
 
-[FYS1105 · Forberedelse klar]{.kort-tag}
+[FYS1105 · 4 deler klare]{.kort-tag}
 
 [Klassisk mekanikk (FYS1105)](fys1105.qmd){.kort-tittel}
 
-Vektorregning, prikk- og kryssprodukt, kraftmoment, derivasjon av vektorer og Newtons lover – grunnmuren før bevaringslover, Lagrange- og Hamilton-formalisme.
+Vektorregning, Newtons lover, polarkoordinater, statikk, dreieimpuls og bevaringslover – fire grundige forberedelsesdeler før Lagrange- og Hamilton-formalisme.
 
 [Åpne FYS1105 →](fys1105.qmd){.kort-knapp}
 :::
@@ -32,8 +32,7 @@ Vektorregning, prikk- og kryssprodukt, kraftmoment, derivasjon av vektorer og Ne
 
 [Matematikkforberedelse](matematikk-forberedelse.qmd){.kort-tittel}
 
-Matematisk repetisjon med fullt utregnede eksempler i blant annet separable og 
-lineære førsteordens diffligninger og etter hvert Taylorpolynomer.
+Matematisk repetisjon med fantasikart, steg-for-steg-oppskrifter og fullt utregnede eksempler i separable og lineære førsteordens differensialligninger – og etter hvert Taylorpolynomer.
 
 [Åpne matteforberedelsen →](matematikk-forberedelse.qmd){.kort-knapp}
 :::

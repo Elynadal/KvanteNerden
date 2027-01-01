@@ -1,6 +1,6 @@
 ---
 title: "Klassisk mekanikk (FYS1105)"
-description: "Studienotater, utledninger og intuisjon fra FYS1105 Klassisk mekanikk – vektorregning, Newtons lover, statikk, dreieimpuls, bevaringslover, Lagrange- og Hamilton-formalisme og svingninger."
+description: "Studienotater, utledninger og intuisjon fra FYS1105 Klassisk mekanikk – vektorregning, Newtons lover, kartesiske og polare koordinater, statikk, dreieimpuls, Lagrange- og Hamilton-formalisme og svingninger."
 image: images/fys1105-bilde.jpg
 image-alt: "Klassisk fysikklaboratorium med gyroskop i messing, fjærpendler, skråplan, notatbøker og krittavle med formler som L = T - V."
 ---
@@ -42,6 +42,16 @@ Newtons 2. lov som andreordens differensialligning, inertialsystemer, Newtons 3.
 :::
 
 ::: {.forside-kort}
+[Del 3 · Taylor 1.6–1.7]{.kort-tag}
+
+[Kartesiske og polare koordinater](klassisk-mekanikk-polarkoordinater.qmd){.kort-tittel}
+
+Roterende enhetsvektorer, steg-for-steg-utledning av fart, sentripetal- og coriolisakselerasjon i polarkoordinater, og en visuell gjennomgang av skateboardet i en half-pipe.
+
+[Åpne Del 3 →](klassisk-mekanikk-polarkoordinater.qmd){.kort-knapp}
+:::
+
+::: {.forside-kort}
 [Første forelesning · Taylor 3.4–3.5]{.kort-tag}
 
 [Strategi, statikk og dreieimpuls](klassisk-mekanikk-forberedelse-forste-forelesning.qmd){.kort-tittel}
@@ -59,6 +69,7 @@ Hvorfor klassisk mekanikk er viktig, seks-stegs-strategien for problemløsning, 
 
 - [Forberedelse – Del 1: Vektorer, kraftmoment, derivasjon og Newtons lover](klassisk-mekanikk-forberedelse.qmd)
 - [Forberedelse – Del 2: Differensialligninger, inertialsystemer og bevaring av bevegelsesmengde](klassisk-mekanikk-forberedelse-2.qmd)
+- [Forberedelse – Del 3: Kartesiske og polare koordinater og skateboardet i half-pipen (Taylor 1.6–1.7)](klassisk-mekanikk-polarkoordinater.qmd)
 - [Forberedelse til første forelesning: Strategi, statikk og dreieimpuls (Taylor 3.4–3.5)](klassisk-mekanikk-forberedelse-forste-forelesning.qmd)
 - Lagrange-mekanikk *(kommer)*
 - Hamilton-formalisme og svingninger *(kommer)*
