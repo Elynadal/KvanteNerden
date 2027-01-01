@@ -38,7 +38,12 @@ I fysikk bruker vi Taylorpolynomer hele tiden for å erstatte kompliserte funksj
 ## Oversikt over temaer og notater
 
 - [Differensialligninger – Del 1: Separable differensialligninger](diffligning-forberedelse.qmd)
-- Differensialligninger – Del 2: Lineære førsteordens ligninger og integrerende faktor *(kommer)*
+**[Gå til Del 1: Separable differensialligninger →](diffligning-forberedelse.qmd)**
+
+Neste steg er **lineære førsteordens differensialligninger** – typen vi bruker når $x$ og $y$ ikke lar seg skille fra hverandre. I gjennomgangen ser vi på forskjellen fra separable ligninger, standardform, homogen vs. inhomogen, fem-stegs-oppskriften med integrerende faktor og fullt utregnede eksempler med $u$-substitusjon, logaritmetriks og gyldighetsintervall:
+
+**[Gå til Del 2: Lineære førsteordens differensialligninger →](lineare-foersteordens-differensialligninger.qmd)**
+
 - Taylorpolynomer og funksjonstilnærming *(kommer)*
 
 ---
