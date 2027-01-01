@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="nb" xml:lang="nb"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="En pedagogisk steg-for-steg-gjennomgang av lineære førsteordens differensialligninger: overgangen fra separable ligninger, standardform, homogen vs.&nbsp;inhomogen, fem-stegs-oppskriften med integrerende faktor, gyldighetsintervall og to fullt utregnede oppgaver.">
+
+<title>Differensialligninger – Del 2: Lineære førsteordens differensialligninger – KvanteNerden</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-a1e6d6f4cd7d3f3257769471fb45e658.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-f48fb05cf36c7d3a21b32e8ede64a95a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Ingen resultater",
+    "search-matching-documents-text": "Samsvarende dokumenter",
+    "search-copy-link-title": "Kopier link for å søke",
+    "search-hide-matches-text": "Skjul ytterlige resultater",
+    "search-more-match-text": "annet resultat i dette dokumentet",
+    "search-more-matches-text": "andre resultater i dette dokumentet",
+    "search-clear-button-title": "Tøm",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Avbryt",
+    "search-submit-button-title": "Send inn",
+    "search-label": "Søk"
+  }
+}</script>
+<script defer="" src="https://cloud.umami.is/script.js" data-website-id="caa7f47a-922f-44a0-9b31-29705d9df697"></script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+<meta property="og:title" content="Differensialligninger – Del 2: Lineære førsteordens differensialligninger – KvanteNerden">
+<meta property="og:description" content="En pedagogisk steg-for-steg-gjennomgang av lineære førsteordens differensialligninger: overgangen fra separable ligninger, standardform, homogen vs.&nbsp;inhomogen, fem-stegs-oppskriften med integrerende faktor, gyldighetsintervall og to fullt utregnede oppgaver.">
+<meta property="og:image" content="https://kvantenerden.no/images/kvante-forside.jpg">
+<meta property="og:site_name" content="KvanteNerden">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:image:alt" content="KvanteNerden – studienotater og blogg om kvanteteknologi">
+<meta property="og:image:height" content="900">
+<meta property="og:image:width" content="1600">
+<meta name="twitter:title" content="Differensialligninger – Del 2: Lineære førsteordens differensialligninger – KvanteNerden">
+<meta name="twitter:description" content="En pedagogisk steg-for-steg-gjennomgang av lineære førsteordens differensialligninger: overgangen fra separable ligninger, standardform, homogen vs.&nbsp;inhomogen, fem-stegs-oppskriften med integrerende faktor, gyldighetsintervall og to fullt utregnede oppgaver.">
+<meta name="twitter:image" content="https://kvantenerden.no/images/kvante-forside.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="KvanteNerden – studienotater og blogg om kvanteteknologi">
+</head>
+
+<body class="nav-fixed quarto-dark"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Nettsted">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">KvanteNerden</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Slå på navigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Hjem</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./fag.html"> 
+<span class="menu-text">Fagene</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./blogg.html"> 
+<span class="menu-text">Blogg</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./ressurser.html"> 
+<span class="menu-text">Ressurser</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">Om meg</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Bytt mørk modus" aria-label="Bytt mørk modus"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Søk"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">På denne siden</h2>
+   
+  <ul>
+  <li><a href="#fra-del-1-til-del-2-separable-vs.-lineære-differensialligninger" id="toc-fra-del-1-til-del-2-separable-vs.-lineære-differensialligninger" class="nav-link active" data-scroll-target="#fra-del-1-til-del-2-separable-vs.-lineære-differensialligninger">Fra Del 1 til Del 2: Separable vs.&nbsp;lineære differensialligninger</a></li>
+  <li><a href="#del-1-hva-er-en-lineær-førsteordens-differensialligning" id="toc-del-1-hva-er-en-lineær-førsteordens-differensialligning" class="nav-link" data-scroll-target="#del-1-hva-er-en-lineær-førsteordens-differensialligning">Del 1: Hva er en lineær førsteordens differensialligning?</a>
+  <ul class="collapse">
+  <li><a href="#homogen-vs.-inhomogen-hva-er-forskjellen" id="toc-homogen-vs.-inhomogen-hva-er-forskjellen" class="nav-link" data-scroll-target="#homogen-vs.-inhomogen-hva-er-forskjellen">Homogen vs.&nbsp;inhomogen – hva er forskjellen?</a></li>
+  </ul></li>
+  <li><a href="#del-2-fem-stegs-oppskriften-med-integrerende-faktor" id="toc-del-2-fem-stegs-oppskriften-med-integrerende-faktor" class="nav-link" data-scroll-target="#del-2-fem-stegs-oppskriften-med-integrerende-faktor">Del 2: Fem-stegs-oppskriften med integrerende faktor</a></li>
+  <li><a href="#oppgave-1-eksponentialfunksjon-og-u-substitusjon" id="toc-oppgave-1-eksponentialfunksjon-og-u-substitusjon" class="nav-link" data-scroll-target="#oppgave-1-eksponentialfunksjon-og-u-substitusjon">Oppgave 1: Eksponentialfunksjon og <span class="math inline">u</span>-substitusjon</a>
+  <ul class="collapse">
+  <li><a href="#steg-1-skriv-ligningen-på-standardform" id="toc-steg-1-skriv-ligningen-på-standardform" class="nav-link" data-scroll-target="#steg-1-skriv-ligningen-på-standardform">Steg 1: Skriv ligningen på standardform</a></li>
+  <li><a href="#steg-2-finn-den-integrerende-faktoren-mux" id="toc-steg-2-finn-den-integrerende-faktoren-mux" class="nav-link" data-scroll-target="#steg-2-finn-den-integrerende-faktoren-mux">Steg 2: Finn den integrerende faktoren <span class="math inline">\mu(x)</span></a></li>
+  <li><a href="#steg-3-gang-hele-ligningen-med-mux-og-verifiser-produktregelen" id="toc-steg-3-gang-hele-ligningen-med-mux-og-verifiser-produktregelen" class="nav-link" data-scroll-target="#steg-3-gang-hele-ligningen-med-mux-og-verifiser-produktregelen">Steg 3: Gang hele ligningen med <span class="math inline">\mu(x)</span> og verifiser produktregelen</a></li>
+  <li><a href="#steg-4-integrer-begge-sider" id="toc-steg-4-integrer-begge-sider" class="nav-link" data-scroll-target="#steg-4-integrer-begge-sider">Steg 4: Integrer begge sider</a></li>
+  <li><a href="#steg-5-løs-for-yx-og-oppgi-gyldighetsintervallet" id="toc-steg-5-løs-for-yx-og-oppgi-gyldighetsintervallet" class="nav-link" data-scroll-target="#steg-5-løs-for-yx-og-oppgi-gyldighetsintervallet">Steg 5: Løs for <span class="math inline">y(x)</span> og oppgi gyldighetsintervallet</a></li>
+  </ul></li>
+  <li><a href="#oppgave-2-omskriving-til-standardform-logaritmetriks-og-brudd-i-gyldighetsintervallet" id="toc-oppgave-2-omskriving-til-standardform-logaritmetriks-og-brudd-i-gyldighetsintervallet" class="nav-link" data-scroll-target="#oppgave-2-omskriving-til-standardform-logaritmetriks-og-brudd-i-gyldighetsintervallet">Oppgave 2: Omskriving til standardform, logaritmetriks og brudd i gyldighetsintervallet</a>
+  <ul class="collapse">
+  <li><a href="#steg-1-skriv-ligningen-på-standardform-1" id="toc-steg-1-skriv-ligningen-på-standardform-1" class="nav-link" data-scroll-target="#steg-1-skriv-ligningen-på-standardform-1">Steg 1: Skriv ligningen på standardform</a></li>
+  <li><a href="#steg-2-finn-den-integrerende-faktoren-mux-1" id="toc-steg-2-finn-den-integrerende-faktoren-mux-1" class="nav-link" data-scroll-target="#steg-2-finn-den-integrerende-faktoren-mux-1">Steg 2: Finn den integrerende faktoren <span class="math inline">\mu(x)</span></a></li>
+  <li><a href="#steg-3-gang-hele-ligningen-med-mux-og-verifiser-produktregelen-1" id="toc-steg-3-gang-hele-ligningen-med-mux-og-verifiser-produktregelen-1" class="nav-link" data-scroll-target="#steg-3-gang-hele-ligningen-med-mux-og-verifiser-produktregelen-1">Steg 3: Gang hele ligningen med <span class="math inline">\mu(x)</span> og verifiser produktregelen</a></li>
+  <li><a href="#steg-4-integrer-begge-sider-1" id="toc-steg-4-integrer-begge-sider-1" class="nav-link" data-scroll-target="#steg-4-integrer-begge-sider-1">Steg 4: Integrer begge sider</a></li>
+  <li><a href="#steg-5-løs-for-yx-og-oppgi-gyldighetsintervallet-1" id="toc-steg-5-løs-for-yx-og-oppgi-gyldighetsintervallet-1" class="nav-link" data-scroll-target="#steg-5-løs-for-yx-og-oppgi-gyldighetsintervallet-1">Steg 5: Løs for <span class="math inline">y(x)</span> og oppgi gyldighetsintervallet</a></li>
+  </ul></li>
+  <li><a href="#hurtigoppsummering" id="toc-hurtigoppsummering" class="nav-link" data-scroll-target="#hurtigoppsummering">Hurtigoppsummering</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Differensialligninger – Del 2: Lineære førsteordens differensialligninger</h1>
+</div>
+
+<div>
+  <div class="description">
+    En pedagogisk steg-for-steg-gjennomgang av lineære førsteordens differensialligninger: overgangen fra separable ligninger, standardform, homogen vs.&nbsp;inhomogen, fem-stegs-oppskriften med integrerende faktor, gyldighetsintervall og to fullt utregnede oppgaver.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Om kilder og arbeidsmåte:</strong> Eksemplene på denne siden er basert på gjennomganger og oppgaver jeg har jobbet meg gjennom hos <a href="https://calcworkshop.com/" target="_blank">CalcWorkshop</a>, og det er Gemini som har gått gjennom notatene mine og forklart dem på en pedagogisk måte.</p>
+</div>
+</div>
+</div>
+<p>I <a href="./diffligning-forberedelse.html">Del 1: Separable differensialligninger</a> ble vi kjent med den første og mest takknemlige typen differensialligninger – der vi kunne rydde alle <span class="math inline">y</span>-er over på venstre side og alle <span class="math inline">x</span>-er over på høyre side før vi integrerte.</p>
+<p>Men hva gjør vi når <span class="math inline">x</span> og <span class="math inline">y</span> er bundet sammen med pluss og minus på en måte som gjør det helt umulig å skille dem? Da henter vi frem neste hovedverktøy i verktøykassen: <strong>lineære førsteordens differensialligninger</strong> og metoden med <strong>integrerende faktor</strong>.</p>
+<hr>
+<section id="fra-del-1-til-del-2-separable-vs.-lineære-differensialligninger" class="level2">
+<h2 class="anchored" data-anchor-id="fra-del-1-til-del-2-separable-vs.-lineære-differensialligninger">Fra Del 1 til Del 2: Separable vs.&nbsp;lineære differensialligninger</h2>
+<p>Når du får en førsteordens differensialligning foran deg, er det første spørsmålet alltid: <em>Hvilken type ligning er dette, og hvilken oppskrift skal jeg bruke?</em></p>
+<p>I en <strong>separabel differensialligning</strong> henger <span class="math inline">x</span>-delen og <span class="math inline">y</span>-delen sammen med <strong>gange eller dele</strong>: <span class="math inline">\frac{dy}{dx} = g(x) \cdot h(y)</span>. Nettopp fordi uttrykket er et rent produkt, kan vi dele på <span class="math inline">h(y)</span> og gange med <span class="math inline">dx</span>, slik at hver variabel får sin egen side.</p>
+<p>I en <strong>lineær førsteordens differensialligning</strong> er strukturen en annen. Her står <span class="math inline">\frac{dy}{dx}</span> og <span class="math inline">y</span> som <strong>egne ledd bundet sammen med pluss eller minus</strong>, og begge er «snille» (de står bare i første potens – aldri <span class="math inline">y^2</span>, <span class="math inline">\sqrt{y}</span>, <span class="math inline">\ln y</span> eller <span class="math inline">y \cdot \frac{dy}{dx}</span>):</p>
+<p><span class="math display">
+a_1(x)\frac{dy}{dx} + a_0(x)y = g(x)
+</span></p>
+<p>Ser du for eksempel på ligningen <span class="math inline">\frac{dy}{dx} + \frac{5}{x}y = -3x^3</span> (som vi skal løse i Oppgave 2), vil du raskt merke at du <em>ikke</em> klarer å skille <span class="math inline">x</span> og <span class="math inline">y</span> fra hverandre med vanlig algebra – fordi <span class="math inline">\frac{dy}{dx} = -\frac{5}{x}y - 3x^3</span> ikke lar seg faktorisere til ett rent <span class="math inline">x</span>-uttrykk ganget med ett rent <span class="math inline">y</span>-uttrykk.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Egenskap</th>
+<th style="text-align: left;">Separable (Del 1)</th>
+<th style="text-align: left;">Lineære førsteordens (Del 2)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Standardform</strong></td>
+<td style="text-align: left;"><span class="math inline">\dfrac{dy}{dx} = g(x) \cdot h(y)</span></td>
+<td style="text-align: left;"><span class="math inline">\dfrac{dy}{dx} + P(x)y = Q(x)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Koblingen mellom <span class="math inline">x</span> og <span class="math inline">y</span></strong></td>
+<td style="text-align: left;">Rent produkt eller ren brøk</td>
+<td style="text-align: left;">Egne ledd med <span class="math inline">+</span> eller <span class="math inline">-</span> mellom <span class="math inline">\frac{dy}{dx}</span>, <span class="math inline">y</span> og <span class="math inline">Q(x)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Tillatt form på <span class="math inline">y</span></strong></td>
+<td style="text-align: left;">Hva som helst (<span class="math inline">y^2</span>, <span class="math inline">\ln y</span>, <span class="math inline">\frac{y-2}{y+3}</span> osv.)</td>
+<td style="text-align: left;"><strong>Bare</strong> lineær i <span class="math inline">y</span> og <span class="math inline">\frac{dy}{dx}</span> (kun 1. potens)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Hovedtrikset</strong></td>
+<td style="text-align: left;">Skill <span class="math inline">y</span> og <span class="math inline">x</span> på hver sin side og integrer</td>
+<td style="text-align: left;">Gang hele ligningen med en <strong>integrerende faktor</strong> <span class="math inline">\mu(x)</span> så venstresiden blir produktregelen baklengs</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Type løsning vi får</strong></td>
+<td style="text-align: left;">Ofte implisitt (av og til umulig å få <span class="math inline">y</span> alene)</td>
+<td style="text-align: left;">Gir <strong>alltid</strong> en ryddig, eksplisitt løsning <span class="math inline">y = f(x)</span></td>
+</tr>
+</tbody>
+</table>
+<p><em>(Et lite bonustips: Noen enkle ligninger – som Oppgave 1 nedenfor – er faktisk både separable og lineære samtidig! Det fine med metoden for lineære ligninger er at den fungerer på <strong>alle</strong> lineære førsteordens ligninger, også alle dem som ikke kan separeres.)</em></p>
+<hr>
+</section>
+<section id="del-1-hva-er-en-lineær-førsteordens-differensialligning" class="level2">
+<h2 class="anchored" data-anchor-id="del-1-hva-er-en-lineær-førsteordens-differensialligning">Del 1: Hva er en lineær førsteordens differensialligning?</h2>
+<p>Utgangspunktet er en ligning på formen:</p>
+<p><span class="math display">
+a_1(x)\frac{dy}{dx} + a_0(x)y = g(x)
+</span></p>
+<ul>
+<li><strong>Førsteordens</strong> betyr at den høyeste deriverte som dukker opp er førstederivert (<span class="math inline">\frac{dy}{dx}</span> eller <span class="math inline">y'</span>).</li>
+<li><strong>Lineær</strong> betyr at <span class="math inline">y</span> og <span class="math inline">\frac{dy}{dx}</span> bare står i første potens, aldri er ganget med hverandre, og aldri ligger inni funksjoner som <span class="math inline">\sin(y)</span> eller <span class="math inline">e^y</span>. Funksjonene foran dem (<span class="math inline">a_1(x)</span>, <span class="math inline">a_0(x)</span> og <span class="math inline">g(x)</span>) kan derimot være så avanserte <span class="math inline">x</span>-funksjoner de bare vil.</li>
+</ul>
+<p>For å klargjøre ligningen til oppskriften vår deler vi hvert ledd på den ledende koeffisienten <span class="math inline">a_1(x)</span> foran <span class="math inline">\frac{dy}{dx}</span> (forutsatt at <span class="math inline">a_1(x) \neq 0</span>):</p>
+<p><span class="math display">
+\frac{dy}{dx} + \frac{a_0(x)}{a_1(x)}y = \frac{g(x)}{a_1(x)}
+</span></p>
+<p>Vi gir de to nye <span class="math inline">x</span>-funksjonene kortnavnene <span class="math inline">P(x)</span> og <span class="math inline">Q(x)</span>, og sitter igjen med <strong>standardformen</strong>:</p>
+<p><span class="math display">
+\frac{dy}{dx} + P(x)y = Q(x)
+</span></p>
+<p>Her er det to detaljer som er helt avgjørende før du går videre:</p>
+<ul>
+<li>Koeffisienten foran <span class="math inline">\frac{dy}{dx}</span> <strong>må være <span class="math inline">1</span></strong>.</li>
+<li><span class="math inline">P(x)</span> er <strong>alt</strong> som står foran <span class="math inline">y</span> – <strong>inkludert eventuelle minustegn</strong>.</li>
+</ul>
+<section id="homogen-vs.-inhomogen-hva-er-forskjellen" class="level3">
+<h3 class="anchored" data-anchor-id="homogen-vs.-inhomogen-hva-er-forskjellen">Homogen vs.&nbsp;inhomogen – hva er forskjellen?</h3>
+<p>Når ligningen er skrevet på standardformen <span class="math inline">\frac{dy}{dx} + P(x)y = Q(x)</span>, skiller vi mellom to typer ut fra hva som står på høyresiden:</p>
+<ul>
+<li><strong>Homogen ligning:</strong> Høyresiden er identisk lik null, altså <span class="math inline">Q(x) = 0</span>: <span class="math display">
+\frac{dy}{dx} + P(x)y = 0
+</span> Her inneholder hvert eneste ledd enten <span class="math inline">y</span> eller <span class="math inline">\frac{dy}{dx}</span>.</li>
+<li><strong>Inhomogen (ikke-homogen) ligning:</strong> Høyresiden er <strong>ikke</strong> null, altså <span class="math inline">Q(x) \neq 0</span>: <span class="math display">
+\frac{dy}{dx} + P(x)y = Q(x)
+</span> Her finnes det et ekstra ledd <span class="math inline">Q(x)</span> som bare avhenger av <span class="math inline">x</span> (eller en konstant), uten <span class="math inline">y</span>.</li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Viktig felle å passe på:</strong> Ikke la deg lure bare fordi en oppgave starter med «<span class="math inline">= 0</span>» på høyresiden! For eksempel ser ligningen <span class="math inline">x^2 \frac{dy}{dx} + 5xy + 3x^5 = 0</span> ut til å være lik null, men leddet <span class="math inline">3x^5</span> har ingen <span class="math inline">y</span> i seg. Når vi flytter det over til høyresiden for å få standardform, blir det <span class="math inline">-3x^5 \neq 0</span> – så ligningen er <strong>inhomogen</strong>. Sjekk alltid om <span class="math inline">Q(x) = 0</span> <em>etter</em> at ligningen står på standardform!</p>
+</blockquote>
+<hr>
+</section>
+</section>
+<section id="del-2-fem-stegs-oppskriften-med-integrerende-faktor" class="level2">
+<h2 class="anchored" data-anchor-id="del-2-fem-stegs-oppskriften-med-integrerende-faktor">Del 2: Fem-stegs-oppskriften med integrerende faktor</h2>
+<p>Hvorfor fungerer egentlig en <strong>integrerende faktor</strong> <span class="math inline">\mu(x)</span>? Tenk på produktregelen for derivasjon:</p>
+<p><span class="math display">
+\frac{d}{dx}\big[\mu(x) \cdot y(x)\big] = \mu(x)\frac{dy}{dx} + \mu'(x)y
+</span></p>
+<p>Ser du hvor lik denne er venstresiden <span class="math inline">\mu(x)\frac{dy}{dx} + \mu(x)P(x)y</span>? Hvis vi velger <span class="math inline">\mu(x)</span> så smart at den deriverte <span class="math inline">\mu'(x)</span> blir nøyaktig lik <span class="math inline">\mu(x)P(x)</span> – og funksjonen som gjør akkurat det mirakelet er <span class="math inline">\mu(x) = e^{\int P(x)\,dx}</span> – så pakker hele venstresiden seg sammen til én eneste derivert, <span class="math inline">\frac{d}{dx}[\mu(x)y]</span>. Og én derivert kan vi rett og slett «skrelle av» ved å integrere!</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>De 5 stegene for å løse en lineær førsteordens differensialligning
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><p><strong>Skriv ligningen på standardform:</strong> Rydd ligningen til den står eksakt som <span class="math display">
+\frac{dy}{dx} + P(x)y = Q(x)
+</span> Pass på at koeffisienten foran <span class="math inline">\frac{dy}{dx}</span> er <span class="math inline">1</span>, og les av <span class="math inline">P(x)</span> (husk fortegnet!) og <span class="math inline">Q(x)</span>.</p></li>
+<li><p><strong>Finn den integrerende faktoren <span class="math inline">\mu(x)</span>:</strong> Regn ut <span class="math display">
+\mu(x) = e^{\int P(x)\,dx}
+</span> <em>(Her trenger vi ikke å ta med <span class="math inline">+C</span> oppe i eksponenten, fordi vi bare trenger én fungerende integrerende faktor – en eventuell konstant ville uansett blitt ganget med hele ligningen og kunnet forkortes bort igjen.)</em></p></li>
+<li><p><strong>Gang hele ligningen med <span class="math inline">\mu(x)</span> og verifiser produktregelen:</strong> Multipliser hvert eneste ledd på begge sider av <em>standardformen</em> med <span class="math inline">\mu(x)</span>. Sjekk alltid ved å derivere at venstresiden nå faktisk er produktregelen: <span class="math display">
+\frac{d}{dx}\big[\mu(x) \cdot y(x)\big] = \mu(x) \cdot Q(x)
+</span></p></li>
+<li><p><strong>Integrer begge sider:</strong> Sett integraltegn på begge sider. På venstre side opphever integralet og den deriverte hverandre (takket være <strong>Fundamentalteoremet i kalkulus, del 2</strong>), slik at du bare står igjen med <span class="math inline">\mu(x) \cdot y(x)</span>. Regn ut integralet på høyre side og husk integrasjonskonstanten <strong><span class="math inline">+ C</span></strong>!</p></li>
+<li><p><strong>Løs for <span class="math inline">y(x)</span> og oppgi gyldighetsintervallet:</strong> Del begge sider på <span class="math inline">\mu(x)</span> slik at <span class="math inline">y(x)</span> står helt alene (eksplisitt løsning), og sjekk for hvilke <span class="math inline">x</span>-verdier løsningen er definert, kontinuerlig og deriverbar (gyldighetsintervallet / <em>interval of validity</em>).</p></li>
+</ol>
+</div>
+</div>
+<p><em>(Dersom oppgaven også har en startbetingelse <span class="math inline">y(x_0) = y_0</span>, setter du den inn etter steg 4 eller 5 for å finne den eksakte verdien til <span class="math inline">C</span>, og velger det største åpne delintervallet som inneholder <span class="math inline">x_0</span> – akkurat som i Del 1.)</em></p>
+<hr>
+</section>
+<section id="oppgave-1-eksponentialfunksjon-og-u-substitusjon" class="level2">
+<h2 class="anchored" data-anchor-id="oppgave-1-eksponentialfunksjon-og-u-substitusjon">Oppgave 1: Eksponentialfunksjon og <span class="math inline">u</span>-substitusjon</h2>
+<p>Løs differensialligningen og finn gyldighetsintervallet:</p>
+<p><span class="math display">
+\frac{dy}{dx} - 3x^2 y = x^2
+</span></p>
+<section id="steg-1-skriv-ligningen-på-standardform" class="level3">
+<h3 class="anchored" data-anchor-id="steg-1-skriv-ligningen-på-standardform">Steg 1: Skriv ligningen på standardform</h3>
+<p>Vi sjekker først om ligningen allerede matcher mønsteret <span class="math inline">\frac{dy}{dx} + P(x)y = Q(x)</span>:</p>
+<ul>
+<li>Koeffisienten foran <span class="math inline">\frac{dy}{dx}</span> er allerede <span class="math inline">1</span>.</li>
+<li><span class="math inline">y</span>-leddet står på venstre side, og det rene <span class="math inline">x</span>-leddet står på høyre side.</li>
+</ul>
+<p>Ligningen er derfor allerede på standardform, og vi leser rett av:</p>
+<ul>
+<li><span class="math inline">P(x) = -3x^2</span> <em>(husk å ta med minustegnet!)</em></li>
+<li><span class="math inline">Q(x) = x^2</span></li>
+</ul>
+</section>
+<section id="steg-2-finn-den-integrerende-faktoren-mux" class="level3">
+<h3 class="anchored" data-anchor-id="steg-2-finn-den-integrerende-faktoren-mux">Steg 2: Finn den integrerende faktoren <span class="math inline">\mu(x)</span></h3>
+<p>Vi setter <span class="math inline">P(x) = -3x^2</span> inn i formelen <span class="math inline">\mu(x) = e^{\int P(x)\,dx}</span>:</p>
+<p><span class="math display">
+\mu(x) = e^{\int (-3x^2)\,dx}
+</span></p>
+<p>Vi regner ut integralet oppe i eksponenten med vanlig potensregel: <span class="math inline">\int (-3x^2)\,dx = -3 \cdot \frac{x^3}{3} = -x^3</span>. Dermed får vi den integrerende faktoren:</p>
+<p><span class="math display">
+\mu(x) = e^{-x^3}
+</span></p>
+</section>
+<section id="steg-3-gang-hele-ligningen-med-mux-og-verifiser-produktregelen" class="level3">
+<h3 class="anchored" data-anchor-id="steg-3-gang-hele-ligningen-med-mux-og-verifiser-produktregelen">Steg 3: Gang hele ligningen med <span class="math inline">\mu(x)</span> og verifiser produktregelen</h3>
+<p>Vi multipliserer hvert eneste ledd i ligningen med <span class="math inline">e^{-x^3}</span>:</p>
+<p><span class="math display">
+e^{-x^3}\frac{dy}{dx} - 3x^2 e^{-x^3} y = x^2 e^{-x^3}
+</span></p>
+<p>Nå gjør vi den viktige <strong>kvalitetssjekken</strong> for å være hundre prosent sikre på at vi ikke har gjort en fortegnsfeil i steg 2: Blir venstresiden virkelig lik den deriverte av produktet <span class="math inline">\big[e^{-x^3} \cdot y\big]</span>?</p>
+<p>Vi bruker produktregelen <span class="math inline">(u \cdot v)' = u \cdot v' + v \cdot u'</span> og kjerneregelen på <span class="math inline">e^{-x^3}</span>:</p>
+<p><span class="math display">
+\frac{d}{dx}\big[e^{-x^3} y\big] = e^{-x^3}\left(\frac{dy}{dx}\right) + y\left(-3x^2 e^{-x^3}\right) = e^{-x^3}\frac{dy}{dx} - 3x^2 e^{-x^3} y
+</span></p>
+<p>Det matcher venstresiden på prikken! Da kan vi pakke hele venstresiden kompakt sammen som én derivert:</p>
+<p><span class="math display">
+\frac{d}{dx}\big(e^{-x^3} y\big) = x^2 e^{-x^3}
+</span></p>
+</section>
+<section id="steg-4-integrer-begge-sider" class="level3">
+<h3 class="anchored" data-anchor-id="steg-4-integrer-begge-sider">Steg 4: Integrer begge sider</h3>
+<p>Vi setter integraltegn på begge sider med hensyn på <span class="math inline">x</span>:</p>
+<p><span class="math display">
+\int \frac{d}{dx}\big(e^{-x^3} y\big)\,dx = \int x^2 e^{-x^3}\,dx
+</span></p>
+<ul>
+<li><p><strong>Venstre side:</strong> Integrasjon og derivasjon er motsatte operasjoner og opphever hverandre (Fundamentalteoremet i kalkulus, del 2), så venstresiden blir rett og slett bare: <span class="math display">
+e^{-x^3} y
+</span></p></li>
+<li><p><strong>Høyre side:</strong> Her står <span class="math inline">-x^3</span> oppe i eksponenten, og den deriverte av <span class="math inline">-x^3</span> er <span class="math inline">-3x^2</span> – som nesten er akkurat den <span class="math inline">x^2</span>-faktoren som står foran. Det passer perfekt for <strong><span class="math inline">u</span>-substitusjon</strong>:</p>
+<ul>
+<li>Sett <span class="math inline">u = -x^3</span>.</li>
+<li>Deriver: <span class="math inline">\frac{du}{dx} = -3x^2 \implies du = -3x^2\,dx \implies dx = \dfrac{du}{-3x^2}</span>.</li>
+</ul>
+<p>Vi bytter ut <span class="math inline">-x^3</span> med <span class="math inline">u</span> og <span class="math inline">dx</span> med <span class="math inline">\frac{du}{-3x^2}</span> i integralet på høyre side:</p>
+<p><span class="math display">
+\int x^2 e^u \cdot \frac{du}{-3x^2}
+</span></p>
+<p>Nå forkortes <span class="math inline">x^2</span> mot <span class="math inline">x^2</span>, og konstanten <span class="math inline">-\frac{1}{3}</span> trekkes utenfor integraltegnet:</p>
+<p><span class="math display">
+-\frac{1}{3}\int e^u\,du = -\frac{1}{3}e^u + C
+</span></p>
+<p>Til slutt setter vi <span class="math inline">u = -x^3</span> tilbake igjen:</p>
+<p><span class="math display">
+-\frac{1}{3}e^{-x^3} + C
+</span></p></li>
+</ul>
+<p>Setter vi venstre og høyre side lik hverandre, får vi den <strong>implisitte løsningen</strong>:</p>
+<p><span class="math display">
+e^{-x^3} y = -\frac{1}{3}e^{-x^3} + C
+</span></p>
+</section>
+<section id="steg-5-løs-for-yx-og-oppgi-gyldighetsintervallet" class="level3">
+<h3 class="anchored" data-anchor-id="steg-5-løs-for-yx-og-oppgi-gyldighetsintervallet">Steg 5: Løs for <span class="math inline">y(x)</span> og oppgi gyldighetsintervallet</h3>
+<p>For å få <span class="math inline">y</span> helt alene deler vi hvert ledd på <span class="math inline">e^{-x^3}</span>:</p>
+<p><span class="math display">
+y = \frac{-\frac{1}{3}e^{-x^3}}{e^{-x^3}} + \frac{C}{e^{-x^3}}
+</span></p>
+<ul>
+<li>I det første leddet strykes <span class="math inline">e^{-x^3}</span> mot <span class="math inline">e^{-x^3}</span>, så vi står bare igjen med <span class="math inline">-\frac{1}{3}</span>.</li>
+<li>I det andre leddet flytter vi potensen fra nevneren opp i telleren ved å bytte fortegn på eksponenten: <span class="math inline">\frac{1}{e^{-x^3}} = e^{+x^3}</span>.</li>
+</ul>
+<p>Dermed har vi den ferdige <strong>eksplisitte løsningen</strong>:</p>
+<p><span class="math display">
+y(x) = -\frac{1}{3} + Ce^{x^3}
+</span></p>
+<ul>
+<li><strong>Gyldighetsintervall:</strong> Eksponentialfunksjonen <span class="math inline">e^{x^3}</span> er definert, kontinuerlig og deriverbar for alle reelle tall – det finnes ingen deling på null, ingen negative røtter og ingen knekkpunkter. Gyldighetsintervallet er derfor hele tallinjen:</li>
+</ul>
+<p><span class="math display">
+(-\infty, \infty)
+</span></p>
+<hr>
+</section>
+</section>
+<section id="oppgave-2-omskriving-til-standardform-logaritmetriks-og-brudd-i-gyldighetsintervallet" class="level2">
+<h2 class="anchored" data-anchor-id="oppgave-2-omskriving-til-standardform-logaritmetriks-og-brudd-i-gyldighetsintervallet">Oppgave 2: Omskriving til standardform, logaritmetriks og brudd i gyldighetsintervallet</h2>
+<p>Løs differensialligningen og finn gyldighetsintervallet:</p>
+<p><span class="math display">
+x^2\frac{dy}{dx} + 5xy + 3x^5 = 0
+</span></p>
+<section id="steg-1-skriv-ligningen-på-standardform-1" class="level3">
+<h3 class="anchored" data-anchor-id="steg-1-skriv-ligningen-på-standardform-1">Steg 1: Skriv ligningen på standardform</h3>
+<p>Legg først merke til en klassisk felle: <em>Selv om det står <span class="math inline">= 0</span> til høyre, er denne ligningen <strong>ikke</strong> homogen!</em> Leddet <span class="math inline">3x^5</span> inneholder ingen <span class="math inline">y</span>, så det hører hjemme på høyresiden som <span class="math inline">Q(x)</span>.</p>
+<p>Vi rydder ligningen i to små skritt:</p>
+<ol type="1">
+<li>Trekk <span class="math inline">3x^5</span> fra begge sider så leddet uten <span class="math inline">y</span> kommer over til høyre: <span class="math display">
+x^2\frac{dy}{dx} + 5xy = -3x^5
+</span></li>
+<li>For å få <span class="math inline">1</span> foran <span class="math inline">\frac{dy}{dx}</span> deler vi hvert eneste ledd på <span class="math inline">x^2</span> <em>(her må vi huske forutsetningen <span class="math inline">x \neq 0</span>, siden vi aldri kan dele på null!)</em>: <span class="math display">
+\frac{x^2}{x^2}\frac{dy}{dx} + \frac{5x}{x^2}y = -\frac{3x^5}{x^2}
+</span> <span class="math display">
+\frac{dy}{dx} + \frac{5}{x}y = -3x^3
+</span></li>
+</ol>
+<p>Nå står ligningen på perfekt standardform <span class="math inline">\frac{dy}{dx} + P(x)y = Q(x)</span>, og vi leser av:</p>
+<ul>
+<li><span class="math inline">P(x) = \dfrac{5}{x}</span></li>
+<li><span class="math inline">Q(x) = -3x^3</span></li>
+</ul>
+</section>
+<section id="steg-2-finn-den-integrerende-faktoren-mux-1" class="level3">
+<h3 class="anchored" data-anchor-id="steg-2-finn-den-integrerende-faktoren-mux-1">Steg 2: Finn den integrerende faktoren <span class="math inline">\mu(x)</span></h3>
+<p>Vi setter <span class="math inline">P(x) = \frac{5}{x}</span> inn i <span class="math inline">\mu(x) = e^{\int P(x)\,dx}</span>:</p>
+<p><span class="math display">
+\mu(x) = e^{\int \frac{5}{x}\,dx} = e^{5\ln|x|}
+</span></p>
+<p>Her er en superviktig regel: <span class="math inline">e</span> og <span class="math inline">\ln</span> har den fantastiske egenskapen at de opphever hverandre (<span class="math inline">e^{\ln A} = A</span>), <strong>men bare når de står rett inntil hverandre uten noe tall imellom</strong>. Derfor bruker vi først logaritmereglen <span class="math inline">a\ln b = \ln(b^a)</span> til å flytte <span class="math inline">5</span>-tallet opp som en eksponent inni logaritmen:</p>
+<p><span class="math display">
+\mu(x) = e^{\ln|x|^5} = |x|^5
+</span></p>
+<blockquote class="blockquote">
+<p><strong>Hvorfor kan vi droppe absoluttverditegnene og skrive <span class="math inline">\mu(x) = x^5</span>?</strong> Fordi <span class="math inline">|x|^5</span> enten er <span class="math inline">+x^5</span> (hvis <span class="math inline">x &gt; 0</span>) eller <span class="math inline">-x^5</span> (hvis <span class="math inline">x &lt; 0</span>). Siden vi skal gange <strong>begge sider</strong> av ligningen med <span class="math inline">\mu(x)</span>, vil et eventuelt minustegn stå på begge sider og bare kunne deles bort igjen. Derfor fungerer den enklere funksjonen <span class="math inline">\mu(x) = x^5</span> akkurat like godt.</p>
+</blockquote>
+<p>Dermed har vi den ferdige integrerende faktoren:</p>
+<p><span class="math display">
+\mu(x) = x^5
+</span></p>
+</section>
+<section id="steg-3-gang-hele-ligningen-med-mux-og-verifiser-produktregelen-1" class="level3">
+<h3 class="anchored" data-anchor-id="steg-3-gang-hele-ligningen-med-mux-og-verifiser-produktregelen-1">Steg 3: Gang hele ligningen med <span class="math inline">\mu(x)</span> og verifiser produktregelen</h3>
+<p>Vi ganger hvert ledd i <strong>standardformen</strong> (ikke den opprinnelige ligningen!) med <span class="math inline">x^5</span>:</p>
+<p><span class="math display">
+x^5\frac{dy}{dx} + x^5 \cdot \frac{5}{x}y = x^5(-3x^3)
+</span></p>
+<p>Vi forenkler potensene (<span class="math inline">x^5 \cdot \frac{1}{x} = x^4</span> og <span class="math inline">x^5 \cdot x^3 = x^8</span>):</p>
+<p><span class="math display">
+x^5\frac{dy}{dx} + 5x^4 y = -3x^8
+</span></p>
+<p>Nå <strong>verifiserer vi produktregelen</strong> på venstre side for å sjekke at den faktisk er lik <span class="math inline">\frac{d}{dx}[x^5 y]</span>:</p>
+<p><span class="math display">
+\frac{d}{dx}\big[x^5 y\big] = x^5\left(\frac{dy}{dx}\right) + y\left(5x^4\right) = x^5\frac{dy}{dx} + 5x^4 y
+</span></p>
+<p>Full klaff! Da pakker vi venstresiden sammen til én derivert:</p>
+<p><span class="math display">
+\frac{d}{dx}\big(x^5 y\big) = -3x^8
+</span></p>
+</section>
+<section id="steg-4-integrer-begge-sider-1" class="level3">
+<h3 class="anchored" data-anchor-id="steg-4-integrer-begge-sider-1">Steg 4: Integrer begge sider</h3>
+<p>Vi integrerer begge sider med hensyn på <span class="math inline">x</span>:</p>
+<p><span class="math display">
+\int \frac{d}{dx}\big(x^5 y\big)\,dx = \int -3x^8\,dx
+</span></p>
+<ul>
+<li><strong>Venstre side:</strong> Integrasjon og derivasjon opphever hverandre, og vi står igjen med <span class="math inline">x^5 y</span>.</li>
+<li><strong>Høyre side:</strong> Vi bruker vanlig potensregel: eksponenten øker fra <span class="math inline">8</span> til <span class="math inline">9</span>, og vi deler på <span class="math inline">9</span> (pluss integrasjonskonstanten <span class="math inline">C</span>): <span class="math display">
+-\frac{3}{9}x^9 + C = -\frac{1}{3}x^9 + C
+</span></li>
+</ul>
+<p>Dermed har vi den <strong>implisitte løsningen</strong>:</p>
+<p><span class="math display">
+x^5 y = -\frac{1}{3}x^9 + C
+</span></p>
+</section>
+<section id="steg-5-løs-for-yx-og-oppgi-gyldighetsintervallet-1" class="level3">
+<h3 class="anchored" data-anchor-id="steg-5-løs-for-yx-og-oppgi-gyldighetsintervallet-1">Steg 5: Løs for <span class="math inline">y(x)</span> og oppgi gyldighetsintervallet</h3>
+<p>Vi deler begge sider på <span class="math inline">x^5</span> for å få <span class="math inline">y</span> helt alene:</p>
+<p><span class="math display">
+y = -\frac{1}{3}\left(\frac{x^9}{x^5}\right) + \frac{C}{x^5}
+</span></p>
+<p>Vi bruker potensregelen <span class="math inline">\frac{x^9}{x^5} = x^{9-5} = x^4</span>, og får den ferdige <strong>eksplisitte løsningen</strong>:</p>
+<p><span class="math display">
+y(x) = -\frac{1}{3}x^4 + Cx^{-5} \qquad \left(\text{eller } y(x) = -\frac{1}{3}x^4 + \frac{C}{x^5}\right)
+</span></p>
+<ul>
+<li><strong>Gyldighetsintervall:</strong> Her har vi <span class="math inline">\frac{C}{x^5}</span> (og i standardformen hadde vi <span class="math inline">P(x) = \frac{5}{x}</span>), og vi kan <strong>aldri dele på null</strong>. Punktet <span class="math inline">x = 0</span> deler derfor tallinjen i to adskilte åpne intervaller:</li>
+</ul>
+<p><span class="math display">
+(-\infty, 0) \cup (0, \infty)
+</span></p>
+<p><em>(Hvis oppgaven hadde vært et startverdiproblem med en gitt startverdi <span class="math inline">x_0</span>, ville vi bare valgt den ene av disse to halvdelene som inneholder <span class="math inline">x_0</span> – akkurat etter samme regel som i Del 1.)</em></p>
+<hr>
+</section>
+</section>
+<section id="hurtigoppsummering" class="level2">
+<h2 class="anchored" data-anchor-id="hurtigoppsummering">Hurtigoppsummering</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Begrep / steg</th>
+<th style="text-align: left;">Hva du må huske</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Standardform</strong></td>
+<td style="text-align: left;">Alltid <span class="math inline">\dfrac{dy}{dx} + P(x)y = Q(x)</span> med <strong><span class="math inline">1</span></strong> foran <span class="math inline">\frac{dy}{dx}</span>. Ta alltid med fortegnet i <span class="math inline">P(x)</span>!</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Homogen vs.&nbsp;inhomogen</strong></td>
+<td style="text-align: left;">Sjekk først når ligningen står på standardform: <span class="math inline">Q(x) = 0</span> er homogen, <span class="math inline">Q(x) \neq 0</span> er inhomogen.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Integrerende faktor</strong></td>
+<td style="text-align: left;"><span class="math inline">\mu(x) = e^{\int P(x)\,dx}</span> (ingen <span class="math inline">+C</span> i eksponenten; flytt tall foran <span class="math inline">\ln</span> opp som eksponent før <span class="math inline">e</span> og <span class="math inline">\ln</span> strykes).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Produktregel-sjekken</strong></td>
+<td style="text-align: left;">Gang <em>standardformen</em> med <span class="math inline">\mu(x)</span> og kontroller at venstresiden faktisk er <span class="math inline">\frac{d}{dx}[\mu(x)y]</span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Siste finpuss</strong></td>
+<td style="text-align: left;">Integrer, husk <span class="math inline">+C</span> på høyre side, del på <span class="math inline">\mu(x)</span> for å få <span class="math inline">y(x)</span> alene, og sjekk om noen <span class="math inline">x</span>-verdier gir deling på null.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<p><a href="./diffligning-forberedelse.html">← Tilbake til Del 1: Separable differensialligninger</a> · <a href="./matematikk-forberedelse.html">Tilbake til Matematikkforberedelse</a></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Bytt mørk modus");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Bytt mørk modus");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopiert!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopiert!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/kvantenerden\.no");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+            // default icon
+            link.classList.add("external");
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Rullbar kode","output":"Rullbare utdata"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
