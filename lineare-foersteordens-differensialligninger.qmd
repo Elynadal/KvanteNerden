@@ -43,7 +43,7 @@ Ser du for eksempel på ligningen $\frac{dy}{dx} + \frac{5}{x}y = -3x^3$ (som vi
 
 ---
 
-## Del 1: Hva er en lineær førsteordens differensialligning?
+## Hva er en lineær førsteordens differensialligning?
 
 Utgangspunktet er en ligning på formen:
 
@@ -125,7 +125,7 @@ Ser du hvor lik denne er venstresiden $\mu(x)\frac{dy}{dx} + \mu(x)P(x)y$? Hvis 
 
 :::
 
-*(Dersom oppgaven også har en startbetingelse $y(x_0) = y_0$, setter du den inn etter steg 4 eller 5 for å finne den eksakte verdien til $C$, og velger det største åpne delintervallet som inneholder $x_0$ – akkurat som i Del 1.)*
+*(Dersom oppgaven også har en startbetingelse $y(x_0) = y_0$, setter du den inn etter steg 4 eller 5 for å finne den eksakte verdien til $C$, og velger det største åpne delintervallet som inneholder $x_0$ – akkurat som i del 1.)*
 
 ---
 
