@@ -361,12 +361,12 @@ window.Quarto = {
     <h2 id="toc-title">På denne siden</h2>
    
   <ul>
-  <li><a href="#fra-del-1-til-del-2-separable-vs.-lineære-differensialligninger" id="toc-fra-del-1-til-del-2-separable-vs.-lineære-differensialligninger" class="nav-link active" data-scroll-target="#fra-del-1-til-del-2-separable-vs.-lineære-differensialligninger">Fra Del 1 til Del 2: Separable vs.&nbsp;lineære differensialligninger</a></li>
-  <li><a href="#del-1-hva-er-en-lineær-førsteordens-differensialligning" id="toc-del-1-hva-er-en-lineær-førsteordens-differensialligning" class="nav-link" data-scroll-target="#del-1-hva-er-en-lineær-førsteordens-differensialligning">Del 1: Hva er en lineær førsteordens differensialligning?</a>
+  <li><a href="#hva-er-en-lineær-førsteordens-differensialligning" id="toc-hva-er-en-lineær-førsteordens-differensialligning" class="nav-link active" data-scroll-target="#hva-er-en-lineær-førsteordens-differensialligning">Hva er en lineær førsteordens differensialligning?</a></li>
+  <li><a href="#hva-er-en-lineær-førsteordens-differensialligning-1" id="toc-hva-er-en-lineær-førsteordens-differensialligning-1" class="nav-link" data-scroll-target="#hva-er-en-lineær-førsteordens-differensialligning-1">Hva er en lineær førsteordens differensialligning?</a>
   <ul class="collapse">
   <li><a href="#homogen-vs.-inhomogen-hva-er-forskjellen" id="toc-homogen-vs.-inhomogen-hva-er-forskjellen" class="nav-link" data-scroll-target="#homogen-vs.-inhomogen-hva-er-forskjellen">Homogen vs.&nbsp;inhomogen – hva er forskjellen?</a></li>
   </ul></li>
-  <li><a href="#del-2-fem-stegs-oppskriften-med-integrerende-faktor" id="toc-del-2-fem-stegs-oppskriften-med-integrerende-faktor" class="nav-link" data-scroll-target="#del-2-fem-stegs-oppskriften-med-integrerende-faktor">Del 2: Fem-stegs-oppskriften med integrerende faktor</a></li>
+  <li><a href="#fem-stegs-oppskriften-med-integrerende-faktor" id="toc-fem-stegs-oppskriften-med-integrerende-faktor" class="nav-link" data-scroll-target="#fem-stegs-oppskriften-med-integrerende-faktor">Fem-stegs-oppskriften med integrerende faktor</a></li>
   <li><a href="#oppgave-1-eksponentialfunksjon-og-u-substitusjon" id="toc-oppgave-1-eksponentialfunksjon-og-u-substitusjon" class="nav-link" data-scroll-target="#oppgave-1-eksponentialfunksjon-og-u-substitusjon">Oppgave 1: Eksponentialfunksjon og <span class="math inline">u</span>-substitusjon</a>
   <ul class="collapse">
   <li><a href="#steg-1-skriv-ligningen-på-standardform" id="toc-steg-1-skriv-ligningen-på-standardform" class="nav-link" data-scroll-target="#steg-1-skriv-ligningen-på-standardform">Steg 1: Skriv ligningen på standardform</a></li>
@@ -428,8 +428,8 @@ window.Quarto = {
 <p>I <a href="./diffligning-forberedelse.html">Del 1: Separable differensialligninger</a> ble vi kjent med den første og mest takknemlige typen differensialligninger – der vi kunne rydde alle <span class="math inline">y</span>-er over på venstre side og alle <span class="math inline">x</span>-er over på høyre side før vi integrerte.</p>
 <p>Men hva gjør vi når <span class="math inline">x</span> og <span class="math inline">y</span> er bundet sammen med pluss og minus på en måte som gjør det helt umulig å skille dem? Da henter vi frem neste hovedverktøy i verktøykassen: <strong>lineære førsteordens differensialligninger</strong> og metoden med <strong>integrerende faktor</strong>.</p>
 <hr>
-<section id="fra-del-1-til-del-2-separable-vs.-lineære-differensialligninger" class="level2">
-<h2 class="anchored" data-anchor-id="fra-del-1-til-del-2-separable-vs.-lineære-differensialligninger">Fra Del 1 til Del 2: Separable vs.&nbsp;lineære differensialligninger</h2>
+<section id="hva-er-en-lineær-førsteordens-differensialligning" class="level2">
+<h2 class="anchored" data-anchor-id="hva-er-en-lineær-førsteordens-differensialligning">Hva er en lineær førsteordens differensialligning?</h2>
 <p>Når du får en førsteordens differensialligning foran deg, er det første spørsmålet alltid: <em>Hvilken type ligning er dette, og hvilken oppskrift skal jeg bruke?</em></p>
 <p>I en <strong>separabel differensialligning</strong> henger <span class="math inline">x</span>-delen og <span class="math inline">y</span>-delen sammen med <strong>gange eller dele</strong>: <span class="math inline">\frac{dy}{dx} = g(x) \cdot h(y)</span>. Nettopp fordi uttrykket er et rent produkt, kan vi dele på <span class="math inline">h(y)</span> og gange med <span class="math inline">dx</span>, slik at hver variabel får sin egen side.</p>
 <p>I en <strong>lineær førsteordens differensialligning</strong> er strukturen en annen. Her står <span class="math inline">\frac{dy}{dx}</span> og <span class="math inline">y</span> som <strong>egne ledd bundet sammen med pluss eller minus</strong>, og begge er «snille» (de står bare i første potens – aldri <span class="math inline">y^2</span>, <span class="math inline">\sqrt{y}</span>, <span class="math inline">\ln y</span> eller <span class="math inline">y \cdot \frac{dy}{dx}</span>):</p>
@@ -481,8 +481,8 @@ a_1(x)\frac{dy}{dx} + a_0(x)y = g(x)
 <p><em>(Et lite bonustips: Noen enkle ligninger – som Oppgave 1 nedenfor – er faktisk både separable og lineære samtidig! Det fine med metoden for lineære ligninger er at den fungerer på <strong>alle</strong> lineære førsteordens ligninger, også alle dem som ikke kan separeres.)</em></p>
 <hr>
 </section>
-<section id="del-1-hva-er-en-lineær-førsteordens-differensialligning" class="level2">
-<h2 class="anchored" data-anchor-id="del-1-hva-er-en-lineær-førsteordens-differensialligning">Del 1: Hva er en lineær førsteordens differensialligning?</h2>
+<section id="hva-er-en-lineær-førsteordens-differensialligning-1" class="level2">
+<h2 class="anchored" data-anchor-id="hva-er-en-lineær-førsteordens-differensialligning-1">Hva er en lineær førsteordens differensialligning?</h2>
 <p>Utgangspunktet er en ligning på formen:</p>
 <p><span class="math display">
 a_1(x)\frac{dy}{dx} + a_0(x)y = g(x)
@@ -521,8 +521,8 @@ a_1(x)\frac{dy}{dx} + a_0(x)y = g(x)
 <hr>
 </section>
 </section>
-<section id="del-2-fem-stegs-oppskriften-med-integrerende-faktor" class="level2">
-<h2 class="anchored" data-anchor-id="del-2-fem-stegs-oppskriften-med-integrerende-faktor">Del 2: Fem-stegs-oppskriften med integrerende faktor</h2>
+<section id="fem-stegs-oppskriften-med-integrerende-faktor" class="level2">
+<h2 class="anchored" data-anchor-id="fem-stegs-oppskriften-med-integrerende-faktor">Fem-stegs-oppskriften med integrerende faktor</h2>
 <p>Hvorfor fungerer egentlig en <strong>integrerende faktor</strong> <span class="math inline">\mu(x)</span>? Tenk på produktregelen for derivasjon:</p>
 <p><span class="math display">
 \frac{d}{dx}\big[\mu(x) \cdot y(x)\big] = \mu(x)\frac{dy}{dx} + \mu'(x)y
@@ -795,7 +795,7 @@ y(x) = -\frac{1}{3}x^4 + Cx^{-5} \qquad \left(\text{eller } y(x) = -\frac{1}{3}x
 </tbody>
 </table>
 <hr>
-<p><a href="./diffligning-forberedelse.html">← Tilbake til Del 1: Separable differensialligninger</a> · <a href="./matematikk-forberedelse.html">Tilbake til Matematikkforberedelse</a></p>
+<p><a href="./diffligning-forberedelse.html">← Tilbake til Del 1: Separable differensialligninger</a> | <a href="./matematikk-forberedelse.html">Tilbake til Matematikkforberedelse</a> | <a href="./fag.html">Tilbake til Fagene mine</a></p>
 
 
 </section>
