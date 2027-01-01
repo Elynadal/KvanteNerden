@@ -1,7 +1,11 @@
 ---
 title: "Differensialligninger – Del 2: Lineære førsteordens differensialligninger"
 description: "En pedagogisk steg-for-steg-gjennomgang av lineære førsteordens differensialligninger: overgangen fra separable ligninger, standardform, homogen vs. inhomogen, fem-stegs-oppskriften med integrerende faktor, gyldighetsintervall og to fullt utregnede oppgaver."
+image: images/diff-likning-del2-bilde.jpg
+image-alt: "Fantasikart over reisen gjennom lineære førsteordens differensialligninger med Standardformens port, Fortegnsvokteren, Alkymistens tårn for integrerende faktor, Produktregelbroen, Integrasjonsportalen og gyldighetsintervallene for Oppgave 1 og 2."
 ---
+
+![](images/diff-likning-del2-bilde.jpg){fig-alt="Fantasikart over reisen gjennom lineære førsteordens differensialligninger med Standardformens port, Fortegnsvokteren, Alkymistens tårn for integrerende faktor, Produktregelbroen, Integrasjonsportalen og gyldighetsintervallene for Oppgave 1 og 2." width="100%"}
 
 ::: {.callout-note appearance="simple"}
 **Om kilder og arbeidsmåte:** Eksemplene på denne siden er basert på gjennomganger og oppgaver jeg har jobbet meg gjennom hos [CalcWorkshop](https://calcworkshop.com/){target="_blank"}, og det er Gemini som har gått gjennom notatene mine og forklart dem på en pedagogisk måte.
@@ -13,7 +17,7 @@ Men hva gjør vi når $x$ og $y$ er bundet sammen med pluss og minus på en måt
 
 ---
 
-## Hva er en lineær førsteordens differensialligning?
+## Fra Del 1 til Del 2: Separable vs. lineære differensialligninger
 
 Når du får en førsteordens differensialligning foran deg, er det første spørsmålet alltid: *Hvilken type ligning er dette, og hvilken oppskrift skal jeg bruke?*
 
@@ -39,7 +43,7 @@ Ser du for eksempel på ligningen $\frac{dy}{dx} + \frac{5}{x}y = -3x^3$ (som vi
 
 ---
 
-## Hva er en lineær førsteordens differensialligning?
+## Del 1: Hva er en lineær førsteordens differensialligning?
 
 Utgangspunktet er en ligning på formen:
 
@@ -86,7 +90,7 @@ Når ligningen er skrevet på standardformen $\frac{dy}{dx} + P(x)y = Q(x)$, ski
 
 ---
 
-## Fem-stegs-oppskriften med integrerende faktor
+## Del 2: Fem-stegs-oppskriften med integrerende faktor
 
 Hvorfor fungerer egentlig en **integrerende faktor** $\mu(x)$? Tenk på produktregelen for derivasjon:
 
@@ -382,4 +386,4 @@ $$
 
 ---
 
-[← Tilbake til Del 1: Separable differensialligninger](diffligning-forberedelse.qmd) | [Tilbake til Matematikkforberedelse](matematikk-forberedelse.qmd) | [Tilbake til Fagene mine](fag.qmd)
+[← Tilbake til Del 1: Separable differensialligninger](diffligning-forberedelse.qmd) · [Tilbake til Matematikkforberedelse](matematikk-forberedelse.qmd)
