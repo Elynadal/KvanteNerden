@@ -42,7 +42,6 @@ I fysikk bruker vi Taylorpolynomer hele tiden for å erstatte kompliserte funksj
 ## Oversikt over temaer og notater
 
 - [Differensialligninger – Del 1: Separable differensialligninger](diffligning-forberedelse.qmd)
-
 - [Differensialligninger – Del 2: Lineære førsteordens differensialligninger og integrerende faktor](lineare-foersteordens-differensialligninger.qmd)
 
 

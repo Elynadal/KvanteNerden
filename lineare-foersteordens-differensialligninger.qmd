@@ -13,7 +13,7 @@ Men hva gjør vi når $x$ og $y$ er bundet sammen med pluss og minus på en måt
 
 ---
 
-## Fra Del 1 til Del 2: Separable vs. lineære differensialligninger
+## Hva er en lineær førsteordens differensialligning?
 
 Når du får en førsteordens differensialligning foran deg, er det første spørsmålet alltid: *Hvilken type ligning er dette, og hvilken oppskrift skal jeg bruke?*
 
@@ -39,7 +39,7 @@ Ser du for eksempel på ligningen $\frac{dy}{dx} + \frac{5}{x}y = -3x^3$ (som vi
 
 ---
 
-## Del 1: Hva er en lineær førsteordens differensialligning?
+## Hva er en lineær førsteordens differensialligning?
 
 Utgangspunktet er en ligning på formen:
 
@@ -86,7 +86,7 @@ Når ligningen er skrevet på standardformen $\frac{dy}{dx} + P(x)y = Q(x)$, ski
 
 ---
 
-## Del 2: Fem-stegs-oppskriften med integrerende faktor
+## Fem-stegs-oppskriften med integrerende faktor
 
 Hvorfor fungerer egentlig en **integrerende faktor** $\mu(x)$? Tenk på produktregelen for derivasjon:
 
@@ -382,4 +382,4 @@ $$
 
 ---
 
-[← Tilbake til Del 1: Separable differensialligninger](diffligning-forberedelse.qmd) · [Tilbake til Matematikkforberedelse](matematikk-forberedelse.qmd)
+[← Tilbake til Del 1: Separable differensialligninger](diffligning-forberedelse.qmd) | [Tilbake til Matematikkforberedelse](matematikk-forberedelse.qmd) | [Tilbake til Fagene mine](fag.qmd)
