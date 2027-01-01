@@ -475,7 +475,7 @@
     "href": "matematikk-forberedelse.html#differensialligninger",
     "title": "Matematikkforberedelse",
     "section": "Differensialligninger",
-    "text": "Differensialligninger\nDifferensialligninger er selve språket fysikken bruker for å beskrive forandring over tid og rom – alt fra bevegelsesligninger i klassisk mekanikk til bølgeligninger i kvantemekanikk.\nJeg starter fra bunnen av med den første og mest grunnleggende typen: separable differensialligninger. I gjennomgangen ser vi på fem-stegs-oppskriften, forskjellen på implisitt og eksplisitt løsning, startverdiproblemer (IVP), gyldighetsintervall, singulære løsninger og syv fullt utregnede eksempler med delvis integrasjon, faktorisering ved gruppering, polynomdivisjon, u-substitusjon og andregradsformelen:\nGå til Del 1: Separable differensialligninger →"
+    "text": "Differensialligninger\nDifferensialligninger er selve språket fysikken bruker for å beskrive forandring over tid og rom – alt fra bevegelsesligninger i klassisk mekanikk til bølgeligninger i kvantemekanikk.\nJeg starter fra bunnen av med den første og mest grunnleggende typen: separable differensialligninger. I gjennomgangen ser vi på fem-stegs-oppskriften, forskjellen på implisitt og eksplisitt løsning, startverdiproblemer (IVP), gyldighetsintervall, singulære løsninger og syv fullt utregnede eksempler med delvis integrasjon, faktorisering ved gruppering, polynomdivisjon, u-substitusjon og andregradsformelen:\nGå til Del 1: Separable differensialligninger →\nNeste steg er lineære førsteordens differensialligninger – typen vi bruker når x og y ikke lar seg skille fra hverandre. I gjennomgangen ser vi på forskjellen fra separable ligninger, standardform, homogen vs. inhomogen, fem-stegs-oppskriften med integrerende faktor og fullt utregnede eksempler med u-substitusjon, logaritmetriks og gyldighetsintervall:\nGå til Del 2: Lineære førsteordens differensialligninger →"
   },
   {
     "objectID": "matematikk-forberedelse.html#taylorpolynomer-og-trygg-algebra",
@@ -489,7 +489,7 @@
     "href": "matematikk-forberedelse.html#oversikt-over-temaer-og-notater",
     "title": "Matematikkforberedelse",
     "section": "Oversikt over temaer og notater",
-    "text": "Oversikt over temaer og notater\n\nDifferensialligninger – Del 1: Separable differensialligninger Gå til Del 1: Separable differensialligninger →\n\nNeste steg er lineære førsteordens differensialligninger – typen vi bruker når x og y ikke lar seg skille fra hverandre. I gjennomgangen ser vi på forskjellen fra separable ligninger, standardform, homogen vs. inhomogen, fem-stegs-oppskriften med integrerende faktor og fullt utregnede eksempler med u-substitusjon, logaritmetriks og gyldighetsintervall:\nGå til Del 2: Lineære førsteordens differensialligninger →\n\nTaylorpolynomer og funksjonstilnærming (kommer)\n\n\n← Tilbake til Fagene mine"
+    "text": "Oversikt over temaer og notater\n\nDifferensialligninger – Del 1: Separable differensialligninger\nDifferensialligninger – Del 2: Lineære førsteordens differensialligninger og integrerende faktor\nTaylorpolynomer og funksjonstilnærming (kommer)\n\n\n← Tilbake til Fagene mine"
   },
   {
     "objectID": "posts/forste-innlegg.html",
