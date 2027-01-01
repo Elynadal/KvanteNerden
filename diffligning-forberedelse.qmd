@@ -741,5 +741,6 @@ Men kan vi få $y = 3$ ut av den generelle formelen $y = 3 - \frac{1}{x + C}$ ve
 
 ---
 
+**[Gå til Del 2: Lineære førsteordens differensialligninger →](lineare-foersteordens-differensialligninger.qmd)**
 
 [← Tilbake til Matematikkforberedelse](matematikk-forberedelse.qmd) | [Tilbake til Fagene mine](fag.qmd)
