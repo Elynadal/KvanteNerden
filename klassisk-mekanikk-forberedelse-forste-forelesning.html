@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="nb" xml:lang="nb"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Forberedelse til første forelesning i FYS1105: hvorfor klassisk mekanikk er viktig, problemløsningsstrategier, statisk likevekt med et fullt utregnet eksempel, samt dreieimpuls og kraftmoment for én og flere partikler fra Taylor 3.4–3.5.">
+
+<title>Klassisk mekanikk forberedelse til første forelesning: Strategi, statikk og dreieimpuls (Taylor 3.4–3.5) – KvanteNerden</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-a1e6d6f4cd7d3f3257769471fb45e658.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-f48fb05cf36c7d3a21b32e8ede64a95a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Ingen resultater",
+    "search-matching-documents-text": "Samsvarende dokumenter",
+    "search-copy-link-title": "Kopier link for å søke",
+    "search-hide-matches-text": "Skjul ytterlige resultater",
+    "search-more-match-text": "annet resultat i dette dokumentet",
+    "search-more-matches-text": "andre resultater i dette dokumentet",
+    "search-clear-button-title": "Tøm",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Avbryt",
+    "search-submit-button-title": "Send inn",
+    "search-label": "Søk"
+  }
+}</script>
+<script defer="" src="https://cloud.umami.is/script.js" data-website-id="caa7f47a-922f-44a0-9b31-29705d9df697"></script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+<meta property="og:title" content="Klassisk mekanikk forberedelse til første forelesning: Strategi, statikk og dreieimpuls (Taylor 3.4–3.5) – KvanteNerden">
+<meta property="og:description" content="Forberedelse til første forelesning i FYS1105: hvorfor klassisk mekanikk er viktig, problemløsningsstrategier, statisk likevekt med et fullt utregnet eksempel, samt dreieimpuls og kraftmoment for én og flere partikler fra Taylor 3.4–3.5.">
+<meta property="og:image" content="https://kvantenerden.no/images/fys1105-bilde.jpg">
+<meta property="og:site_name" content="KvanteNerden">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:image:height" content="900">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:alt" content="Klassisk fysikklaboratorium med gyroskop i messing, fjærpendler, skråplan, notatbøker og krittavle med formler som L = T - V.">
+<meta name="twitter:title" content="Klassisk mekanikk forberedelse til første forelesning: Strategi, statikk og dreieimpuls (Taylor 3.4–3.5) – KvanteNerden">
+<meta name="twitter:description" content="Forberedelse til første forelesning i FYS1105: hvorfor klassisk mekanikk er viktig, problemløsningsstrategier, statisk likevekt med et fullt utregnet eksempel, samt dreieimpuls og kraftmoment for én og flere partikler fra Taylor 3.4–3.5.">
+<meta name="twitter:image" content="https://kvantenerden.no/images/fys1105-bilde.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="Klassisk fysikklaboratorium med gyroskop i messing, fjærpendler, skråplan, notatbøker og krittavle med formler som L = T - V.">
+</head>
+
+<body class="nav-fixed quarto-dark"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Nettsted">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">KvanteNerden</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Slå på navigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Hjem</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./fag.html"> 
+<span class="menu-text">Fagene</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./blogg.html"> 
+<span class="menu-text">Blogg</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./ressurser.html"> 
+<span class="menu-text">Ressurser</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">Om meg</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Bytt mørk modus" aria-label="Bytt mørk modus"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Søk"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">På denne siden</h2>
+   
+  <ul>
+  <li><a href="#del-1-hvorfor-klassisk-mekanikk" id="toc-del-1-hvorfor-klassisk-mekanikk" class="nav-link active" data-scroll-target="#del-1-hvorfor-klassisk-mekanikk">Del 1: Hvorfor klassisk mekanikk?</a></li>
+  <li><a href="#del-2-en-fast-strategi-for-å-løse-mekanikkproblemer" id="toc-del-2-en-fast-strategi-for-å-løse-mekanikkproblemer" class="nav-link" data-scroll-target="#del-2-en-fast-strategi-for-å-løse-mekanikkproblemer">Del 2: En fast strategi for å løse mekanikkproblemer</a></li>
+  <li><a href="#del-3-statikk-når-alt-står-i-ro" id="toc-del-3-statikk-når-alt-står-i-ro" class="nav-link" data-scroll-target="#del-3-statikk-når-alt-står-i-ro">Del 3: Statikk – når alt står i ro</a>
+  <ul class="collapse">
+  <li><a href="#det-beste-trikset-i-statikk-du-kan-velge-origo-hvor-du-vil" id="toc-det-beste-trikset-i-statikk-du-kan-velge-origo-hvor-du-vil" class="nav-link" data-scroll-target="#det-beste-trikset-i-statikk-du-kan-velge-origo-hvor-du-vil">Det beste trikset i statikk: Du kan velge origo hvor du vil!</a></li>
+  <li><a href="#utregnet-eksempel-i-statikk-bjelke-med-hengsel-og-vaier" id="toc-utregnet-eksempel-i-statikk-bjelke-med-hengsel-og-vaier" class="nav-link" data-scroll-target="#utregnet-eksempel-i-statikk-bjelke-med-hengsel-og-vaier">Utregnet eksempel i statikk: Bjelke med hengsel og vaier</a></li>
+  </ul></li>
+  <li><a href="#del-4-dynamikk-dreieimpuls-for-én-partikkel-taylor-3.4" id="toc-del-4-dynamikk-dreieimpuls-for-én-partikkel-taylor-3.4" class="nav-link" data-scroll-target="#del-4-dynamikk-dreieimpuls-for-én-partikkel-taylor-3.4">Del 4: Dynamikk – Dreieimpuls for én partikkel (Taylor 3.4)</a>
+  <ul class="collapse">
+  <li><a href="#utledning-sammenhengen-mellom-dreieimpuls-boldsymbolell-og-kraftmoment-boldsymbolgamma" id="toc-utledning-sammenhengen-mellom-dreieimpuls-boldsymbolell-og-kraftmoment-boldsymbolgamma" class="nav-link" data-scroll-target="#utledning-sammenhengen-mellom-dreieimpuls-boldsymbolell-og-kraftmoment-boldsymbolgamma">Utledning: Sammenhengen mellom dreieimpuls <span class="math inline">\boldsymbol{\ell}</span> og kraftmoment <span class="math inline">\boldsymbol{\Gamma}</span></a></li>
+  <li><a href="#hvorfor-sentralkrefter-alltid-bevarer-dreieimpulsen-og-gir-keplers-2.-lov" id="toc-hvorfor-sentralkrefter-alltid-bevarer-dreieimpulsen-og-gir-keplers-2.-lov" class="nav-link" data-scroll-target="#hvorfor-sentralkrefter-alltid-bevarer-dreieimpulsen-og-gir-keplers-2.-lov">Hvorfor sentralkrefter alltid bevarer dreieimpulsen (og gir Keplers 2. lov!)</a></li>
+  </ul></li>
+  <li><a href="#del-5-dynamikk-dreieimpuls-for-flere-partikler-taylor-3.5" id="toc-del-5-dynamikk-dreieimpuls-for-flere-partikler-taylor-3.5" class="nav-link" data-scroll-target="#del-5-dynamikk-dreieimpuls-for-flere-partikler-taylor-3.5">Del 5: Dynamikk – Dreieimpuls for flere partikler (Taylor 3.5)</a>
+  <ul class="collapse">
+  <li><a href="#beviset-hvorfor-indre-kraftmomenter-kansellerer-hverandre" id="toc-beviset-hvorfor-indre-kraftmomenter-kansellerer-hverandre" class="nav-link" data-scroll-target="#beviset-hvorfor-indre-kraftmomenter-kansellerer-hverandre">Beviset: Hvorfor indre kraftmomenter kansellerer hverandre</a></li>
+  <li><a href="#bonus-fra-taylor-3.5-å-dele-opp-mathbfl-ved-hjelp-av-massesenteret-cm" id="toc-bonus-fra-taylor-3.5-å-dele-opp-mathbfl-ved-hjelp-av-massesenteret-cm" class="nav-link" data-scroll-target="#bonus-fra-taylor-3.5-å-dele-opp-mathbfl-ved-hjelp-av-massesenteret-cm">Bonus fra Taylor 3.5: Å dele opp <span class="math inline">\mathbf{L}</span> ved hjelp av massesenteret (CM)</a></li>
+  </ul></li>
+  <li><a href="#hurtigoppsummering" id="toc-hurtigoppsummering" class="nav-link" data-scroll-target="#hurtigoppsummering">Hurtigoppsummering</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Klassisk mekanikk forberedelse til første forelesning: Strategi, statikk og dreieimpuls (Taylor 3.4–3.5)</h1>
+</div>
+
+<div>
+  <div class="description">
+    Forberedelse til første forelesning i FYS1105: hvorfor klassisk mekanikk er viktig, problemløsningsstrategier, statisk likevekt med et fullt utregnet eksempel, samt dreieimpuls og kraftmoment for én og flere partikler fra Taylor 3.4–3.5.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Om kilder og arbeidsmåte:</strong> Dette notatet bygger direkte videre på <a href="./klassisk-mekanikk-forberedelse.html">Del 1</a> og <a href="./klassisk-mekanikk-forberedelse-2.html">Del 2</a> som forberedelse til første forelesning i FYS1105 Klassisk mekanikk, med utgangspunkt i <em>Classical Mechanics</em> av John R. Taylor (seksjon 3.4–3.5).</p>
+</div>
+</div>
+</div>
+<p>I <a href="./klassisk-mekanikk-forberedelse.html">Del 1</a> lærte vi språket for vektorer, kryssprodukt, kraftmoment og Newtons to første lover, og i <a href="./klassisk-mekanikk-forberedelse-2.html">Del 2</a> brukte vi Newtons 3. lov til å bevise at den totale bevegelsesmengden <span class="math inline">\mathbf{P}</span> er bevart når ingen ytre krefter virker.</p>
+<p>I denne delen setter vi grunnmuren i arbeid for alvor – nøyaktig slik første forelesning i FYS1105 legger opp løpet:</p>
+<ol type="1">
+<li><strong>Hvorfor klassisk mekanikk?</strong> Hva er vitsen med et 300 år gammelt fag når vi egentlig vil forstå kvantefysikk?</li>
+<li><strong>En fast strategi for problemløsning</strong> – hvordan man angriper en ukjent fysikkoppgave uten å få jernteppe.</li>
+<li><strong>Statikk (likevekt)</strong> – hvordan kraft og kraftmoment holder broer, bjelker og stiger bom stille.</li>
+<li><strong>Dynamikk fra Taylor 3.4–3.5</strong> – dreieimpuls (angulærmoment) for én partikkel og for systemer av mange partikler, og hvorfor sentralkrefter fra Del 2 plutselig viser seg å være nøkkelen til bevaring av dreieimpuls!</li>
+</ol>
+<hr>
+<section id="del-1-hvorfor-klassisk-mekanikk" class="level2">
+<h2 class="anchored" data-anchor-id="del-1-hvorfor-klassisk-mekanikk">Del 1: Hvorfor klassisk mekanikk?</h2>
+<p>Hvis målet er kvanteteknologi, relativitetsteori eller moderne fysikk, er det helt naturlig å spørre: <em>Hvorfor bruker vi et helt semester på klassisk mekanikk når vi vet at verden innerst inne er kvantemekanisk?</em></p>
+<p>Det finnes tre knallgode grunner:</p>
+<ul>
+<li><strong>Den fungerer med ekstrem presisjon i nesten hele hverdags- og ingeniørverdenen:</strong> Så lenge ting verken er bittesmå som atomer eller beveger seg nær lysfarten, beskriver klassisk mekanikk alt fra broer, raketter og væskestrømmer til planetbaner og satellitter med forbløffende nøyaktighet.</li>
+<li><strong>Begrepene og bevaringslovene går rett i arv til kvantemekanikken:</strong> Energi, bevegelsesmengde, <strong>dreieimpuls</strong> (<span class="math inline">\mathbf{L}</span>), Hamilton-funksjonen (<span class="math inline">H</span>) og symmetrier er ikke noe vi «kaster bort» når vi går over til kvantefysikk – tvert imot! I kvantemekanikken blir de klassiske størrelsene oversatt direkte til kvanteoperatorer (slik vi allerede har sett med Hamilton-operatoren <span class="math inline">\hat{H}</span> i <a href="./ising-modellen-forberedelse.html">Ising-modellen</a>).</li>
+<li><strong>Trening i fysikerens viktigste superkraft – modellering:</strong> Klassisk mekanikk er verdens beste treningsstudio for å ta et rotete, virkelig problem, forenkle det til en skarp matematisk modell, løse ligningene og sjekke om svaret faktisk gir fysisk mening.</li>
+</ul>
+<hr>
+</section>
+<section id="del-2-en-fast-strategi-for-å-løse-mekanikkproblemer" class="level2">
+<h2 class="anchored" data-anchor-id="del-2-en-fast-strategi-for-å-løse-mekanikkproblemer">Del 2: En fast strategi for å løse mekanikkproblemer</h2>
+<p>Når du møter en ny oppgave i mekanikk, er det sjelden lurt å kaste seg rett over formlene. Fysikere følger nesten alltid en fast oppskrift i seks steg – enten oppgaven handler om en bjelke som står stille eller en satellitt i bane:</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Seks-stegs-strategien for mekanikkproblemer
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>Les og tegn en stor, tydelig figur (frilegemediagram / FBD):</strong> Tegn objektet du studerer for seg selv, og tegn inn <strong>alle ytre krefter</strong> som piler nøyaktig der de angriper.</li>
+<li><strong>Velg koordinatsystem og referansepunkt (origo) smart:</strong> Legg aksene langs retninger der mange krefter eller bevegelser allerede peker (f.eks. langs et skråplan). Når kraftmoment er med, velg origo i et punkt der <strong>ukjente krefter</strong> virker – da får de kraftarm <span class="math inline">0</span> og forsvinner fra momentligningen!</li>
+<li><strong>List opp hva du vet, og hva du leter etter:</strong> Skriv ned kjente størrelser (<span class="math inline">m</span>, <span class="math inline">L</span>, <span class="math inline">\theta</span>, startbetingelser) og tell antall ukjente. Du trenger like mange uavhengige ligninger som du har ukjente.</li>
+<li><strong>Skriv opp naturlovene på komponentform:</strong>
+<ul>
+<li>I <strong>statikk:</strong> <span class="math inline">\sum F_x = 0</span>, <span class="math inline">\sum F_y = 0</span> og <span class="math inline">\sum \Gamma_z = 0</span>.</li>
+<li>I <strong>dynamikk:</strong> <span class="math inline">\mathbf{F}^{\text{ext}} = \dot{\mathbf{P}} = M\ddot{\mathbf{R}}</span> og <span class="math inline">\boldsymbol{\Gamma}^{\text{ext}} = \dot{\mathbf{L}}</span>.</li>
+</ul></li>
+<li><strong>Løs algebraisk med symboler først:</strong> Vent med å sette inn tall helt til slutt! Symbolske svar avslører mønstre, forkorter ofte bort masser eller lengder, og lar deg feilsøke svaret.</li>
+<li><strong>Ta en fornuftssjekk (<em>sanity check</em>):</strong>
+<ul>
+<li><strong>Dimensjonsanalyse:</strong> Har høyre og venstre side samme enhet (f.eks. newton for kraft)?</li>
+<li><strong>Grensetilfeller:</strong> Hva skjer hvis en vinkel går mot <span class="math inline">0^\circ</span> eller <span class="math inline">90^\circ</span>, eller en masse blir <span class="math inline">0</span>? Stemmer formelen med magefølelsen din?</li>
+</ul></li>
+</ol>
+</div>
+</div>
+<hr>
+</section>
+<section id="del-3-statikk-når-alt-står-i-ro" class="level2">
+<h2 class="anchored" data-anchor-id="del-3-statikk-når-alt-står-i-ro">Del 3: Statikk – når alt står i ro</h2>
+<p><strong>Statikk</strong> handler om systemer som er i <strong>statisk likevekt</strong> – altså gjenstander som verken flytter på seg (null translasjonsakselerasjon) eller begynner å tippe og rotere (null rotasjonsakselerasjon).</p>
+<p>For at et stivt legeme skal ligge helt i ro, må <strong>to</strong> vektorbetingelser være oppfylt samtidig:</p>
+<ol type="1">
+<li><strong>Kraftlikevekt (ingen forflytning):</strong> Summen av alle ytre krefter må være null: <span class="math display">
+\sum \mathbf{F}^{\text{ext}} = \mathbf{0}
+</span></li>
+<li><strong>Kraftmomentlikevekt (ingen rotasjon):</strong> Summen av alle ytre kraftmomenter må være null: <span class="math display">
+\sum \boldsymbol{\Gamma}^{\text{ext}} = \sum \mathbf{r}_i \times \mathbf{F}_i^{\text{ext}} = \mathbf{0}
+</span></li>
+</ol>
+<blockquote class="blockquote">
+<p><strong>Merk deg symbolet for kraftmoment (<span class="math inline">\boldsymbol{\Gamma}</span> vs.&nbsp;<span class="math inline">\boldsymbol{\tau}</span>):</strong> I <a href="./klassisk-mekanikk-forberedelse.html">Del 1</a> skrev vi kraftmomentet (<em>torque</em>) som <span class="math inline">\boldsymbol{\tau} = \mathbf{r} \times \mathbf{F}</span>. I læreboken til Taylor brukes den store greske bokstaven gamma, <strong><span class="math inline">\boldsymbol{\Gamma} = \mathbf{r} \times \mathbf{F}</span></strong>, for nøyaktig det samme! Begge er helt vanlige i fysikk, så vi bruker Taylors <span class="math inline">\boldsymbol{\Gamma}</span> herfra for å matche kapittel 3.</p>
+</blockquote>
+<section id="det-beste-trikset-i-statikk-du-kan-velge-origo-hvor-du-vil" class="level3">
+<h3 class="anchored" data-anchor-id="det-beste-trikset-i-statikk-du-kan-velge-origo-hvor-du-vil">Det beste trikset i statikk: Du kan velge origo hvor du vil!</h3>
+<p>I formelen <span class="math inline">\boldsymbol{\Gamma} = \mathbf{r} \times \mathbf{F}</span> måles posisjonsvektoren <span class="math inline">\mathbf{r}</span> fra et valgt referansepunkt (origo <span class="math inline">O</span>). Men hvis <span class="math inline">\sum \mathbf{F}^{\text{ext}} = \mathbf{0}</span>, gjelder et fantastisk resultat: <strong>er summen av kraftmomentene lik null om ett punkt, er den automatisk lik null om alle andre punkter også!</strong></p>
+<p><em>(Kjapt bevis: Flytter vi origo med en fast vektor <span class="math inline">\mathbf{a}</span>, blir nye posisjonsvektorer <span class="math inline">\mathbf{r}_i' = \mathbf{r}_i - \mathbf{a}</span>. Da blir det nye totale kraftmomentet <span class="math inline">\sum (\mathbf{r}_i - \mathbf{a}) \times \mathbf{F}_i = \sum \mathbf{r}_i \times \mathbf{F}_i - \mathbf{a} \times \underbrace{\sum \mathbf{F}_i}_{=\,\mathbf{0}} = \mathbf{0}</span>!)</em></p>
+<p>I praksis betyr det at du står helt fritt til å plassere origo <span class="math inline">O</span> akkurat der det gjør regningen enklest – nemlig rett på <strong>den mest irriterende ukjente kraften</strong> (typisk et hengsel eller kontaktpunkt).</p>
+<hr>
+</section>
+<section id="utregnet-eksempel-i-statikk-bjelke-med-hengsel-og-vaier" class="level3">
+<h3 class="anchored" data-anchor-id="utregnet-eksempel-i-statikk-bjelke-med-hengsel-og-vaier">Utregnet eksempel i statikk: Bjelke med hengsel og vaier</h3>
+<p>En jevn, vannrett bjelke med masse <span class="math inline">m</span> og lengde <span class="math inline">L</span> er festet til en vegg med et hengsel i punktet <span class="math inline">O</span>. I ytterenden (avstand <span class="math inline">L</span> fra veggen) holdes bjelken vannrett oppe av en vaier som går skrått opp til veggen og danner vinkelen <span class="math inline">\theta</span> med bjelken.</p>
+<p><strong>Oppgave:</strong> Finn snorkraften <span class="math inline">T</span> i vaieren og kraften <span class="math inline">\mathbf{F}_H = (H_x, H_y)</span> som veggen utøver på bjelken i hengselet.</p>
+<section id="steg-1-og-2-krefter-koordinatsystem-og-smart-valg-av-origo" class="level4">
+<h4 class="anchored" data-anchor-id="steg-1-og-2-krefter-koordinatsystem-og-smart-valg-av-origo">Steg 1 og 2: Krefter, koordinatsystem og smart valg av origo</h4>
+<p>Vi legger <span class="math inline">x</span>-aksen vannrett langs bjelken mot høyre, <span class="math inline">y</span>-aksen rett opp, og velger <strong>hengselet <span class="math inline">O</span> som origo</strong>!</p>
+<p>De tre ytre kreftene som virker på bjelken er:</p>
+<ul>
+<li><strong>Tyngdekraften <span class="math inline">mg</span>:</strong> Virker rett nedover (<span class="math inline">-\hat{y}</span>) i bjelkens massesenter midt på bjelken, i avstand <span class="math inline">\frac{L}{2}</span> fra <span class="math inline">O</span>.</li>
+<li><strong>Vaierkraften <span class="math inline">\mathbf{T}</span>:</strong> Virker i ytterenden (<span class="math inline">x = L</span>), skrått opp og inn mot veggen. Vi deler den i komponenter: <span class="math inline">T_x = -T\cos\theta</span> og <span class="math inline">T_y = +T\sin\theta</span>.</li>
+<li><strong>Hengselkraften <span class="math inline">\mathbf{F}_H</span>:</strong> Virker rett i origo <span class="math inline">O</span> (<span class="math inline">x = 0</span>) med ukjente komponenter <span class="math inline">H_x</span> og <span class="math inline">H_y</span>.</li>
+</ul>
+</section>
+<section id="steg-3-og-4-sett-opp-likevektsligningene" class="level4">
+<h4 class="anchored" data-anchor-id="steg-3-og-4-sett-opp-likevektsligningene">Steg 3 og 4: Sett opp likevektsligningene</h4>
+<p>Vi starter med <strong>kraftmomentlikevekt om hengselet <span class="math inline">O</span></strong> (vi regner rotasjon mot klokka, altså <span class="math inline">+\hat{z}</span> ut av skjermen, som positiv):</p>
+<ul>
+<li><strong>Hengselkraften <span class="math inline">\mathbf{F}_H</span>:</strong> Har kraftarm <span class="math inline">r = 0 \implies</span> kraftmoment <span class="math inline">= 0</span>. <em>(Begge de ukjente <span class="math inline">H_x</span> og <span class="math inline">H_y</span> forsvant med ett slag!)</em></li>
+<li><strong>Tyngdekraften <span class="math inline">mg</span>:</strong> Prøver å vippe bjelken <strong>med klokka</strong> (negativt) med kraftarm <span class="math inline">\frac{L}{2} \implies \Gamma_g = -\frac{L}{2}mg</span>.</li>
+<li><strong>Vaierkraften <span class="math inline">\mathbf{T}</span>:</strong> Komponenten <span class="math inline">T_x</span> peker rett inn mot hengselet (parallelt med <span class="math inline">\mathbf{r}</span>, gir <span class="math inline">0</span> moment), mens <span class="math inline">T_y = T\sin\theta</span> drar vinkelrett oppover i ytterenden og prøver å vippe bjelken <strong>mot klokka</strong> (positivt) med kraftarm <span class="math inline">L \implies \Gamma_T = +L(T\sin\theta)</span>.</li>
+</ul>
+<p>Setter vi summen av kraftmomentene lik null, får vi én enkel ligning med bare én ukjent (<span class="math inline">T</span>):</p>
+<p><span class="math display">
+\sum \Gamma_z = L T\sin\theta - \frac{L}{2}mg = 0
+</span></p>
+</section>
+<section id="steg-5-løs-symbolsk-for-t-h_x-og-h_y" class="level4">
+<h4 class="anchored" data-anchor-id="steg-5-løs-symbolsk-for-t-h_x-og-h_y">Steg 5: Løs symbolsk for <span class="math inline">T</span>, <span class="math inline">H_x</span> og <span class="math inline">H_y</span></h4>
+<p>Vi forkorter bort lengden <span class="math inline">L</span> (se så fint – svaret avhenger ikke engang av hvor lang bjelken er!) og løser for <span class="math inline">T</span>:</p>
+<p><span class="math display">
+T\sin\theta = \frac{1}{2}mg \quad \implies \quad T = \frac{mg}{2\sin\theta}
+</span></p>
+<p>Nå bruker vi de to <strong>kraftligningene</strong> (<span class="math inline">\sum F_x = 0</span> og <span class="math inline">\sum F_y = 0</span>) for å finne hengselkraften:</p>
+<ul>
+<li><strong>Vannrett (<span class="math inline">x</span>-retning):</strong> <span class="math display">
+H_x - T\cos\theta = 0 \quad \implies \quad H_x = T\cos\theta = \frac{mg\cos\theta}{2\sin\theta} = \frac{mg}{2\tan\theta}
+</span></li>
+<li><strong>Loddrett (<span class="math inline">y</span>-retning):</strong> <span class="math display">
+H_y + T\sin\theta - mg = 0 \quad \implies \quad H_y = mg - \frac{mg}{2} = \frac{mg}{2}
+</span></li>
+</ul>
+</section>
+<section id="steg-6-fornuftssjekk-sanity-check" class="level4">
+<h4 class="anchored" data-anchor-id="steg-6-fornuftssjekk-sanity-check">Steg 6: Fornuftssjekk (<em>sanity check</em>)</h4>
+<ul>
+<li><strong>Enheter:</strong> <span class="math inline">mg</span> har enhet newton (<span class="math inline">\text{N}</span>), mens <span class="math inline">\sin\theta</span> og <span class="math inline">\tan\theta</span> er rene tall uten enhet. Både <span class="math inline">T</span>, <span class="math inline">H_x</span> og <span class="math inline">H_y</span> har derfor enhet <span class="math inline">\text{N}</span>. Stemmer!</li>
+<li><strong>Hvis <span class="math inline">\theta = 90^\circ</span> (vaieren går rett opp i taket):</strong> Da er <span class="math inline">\sin 90^\circ = 1</span> og <span class="math inline">\tan 90^\circ \to \infty</span>, så vi får <span class="math inline">T = \frac{mg}{2}</span>, <span class="math inline">H_y = \frac{mg}{2}</span> og <span class="math inline">H_x = 0</span>. Veggen og vaieren bærer nøyaktig halvparten av bjelkens vekt hver, helt uten vannrett dytt!</li>
+<li><strong>Hvis <span class="math inline">\theta \to 0^\circ</span> (vaieren er nesten helt flat):</strong> Da går <span class="math inline">\sin\theta \to 0</span>, slik at <span class="math inline">T \to \infty</span>. Det stemmer med virkeligheten – det er fysisk umulig å holde en tung bjelke oppe med en helt vannrett tråd uten uendelig stramming!</li>
+</ul>
+<hr>
+</section>
+</section>
+</section>
+<section id="del-4-dynamikk-dreieimpuls-for-én-partikkel-taylor-3.4" class="level2">
+<h2 class="anchored" data-anchor-id="del-4-dynamikk-dreieimpuls-for-én-partikkel-taylor-3.4">Del 4: Dynamikk – Dreieimpuls for én partikkel (Taylor 3.4)</h2>
+<p>Når summen av krefter eller kraftmomenter <strong>ikke</strong> er null, beveger ting seg – da er vi over i <strong>dynamikk</strong>.</p>
+<p>I <a href="./klassisk-mekanikk-forberedelse.html">Del 1</a> så vi at Newtons 2. lov for rettlinjet bevegelse (translasjon) skrives renest med <strong>bevegelsesmengde</strong> <span class="math inline">\mathbf{p} = m\mathbf{v}</span>:</p>
+<p><span class="math display">
+\dot{\mathbf{p}} = \mathbf{F}
+</span></p>
+<p>Nå lager vi den eksakte <strong>rotasjons-tvillingen</strong> til denne loven! For en enkelt partikkel med posisjonsvektor <span class="math inline">\mathbf{r}</span> (målt fra et fast origo <span class="math inline">O</span>) og bevegelsesmengde <span class="math inline">\mathbf{p} = m\mathbf{v}</span> definerer vi <strong>dreieimpulsen</strong> (også kalt <em>angulærmoment</em> eller <em>spinn</em>, på engelsk <em>angular momentum</em>) som kryssproduktet:</p>
+<p><span class="math display">
+\boldsymbol{\ell} = \mathbf{r} \times \mathbf{p} = \mathbf{r} \times m\mathbf{v}
+</span></p>
+<p><em>(Husk fra Del 1: Kryssproduktet <span class="math inline">\boldsymbol{\ell}</span> er en vektor som alltid står vinkelrett på både posisjonsvektoren <span class="math inline">\mathbf{r}</span> og farten <span class="math inline">\mathbf{v}</span>, og retningen gis av høyrehåndsregelen!)</em></p>
+<section id="utledning-sammenhengen-mellom-dreieimpuls-boldsymbolell-og-kraftmoment-boldsymbolgamma" class="level3">
+<h3 class="anchored" data-anchor-id="utledning-sammenhengen-mellom-dreieimpuls-boldsymbolell-og-kraftmoment-boldsymbolgamma">Utledning: Sammenhengen mellom dreieimpuls <span class="math inline">\boldsymbol{\ell}</span> og kraftmoment <span class="math inline">\boldsymbol{\Gamma}</span></h3>
+<p>Hvor fort endrer dreieimpulsen <span class="math inline">\boldsymbol{\ell}</span> seg over tid? Vi deriverer <span class="math inline">\boldsymbol{\ell} = \mathbf{r} \times \mathbf{p}</span> med hensyn på tid ved hjelp av <strong>produktregelen for kryssprodukt</strong> <em>(pass på rekkefølgen – kryssproduktet snur fortegn hvis du bytter plass på vektorene!)</em>:</p>
+<p><span class="math display">
+\dot{\boldsymbol{\ell}} = \frac{d}{dt}(\mathbf{r} \times \mathbf{p}) = \dot{\mathbf{r}} \times \mathbf{p} + \mathbf{r} \times \dot{\mathbf{p}}
+</span></p>
+<p>Se nøye på hvert av de to leddene:</p>
+<ol type="1">
+<li><strong>Første ledd (<span class="math inline">\dot{\mathbf{r}} \times \mathbf{p}</span>):</strong> Siden <span class="math inline">\dot{\mathbf{r}} = \mathbf{v}</span> og <span class="math inline">\mathbf{p} = m\mathbf{v}</span>, står det <span class="math inline">\mathbf{v} \times (m\mathbf{v}) = m(\mathbf{v} \times \mathbf{v})</span>. Men kryssproduktet av en vektor med seg selv er <strong>alltid lik null</strong> (fordi vinkelen mellom dem er <span class="math inline">0^\circ</span> og <span class="math inline">\sin 0^\circ = 0</span>)! Hele første ledd forsvinner!</li>
+<li><strong>Andre ledd (<span class="math inline">\mathbf{r} \times \dot{\mathbf{p}}</span>):</strong> Fra Newtons 2. lov vet vi at <span class="math inline">\dot{\mathbf{p}} = \mathbf{F}</span>. Dermed blir andre ledd <span class="math inline">\mathbf{r} \times \mathbf{F}</span> – som er selve definisjonen på kraftmomentet <span class="math inline">\boldsymbol{\Gamma}</span>!</li>
+</ol>
+<p>Vi lander dermed på rotasjonsversjonen av Newtons 2. lov for én partikkel:</p>
+<p><span class="math display">
+\dot{\boldsymbol{\ell}} = \mathbf{r} \times \mathbf{F} = \boldsymbol{\Gamma}
+</span></p>
+<blockquote class="blockquote">
+<p><strong>Bevaring av dreieimpuls for én partikkel:</strong> Hvis nettokraftmomentet på partikkelen er null (<span class="math inline">\boldsymbol{\Gamma} = \mathbf{0}</span>), blir <span class="math inline">\dot{\boldsymbol{\ell}} = \mathbf{0}</span>, som betyr at dreieimpulsen <span class="math inline">\boldsymbol{\ell}</span> er <strong>konstant</strong> (bevart både i størrelse og retning)!</p>
+</blockquote>
+</section>
+<section id="hvorfor-sentralkrefter-alltid-bevarer-dreieimpulsen-og-gir-keplers-2.-lov" class="level3">
+<h3 class="anchored" data-anchor-id="hvorfor-sentralkrefter-alltid-bevarer-dreieimpulsen-og-gir-keplers-2.-lov">Hvorfor sentralkrefter alltid bevarer dreieimpulsen (og gir Keplers 2. lov!)</h3>
+<p>Tenk på en planet som går i bane rundt solen (som vi plasserer i origo <span class="math inline">O</span>). Tyngdekraften fra solen er en <strong>sentralkraft</strong> – den peker alltid rett inn mot origo, altså <strong>parallelt</strong> med posisjonsvektoren <span class="math inline">\mathbf{r}</span>.</p>
+<p>Da blir kraftmomentet:</p>
+<p><span class="math display">
+\boldsymbol{\Gamma} = \mathbf{r} \times \mathbf{F} = \mathbf{0} \quad \implies \quad \boldsymbol{\ell} = \mathbf{r} \times \mathbf{p} = \text{konstant!}
+</span></p>
+<p>Dette ene resultatet gir oss to enorme konsekvenser nesten helt gratis:</p>
+<ol type="1">
+<li><strong>Banen ligger i ett flatt plan:</strong> Fordi vektoren <span class="math inline">\boldsymbol{\ell}</span> peker i én helt fast retning for alltid, og <span class="math inline">\mathbf{r}</span> alltid må stå vinkelrett på <span class="math inline">\boldsymbol{\ell}</span>, kan planeten aldri forlate det flate planet som står vinkelrett på <span class="math inline">\boldsymbol{\ell}</span>.</li>
+<li><strong>Keplers 2. lov (flatesetningen):</strong> I løpet av et bittelite tidssteg <span class="math inline">dt</span> flytter planeten seg <span class="math inline">d\mathbf{r} = \mathbf{v}\,dt</span> og sveiper ut en tynn trekant med areal <span class="math inline">dA = \frac{1}{2}|\mathbf{r} \times d\mathbf{r}| = \frac{1}{2}|\mathbf{r} \times \mathbf{v}|\,dt = \frac{\ell}{2m}\,dt</span>. Deler vi på <span class="math inline">dt</span>, får vi arealhastigheten: <span class="math display">
+\frac{dA}{dt} = \frac{\ell}{2m} = \text{konstant}
+</span> Linjen mellom solen og planeten sveiper altså ut <strong>like store arealer på like lang tid</strong> – rett ut av én enkelt linje med vektorregning!</li>
+</ol>
+<hr>
+</section>
+</section>
+<section id="del-5-dynamikk-dreieimpuls-for-flere-partikler-taylor-3.5" class="level2">
+<h2 class="anchored" data-anchor-id="del-5-dynamikk-dreieimpuls-for-flere-partikler-taylor-3.5">Del 5: Dynamikk – Dreieimpuls for flere partikler (Taylor 3.5)</h2>
+<p>Akkurat som vi i <a href="./klassisk-mekanikk-forberedelse-2.html">Del 2</a> gikk fra én partikkel til et helt system av partikler for å finne bevaring av total bevegelsesmengde <span class="math inline">\mathbf{P}</span>, gjør Taylor nå nøyaktig det samme for et system av <span class="math inline">N</span> partikler (nummerert <span class="math inline">\alpha = 1, 2, \dots, N</span>).</p>
+<p>Den <strong>totale dreieimpulsen</strong> <span class="math inline">\mathbf{L}</span> (stor <span class="math inline">\mathbf{L}</span>!) om origo <span class="math inline">O</span> er summen av dreieimpulsene til hver enkelt partikkel:</p>
+<p><span class="math display">
+\mathbf{L} = \sum_{\alpha=1}^{N} \boldsymbol{\ell}_\alpha = \sum_{\alpha=1}^{N} \mathbf{r}_\alpha \times \mathbf{p}_\alpha
+</span></p>
+<section id="beviset-hvorfor-indre-kraftmomenter-kansellerer-hverandre" class="level3">
+<h3 class="anchored" data-anchor-id="beviset-hvorfor-indre-kraftmomenter-kansellerer-hverandre">Beviset: Hvorfor indre kraftmomenter kansellerer hverandre</h3>
+<p>Vi deriverer <span class="math inline">\mathbf{L}</span> med hensyn på tid og bruker resultatet <span class="math inline">\dot{\boldsymbol{\ell}}_\alpha = \mathbf{r}_\alpha \times \mathbf{F}_\alpha</span> fra Del 4 på hver partikkel:</p>
+<p><span class="math display">
+\dot{\mathbf{L}} = \sum_{\alpha} \dot{\boldsymbol{\ell}}_\alpha = \sum_{\alpha} \mathbf{r}_\alpha \times \mathbf{F}_\alpha
+</span></p>
+<p>Akkurat som i <a href="./klassisk-mekanikk-forberedelse-2.html">Del 2</a> deler vi nettokraften på partikkel <span class="math inline">\alpha</span> i ytre krefter (<span class="math inline">\mathbf{F}_\alpha^{\text{ext}}</span>) og indre krefter fra alle de andre partiklene (<span class="math inline">\mathbf{F}_{\alpha\beta}</span>):</p>
+<p><span class="math display">
+\mathbf{F}_\alpha = \mathbf{F}_\alpha^{\text{ext}} + \sum_{\beta \neq \alpha} \mathbf{F}_{\alpha\beta}
+</span></p>
+<p>Setter vi dette inn i summen for <span class="math inline">\dot{\mathbf{L}}</span>, får vi:</p>
+<p><span class="math display">
+\dot{\mathbf{L}} = \underbrace{\sum_{\alpha} \mathbf{r}_\alpha \times \mathbf{F}_\alpha^{\text{ext}}}_{\boldsymbol{\Gamma}^{\text{ext}}} + \sum_{\alpha} \sum_{\beta \neq \alpha} \mathbf{r}_\alpha \times \mathbf{F}_{\alpha\beta}
+</span></p>
+<p>La oss se nærmere på den indre dobbeltsummen ved å pare opp to vilkårlige partikler <span class="math inline">\alpha</span> og <span class="math inline">\beta</span>:</p>
+<p><span class="math display">
+\big(\mathbf{r}_\alpha \times \mathbf{F}_{\alpha\beta}\big) + \big(\mathbf{r}_\beta \times \mathbf{F}_{\beta\alpha}\big)
+</span></p>
+<p>Her skjer det et to-stegs-mirakel som binder sammen hele Del 2:</p>
+<ol type="1">
+<li><strong>Bruk Newtons 3. lov (<span class="math inline">\mathbf{F}_{\beta\alpha} = -\mathbf{F}_{\alpha\beta}</span>):</strong> Vi erstatter <span class="math inline">\mathbf{F}_{\beta\alpha}</span> med <span class="math inline">-\mathbf{F}_{\alpha\beta}</span> og setter <span class="math inline">\mathbf{F}_{\alpha\beta}</span> utenfor en parentes: <span class="math display">
+\mathbf{r}_\alpha \times \mathbf{F}_{\alpha\beta} - \mathbf{r}_\beta \times \mathbf{F}_{\alpha\beta} = (\mathbf{r}_\alpha - \mathbf{r}_\beta) \times \mathbf{F}_{\alpha\beta}
+</span></li>
+<li><strong>Bruk sentralkraft-egenskapen!</strong> Vektoren <span class="math inline">(\mathbf{r}_\alpha - \mathbf{r}_\beta)</span> peker rett langs linjen mellom partikkel <span class="math inline">\beta</span> og partikkel <span class="math inline">\alpha</span>. Hvis de indre kreftene mellom partiklene er <strong>sentralkrefter</strong>, peker <span class="math inline">\mathbf{F}_{\alpha\beta}</span> langs <strong>nøyaktig samme linje</strong>! To parallelle vektorer har alltid kryssprodukt lik null: <span class="math display">
+(\mathbf{r}_\alpha - \mathbf{r}_\beta) \times \mathbf{F}_{\alpha\beta} = \mathbf{0}
+</span></li>
+</ol>
+<blockquote class="blockquote">
+<p><strong>Viktig innsikt:</strong> For å bevise bevaring av vanlig bevegelsesmengde (<span class="math inline">\dot{\mathbf{P}} = \mathbf{F}^{\text{ext}}</span>) i Del 2 trengte vi bare vanlig Newtons 3. lov (<span class="math inline">\mathbf{F}_{\alpha\beta} = -\mathbf{F}_{\beta\alpha}</span>). For å bevise bevaring av dreieimpuls (<span class="math inline">\dot{\mathbf{L}} = \boldsymbol{\Gamma}^{\text{ext}}</span>) trenger vi den <em>sterke</em> formen av Newtons 3. lov: de indre kreftene må i tillegg være <strong>sentralkrefter</strong> langs linjen mellom partiklene!</p>
+</blockquote>
+<p>Dermed forsvinner hvert eneste par av indre kraftmomenter, og vi står igjen med hovedresultatet i Taylor seksjon 3.5:</p>
+<p><span class="math display">
+\dot{\mathbf{L}} = \boldsymbol{\Gamma}^{\text{ext}}
+</span></p>
+<blockquote class="blockquote">
+<p><strong>Prinsippet om bevaring av dreieimpuls (<em>Conservation of Angular Momentum</em>):</strong> Når det totale ytre kraftmomentet på et system er null (<span class="math inline">\boldsymbol{\Gamma}^{\text{ext}} = \mathbf{0}</span>), er systemets totale dreieimpuls <span class="math inline">\mathbf{L}</span> <strong>konstant</strong> over tid – uansett hva partiklene gjør mot hverandre inne i systemet!</p>
+</blockquote>
+<p><em>(Det er akkurat derfor en kunstløper som trekker armene tett inn mot kroppen plutselig snurrer mye fortere: ingen ytre kraftmomenter virker, så <span class="math inline">\mathbf{L}</span> må forbli konstant – når avstanden <span class="math inline">r</span> blir mindre, må farten <span class="math inline">v</span> opp!)</em></p>
+<hr>
+</section>
+<section id="bonus-fra-taylor-3.5-å-dele-opp-mathbfl-ved-hjelp-av-massesenteret-cm" class="level3">
+<h3 class="anchored" data-anchor-id="bonus-fra-taylor-3.5-å-dele-opp-mathbfl-ved-hjelp-av-massesenteret-cm">Bonus fra Taylor 3.5: Å dele opp <span class="math inline">\mathbf{L}</span> ved hjelp av massesenteret (CM)</h3>
+<p>Til slutt i seksjon 3.5 viser Taylor et enormt praktisk resultat som du får bruk for hele veien videre når vi studerer planeter, hjul og stive legemer som både flytter seg og roterer samtidig.</p>
+<p>La <span class="math inline">\mathbf{R} = \frac{1}{M}\sum_\alpha m_\alpha \mathbf{r}_\alpha</span> være posisjonen til systemets <strong>massesenter (CM)</strong> (der <span class="math inline">M = \sum m_\alpha</span> er totalmassen). Vi skriver posisjonen til hver partikkel som massesenterets posisjon pluss posisjonen <strong>relativt til massesenteret</strong>:</p>
+<p><span class="math display">
+\mathbf{r}_\alpha = \mathbf{R} + \mathbf{r}'_\alpha \qquad \text{og} \qquad \dot{\mathbf{r}}_\alpha = \dot{\mathbf{R}} + \dot{\mathbf{r}}'_\alpha
+</span></p>
+<p>Setter vi dette inn i <span class="math inline">\mathbf{L} = \sum_\alpha \mathbf{r}_\alpha \times m_\alpha \dot{\mathbf{r}}_\alpha</span> og ganger ut parentesene, forsvinner de to kryssleddene automatisk (fordi massesenteret er definert slik at <span class="math inline">\sum m_\alpha \mathbf{r}'_\alpha = \mathbf{0}</span> og <span class="math inline">\sum m_\alpha \dot{\mathbf{r}}'_\alpha = \mathbf{0}</span>!). Da deler hele dreieimpulsen seg pent i to helt uavhengige biter:</p>
+<p><span class="math display">
+\mathbf{L} = \underbrace{\mathbf{R} \times \mathbf{P}}_{\substack{\text{banebevegelsen} \\ \text{til CM rundt } O}} \;+\; \underbrace{\sum_{\alpha} \mathbf{r}'_\alpha \times \mathbf{p}'_\alpha}_{\substack{\text{rotasjon / spinn} \\ \text{rundt selve CM}}}
+</span></p>
+<p>Se for deg jorden som går rundt solen:</p>
+<ul>
+<li>Det første leddet (<span class="math inline">\mathbf{R} \times \mathbf{P}</span>) er dreieimpulsen til jordens massesenter i banen rundt solen (som tar ett år).</li>
+<li>Det andre leddet (<span class="math inline">\mathbf{L}_{\text{om CM}}</span>) er dreieimpulsen fra at jorden snurrer rundt sin egen akse (som tar ett døgn).</li>
+</ul>
+<p>Og det aller fineste bonusresultatet i Taylor 3.5 er at rotasjonsloven <strong>om massesenteret</strong>:</p>
+<p><span class="math display">
+\dot{\mathbf{L}}\text{ (om CM)} = \boldsymbol{\Gamma}^{\text{ext}}\text{ (om CM)}
+</span></p>
+<p><strong>alltid gjelder – selv når massesenteret akselererer!</strong> (For eksempel for et hjul som ruller akselererende nedover et skråplan.) For et helt tilfeldig annet punkt som akselererer, fungerer ikke denne enkle ligningen uten fiktive krefter – men <strong>massesenteret</strong> er magisk og holder ligningen helt ren.</p>
+<hr>
+</section>
+</section>
+<section id="hurtigoppsummering" class="level2">
+<h2 class="anchored" data-anchor-id="hurtigoppsummering">Hurtigoppsummering</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Begrep / Lov</th>
+<th style="text-align: left;">Formel</th>
+<th style="text-align: left;">Enkel tolkning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Statisk likevekt</strong></td>
+<td style="text-align: left;"><span class="math inline">\sum \mathbf{F}^{\text{ext}} = \mathbf{0}</span> og <span class="math inline">\sum \boldsymbol{\Gamma}^{\text{ext}} = \mathbf{0}</span></td>
+<td style="text-align: left;">Verken forflytning eller rotasjon; når <span class="math inline">\sum \mathbf{F} = \mathbf{0}</span>, kan du velge origo der en ukjent kraft virker!</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Kraftmoment (Torque)</strong></td>
+<td style="text-align: left;"><span class="math inline">\boldsymbol{\Gamma} = \mathbf{r} \times \mathbf{F}</span> <em>(også kalt <span class="math inline">\boldsymbol{\tau}</span>)</em></td>
+<td style="text-align: left;">Vridningsevnen til en kraft målt fra origo <span class="math inline">O</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Dreieimpuls (1 partikkel)</strong></td>
+<td style="text-align: left;"><span class="math inline">\boldsymbol{\ell} = \mathbf{r} \times \mathbf{p}</span>, <span class="math inline">\quad \dot{\boldsymbol{\ell}} = \boldsymbol{\Gamma}</span></td>
+<td style="text-align: left;">Rotasjons-tvillingen til <span class="math inline">\mathbf{p}</span> og <span class="math inline">\dot{\mathbf{p}} = \mathbf{F}</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Sentralkraft &amp; Keplers 2. lov</strong></td>
+<td style="text-align: left;"><span class="math inline">\mathbf{F} \parallel \mathbf{r} \implies \boldsymbol{\Gamma} = \mathbf{0} \implies \frac{dA}{dt} = \frac{\ell}{2m}</span></td>
+<td style="text-align: left;">Sentralkrefter gir null kraftmoment, flat bane og konstant arealhastighet</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Total dreieimpuls (<span class="math inline">N</span> partikler)</strong></td>
+<td style="text-align: left;"><span class="math inline">\mathbf{L} = \sum \mathbf{r}_\alpha \times \mathbf{p}_\alpha</span>, <span class="math inline">\quad \dot{\mathbf{L}} = \boldsymbol{\Gamma}^{\text{ext}}</span></td>
+<td style="text-align: left;">Indre kraftmomenter kansellerer pga. N3L <strong>og</strong> sentralkrefter</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Bevaring av dreieimpuls</strong></td>
+<td style="text-align: left;"><span class="math inline">\boldsymbol{\Gamma}^{\text{ext}} = \mathbf{0} \implies \mathbf{L} = \text{konstant}</span></td>
+<td style="text-align: left;">Ingen ytre kraftmoment gir uendret total dreieimpuls</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Oppsplitting via massesenter (CM)</strong></td>
+<td style="text-align: left;"><span class="math inline">\mathbf{L} = \mathbf{R} \times \mathbf{P} + \mathbf{L}_{\text{om CM}}</span></td>
+<td style="text-align: left;">Total dreieimpuls = banebevegelse til CM + rotasjon rundt CM; <span class="math inline">\dot{\mathbf{L}}_{\text{CM}} = \boldsymbol{\Gamma}^{\text{ext}}_{\text{CM}}</span> gjelder selv når CM akselererer</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<p><a href="./klassisk-mekanikk-forberedelse-2.html">← Forrige: Del 2 – Differensialligninger, inertialsystemer og bevaring av bevegelsesmengde</a> | <a href="./fys1105.html">Tilbake til Klassisk mekanikk (FYS1105)</a> | <a href="./fag.html">Tilbake til Fagene mine</a></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Bytt mørk modus");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Bytt mørk modus");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopiert!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopiert!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/kvantenerden\.no");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+            // default icon
+            link.classList.add("external");
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Rullbar kode","output":"Rullbare utdata"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
