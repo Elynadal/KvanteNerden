@@ -1,6 +1,6 @@
 ---
 title: "Klassisk mekanikk (FYS1105)"
-description: "Studienotater, utledninger og intuisjon fra FYS1105 Klassisk mekanikk – Newtons lover, bevaringslover, Lagrange- og Hamilton-formalisme og svingninger."
+description: "Studienotater, utledninger og intuisjon fra FYS1105 Klassisk mekanikk – vektorregning, Newtons lover, statikk, dreieimpuls, bevaringslover, Lagrange- og Hamilton-formalisme og svingninger."
 image: images/fys1105-bilde.jpg
 image-alt: "Klassisk fysikklaboratorium med gyroskop i messing, fjærpendler, skråplan, notatbøker og krittavle med formler som L = T - V."
 ---
@@ -13,19 +13,55 @@ Her samler jeg notater, utledninger og intuisjon fra FYS1105.
 
 *(Kommer snart – oversikt over pensum og viktige sammenhenger.)*
 
+---
+
 ## Forberedelse til faget
 
 Før vi dykker ned i mer avansert mekanikk, lønner det seg å ha grunnmuren helt på plass. Jeg jobber meg gjennom starten av *Classical Mechanics* av Taylor og samler steg-for-steg-gjennomganger av notatene mine:
 
-- **[Del 1: Vektorer, kraftmoment, derivasjon og Newtons lover →](klassisk-mekanikk-forberedelse.qmd)**
-- **[Del 2: Differensialligninger, inertialsystemer, N3L og bevaring av bevegelsesmengde →](klassisk-mekanikk-forberedelse-2.qmd)**
+::: {.forside-kort-grid}
+
+::: {.forside-kort}
+[Del 1 · Grunnmuren]{.kort-tag}
+
+[Vektorer, derivasjon og Newtons lover](klassisk-mekanikk-forberedelse.qmd){.kort-tittel}
+
+Rom, tid, posisjonsvektorer, prikk- og kryssprodukt, kraftmoment, prikknotasjon for derivasjon, punktmasse, bevegelsesmengde og Newtons to første lover.
+
+[Åpne Del 1 →](klassisk-mekanikk-forberedelse.qmd){.kort-knapp}
+:::
+
+::: {.forside-kort}
+[Del 2 · Bevaringslover]{.kort-tag}
+
+[Differensialligninger, inertialsystemer og bevegelsesmengde](klassisk-mekanikk-forberedelse-2.qmd){.kort-tittel}
+
+Newtons 2. lov som andreordens differensialligning, inertialsystemer, Newtons 3. lov, sentralkrefter og beviset for bevaring av bevegelsesmengde.
+
+[Åpne Del 2 →](klassisk-mekanikk-forberedelse-2.qmd){.kort-knapp}
+:::
+
+::: {.forside-kort}
+[Første forelesning · Taylor 3.4–3.5]{.kort-tag}
+
+[Strategi, statikk og dreieimpuls](klassisk-mekanikk-forberedelse-forste-forelesning.qmd){.kort-tittel}
+
+Hvorfor klassisk mekanikk er viktig, seks-stegs-strategien for problemløsning, statisk likevekt med utregnet bjelkeeksempel, samt dreieimpuls og kraftmoment for én og flere partikler.
+
+[Åpne forberedelsen →](klassisk-mekanikk-forberedelse-forste-forelesning.qmd){.kort-knapp}
+:::
+
+:::
+
+---
 
 ## Sentrale temaer og notater
 
 - [Forberedelse – Del 1: Vektorer, kraftmoment, derivasjon og Newtons lover](klassisk-mekanikk-forberedelse.qmd)
 - [Forberedelse – Del 2: Differensialligninger, inertialsystemer og bevaring av bevegelsesmengde](klassisk-mekanikk-forberedelse-2.qmd)
-- Lagrange-mekanikk
-- Hamilton-formalisme og svingninger
+- [Forberedelse til første forelesning: Strategi, statikk og dreieimpuls (Taylor 3.4–3.5)](klassisk-mekanikk-forberedelse-forste-forelesning.qmd)
+- Lagrange-mekanikk *(kommer)*
+- Hamilton-formalisme og svingninger *(kommer)*
 
 ---
 

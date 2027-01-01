@@ -1,0 +1,309 @@
+---
+title: "Klassisk mekanikk forberedelse til første forelesning: Strategi, statikk og dreieimpuls (Taylor 3.4–3.5)"
+description: "Forberedelse til første forelesning i FYS1105: hvorfor klassisk mekanikk er viktig, problemløsningsstrategier, statisk likevekt med et fullt utregnet eksempel, samt dreieimpuls og kraftmoment for én og flere partikler fra Taylor 3.4–3.5."
+image: images/fys1105-bilde.jpg
+image-alt: "Klassisk fysikklaboratorium med gyroskop i messing, fjærpendler, skråplan, notatbøker og krittavle med formler som L = T - V."
+---
+
+::: {.callout-note appearance="simple"}
+**Om kilder og arbeidsmåte:** Dette notatet bygger direkte videre på [Del 1](klassisk-mekanikk-forberedelse.qmd) og [Del 2](klassisk-mekanikk-forberedelse-2.qmd) som forberedelse til første forelesning i FYS1105 Klassisk mekanikk, med utgangspunkt i *Classical Mechanics* av John R. Taylor (seksjon 3.4–3.5).
+:::
+
+I [Del 1](klassisk-mekanikk-forberedelse.qmd) lærte vi språket for vektorer, kryssprodukt, kraftmoment og Newtons to første lover, og i [Del 2](klassisk-mekanikk-forberedelse-2.qmd) brukte vi Newtons 3. lov til å bevise at den totale bevegelsesmengden $\mathbf{P}$ er bevart når ingen ytre krefter virker.
+
+I denne delen setter vi grunnmuren i arbeid for alvor – nøyaktig slik første forelesning i FYS1105 legger opp løpet:
+
+1. **Hvorfor klassisk mekanikk?** Hva er vitsen med et 300 år gammelt fag når vi egentlig vil forstå kvantefysikk?
+2. **En fast strategi for problemløsning** – hvordan man angriper en ukjent fysikkoppgave uten å få jernteppe.
+3. **Statikk (likevekt)** – hvordan kraft og kraftmoment holder broer, bjelker og stiger bom stille.
+4. **Dynamikk fra Taylor 3.4–3.5** – dreieimpuls (angulærmoment) for én partikkel og for systemer av mange partikler, og hvorfor sentralkrefter fra Del 2 plutselig viser seg å være nøkkelen til bevaring av dreieimpuls!
+
+---
+
+## Del 1: Hvorfor klassisk mekanikk?
+
+Hvis målet er kvanteteknologi, relativitetsteori eller moderne fysikk, er det helt naturlig å spørre: *Hvorfor bruker vi et helt semester på klassisk mekanikk når vi vet at verden innerst inne er kvantemekanisk?*
+
+Det finnes tre knallgode grunner:
+
+* **Den fungerer med ekstrem presisjon i nesten hele hverdags- og ingeniørverdenen:** Så lenge ting verken er bittesmå som atomer eller beveger seg nær lysfarten, beskriver klassisk mekanikk alt fra broer, raketter og væskestrømmer til planetbaner og satellitter med forbløffende nøyaktighet.
+* **Begrepene og bevaringslovene går rett i arv til kvantemekanikken:** Energi, bevegelsesmengde, **dreieimpuls** ($\mathbf{L}$), Hamilton-funksjonen ($H$) og symmetrier er ikke noe vi «kaster bort» når vi går over til kvantefysikk – tvert imot! I kvantemekanikken blir de klassiske størrelsene oversatt direkte til kvanteoperatorer (slik vi allerede har sett med Hamilton-operatoren $\hat{H}$ i [Ising-modellen](ising-modellen-forberedelse.qmd)).
+* **Trening i fysikerens viktigste superkraft – modellering:** Klassisk mekanikk er verdens beste treningsstudio for å ta et rotete, virkelig problem, forenkle det til en skarp matematisk modell, løse ligningene og sjekke om svaret faktisk gir fysisk mening.
+
+---
+
+## Del 2: En fast strategi for å løse mekanikkproblemer
+
+Når du møter en ny oppgave i mekanikk, er det sjelden lurt å kaste seg rett over formlene. Fysikere følger nesten alltid en fast oppskrift i seks steg – enten oppgaven handler om en bjelke som står stille eller en satellitt i bane:
+
+::: {.callout-note title="Seks-stegs-strategien for mekanikkproblemer"}
+
+1. **Les og tegn en stor, tydelig figur (frilegemediagram / FBD):** Tegn objektet du studerer for seg selv, og tegn inn **alle ytre krefter** som piler nøyaktig der de angriper.
+2. **Velg koordinatsystem og referansepunkt (origo) smart:** Legg aksene langs retninger der mange krefter eller bevegelser allerede peker (f.eks. langs et skråplan). Når kraftmoment er med, velg origo i et punkt der **ukjente krefter** virker – da får de kraftarm $0$ og forsvinner fra momentligningen!
+3. **List opp hva du vet, og hva du leter etter:** Skriv ned kjente størrelser ($m$, $L$, $\theta$, startbetingelser) og tell antall ukjente. Du trenger like mange uavhengige ligninger som du har ukjente.
+4. **Skriv opp naturlovene på komponentform:**
+   * I **statikk:** $\sum F_x = 0$, $\sum F_y = 0$ og $\sum \Gamma_z = 0$.
+   * I **dynamikk:** $\mathbf{F}^{\text{ext}} = \dot{\mathbf{P}} = M\ddot{\mathbf{R}}$ og $\boldsymbol{\Gamma}^{\text{ext}} = \dot{\mathbf{L}}$.
+5. **Løs algebraisk med symboler først:** Vent med å sette inn tall helt til slutt! Symbolske svar avslører mønstre, forkorter ofte bort masser eller lengder, og lar deg feilsøke svaret.
+6. **Ta en fornuftssjekk (*sanity check*):**
+   * **Dimensjonsanalyse:** Har høyre og venstre side samme enhet (f.eks. newton for kraft)?
+   * **Grensetilfeller:** Hva skjer hvis en vinkel går mot $0^\circ$ eller $90^\circ$, eller en masse blir $0$? Stemmer formelen med magefølelsen din?
+
+:::
+
+---
+
+## Del 3: Statikk – når alt står i ro
+
+**Statikk** handler om systemer som er i **statisk likevekt** – altså gjenstander som verken flytter på seg (null translasjonsakselerasjon) eller begynner å tippe og rotere (null rotasjonsakselerasjon).
+
+For at et stivt legeme skal ligge helt i ro, må **to** vektorbetingelser være oppfylt samtidig:
+
+1. **Kraftlikevekt (ingen forflytning):** Summen av alle ytre krefter må være null:
+   $$
+   \sum \mathbf{F}^{\text{ext}} = \mathbf{0}
+   $$
+2. **Kraftmomentlikevekt (ingen rotasjon):** Summen av alle ytre kraftmomenter må være null:
+   $$
+   \sum \boldsymbol{\Gamma}^{\text{ext}} = \sum \mathbf{r}_i \times \mathbf{F}_i^{\text{ext}} = \mathbf{0}
+   $$
+
+> **Merk deg symbolet for kraftmoment ($\boldsymbol{\Gamma}$ vs. $\boldsymbol{\tau}$):**
+> I [Del 1](klassisk-mekanikk-forberedelse.qmd) skrev vi kraftmomentet (*torque*) som $\boldsymbol{\tau} = \mathbf{r} \times \mathbf{F}$. I læreboken til Taylor brukes den store greske bokstaven gamma, **$\boldsymbol{\Gamma} = \mathbf{r} \times \mathbf{F}$**, for nøyaktig det samme! Begge er helt vanlige i fysikk, så vi bruker Taylors $\boldsymbol{\Gamma}$ herfra for å matche kapittel 3.
+
+### Det beste trikset i statikk: Du kan velge origo hvor du vil!
+
+I formelen $\boldsymbol{\Gamma} = \mathbf{r} \times \mathbf{F}$ måles posisjonsvektoren $\mathbf{r}$ fra et valgt referansepunkt (origo $O$). Men hvis $\sum \mathbf{F}^{\text{ext}} = \mathbf{0}$, gjelder et fantastisk resultat: **er summen av kraftmomentene lik null om ett punkt, er den automatisk lik null om alle andre punkter også!**
+
+*(Kjapt bevis: Flytter vi origo med en fast vektor $\mathbf{a}$, blir nye posisjonsvektorer $\mathbf{r}_i' = \mathbf{r}_i - \mathbf{a}$. Da blir det nye totale kraftmomentet $\sum (\mathbf{r}_i - \mathbf{a}) \times \mathbf{F}_i = \sum \mathbf{r}_i \times \mathbf{F}_i - \mathbf{a} \times \underbrace{\sum \mathbf{F}_i}_{=\,\mathbf{0}} = \mathbf{0}$!)*
+
+I praksis betyr det at du står helt fritt til å plassere origo $O$ akkurat der det gjør regningen enklest – nemlig rett på **den mest irriterende ukjente kraften** (typisk et hengsel eller kontaktpunkt).
+
+---
+
+### Utregnet eksempel i statikk: Bjelke med hengsel og vaier
+
+En jevn, vannrett bjelke med masse $m$ og lengde $L$ er festet til en vegg med et hengsel i punktet $O$. I ytterenden (avstand $L$ fra veggen) holdes bjelken vannrett oppe av en vaier som går skrått opp til veggen og danner vinkelen $\theta$ med bjelken.
+
+**Oppgave:** Finn snorkraften $T$ i vaieren og kraften $\mathbf{F}_H = (H_x, H_y)$ som veggen utøver på bjelken i hengselet.
+
+#### Steg 1 og 2: Krefter, koordinatsystem og smart valg av origo
+
+Vi legger $x$-aksen vannrett langs bjelken mot høyre, $y$-aksen rett opp, og velger **hengselet $O$ som origo**!
+
+De tre ytre kreftene som virker på bjelken er:
+
+* **Tyngdekraften $mg$:** Virker rett nedover ($-\hat{y}$) i bjelkens massesenter midt på bjelken, i avstand $\frac{L}{2}$ fra $O$.
+* **Vaierkraften $\mathbf{T}$:** Virker i ytterenden ($x = L$), skrått opp og inn mot veggen. Vi deler den i komponenter: $T_x = -T\cos\theta$ og $T_y = +T\sin\theta$.
+* **Hengselkraften $\mathbf{F}_H$:** Virker rett i origo $O$ ($x = 0$) med ukjente komponenter $H_x$ og $H_y$.
+
+#### Steg 3 og 4: Sett opp likevektsligningene
+
+Vi starter med **kraftmomentlikevekt om hengselet $O$** (vi regner rotasjon mot klokka, altså $+\hat{z}$ ut av skjermen, som positiv):
+
+* **Hengselkraften $\mathbf{F}_H$:** Har kraftarm $r = 0 \implies$ kraftmoment $= 0$. *(Begge de ukjente $H_x$ og $H_y$ forsvant med ett slag!)*
+* **Tyngdekraften $mg$:** Prøver å vippe bjelken **med klokka** (negativt) med kraftarm $\frac{L}{2} \implies \Gamma_g = -\frac{L}{2}mg$.
+* **Vaierkraften $\mathbf{T}$:** Komponenten $T_x$ peker rett inn mot hengselet (parallelt med $\mathbf{r}$, gir $0$ moment), mens $T_y = T\sin\theta$ drar vinkelrett oppover i ytterenden og prøver å vippe bjelken **mot klokka** (positivt) med kraftarm $L \implies \Gamma_T = +L(T\sin\theta)$.
+
+Setter vi summen av kraftmomentene lik null, får vi én enkel ligning med bare én ukjent ($T$):
+
+$$
+\sum \Gamma_z = L T\sin\theta - \frac{L}{2}mg = 0
+$$
+
+#### Steg 5: Løs symbolsk for $T$, $H_x$ og $H_y$
+
+Vi forkorter bort lengden $L$ (se så fint – svaret avhenger ikke engang av hvor lang bjelken er!) og løser for $T$:
+
+$$
+T\sin\theta = \frac{1}{2}mg \quad \implies \quad T = \frac{mg}{2\sin\theta}
+$$
+
+Nå bruker vi de to **kraftligningene** ($\sum F_x = 0$ og $\sum F_y = 0$) for å finne hengselkraften:
+
+* **Vannrett ($x$-retning):**
+  $$
+  H_x - T\cos\theta = 0 \quad \implies \quad H_x = T\cos\theta = \frac{mg\cos\theta}{2\sin\theta} = \frac{mg}{2\tan\theta}
+  $$
+* **Loddrett ($y$-retning):**
+  $$
+  H_y + T\sin\theta - mg = 0 \quad \implies \quad H_y = mg - \frac{mg}{2} = \frac{mg}{2}
+  $$
+
+#### Steg 6: Fornuftssjekk (*sanity check*)
+
+* **Enheter:** $mg$ har enhet newton ($\text{N}$), mens $\sin\theta$ og $\tan\theta$ er rene tall uten enhet. Både $T$, $H_x$ og $H_y$ har derfor enhet $\text{N}$. Stemmer!
+* **Hvis $\theta = 90^\circ$ (vaieren går rett opp i taket):** Da er $\sin 90^\circ = 1$ og $\tan 90^\circ \to \infty$, så vi får $T = \frac{mg}{2}$, $H_y = \frac{mg}{2}$ og $H_x = 0$. Veggen og vaieren bærer nøyaktig halvparten av bjelkens vekt hver, helt uten vannrett dytt!
+* **Hvis $\theta \to 0^\circ$ (vaieren er nesten helt flat):** Da går $\sin\theta \to 0$, slik at $T \to \infty$. Det stemmer med virkeligheten – det er fysisk umulig å holde en tung bjelke oppe med en helt vannrett tråd uten uendelig stramming!
+
+---
+
+## Del 4: Dynamikk – Dreieimpuls for én partikkel (Taylor 3.4)
+
+Når summen av krefter eller kraftmomenter **ikke** er null, beveger ting seg – da er vi over i **dynamikk**.
+
+I [Del 1](klassisk-mekanikk-forberedelse.qmd) så vi at Newtons 2. lov for rettlinjet bevegelse (translasjon) skrives renest med **bevegelsesmengde** $\mathbf{p} = m\mathbf{v}$:
+
+$$
+\dot{\mathbf{p}} = \mathbf{F}
+$$
+
+Nå lager vi den eksakte **rotasjons-tvillingen** til denne loven! For en enkelt partikkel med posisjonsvektor $\mathbf{r}$ (målt fra et fast origo $O$) og bevegelsesmengde $\mathbf{p} = m\mathbf{v}$ definerer vi **dreieimpulsen** (også kalt *angulærmoment* eller *spinn*, på engelsk *angular momentum*) som kryssproduktet:
+
+$$
+\boldsymbol{\ell} = \mathbf{r} \times \mathbf{p} = \mathbf{r} \times m\mathbf{v}
+$$
+
+*(Husk fra Del 1: Kryssproduktet $\boldsymbol{\ell}$ er en vektor som alltid står vinkelrett på både posisjonsvektoren $\mathbf{r}$ og farten $\mathbf{v}$, og retningen gis av høyrehåndsregelen!)*
+
+### Utledning: Sammenhengen mellom dreieimpuls $\boldsymbol{\ell}$ og kraftmoment $\boldsymbol{\Gamma}$
+
+Hvor fort endrer dreieimpulsen $\boldsymbol{\ell}$ seg over tid? Vi deriverer $\boldsymbol{\ell} = \mathbf{r} \times \mathbf{p}$ med hensyn på tid ved hjelp av **produktregelen for kryssprodukt** *(pass på rekkefølgen – kryssproduktet snur fortegn hvis du bytter plass på vektorene!)*:
+
+$$
+\dot{\boldsymbol{\ell}} = \frac{d}{dt}(\mathbf{r} \times \mathbf{p}) = \dot{\mathbf{r}} \times \mathbf{p} + \mathbf{r} \times \dot{\mathbf{p}}
+$$
+
+Se nøye på hvert av de to leddene:
+
+1. **Første ledd ($\dot{\mathbf{r}} \times \mathbf{p}$):** Siden $\dot{\mathbf{r}} = \mathbf{v}$ og $\mathbf{p} = m\mathbf{v}$, står det $\mathbf{v} \times (m\mathbf{v}) = m(\mathbf{v} \times \mathbf{v})$. Men kryssproduktet av en vektor med seg selv er **alltid lik null** (fordi vinkelen mellom dem er $0^\circ$ og $\sin 0^\circ = 0$)! Hele første ledd forsvinner!
+2. **Andre ledd ($\mathbf{r} \times \dot{\mathbf{p}}$):** Fra Newtons 2. lov vet vi at $\dot{\mathbf{p}} = \mathbf{F}$. Dermed blir andre ledd $\mathbf{r} \times \mathbf{F}$ – som er selve definisjonen på kraftmomentet $\boldsymbol{\Gamma}$!
+
+Vi lander dermed på rotasjonsversjonen av Newtons 2. lov for én partikkel:
+
+$$
+\dot{\boldsymbol{\ell}} = \mathbf{r} \times \mathbf{F} = \boldsymbol{\Gamma}
+$$
+
+> **Bevaring av dreieimpuls for én partikkel:**
+> Hvis nettokraftmomentet på partikkelen er null ($\boldsymbol{\Gamma} = \mathbf{0}$), blir $\dot{\boldsymbol{\ell}} = \mathbf{0}$, som betyr at dreieimpulsen $\boldsymbol{\ell}$ er **konstant** (bevart både i størrelse og retning)!
+
+### Hvorfor sentralkrefter alltid bevarer dreieimpulsen (og gir Keplers 2. lov!)
+
+Tenk på en planet som går i bane rundt solen (som vi plasserer i origo $O$). Tyngdekraften fra solen er en **sentralkraft** – den peker alltid rett inn mot origo, altså **parallelt** med posisjonsvektoren $\mathbf{r}$.
+
+Da blir kraftmomentet:
+
+$$
+\boldsymbol{\Gamma} = \mathbf{r} \times \mathbf{F} = \mathbf{0} \quad \implies \quad \boldsymbol{\ell} = \mathbf{r} \times \mathbf{p} = \text{konstant!}
+$$
+
+Dette ene resultatet gir oss to enorme konsekvenser nesten helt gratis:
+
+1. **Banen ligger i ett flatt plan:** Fordi vektoren $\boldsymbol{\ell}$ peker i én helt fast retning for alltid, og $\mathbf{r}$ alltid må stå vinkelrett på $\boldsymbol{\ell}$, kan planeten aldri forlate det flate planet som står vinkelrett på $\boldsymbol{\ell}$.
+2. **Keplers 2. lov (flatesetningen):** I løpet av et bittelite tidssteg $dt$ flytter planeten seg $d\mathbf{r} = \mathbf{v}\,dt$ og sveiper ut en tynn trekant med areal $dA = \frac{1}{2}|\mathbf{r} \times d\mathbf{r}| = \frac{1}{2}|\mathbf{r} \times \mathbf{v}|\,dt = \frac{\ell}{2m}\,dt$. Deler vi på $dt$, får vi arealhastigheten:
+   $$
+   \frac{dA}{dt} = \frac{\ell}{2m} = \text{konstant}
+   $$
+   Linjen mellom solen og planeten sveiper altså ut **like store arealer på like lang tid** – rett ut av én enkelt linje med vektorregning!
+
+---
+
+## Del 5: Dynamikk – Dreieimpuls for flere partikler (Taylor 3.5)
+
+Akkurat som vi i [Del 2](klassisk-mekanikk-forberedelse-2.qmd) gikk fra én partikkel til et helt system av partikler for å finne bevaring av total bevegelsesmengde $\mathbf{P}$, gjør Taylor nå nøyaktig det samme for et system av $N$ partikler (nummerert $\alpha = 1, 2, \dots, N$).
+
+Den **totale dreieimpulsen** $\mathbf{L}$ (stor $\mathbf{L}$!) om origo $O$ er summen av dreieimpulsene til hver enkelt partikkel:
+
+$$
+\mathbf{L} = \sum_{\alpha=1}^{N} \boldsymbol{\ell}_\alpha = \sum_{\alpha=1}^{N} \mathbf{r}_\alpha \times \mathbf{p}_\alpha
+$$
+
+### Beviset: Hvorfor indre kraftmomenter kansellerer hverandre
+
+Vi deriverer $\mathbf{L}$ med hensyn på tid og bruker resultatet $\dot{\boldsymbol{\ell}}_\alpha = \mathbf{r}_\alpha \times \mathbf{F}_\alpha$ fra Del 4 på hver partikkel:
+
+$$
+\dot{\mathbf{L}} = \sum_{\alpha} \dot{\boldsymbol{\ell}}_\alpha = \sum_{\alpha} \mathbf{r}_\alpha \times \mathbf{F}_\alpha
+$$
+
+Akkurat som i [Del 2](klassisk-mekanikk-forberedelse-2.qmd) deler vi nettokraften på partikkel $\alpha$ i ytre krefter ($\mathbf{F}_\alpha^{\text{ext}}$) og indre krefter fra alle de andre partiklene ($\mathbf{F}_{\alpha\beta}$):
+
+$$
+\mathbf{F}_\alpha = \mathbf{F}_\alpha^{\text{ext}} + \sum_{\beta \neq \alpha} \mathbf{F}_{\alpha\beta}
+$$
+
+Setter vi dette inn i summen for $\dot{\mathbf{L}}$, får vi:
+
+$$
+\dot{\mathbf{L}} = \underbrace{\sum_{\alpha} \mathbf{r}_\alpha \times \mathbf{F}_\alpha^{\text{ext}}}_{\boldsymbol{\Gamma}^{\text{ext}}} + \sum_{\alpha} \sum_{\beta \neq \alpha} \mathbf{r}_\alpha \times \mathbf{F}_{\alpha\beta}
+$$
+
+La oss se nærmere på den indre dobbeltsummen ved å pare opp to vilkårlige partikler $\alpha$ og $\beta$:
+
+$$
+\big(\mathbf{r}_\alpha \times \mathbf{F}_{\alpha\beta}\big) + \big(\mathbf{r}_\beta \times \mathbf{F}_{\beta\alpha}\big)
+$$
+
+Her skjer det et to-stegs-mirakel som binder sammen hele Del 2:
+
+1. **Bruk Newtons 3. lov ($\mathbf{F}_{\beta\alpha} = -\mathbf{F}_{\alpha\beta}$):** Vi erstatter $\mathbf{F}_{\beta\alpha}$ med $-\mathbf{F}_{\alpha\beta}$ og setter $\mathbf{F}_{\alpha\beta}$ utenfor en parentes:
+   $$
+   \mathbf{r}_\alpha \times \mathbf{F}_{\alpha\beta} - \mathbf{r}_\beta \times \mathbf{F}_{\alpha\beta} = (\mathbf{r}_\alpha - \mathbf{r}_\beta) \times \mathbf{F}_{\alpha\beta}
+   $$
+2. **Bruk sentralkraft-egenskapen!** Vektoren $(\mathbf{r}_\alpha - \mathbf{r}_\beta)$ peker rett langs linjen mellom partikkel $\beta$ og partikkel $\alpha$. Hvis de indre kreftene mellom partiklene er **sentralkrefter**, peker $\mathbf{F}_{\alpha\beta}$ langs **nøyaktig samme linje**! To parallelle vektorer har alltid kryssprodukt lik null:
+   $$
+   (\mathbf{r}_\alpha - \mathbf{r}_\beta) \times \mathbf{F}_{\alpha\beta} = \mathbf{0}
+   $$
+
+> **Viktig innsikt:** For å bevise bevaring av vanlig bevegelsesmengde ($\dot{\mathbf{P}} = \mathbf{F}^{\text{ext}}$) i Del 2 trengte vi bare vanlig Newtons 3. lov ($\mathbf{F}_{\alpha\beta} = -\mathbf{F}_{\beta\alpha}$). For å bevise bevaring av dreieimpuls ($\dot{\mathbf{L}} = \boldsymbol{\Gamma}^{\text{ext}}$) trenger vi den *sterke* formen av Newtons 3. lov: de indre kreftene må i tillegg være **sentralkrefter** langs linjen mellom partiklene!
+
+Dermed forsvinner hvert eneste par av indre kraftmomenter, og vi står igjen med hovedresultatet i Taylor seksjon 3.5:
+
+$$
+\dot{\mathbf{L}} = \boldsymbol{\Gamma}^{\text{ext}}
+$$
+
+> **Prinsippet om bevaring av dreieimpuls (*Conservation of Angular Momentum*):**
+> Når det totale ytre kraftmomentet på et system er null ($\boldsymbol{\Gamma}^{\text{ext}} = \mathbf{0}$), er systemets totale dreieimpuls $\mathbf{L}$ **konstant** over tid – uansett hva partiklene gjør mot hverandre inne i systemet!
+
+*(Det er akkurat derfor en kunstløper som trekker armene tett inn mot kroppen plutselig snurrer mye fortere: ingen ytre kraftmomenter virker, så $\mathbf{L}$ må forbli konstant – når avstanden $r$ blir mindre, må farten $v$ opp!)*
+
+---
+
+### Bonus fra Taylor 3.5: Å dele opp $\mathbf{L}$ ved hjelp av massesenteret (CM)
+
+Til slutt i seksjon 3.5 viser Taylor et enormt praktisk resultat som du får bruk for hele veien videre når vi studerer planeter, hjul og stive legemer som både flytter seg og roterer samtidig.
+
+La $\mathbf{R} = \frac{1}{M}\sum_\alpha m_\alpha \mathbf{r}_\alpha$ være posisjonen til systemets **massesenter (CM)** (der $M = \sum m_\alpha$ er totalmassen). Vi skriver posisjonen til hver partikkel som massesenterets posisjon pluss posisjonen **relativt til massesenteret**:
+
+$$
+\mathbf{r}_\alpha = \mathbf{R} + \mathbf{r}'_\alpha \qquad \text{og} \qquad \dot{\mathbf{r}}_\alpha = \dot{\mathbf{R}} + \dot{\mathbf{r}}'_\alpha
+$$
+
+Setter vi dette inn i $\mathbf{L} = \sum_\alpha \mathbf{r}_\alpha \times m_\alpha \dot{\mathbf{r}}_\alpha$ og ganger ut parentesene, forsvinner de to kryssleddene automatisk (fordi massesenteret er definert slik at $\sum m_\alpha \mathbf{r}'_\alpha = \mathbf{0}$ og $\sum m_\alpha \dot{\mathbf{r}}'_\alpha = \mathbf{0}$!). Da deler hele dreieimpulsen seg pent i to helt uavhengige biter:
+
+$$
+\mathbf{L} = \underbrace{\mathbf{R} \times \mathbf{P}}_{\substack{\text{banebevegelsen} \\ \text{til CM rundt } O}} \;+\; \underbrace{\sum_{\alpha} \mathbf{r}'_\alpha \times \mathbf{p}'_\alpha}_{\substack{\text{rotasjon / spinn} \\ \text{rundt selve CM}}}
+$$
+
+Se for deg jorden som går rundt solen:
+
+* Det første leddet ($\mathbf{R} \times \mathbf{P}$) er dreieimpulsen til jordens massesenter i banen rundt solen (som tar ett år).
+* Det andre leddet ($\mathbf{L}_{\text{om CM}}$) er dreieimpulsen fra at jorden snurrer rundt sin egen akse (som tar ett døgn).
+
+Og det aller fineste bonusresultatet i Taylor 3.5 er at rotasjonsloven **om massesenteret**:
+
+$$
+\dot{\mathbf{L}}\text{ (om CM)} = \boldsymbol{\Gamma}^{\text{ext}}\text{ (om CM)}
+$$
+
+**alltid gjelder – selv når massesenteret akselererer!** (For eksempel for et hjul som ruller akselererende nedover et skråplan.) For et helt tilfeldig annet punkt som akselererer, fungerer ikke denne enkle ligningen uten fiktive krefter – men **massesenteret** er magisk og holder ligningen helt ren.
+
+---
+
+## Hurtigoppsummering
+
+| Begrep / Lov | Formel | Enkel tolkning |
+| :--- | :--- | :--- |
+| **Statisk likevekt** | $\sum \mathbf{F}^{\text{ext}} = \mathbf{0}$ og $\sum \boldsymbol{\Gamma}^{\text{ext}} = \mathbf{0}$ | Verken forflytning eller rotasjon; når $\sum \mathbf{F} = \mathbf{0}$, kan du velge origo der en ukjent kraft virker! |
+| **Kraftmoment (Torque)** | $\boldsymbol{\Gamma} = \mathbf{r} \times \mathbf{F}$ *(også kalt $\boldsymbol{\tau}$)* | Vridningsevnen til en kraft målt fra origo $O$ |
+| **Dreieimpuls (1 partikkel)** | $\boldsymbol{\ell} = \mathbf{r} \times \mathbf{p}$, $\quad \dot{\boldsymbol{\ell}} = \boldsymbol{\Gamma}$ | Rotasjons-tvillingen til $\mathbf{p}$ og $\dot{\mathbf{p}} = \mathbf{F}$ |
+| **Sentralkraft & Keplers 2. lov** | $\mathbf{F} \parallel \mathbf{r} \implies \boldsymbol{\Gamma} = \mathbf{0} \implies \frac{dA}{dt} = \frac{\ell}{2m}$ | Sentralkrefter gir null kraftmoment, flat bane og konstant arealhastighet |
+| **Total dreieimpuls ($N$ partikler)** | $\mathbf{L} = \sum \mathbf{r}_\alpha \times \mathbf{p}_\alpha$, $\quad \dot{\mathbf{L}} = \boldsymbol{\Gamma}^{\text{ext}}$ | Indre kraftmomenter kansellerer pga. N3L **og** sentralkrefter |
+| **Bevaring av dreieimpuls** | $\boldsymbol{\Gamma}^{\text{ext}} = \mathbf{0} \implies \mathbf{L} = \text{konstant}$ | Ingen ytre kraftmoment gir uendret total dreieimpuls |
+| **Oppsplitting via massesenter (CM)** | $\mathbf{L} = \mathbf{R} \times \mathbf{P} + \mathbf{L}_{\text{om CM}}$ | Total dreieimpuls = banebevegelse til CM + rotasjon rundt CM; $\dot{\mathbf{L}}_{\text{CM}} = \boldsymbol{\Gamma}^{\text{ext}}_{\text{CM}}$ gjelder selv når CM akselererer |
+
+---
+
+[← Forrige: Del 2 – Differensialligninger, inertialsystemer og bevaring av bevegelsesmengde](klassisk-mekanikk-forberedelse-2.qmd) | [Tilbake til Klassisk mekanikk (FYS1105)](fys1105.qmd) | [Tilbake til Fagene mine](fag.qmd)
