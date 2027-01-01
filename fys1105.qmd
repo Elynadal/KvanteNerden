@@ -11,7 +11,34 @@ Her samler jeg notater, utledninger og intuisjon fra FYS1105.
 
 ## Hva emnet handler om
 
-*(Kommer snart – oversikt over pensum og viktige sammenhenger.)*
+FYS1105 tar klassisk mekanikk et stort steg videre fra grunnleggende Newton-fysikk og viser hvordan både enkle og svært komplekse fysiske systemer kan beskrives med kraftige, elegante prinsipper – fra broer i ro og planeter i bane til roterende referansesystemer, kaos, væskestrømmer og selve broen over til moderne kvantefysikk: **Lagrange- og Hamilton-mekanikk**.
+
+Samtidig knytter emnet analytisk matematikk tett sammen med **numerisk simulering**, slik at man både kan løse systemer for hånd der det finnes eksakte løsninger, og utforske mer realistiske og kaotiske systemer på datamaskin.
+
+### De fem hovedpilarene i emnet
+
+| Hovedtema | Hva vi jobber med |
+| :--- | :--- |
+| **Statikk, rotasjon og tyngdekraft** | Kraftmoment og enkel statikk, rotasjonsbevegelse for stive legemer (treghetsmoment og spinn), tolegemeproblemer, sentralkrefter og Keplers lover. |
+| **Svingninger, kaos og referansesystemer** | Rekkeutvikling i potensialbrønner for å finne frekvens og periode, kaotiske dynamiske systemer (med numerisk integrasjon), samt akselererende og roterende referansesystemer med pseudokrefter som Coriolis- og sentrifugalkraft. |
+| **Analytisk mekanikk (Lagrange & Hamilton)** | Minste virknings prinsipp, Euler–Lagrange-ligningene for systemer med og uten føringer, det viktigste i Hamilton-mekanikk, og sammenligning mellom numeriske simuleringer og analytiske løsninger. |
+| **Vektorfelter og vektoranalyse** | Fysiske, koordinatuavhengige tolkninger av gradient, divergens og curl, samt hovedsetningene Stokes' teorem og divergensteoremet. |
+| **Kontinuumsmekanikk (fluider og faste stoffer)** | Grunnleggende ligninger i fluidmekanikk og viskositet, i tillegg til spenning og deformasjon i faste stoffer. |
+
+::: {.callout-note title="Fullstendige læringsmål – etter å ha fullført emnet skal jeg kunne…" collapse="true"}
+
+- **Statikk og kraftmoment:** Bruke definisjonen av kraftmoment og elementær statikk til å analysere enkle statiske problemer.
+- **Rotasjon av stive legemer:** Beskrive rotasjonsbevegelsen til et stivt legeme ved hjelp av kraftmoment, treghetsmoment og spinn (dreieimpuls), og løse bevegelsesligningene i spesielle tilfeller.
+- **Tolegemeproblemer og gravitasjon:** Analysere tolegemeproblemer og sentralkrefter, og kjenne Keplers lover og gravitasjonelt vekselvirkende systemer.
+- **Kaos og numerikk:** Kvalitativt beskrive egenskaper til kaotiske dynamiske systemer, og simulere oppførselen til et slikt system ved bruk av numeriske integrasjonsmetoder.
+- **Svingninger i potensialbrønner:** Bruke rekkeutvikling (Taylorpolynomer) til å forutsi oscillerende oppførsel i potensialbrønner, og finne parametrene som beskriver frekvens og periode til oscillasjonene.
+- **Ikke-inertielle referansesystemer:** Skifte mellom ulike referansesystemer – inkludert roterende og akselererende systemer – og utlede effekten av pseudokrefter som Coriolis- og sentrifugalkrefter.
+- **Lagrange- og Hamilton-mekanikk:** Forklare og bruke Lagrange-mekanikk for systemer med og uten føringer, i tillegg til det mest sentrale innen Hamilton-mekanikk.
+- **Euler–Lagrange i praksis:** Bruke Euler–Lagrange-ligningene og minste virknings prinsipp til å utlede bevegelsesligningene til komplekse systemer, numerisk simulere et slikt system og sammenligne med analytisk løsning i et regime hvor den eksisterer.
+- **Vektorfelter og vektoranalyse:** Beskrive og bruke de koordinatuavhengige, fysiske tolkningene av divergens, gradient og curl, samt forstå innholdet i og bruke Stokes' teorem og divergensteoremet.
+- **Fluider og faste stoffer:** Beskrive og bruke de grunnleggende ligningene i fluidmekanikk, samt begrepene viskositet, deformasjon og spenning i faste stoffer.
+
+:::
 
 ---
 
