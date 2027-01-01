@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss  xmlns:atom="http://www.w3.org/2005/Atom" 
+      xmlns:media="http://search.yahoo.com/mrss/" 
+      xmlns:content="http://purl.org/rss/1.0/modules/content/" 
+      xmlns:dc="http://purl.org/dc/elements/1.1/" 
+      version="2.0">
+<channel>
+<title>KvanteNerden</title>
+<link>https://kvantenerden.no/blogg.html</link>
+<atom:link href="https://kvantenerden.no/blogg.xml" rel="self" type="application/rss+xml"/>
+<description>Kvantebloggen – små og store aha-øyeblikk, studiehverdag, realfag og nerdete digresjoner på veien mot en bachelor i kvanteteknologi.</description>
+<image>
+<url>https://kvantenerden.no/images/blogg-forside.jpg</url>
+<title>KvanteNerden</title>
+<link>https://kvantenerden.no/blogg.html</link>
+<height>81</height>
+<width>144</width>
+</image>
+<generator>quarto-1.11.10</generator>
+<lastBuildDate>Tue, 29 Dec 2026 23:00:00 GMT</lastBuildDate>
+<item>
+  <title>Siden er oppe og går</title>
+  <dc:creator>KvanteNerden </dc:creator>
+  <link>https://kvantenerden.no/posts/andre-innlegg.html</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p>Nå har jeg fått nettsiden KvanteNerden opp og jeg tror alt fungerer.</p>
+<p>Jeg er veldig fornøyd med hvordan det har blitt. Gemini har hjulpet meg hvert steg på veien.</p>
+<p>Akkurat nå er det tre uker til studiene starter og jeg må begynne å forberede meg, særlig til klassisk mekanikk. Jeg tror jeg repeterer litt fra Fys1100 Mekanikk og modellering. På den måten er jeg litt forberedt.</p>
+
+
+
+ ]]></description>
+  <category>Studiehverdag</category>
+  <category>Oppstart</category>
+  <guid>https://kvantenerden.no/posts/andre-innlegg.html</guid>
+  <pubDate>Tue, 29 Dec 2026 23:00:00 GMT</pubDate>
+  <media:content url="https://kvantenerden.no/images/blogg-forside.jpg" medium="image" type="image/jpeg" height="81" width="144"/>
+</item>
+<item>
+  <title>Velkommen til KvanteNerden</title>
+  <dc:creator>KvanteNerden </dc:creator>
+  <link>https://kvantenerden.no/posts/forste-innlegg.html</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p>Her starter reisen! Jeg har ikke kommet til de rene kvantefagene ennå, men grunnmuren bygges steg for steg.</p>
+<p>En av de kuleste ligningene jeg gleder meg til å forstå helt til bunns, er Schrödinger-ligningen:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Chat%7BH%7D%5Cpsi%20=%20E%5Cpsi"></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Hvorfor denne siden finnes
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Å forklare det man lærer med egne ord er en av de beste måtene å faktisk forstå faget på.</p>
+</div>
+</div>
+
+
+
+ ]]></description>
+  <category>Studiehverdag</category>
+  <category>Oppstart</category>
+  <guid>https://kvantenerden.no/posts/forste-innlegg.html</guid>
+  <pubDate>Sun, 27 Dec 2026 23:00:00 GMT</pubDate>
+  <media:content url="https://kvantenerden.no/images/blogg-forside.jpg" medium="image" type="image/jpeg" height="81" width="144"/>
+</item>
+</channel>
+</rss>

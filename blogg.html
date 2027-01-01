@@ -89,7 +89,7 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-date','listing-title','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      valueNames: ['listing-date','listing-reading-time','listing-title','listing-categories','listing-description',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
       
       searchColumns: ["listing-date","listing-title","listing-author","listing-image","listing-description","listing-categories"],
     };
@@ -149,7 +149,7 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="styles.css">
-<meta property="og:title" content="Kvantebloggen – KvanteNerden">
+<link rel="alternate" type="application/rss+xml" title="KvanteNerden" href="blogg.xml" data-external="1"><meta property="og:title" content="Kvantebloggen – KvanteNerden">
 <meta property="og:description" content="Kvantebloggen – små og store aha-øyeblikk, studiehverdag, realfag og nerdete digresjoner på veien mot en bachelor i kvanteteknologi.">
 <meta property="og:image" content="https://kvantenerden.no/images/blogg-forside.jpg">
 <meta property="og:site_name" content="KvanteNerden">
@@ -462,6 +462,12 @@ window.Quarto = {
 
 
 <div class="quarto-listing quarto-listing-container-default" id="listing-listing">
+<div class="listing-actions-group">
+    <div class="input-group input-group-sm quarto-listing-filter">
+      <span class="input-group-text"><i class="bi bi-search"></i></span>
+      <input type="text" class="search form-control" placeholder="Filter">
+    </div>
+</div>
 <div class="list quarto-listing-default">
 <div class="quarto-post image-right" data-index="0" data-categories="U3R1ZGllaHZlcmRhZyUyQ09wcHN0YXJ0" data-listing-date-sort="1798585200000" data-listing-file-modified-sort="1798815226167" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="66">
 <div class="body">
@@ -486,6 +492,7 @@ window.Quarto = {
 <div class="listing-date">
 30.12.2026
 </div>
+<div class="listing-reading-time">1 min</div>
 </a>
 </div>
 </div>
@@ -512,6 +519,7 @@ window.Quarto = {
 <div class="listing-date">
 28.12.2026
 </div>
+<div class="listing-reading-time">1 min</div>
 </a>
 </div>
 </div>
