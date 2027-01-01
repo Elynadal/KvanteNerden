@@ -8,12 +8,60 @@ image-alt: "Humoristisk illustrasjon av en 1D transvers Ising-kjede med spinn-fi
 ![](images/ising-modellen.jpg){fig-alt="Humoristisk illustrasjon av en 1D transvers Ising-kjede der små spinn-figurer forsøker å stå på linje i ferromagnetisk orden (J > 0) mens en stor kobberspole skyter ut et transversalt felt hx som skaper superposisjon, kvantefluktuasjoner og kvantefaseovergang til kaos" width="100%"}
 
 ::: {.callout-note appearance="simple"}
-**Om prosjektet og arbeidsmåten:** Jeg deltar på prøveforskning (forskningserfaring) med den transverse Ising-modellen, og jeg er helt i startfasen – jeg kan faktisk ikke disse tingene ennå. Derfor bruker jeg KI (Gemini og Claude) aktivt som studiepartner for å forstå stoffet steg for steg. Den enkle forklaringen rett nedenfor er skrevet av Gemini på bestilling fra meg, både som et oversiktskart uten formler for meg selv og for deg som er nysgjerrig på hva modellen egentlig handler om.
+**Om prosjektet og arbeidsmåten:** Jeg deltar på prøveforskning (forskningserfaring) med den transverse Ising-modellen, og jeg er helt i startfasen – jeg kan faktisk ikke disse tingene ennå. Derfor bruker jeg KI (Gemini og Claude) aktivt som studiepartner for å forstå stoffet steg for steg. Den enkle forklaringen lenger ned på denne siden er skrevet av Gemini på bestilling fra meg, både som et oversiktskart uten formler for meg selv og for deg som er nysgjerrig på hva modellen egentlig handler om.
+:::
+
+## Utforsk prosjektet
+
+Her kan du velge inngangen som passer deg best – start med den enkle forklaringen helt uten formler rett under, eller hopp direkte til matematikken og Python-simuleringene:
+
+::: {.forside-kort-grid}
+
+::: {.forside-kort}
+[Del 1 · Helt uten formler]{.kort-tag}
+
+[Tautrekking i kvanteverden](#tautrekking){.kort-tittel}
+
+En enkel og billedlig forklaring av den transverse Ising-modellen – om spinn som små kompassnåler, naboeffekt, sidevind, superposisjon og kvantefaseovergang.
+
+[Les her på siden ↓](#tautrekking){.kort-knapp}
+:::
+
+::: {.forside-kort}
+[Del 2 · Teori og lineær algebra]{.kort-tag}
+
+[Fra lineær algebra til Hamilton-matrisen](ising-modellen-forberedelse.qmd){.kort-tittel}
+
+Steg-for-steg-gjennomgang av spinn-vektorer, Hamilton-operatoren, Pauli-matriser, Kronecker-produkter og de fire egenverdiene for to spinn.
+
+[Åpne forberedelsen →](ising-modellen-forberedelse.qmd){.kort-knapp}
+:::
+
+::: {.forside-kort}
+[Del 3 · Python og grafer]{.kort-tag}
+
+[Plotting og analyse for to spinn](ising-modellen-plotting.qmd){.kort-tittel}
+
+Python-kode, grafer og analyse av egenverdiene $\lambda$ og grunntilstandens egenvektor når magnetfeltet $g$ varierer for $J = +1$ og $J = -1$.
+
+[Åpne plottingen →](ising-modellen-plotting.qmd){.kort-knapp}
+:::
+
+::: {.forside-kort}
+[Del 4 · Kommer snart]{.kort-tag .kort-tag-snart}
+
+[Flere spinn ($N = 8$) og faseoverganger](#oversikt-over-stegene){.kort-tittel}
+
+Videre utforskning av større spinnkjeder, hvordan den skarpe kvantefaseovergangen vokser frem, og egne observasjoner underveis i prøveforskningen.
+
+[Se planen nederst ↓](#oversikt-over-stegene){.kort-knapp}
+:::
+
 :::
 
 ---
 
-## Tautrekking i kvanteverden – helt uten formler
+## Tautrekking i kvanteverden – helt uten formler {#tautrekking}
 
 Når man åpner en lærebok eller en fagside om kvantefysikk, møter man fort en vegg av matriser, greske bokstaver og kodelinjer. Det kan se skremmende ut ved første øyekast – og det er lett å få inntrykk av at temaet bare er tilgjengelig for folk som allerede har studert fysikk i årevis.
 
@@ -84,13 +132,9 @@ Neste gang ordene «den én-dimensjonale transverse Ising-modellen» dukker opp,
 
 ---
 
-## Målet med prosjektet
+## Målet med prosjektet og modellen i én formel
 
-*(Kommer snart – kort beskrivelse av hva jeg utforsker og hvordan jeg modellerer systemet.)*
-
----
-
-## Teori og modell
+*(Målet med prosjektet kommer snart – en kort beskrivelse av hva jeg utforsker og hvordan jeg modellerer systemet.)*
 
 Når man oversetter tautrekkingen over fra ord til matematikk, samles hele modellen i **Hamilton-operatoren** for en 1D transvers Ising-modell:
 
@@ -98,24 +142,17 @@ $$
 \hat{H} = -J \sum_{i} \hat{\sigma}_i^z \hat{\sigma}_{i+1}^z - h \sum_{i} \hat{\sigma}_i^x
 $$
 
-Er du nysgjerrig på hva disse symbolene faktisk betyr i praksis – helt uten forkunnskaper i kvantefysikk? Sammen med KI som studiepartner har jeg samlet en steg-for-steg-gjennomgang som bygger opp modellen fra ren lineær algebra (spinn-vektorer, Hamilton-operatoren, Pauli-matriser, Kronecker-produkter og de fire egenverdiene for to spinn):
-
-**[Gå til forberedelsen: Fra lineær algebra til Hamilton-matrisen og egenverdier →](ising-modellen-forberedelse.qmd)**
+Det første leddet ($-J \sum \hat{\sigma}_i^z \hat{\sigma}_{i+1}^z$) er **naboeffekten** (gruppepresset), og det andre leddet ($-h \sum \hat{\sigma}_i^x$) er **sidevinden**! Vil du se hvordan denne formelen faktisk regnes ut med vanlige matriser og simuleres i Python, kan du hoppe rett videre via lenkene nedenfor.
 
 ---
 
-## Logg og simuleringer
+## Oversikt over stegene i prosjektet {#oversikt-over-stegene}
 
-Når matematikken for to spinn er på plass, er neste steg å la Python løse egenverdiproblemet for mange ulike verdier av magnetfeltet $g$ og visualisere resultatene. Her finner du koden, grafene og analysen av både egenverdiene $\lambda$ og grunntilstandens egenvektor for $J = +1$ og $J = -1$:
-
-**[Gå til plottingen: Egenverdier, egenvektorer og grafanalyse for to spinn →](ising-modellen-plotting.qmd)**
-
-### Oversikt over stegene i prosjektet
-
-- [Forberedelse: Spinn, Pauli-matriser, tensorprodukt og egenverdier](ising-modellen-forberedelse.qmd)
-- [Plottingen: Python-simulering, grafer og analyse for to spinn ($J = +1$ vs. $J = -1$)](ising-modellen-plotting.qmd)
-- Videre utforskning: Flere spinn ($N = 8$) og observasjoner av kvantefaseoverganger
+- **Del 1:** [Tautrekking i kvanteverden – enkel forklaring uten formler](#tautrekking) *(på denne siden)*
+- **Del 2:** [Forberedelse: Fra lineær algebra til Hamilton-matrisen, Pauli-matriser, tensorprodukt og egenverdier →](ising-modellen-forberedelse.qmd)
+- **Del 3:** [Plottingen: Python-simulering, grafer og analyse for to spinn ($J = +1$ vs. $J = -1$) →](ising-modellen-plotting.qmd)
+- **Del 4:** Videre utforskning: Flere spinn ($N = 8$) og observasjoner av kvantefaseoverganger *(kommer)*
 
 ---
 
-[← Tilbake til Fagene mine](fag.qmd)
+[← Tilbake til Fagene mine](fag.qmd) | [↑ Til toppen av siden](#)
