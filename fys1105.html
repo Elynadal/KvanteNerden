@@ -318,7 +318,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">På denne siden</h2>
    
   <ul>
-  <li><a href="#hva-emnet-handler-om" id="toc-hva-emnet-handler-om" class="nav-link active" data-scroll-target="#hva-emnet-handler-om">Hva emnet handler om</a></li>
+  <li><a href="#hva-emnet-handler-om" id="toc-hva-emnet-handler-om" class="nav-link active" data-scroll-target="#hva-emnet-handler-om">Hva emnet handler om</a>
+  <ul class="collapse">
+  <li><a href="#de-fem-hovedpilarene-i-emnet" id="toc-de-fem-hovedpilarene-i-emnet" class="nav-link" data-scroll-target="#de-fem-hovedpilarene-i-emnet">De fem hovedpilarene i emnet</a></li>
+  </ul></li>
   <li><a href="#forberedelse-til-faget" id="toc-forberedelse-til-faget" class="nav-link" data-scroll-target="#forberedelse-til-faget">Forberedelse til faget</a></li>
   <li><a href="#sentrale-temaer-og-notater" id="toc-sentrale-temaer-og-notater" class="nav-link" data-scroll-target="#sentrale-temaer-og-notater">Sentrale temaer og notater</a></li>
   </ul>
@@ -356,8 +359,73 @@ ul.task-list li input[type="checkbox"] {
 <p>Her samler jeg notater, utledninger og intuisjon fra FYS1105.</p>
 <section id="hva-emnet-handler-om" class="level2">
 <h2 class="anchored" data-anchor-id="hva-emnet-handler-om">Hva emnet handler om</h2>
-<p><em>(Kommer snart – oversikt over pensum og viktige sammenhenger.)</em></p>
+<p>FYS1105 tar klassisk mekanikk et stort steg videre fra grunnleggende Newton-fysikk og viser hvordan både enkle og svært komplekse fysiske systemer kan beskrives med kraftige, elegante prinsipper – fra broer i ro og planeter i bane til roterende referansesystemer, kaos, væskestrømmer og selve broen over til moderne kvantefysikk: <strong>Lagrange- og Hamilton-mekanikk</strong>.</p>
+<p>Samtidig knytter emnet analytisk matematikk tett sammen med <strong>numerisk simulering</strong>, slik at man både kan løse systemer for hånd der det finnes eksakte løsninger, og utforske mer realistiske og kaotiske systemer på datamaskin.</p>
+<section id="de-fem-hovedpilarene-i-emnet" class="level3">
+<h3 class="anchored" data-anchor-id="de-fem-hovedpilarene-i-emnet">De fem hovedpilarene i emnet</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Hovedtema</th>
+<th style="text-align: left;">Hva vi jobber med</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Statikk, rotasjon og tyngdekraft</strong></td>
+<td style="text-align: left;">Kraftmoment og enkel statikk, rotasjonsbevegelse for stive legemer (treghetsmoment og spinn), tolegemeproblemer, sentralkrefter og Keplers lover.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Svingninger, kaos og referansesystemer</strong></td>
+<td style="text-align: left;">Rekkeutvikling i potensialbrønner for å finne frekvens og periode, kaotiske dynamiske systemer (med numerisk integrasjon), samt akselererende og roterende referansesystemer med pseudokrefter som Coriolis- og sentrifugalkraft.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Analytisk mekanikk (Lagrange &amp; Hamilton)</strong></td>
+<td style="text-align: left;">Minste virknings prinsipp, Euler–Lagrange-ligningene for systemer med og uten føringer, det viktigste i Hamilton-mekanikk, og sammenligning mellom numeriske simuleringer og analytiske løsninger.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Vektorfelter og vektoranalyse</strong></td>
+<td style="text-align: left;">Fysiske, koordinatuavhengige tolkninger av gradient, divergens og curl, samt hovedsetningene Stokes’ teorem og divergensteoremet.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Kontinuumsmekanikk (fluider og faste stoffer)</strong></td>
+<td style="text-align: left;">Grunnleggende ligninger i fluidmekanikk og viskositet, i tillegg til spenning og deformasjon i faste stoffer.</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Fullstendige læringsmål – etter å ha fullført emnet skal jeg kunne…
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Statikk og kraftmoment:</strong> Bruke definisjonen av kraftmoment og elementær statikk til å analysere enkle statiske problemer.</li>
+<li><strong>Rotasjon av stive legemer:</strong> Beskrive rotasjonsbevegelsen til et stivt legeme ved hjelp av kraftmoment, treghetsmoment og spinn (dreieimpuls), og løse bevegelsesligningene i spesielle tilfeller.</li>
+<li><strong>Tolegemeproblemer og gravitasjon:</strong> Analysere tolegemeproblemer og sentralkrefter, og kjenne Keplers lover og gravitasjonelt vekselvirkende systemer.</li>
+<li><strong>Kaos og numerikk:</strong> Kvalitativt beskrive egenskaper til kaotiske dynamiske systemer, og simulere oppførselen til et slikt system ved bruk av numeriske integrasjonsmetoder.</li>
+<li><strong>Svingninger i potensialbrønner:</strong> Bruke rekkeutvikling (Taylorpolynomer) til å forutsi oscillerende oppførsel i potensialbrønner, og finne parametrene som beskriver frekvens og periode til oscillasjonene.</li>
+<li><strong>Ikke-inertielle referansesystemer:</strong> Skifte mellom ulike referansesystemer – inkludert roterende og akselererende systemer – og utlede effekten av pseudokrefter som Coriolis- og sentrifugalkrefter.</li>
+<li><strong>Lagrange- og Hamilton-mekanikk:</strong> Forklare og bruke Lagrange-mekanikk for systemer med og uten føringer, i tillegg til det mest sentrale innen Hamilton-mekanikk.</li>
+<li><strong>Euler–Lagrange i praksis:</strong> Bruke Euler–Lagrange-ligningene og minste virknings prinsipp til å utlede bevegelsesligningene til komplekse systemer, numerisk simulere et slikt system og sammenligne med analytisk løsning i et regime hvor den eksisterer.</li>
+<li><strong>Vektorfelter og vektoranalyse:</strong> Beskrive og bruke de koordinatuavhengige, fysiske tolkningene av divergens, gradient og curl, samt forstå innholdet i og bruke Stokes’ teorem og divergensteoremet.</li>
+<li><strong>Fluider og faste stoffer:</strong> Beskrive og bruke de grunnleggende ligningene i fluidmekanikk, samt begrepene viskositet, deformasjon og spenning i faste stoffer.</li>
+</ul>
+</div>
+</div>
+</div>
 <hr>
+</section>
 </section>
 <section id="forberedelse-til-faget" class="level2">
 <h2 class="anchored" data-anchor-id="forberedelse-til-faget">Forberedelse til faget</h2>
