@@ -98,8 +98,13 @@ Hvorfor klassisk mekanikk er viktig, seks-stegs-strategien for problemløsning, 
 - [Forberedelse – Del 2: Differensialligninger, inertialsystemer og bevaring av bevegelsesmengde](klassisk-mekanikk-forberedelse-2.qmd)
 - [Forberedelse – Del 3: Kartesiske og polare koordinater og skateboardet i half-pipen (Taylor 1.6–1.7)](klassisk-mekanikk-polarkoordinater.qmd)
 - [Forberedelse til første forelesning: Strategi, statikk og dreieimpuls (Taylor 3.4–3.5)](klassisk-mekanikk-forberedelse-forste-forelesning.qmd)
-- Lagrange-mekanikk *(kommer)*
-- Hamilton-formalisme og svingninger *(kommer)*
+- Rotasjon av stive legemer og treghetsmoment *(kommer)*
+- Tolegemeproblemer, sentralkrefter og Keplers lover *(kommer)*
+- Svingninger i potensialbrønner, rekkeutvikling og kaos *(kommer)*
+- Ikke-inertielle referansesystemer, Coriolis- og sentrifugalkrefter *(kommer)*
+- Minste virknings prinsipp, Lagrange- og Hamilton-mekanikk *(kommer)*
+- Vektoranalyse: gradient, divergens, curl, Stokes' og divergensteoremet *(kommer)*
+- Fluidmekanikk, viskositet og faste stoffer *(kommer)*
 
 ---
 
