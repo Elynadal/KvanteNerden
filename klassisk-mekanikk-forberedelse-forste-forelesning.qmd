@@ -306,4 +306,4 @@ $$
 
 ---
 
-[← Del 2 – Differensialligninger, inertialsystemer og bevaring av bevegelsesmengde](klassisk-mekanikk-forberedelse-2.qmd) | [Tilbake til Klassisk mekanikk (FYS1105)](fys1105.qmd) | [Tilbake til Fagene mine](fag.qmd)
+[← Forrige: Del 3 – Kartesiske og polare koordinater](klassisk-mekanikk-polarkoordinater.qmd) | [Tilbake til Klassisk mekanikk (FYS1105)](fys1105.qmd) | [Tilbake til Fagene mine](fag.qmd)

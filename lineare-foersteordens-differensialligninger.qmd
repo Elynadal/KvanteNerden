@@ -1,6 +1,6 @@
 ---
 title: "Differensialligninger – Del 2: Lineære førsteordens differensialligninger"
-description: "En pedagogisk steg-for-steg-gjennomgang av lineære førsteordens differensialligninger: overgangen fra separable ligninger, standardform, homogen vs. inhomogen, fem-stegs-oppskriften med integrerende faktor, gyldighetsintervall og flere fullt utregnede oppgaver."
+description: "En pedagogisk steg-for-steg-gjennomgang av lineære førsteordens differensialligninger: overgangen fra separable ligninger, standardform, homogen vs. inhomogen, fem-stegs-oppskriften med integrerende faktor, gyldighetsintervall og seks fullt utregnede oppgaver."
 image: images/diff-likning-del2-bilde.jpg
 image-alt: "Fantasikart over reisen gjennom lineære førsteordens differensialligninger med Standardformens port, Fortegnsvokteren, Alkymistens tårn for integrerende faktor, Produktregelbroen, Integrasjonsportalen og gyldighetsintervallene for Oppgave 1 og 2."
 ---
@@ -742,8 +742,6 @@ $$
 $$
 
 *(Når oppgaven i tillegg avgrenser området til $0 \le x < \frac{\pi}{2}$, ser vi nøyaktig hvorfor endepunktet $x = \frac{\pi}{2}$ ikke kan tas med.)*
-
----
 
 ---
 

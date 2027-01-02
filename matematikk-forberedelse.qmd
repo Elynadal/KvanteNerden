@@ -49,6 +49,7 @@ Standardform, homogen vs. inhomogen, integrerende faktor, tabellmetoden, ILATE, 
 
 ::: {.forside-kort}
 ![](images/diff-likning-del3-bilde.jpg){fig-alt="Fantasikart over reisen gjennom andreordens differensialligninger med reelle røtter, fra Inngangsporten og Karakteristiske Forvandlings-Smien via Diskriminantpasset til to ulike reelle røtter, dobbeltrot, Startbetingelsenes Borg og Den Partikulære Havn." class="kort-bilde"}
+
 [Del 3 · Intro & oversikt]{.kort-tag}
 
 [Andreordens differensialligninger (reelle løsninger)](andreordens-differensialligninger-reelle-losninger-intro.qmd){.kort-tittel}

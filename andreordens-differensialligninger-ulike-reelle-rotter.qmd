@@ -1,6 +1,6 @@
 ---
 title: "Andreordens homogene differensialligninger – Ulike reelle røtter"
-description: "Steg-for-steg-gjennomgang av andreordens lineære homogene differensialligninger med konstante koeffisienter og ulike reelle røtter: terminologi, superposisjonsprinsippet, beviset for den karakteristiske ligningen og fem fullt utregnede eksempler – inkludert brøkrøtter, manglende $y'$-ledd og irrasjonelle røtter."
+description: "Steg-for-steg-gjennomgang av andreordens lineære homogene differensialligninger med konstante koeffisienter og ulike reelle røtter: terminologi, superposisjonsprinsippet, beviset for den karakteristiske ligningen og fem fullt utregnede eksempler – inkludert brøkrøtter, manglende y'-ledd og irrasjonelle røtter."
 image: images/andreordens-ulike-reelle-rotter.jpg
 image-alt: "Mørk krittavle-oversikt over andreordens homogene differensialligninger med ulike reelle røtter i seks ruter: definisjon, karakteristisk ligning, diskriminant, superposisjon, gjennomregnet eksempel og startverdiproblem."
 ---

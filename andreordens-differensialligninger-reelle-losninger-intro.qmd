@@ -598,8 +598,8 @@ Det er nettopp denne balansen ingeniører regner seg frem til når de designer s
 
 ## Egne oppgaver fra CalcWorkshop
 
-*(Klar for påfyll! Etter hvert som jeg jobber meg gjennom oppgavene og eksemplene hos CalcWorkshop, fyller jeg på med egne fullt utregnede gjennomganger her.)*
-
+ [Ulike reelle røtter (CalcWorkshop-oppgaver) →](andreordens-differensialligninger-ulike-reelle-rotter.qmd) 
+ 
 ---
 
 ## Hurtigoppsummering – andreordens homogene ligninger (reelle røtter)
@@ -617,4 +617,4 @@ Det er nettopp denne balansen ingeniører regner seg frem til når de designer s
 
 ---
 
-[← Forrige: Del 2 – Lineære førsteordens differensialligninger](lineare-foersteordens-differensialligninger.qmd) | - **[Andreordens homogene ligninger: Ulike reelle røtter (CalcWorkshop-notater og oppgaver) →](andreordens-differensialligninger-ulike-reelle-rotter.qmd) | - **[Tilbake til Matematikkforberedelse](matematikk-forberedelse.qmd) | - [Tilbake til Fagene mine](fag.qmd) 
+[← Forrige: Del 2 – Lineære førsteordens differensialligninger](lineare-foersteordens-differensialligninger.qmd) | [Neste: Ulike reelle røtter (CalcWorkshop-oppgaver) →](andreordens-differensialligninger-ulike-reelle-rotter.qmd) | [Tilbake til Matematikkforberedelse](matematikk-forberedelse.qmd)

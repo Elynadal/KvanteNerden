@@ -193,4 +193,4 @@ Tenk tilbake på deg og vennen din på skøyteisen (der friksjonen er nesten nul
 
 ---
 
-[← Forrige: Del 1 – Vektorer, derivasjon og Newtons lover](klassisk-mekanikk-forberedelse.qmd) | [Tilbake til Klassisk mekanikk (FYS1105)](fys1105.qmd) | [Fagene mine](fag.qmd)
+[← Forrige: Del 1 – Vektorer, derivasjon og Newtons lover](klassisk-mekanikk-forberedelse.qmd) | [Neste: Del 3 – Kartesiske og polare koordinater →](klassisk-mekanikk-polarkoordinater.qmd) | [Tilbake til Klassisk mekanikk (FYS1105)](fys1105.qmd)
