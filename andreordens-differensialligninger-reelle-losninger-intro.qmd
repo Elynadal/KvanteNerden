@@ -1,9 +1,10 @@
 ---
 title: "Differensialligninger – Del 3: Introduksjon til andreordens homogene ligninger med reelle røtter"
 description: "En pedagogisk og visuell innføring i andreordens lineære homogene differensialligninger med konstante koeffisienter og reelle røtter: karakteristisk ligning, superposisjon, to ulike reelle røtter, dobbeltrot med bevis for x-leddet, fem utregnede eksempler og direkte kobling til dempede svingninger i fysikk."
-image: images/difflikning-bilde.jpg
-image-alt: "Krittavle i et lyst studierom med formler og grafer for Taylorpolynomer, differensialligninger, retningsfelt og integrasjon."
+image: images/diff-likning-del3-bilde.jpg
+image-alt: "Fantasikart over reisen gjennom andreordens differensialligninger med reelle røtter, fra Inngangsporten og Karakteristiske Forvandlings-Smien via Diskriminantpasset til to ulike reelle røtter, dobbeltrot og Startbetingelsenes Borg."
 ---
+![](images/diff-likning-del3-bilde.jpg){fig-alt="Fantasikart over reisen gjennom andreordens differensialligninger med reelle røtter, fra Inngangsporten ay'' + by' + cy = 0, Gjetningsskogen y = e^(rt) og Karakteristiske Forvandlings-Smien ar^2 + br + c = 0, via Diskriminantpasset til Tilfelle 1 (to ulike reelle røtter) og Tilfelle 2 (dobbeltrot med t-broen), videre over Superposisjonens Bro til Startbetingelsenes Borg og Den Partikulære Havn." width="100%"}
 
 ::: {.callout-note appearance="simple"}
 **Om kilder og arbeidsmåte:** Dette er min forberedelse og begrepskart for andreordens differensialligninger før jeg jobber meg videre gjennom oppgavene hos [CalcWorkshop](https://calcworkshop.com/){target="_blank"}. Her bygger jeg først intuisjonen og hovedreglene for **reelle røtter** steg for steg sammen med Gemini – og fyller på med flere egne oppgaver etter hvert.
@@ -616,4 +617,4 @@ Det er nettopp denne balansen ingeniører regner seg frem til når de designer s
 
 ---
 
-[← Forrige: Del 2 – Lineære førsteordens differensialligninger](lineare-foersteordens-differensialligninger.qmd) | [Tilbake til Matematikkforberedelse](matematikk-forberedelse.qmd) | [Tilbake til Fagene mine](fag.qmd)
+[← Forrige: Del 2 – Lineære førsteordens differensialligninger](lineare-foersteordens-differensialligninger.qmd) | - **[Andreordens homogene ligninger: Ulike reelle røtter (CalcWorkshop-notater og oppgaver) →](andreordens-differensialligninger-ulike-reelle-rotter.qmd) | - **[Tilbake til Matematikkforberedelse](matematikk-forberedelse.qmd) | - [Tilbake til Fagene mine](fag.qmd) 

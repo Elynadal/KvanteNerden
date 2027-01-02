@@ -1187,5 +1187,4 @@ Figuren under viser den faktiske grafen til løsningen vår. Legg merke til hvor
 | **Siste finpuss (Steg 5)** | Del alle ledd på $\mu(x)$ | Rydd frem den eksplisitte løsningen $y(x)$ helt alene – husk å dele **også $+C$-leddet** på $\mu(x)$ (f.eks. $\frac{C}{e^{-2x}} = Ce^{2x}$)! |
 
 ---
-
-[← Tilbake til Del 1: Separable differensialligninger](diffligning-forberedelse.qmd) | [Tilbake til Matematikkforberedelse](matematikk-forberedelse.qmd) | [Tilbake til Fagene mine](fag.qmd)
+[← Forrige: Del 1 – Separable differensialligninger](diffligning-forberedelse.qmd) | [Neste: Del 3 – Introduksjon til andreordens differensialligninger (reelle røtter) →](andreordens-differensialligninger-reelle-losninger-intro.qmd) | [Tilbake til Matematikkforberedelse](matematikk-forberedelse.qmd)

@@ -1,8 +1,8 @@
 ---
 title: "Matematikkforberedelse"
-description: "Repetisjon, steg-for-steg-eksempler og matematisk verktøykasse for fysikk og kvanteteknologi – fra separable og lineære førsteordens differensialligninger til Taylorpolynomer og trygg algebra."
-image: images/difflikning-bilde.jpg
-image-alt: "Krittavle i et lyst studierom med formler og grafer for Taylorpolynomer, separable differensialligninger, retningsfelt og delvis integrasjon."
+description: "Repetisjon, steg-for-steg-eksempler og matematisk verktøykasse for fysikk og kvanteteknologi – fra separable, lineære førsteordens og andreordens differensialligninger til Taylorpolynomer og trygg algebra."
+image: images/diff-likning-del3-bilde.jpg
+image-alt: "Fantasikart over reisen gjennom andreordens differensialligninger med reelle røtter, fra Inngangsporten og Karakteristiske Forvandlings-Smien via Diskriminantpasset til to ulike reelle røtter, dobbeltrot og Startbetingelsenes Borg."
 ---
 
 ![](images/difflikning-bilde.jpg){fig-alt="Krittavle i et lyst studierom med formler og grafer for Taylorpolynomer, separable differensialligninger, retningsfelt og delvis integrasjon." width="100%"}
@@ -19,7 +19,7 @@ Målet med denne siden er å avvæpne akkurat disse verktøyene på forhånd. Ve
 
 ## Differensialligninger
 
-Differensialligninger er selve språket fysikken bruker for å beskrive forandring over tid og rom – alt fra bevegelsesligninger i klassisk mekanikk til bølgeligninger i kvantemekanikk. Her bygger jeg opp temaet del for del, med egne fantasikart, fem-stegs-oppskrifter og fullt utregnede oppgaver:
+Differensialligninger er selve språket fysikken bruker for å beskrive forandring over tid og rom – alt fra bevegelsesligninger i klassisk mekanikk til bølgeligninger i kvantemekanikk. Her bygger jeg opp temaet del for del, med egne fantasikart, diagrammer, steg-for-steg-oppskrifter og fullt utregnede oppgaver:
 
 ::: {.forside-kort-grid}
 
@@ -42,24 +42,37 @@ Fem-stegs-oppskriften, implisitt og eksplisitt løsning, startverdiproblemer (IV
 
 [Lineære førsteordens differensialligninger](lineare-foersteordens-differensialligninger.qmd){.kort-tittel}
 
-Overgangen fra separable ligninger, standardform, homogen vs. inhomogen, fem-stegs-oppskriften med integrerende faktor, gyldighetsintervall og seks fullt utregnede oppgaver.
+Standardform, homogen vs. inhomogen, integrerende faktor, tabellmetoden, ILATE, stykkevise ligninger med kontinuitet og seks fullt utregnede oppgaver.
 
 [Åpne Del 2 →](lineare-foersteordens-differensialligninger.qmd){.kort-knapp}
+:::
+
+::: {.forside-kort}
+![](images/diff-likning-del3-bilde.jpg){fig-alt="Fantasikart over reisen gjennom andreordens differensialligninger med reelle røtter, fra Inngangsporten og Karakteristiske Forvandlings-Smien via Diskriminantpasset til to ulike reelle røtter, dobbeltrot, Startbetingelsenes Borg og Den Partikulære Havn." class="kort-bilde"}
+[Del 3 · Intro & oversikt]{.kort-tag}
+
+[Andreordens differensialligninger (reelle løsninger)](andreordens-differensialligninger-reelle-losninger-intro.qmd){.kort-tittel}
+
+Begrepskart, karakteristisk ligning, veikart med diskriminanten, to ulike røtter, dobbeltrot med bevis for $x$-leddet, fem eksempler og dempede svingninger i fysikk.
+
+[Åpne introduksjonen →](andreordens-differensialligninger-reelle-losninger-intro.qmd){.kort-knapp}
+:::
+
+::: {.forside-kort}
+![](images/andreordens-ulike-reelle-rotter.jpg){fig-alt="Mørk krittavle-oversikt over andreordens homogene differensialligninger med ulike reelle røtter i seks ruter: definisjon og anatomi, ansatz og karakteristisk ligning, diskriminant, superposisjon med graf, gjennomregnet eksempel og startverdiproblem." class="kort-bilde"}
+
+[Del 3 · CalcWorkshop-notater]{.kort-tag}
+
+[Andreordens homogene: Ulike reelle røtter](andreordens-differensialligninger-ulike-reelle-rotter.qmd){.kort-tittel}
+
+Anatomien i $ay'' + by' + cy = 0$, tre-stegs-oppskriften med stopp-sjekk, superposisjonsprinsippet, beviset for $e^{rt}$ og utregnede oppgaver med addisjonsmetoden.
+
+[Åpne oppgavene →](andreordens-differensialligninger-ulike-reelle-rotter.qmd){.kort-knapp}
 :::
 
 :::
 
 ---
-
-::: {.forside-kort}
-[Del 3 · Andreordens (reelle røtter)]{.kort-tag}
-
-[Andreordens homogene differensialligninger](andreordens-differensialligninger.qmd){.kort-tittel}
-
-Karakteristisk ligning, veikart med diskriminanten, to ulike reelle røtter, dobbeltrot med bevis for $x$-leddet, fem utregnede eksempler og overdempet vs. kritisk dempet bevegelse.
-
-[Åpne Del 3 →](andreordens-differensialligninger-reelle-losninger-intro.qmd){.kort-knapp}
-:::
 
 ## Taylorpolynomer og trygg algebra
 
@@ -73,6 +86,8 @@ I fysikk bruker vi Taylorpolynomer hele tiden for å erstatte kompliserte funksj
 
 - [Differensialligninger – Del 1: Separable differensialligninger](diffligning-forberedelse.qmd)
 - [Differensialligninger – Del 2: Lineære førsteordens differensialligninger og integrerende faktor](lineare-foersteordens-differensialligninger.qmd)
+- [Differensialligninger – Del 3 (Intro): Andreordens homogene ligninger med reelle røtter](andreordens-differensialligninger-reelle-losninger-intro.qmd)
+- [Differensialligninger – Del 3 (Notater): Andreordens homogene ligninger – ulike reelle røtter](andreordens-differensialligninger-ulike-reelle-rotter.qmd)
 - Taylorpolynomer og funksjonstilnærming *(kommer)*
 
 ---

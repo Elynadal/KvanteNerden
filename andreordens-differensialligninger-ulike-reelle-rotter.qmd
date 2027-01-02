@@ -1,0 +1,412 @@
+---
+title: "Andreordens homogene differensialligninger – Ulike reelle røtter"
+description: "Steg-for-steg-gjennomgang av andreordens lineære homogene differensialligninger med konstante koeffisienter og ulike reelle røtter: terminologi, superposisjonsprinsippet, beviset for den karakteristiske ligningen og to fullt utregnede eksempler med startverdiproblem (IVP)."
+image: images/andreordens-ulike-reelle-rotter.jpg
+image-alt: "Mørk krittavle-oversikt over andreordens homogene differensialligninger med ulike reelle røtter i seks ruter: definisjon, karakteristisk ligning, diskriminant, superposisjon, gjennomregnet eksempel og startverdiproblem."
+---
+
+![](images/andreordens-ulike-reelle-rotter.jpg){fig-alt="Mørk krittavle-oversikt over andreordens homogene differensialligninger med ulike reelle røtter i seks ruter: 1. Definisjon og anatomi, 2. Ansatz og utledning av karakteristisk ligning, 3. Diskriminant og røtter, 4. Superposisjon og generell løsning med graf, 5. Gjennomregnet eksempel y'' + 2y' - 8y = 0, og 6. Startverdiproblem med y(0) = 1 og y'(0) = 10." width="100%"}
+
+::: {.callout-note appearance="simple"}
+
+**Om kilder og arbeidsmåte:** Dette notatet er basert på gjennomganger og oppgaver jeg jobber meg gjennom hos [CalcWorkshop](https://calcworkshop.com/){target="_blank"}, og bygger videre på oversiktskartet mitt i [Introduksjon til andreordens differensialligninger (reelle løsninger)](andreordens-differensialligninger-reelle-losninger-intro.qmd). Her renskriver og forklarer Gemini notatene mine steg for steg underveis i økten.
+:::
+
+I førsteordens differensialligninger ([Del 1](diffligning-forberedelse.qmd) og [Del 2](lineare-foersteordens-differensialligninger.qmd)) måtte vi integrere oss frem til svaret hver gang. Når vi nå går over til **andreordens homogene differensialligninger med konstante koeffisienter**, skjer det noe fantastisk: vi trenger faktisk ikke å integrere i det hele tatt – hele problemet koker ned til å løse en helt vanlig **andregradsligning**!
+
+I denne første delen fokuserer vi på tilfellet der andregradsligningen gir **to ulike, reelle røtter** (*real, distinct roots*).
+
+---
+
+## Del 1: Anatomien i ligningen – hva betyr hvert ord?
+
+Utgangspunktet vårt er ligningen:
+
+$$
+a y'' + b y' + c y = 0
+$$
+
+Det fulle navnet høres langt ut (*second-order, linear, homogeneous differential equation with constant coefficients*), men hvert eneste ord peker bare på én konkret egenskap ved ligningen:
+
+* **Andreordens (*second-order*):** Den høyeste deriverte i ligningen er andrederiverten **$y''$** (med $a \neq 0$).
+* **Lineær (*linear*):** Ligningen er lineær i den ukjente funksjonen **$y$** – det vil si at både $y$, $y'$ og $y''$ bare står i **første potens** (aldri $y^2$, $\sqrt{y}$, $\sin(y)$ eller $y \cdot y'$), og alle koeffisienter foran dem avhenger kun av den uavhengige variabelen (eller er rene tall).
+* **Homogen (*homogeneous*):** Høyresiden er lik **null** ($= 0$). Det finnes altså ingen «løse» ledd uten $y$.
+* **Konstante koeffisienter (*constant coefficients*):** Tallene **$a$, $b$ og $c$** er helt vanlige, faste tall (ikke funksjoner av $t$ eller $x$).
+
+Og legg merke til noe kjempefint: **$ay'' + by' + cy = 0$ ser nesten identisk ut med en vanlig andregradsligning!** Det er ingen tilfeldighet – se på veikartet under.
+
+<div style="margin: 1.5rem 0; text-align: center;">
+  <svg viewBox="0 0 680 362" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram som viser de fire egenskapene ved a y'' + b y' + c y = 0 og de tre stegene for å løse ligningen via den karakteristiske ligningen a r^2 + b r + c = 0, med et stopp-og-sjekk-punkt før man setter inn i den generelle formen for ulike reelle røtter.">
+    <defs>
+      <linearGradient id="cw1Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#171436"/>
+        <stop offset="55%" stop-color="#1A1E42"/>
+        <stop offset="100%" stop-color="#10253B"/>
+      </linearGradient>
+      <marker id="cw1Cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#7CEEFF"/>
+      </marker>
+      <marker id="cw1Gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#FBBF24"/>
+      </marker>
+    </defs>
+    <rect x="1" y="1" width="678" height="360" rx="14" fill="url(#cw1Bg)" stroke="#7CEEFF" stroke-opacity="0.32" stroke-width="1.5"/>
+    <text x="340" y="27" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" letter-spacing="0.4">ANATOMI OG TRE-STEGS-OPPSKRIFT (ULIKE REELLE RØTTER)</text>
+    <!-- Hovedligning øverst -->
+    <rect x="160" y="42" width="360" height="46" rx="11" fill="rgba(124, 238, 255, 0.12)" stroke="#7CEEFF" stroke-width="1.8"/>
+    <text x="340" y="71" fill="#FFFFFF" font-family="Georgia, serif" font-size="20" font-weight="700" text-anchor="middle">a y″ + b y′ + c y = 0</text>
+    <!-- Fire små koblingsstreker ned til kjennetegnene -->
+    <line x1="210" y1="88" x2="95" y2="112" stroke="rgba(144, 224, 239, 0.45)" stroke-width="1.3"/>
+    <line x1="275" y1="88" x2="257" y2="112" stroke="rgba(144, 224, 239, 0.45)" stroke-width="1.3"/>
+    <line x1="395" y1="88" x2="419" y2="112" stroke="rgba(144, 224, 239, 0.45)" stroke-width="1.3"/>
+    <line x1="470" y1="88" x2="583" y2="112" stroke="rgba(144, 224, 239, 0.45)" stroke-width="1.3"/>
+    <!-- Fire merkelapper -->
+    <rect x="20" y="112" width="150" height="48" rx="10" fill="rgba(255, 255, 255, 0.05)" stroke="rgba(124, 238, 255, 0.3)" stroke-width="1.2"/>
+    <text x="95" y="132" fill="#7CEEFF" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Konstante koeff.</text>
+    <text x="95" y="149" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11" text-anchor="middle">a, b, c er faste tall</text>
+    <rect x="182" y="112" width="150" height="48" rx="10" fill="rgba(255, 255, 255, 0.05)" stroke="rgba(244, 114, 182, 0.35)" stroke-width="1.2"/>
+    <text x="257" y="132" fill="#F472B6" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Andreordens</text>
+    <text x="257" y="149" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11" text-anchor="middle">Høyeste deriverte: y″</text>
+    <rect x="344" y="112" width="150" height="48" rx="10" fill="rgba(255, 255, 255, 0.05)" stroke="rgba(196, 181, 253, 0.35)" stroke-width="1.2"/>
+    <text x="419" y="132" fill="#C4B5FD" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Lineær i y</text>
+    <text x="419" y="149" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11" text-anchor="middle">y, y′, y″ i 1. potens</text>
+    <rect x="506" y="112" width="154" height="48" rx="10" fill="rgba(255, 255, 255, 0.05)" stroke="rgba(251, 191, 36, 0.35)" stroke-width="1.2"/>
+    <text x="583" y="132" fill="#FBBF24" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Homogen</text>
+    <text x="583" y="149" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11" text-anchor="middle">Høyresiden er = 0</text>
+    <!-- Skillelinje -->
+    <line x1="30" y1="180" x2="650" y2="180" stroke="rgba(144, 224, 239, 0.2)" stroke-dasharray="4 4" stroke-width="1.3"/>
+    <text x="340" y="203" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" letter-spacing="0.4">SLIK LØSER DU DEN I 3 STEG</text>
+    <!-- STEG 1 -->
+    <rect x="20" y="218" width="192" height="122" rx="12" fill="rgba(124, 238, 255, 0.09)" stroke="#7CEEFF" stroke-width="1.7"/>
+    <text x="116" y="240" fill="#7CEEFF" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">STEG 1</text>
+    <text x="116" y="259" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Karakteristisk ligning</text>
+    <text x="116" y="290" fill="#7CEEFF" font-family="Georgia, serif" font-size="16" font-weight="700" text-anchor="middle">ar² + br + c = 0</text>
+    <text x="116" y="320" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" text-anchor="middle">y″ → r²,  y′ → r,  y → 1</text>
+    <!-- Pil 1 -> 2 -->
+    <line x1="212" y1="279" x2="238" y2="279" stroke="#7CEEFF" stroke-width="2.2" marker-end="url(#cw1Cyan)"/>
+    <!-- STEG 2 -->
+    <rect x="244" y="218" width="192" height="122" rx="12" fill="rgba(251, 191, 36, 0.09)" stroke="#FBBF24" stroke-width="1.7"/>
+    <text x="340" y="240" fill="#FBBF24" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">STEG 2 · STOPP &amp; SJEKK!</text>
+    <text x="340" y="259" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Løs for r₁ og r₂</text>
+    <text x="340" y="282" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" text-anchor="middle">Faktoriser eller abc-formel</text>
+    <text x="340" y="301" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11" text-anchor="middle">Grad 2 ⇒ alltid 2 røtter</text>
+    <text x="340" y="323" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Er r₁ og r₂ ulike &amp; reelle?</text>
+    <!-- Pil 2 -> 3 -->
+    <line x1="436" y1="279" x2="462" y2="279" stroke="#FBBF24" stroke-width="2.2" marker-end="url(#cw1Gold)"/>
+    <!-- STEG 3 -->
+    <rect x="468" y="218" width="192" height="122" rx="12" fill="rgba(244, 114, 182, 0.10)" stroke="#F472B6" stroke-width="1.7"/>
+    <text x="564" y="240" fill="#F472B6" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">STEG 3 · MÅ KUNNES!</text>
+    <text x="564" y="259" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Generell løsning</text>
+    <text x="564" y="290" fill="#FFFFFF" font-family="Georgia, serif" font-size="15.5" font-weight="700" text-anchor="middle">y = c₁eʳ¹ᵗ + c₂eʳ²ᵗ</text>
+    <text x="564" y="320" fill="#FDA4AF" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" text-anchor="middle">Kun for ulike reelle røtter!</text>
+  </svg>
+</div>
+
+---
+
+## Del 2: Tre-stegs-oppskriften (og den viktige stopp-regelen!)
+
+::: {.callout-note title="Oppskriften for ulike reelle røtter"}
+
+1. **Skriv opp den karakteristiske ligningen:** Oversett differensialligningen direkte ved å bytte ut $y'' \to r^2$, $y' \to r$ og $y \to 1$:
+   $$
+   a y'' + b y' + c y = 0 \quad \longrightarrow \quad a r^2 + b r + c = 0
+   $$
+2. **Løs andregradsligningen for $r$:** Bruk faktorisering eller andregradsformelen. Husk en viktig regel fra algebra: **graden til polynomet forteller hvor mange røtter du må få!** Siden dette er et andregradspolynom, skal du alltid finne **to verdier** ($r_1$ og $r_2$).
+   * **STOPP OG SJEKK:** Før du går til steg 3, må du alltid stoppe opp og se *hva slags* tall du fikk! Du kan nemlig få komplekse røtter eller to like røtter (dobbeltrot) – og da gjelder andre maler.
+3. **Sett røttene inn i den generelle formen (pugge-formel!):**
+   Hvis $r_1$ og $r_2$ er **ulike, reelle tall** ($r_1 \neq r_2$), setter du dem rett inn i:
+   $$
+   y(t) = c_1 e^{r_1 t} + c_2 e^{r_2 t}
+   $$
+   *(Rekkefølgen spiller ingen rolle – det har ingenting å si hvilken rot du kaller $r_1$ og hvilken du kaller $r_2$!)*
+
+:::
+
+*(Dersom oppgaven også har **startbetingelser** – et IVP – legger vi bare til et **Steg 4**: deriver $y(t)$ for å finne $y'(t)$, sett inn startbetingelsene for å få to ligninger med to ukjente, og løs for $c_1$ og $c_2$!)*
+
+---
+
+## Del 3: Hvor kommer egentlig formelen fra? (Superposisjon og bevis)
+
+Det er kjempelett å huske en formel når du vet *hvorfor* den stemmer! Hele metoden hviler på to krystallklare ideer: **superposisjonsprinsippet** og **beviset for eksponentialgjetningen $y(t) = e^{rt}$**.
+
+### 1. Superposisjonsprinsippet (*Principle of Superposition*)
+
+::: {.callout-tip title="Superposisjonsprinsippet"}
+
+Hvis $y_1(t)$ og $y_2(t)$ er **to løsninger** av en lineær, homogen differensialligning, så er også enhver lineærkombinasjon
+
+$$
+y(t) = c_1 y_1(t) + c_2 y_2(t)
+$$
+
+en løsning av differensialligningen (for alle konstanter $c_1$ og $c_2$)!
+
+:::
+
+Når vi finner to ulike løsninger på eksponentialformen – nemlig $y_1(t) = e^{r_1 t}$ og $y_2(t) = e^{r_2 t}$ – er det altså superposisjonsprinsippet som gir oss lov til å slå dem sammen til hele den generelle løsningen:
+
+$$
+y(t) = c_1 e^{r_1 t} + c_2 e^{r_2 t}
+$$
+
+### 2. Bevis: Vis at $y(t) = e^{rt}$ er en løsning av $ay'' + by' + cy = 0$
+
+Hvorfor velger vi akkurat $y(t) = e^{rt}$, og hvor kommer $ar^2 + br + c = 0$ fra? La oss vise det rett ut ved å derivere og sette inn!
+
+**Steg A: Deriver $y(t) = e^{rt}$ to ganger (med kjerneregelen)**
+
+* $y(t) = e^{rt}$
+* $y'(t) = r e^{rt}$
+* $y''(t) = r^2 e^{rt}$
+
+**Steg B: Sett $y$, $y'$ og $y''$ rett inn i differensialligningen**
+
+$$
+a\big(r^2 e^{rt}\big) + b\big(r e^{rt}\big) + c\big(e^{rt}\big) = 0
+$$
+
+$$
+a r^2 e^{rt} + b r e^{rt} + c e^{rt} = 0
+$$
+
+**Steg C: Faktoriser ut den felles faktoren $e^{rt}$**
+
+$$
+e^{rt}\big(a r^2 + b r + c\big) = 0
+$$
+
+**Steg D: Bruk null-produkt-regelen!**
+For at et produkt av to faktorer skal bli null, må minst én av faktorene være lik null. Men en eksponentialfunksjon kan **aldri** bli null:
+
+$$
+e^{rt} \neq 0 \quad \text{for alle } t
+$$
+
+Derfor **må** den andre faktoren være lik null:
+
+$$
+a r^2 + b r + c = 0
+$$
+
+> **Konklusjon:** $y(t) = e^{rt}$ er en ekte løsning av andreordens-ligningen $ay'' + by' + cy = 0$ **hvis og bare hvis** tallet $r$ er en løsning av den karakteristiske ligningen $ar^2 + br + c = 0$! Det er *akkurat* her hele den generelle løsningsformen kommer fra.
+
+---
+
+## Del 4: Utregnede eksempler fra CalcWorkshop
+
+### Eksempel 1: Finn den generelle løsningen
+
+Finn den generelle løsningen til differensialligningen:
+
+$$
+y''(t) + 2y'(t) - 8y(t) = 0
+$$
+
+Vi leser av koeffisientene: $a = 1$, $b = 2$ og $c = -8$.
+
+#### Steg 1: Skriv opp den karakteristiske ligningen
+Vi erstatter $y'' \to r^2$, $y' \to r$ og $y \to 1$:
+
+$$
+r^2 + 2r - 8 = 0
+$$
+
+#### Steg 2: Løs for $r$ (og stopp og sjekk!)
+Denne er kjempefin å faktorisere: vi trenger to tall som ganges sammen til $-8$ og legges sammen til $+2$. Det er $+4$ og $-2$:
+
+$$
+(r + 4)(r - 2) = 0
+$$
+
+Det gir de to røttene:
+
+$$
+r_1 = -4 \qquad \text{og} \qquad r_2 = 2
+$$
+
+* **Stopp-sjekk:** Er $-4$ og $2$ reelle tall? **Ja!** Er de forskjellige fra hverandre? **Ja!** Dermed er vi trygt i tilfellet **ulike reelle røtter** (*distinct real roots*).
+
+#### Steg 3: Sett røttene inn i den generelle formen
+Vi bruker formen $y(t) = c_1 e^{r_1 t} + c_2 e^{r_2 t}$ (husk at det ikke spiller noen rolle om $-4$ eller $2$ kommer først):
+
+$$
+y(t) = c_1 e^{-4t} + c_2 e^{2t}
+$$
+
+*(Skriver du $y(t) = c_1 e^{2t} + c_2 e^{-4t}$, er det nøyaktig like riktig!)*
+
+---
+
+### Eksempel 2: Løs et startverdiproblem (IVP) med to startbetingelser
+
+Løs startverdiproblemet:
+
+$$
+y'' - 2y' - 8y = 0, \qquad y(0) = 1, \quad y'(0) = 10
+$$
+
+Her leser vi av koeffisientene: $a = 1$, $b = -2$ og $c = -8$. *(Pass på minustegnet på $b = -2$!)*
+
+#### Steg 1: Karakteristisk ligning
+
+$$
+r^2 - 2r - 8 = 0
+$$
+
+#### Steg 2: Løs for $r$ (stopp og sjekk!)
+Vi leter etter to tall som ganges til $-8$ og legges sammen til $-2$ – det er $-4$ og $+2$:
+
+$$
+(r - 4)(r + 2) = 0 \quad \implies \quad r_1 = 4 \quad \text{og} \quad r_2 = -2
+$$
+
+* **Stopp-sjekk:** To ulike, reelle tall! Vi kan plugge rett inn i den generelle formen.
+
+#### Steg 3: Skriv opp den generelle løsningen
+
+$$
+y(t) = c_1 e^{4t} + c_2 e^{-2t}
+$$
+
+#### Steg 4: Bruk de to startbetingelsene til å finne $c_1$ og $c_2$
+
+Siden vi både har en betingelse på **$y(0)$** og en betingelse på **$y'(0)$**, må vi først derivere $y(t)$ én gang med kjerneregelen:
+
+$$
+y'(t) = 4c_1 e^{4t} - 2c_2 e^{-2t}
+$$
+
+Nå setter vi inn $t = 0$ i begge to (og husker at $e^0 = 1$!):
+
+1. **Sett inn $y(0) = 1$ i $y(t)$:**
+   $$
+   1 = c_1 e^{4(0)} + c_2 e^{-2(0)} \quad \implies \quad 1 = c_1 + c_2
+   $$
+   *(Her har vi to ukjente $c_1$ og $c_2$, så det er veldig bra at vi har én ligning til!)*
+
+2. **Sett inn $y'(0) = 10$ i $y'(t)$:**
+   $$
+   10 = 4c_1 e^{4(0)} - 2c_2 e^{-2(0)} \quad \implies \quad 10 = 4c_1 - 2c_2
+   $$
+
+Nå har vi **to ligninger med to ukjente** – du kan velge fritt mellom innsettingsmetoden og **addisjonsmetoden (eliminasjon)**. Her er addisjonsmetoden ekstra rask, fordi den andre ligningen allerede har $-2c_2$:
+
+1. Gang hele første ligning ($1 = c_1 + c_2$) med **$2$**, så vi får $+2c_2$:
+   $$
+   2 = 2c_1 + 2c_2
+   $$
+2. Legg de to ligningene rett sammen loddrett – da kansellerer $+2c_2$ og $-2c_2$ hverandre til null!
+   $$
+   \begin{aligned}
+   2 &= 2c_1 + 2c_2 \\
+   +\; 10 &= 4c_1 - 2c_2 \\ \hline
+   12 &= 6c_1 \quad \implies \quad c_1 = \frac{12}{6} = 2
+   \end{aligned}
+   $$
+3. Sett $c_1 = 2$ tilbake inn i den enkleste ligningen ($1 = c_1 + c_2$):
+   $$
+   1 = 2 + c_2 \quad \implies \quad c_2 = -1
+   $$
+
+#### Svar: Den partikulære løsningen
+Vi setter $c_1 = 2$ og $c_2 = -1$ inn i den generelle løsningen vår:
+
+$$
+y(t) = 2e^{4t} + (-1)e^{-2t} = 2e^{4t} - e^{-2t}
+$$
+
+Figuren under samler både eliminasjonsregningen til venstre og viser til høyre *hva* de to startbetingelsene $y(0) = 1$ og $y'(0) = 10$ faktisk betyr for grafen til løsningen vår:
+
+<div style="margin: 1.5rem 0; text-align: center;">
+  <svg viewBox="0 0 680 308" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="To-panels diagram for Eksempel 2: til venstre vises addisjonsmetoden der +2c_2 og -2c_2 kansellerer hverandre og gir c_1 = 2 og c_2 = -1; til høyre vises grafen til den partikulære løsningen y(t) = 2e^(4t) - e^(-2t) som går gjennom (0, 1) med stigningstall 10.">
+    <defs>
+      <linearGradient id="ex2Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#171436"/>
+        <stop offset="55%" stop-color="#1A1E42"/>
+        <stop offset="100%" stop-color="#10253B"/>
+      </linearGradient>
+      <marker id="e2Axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"/>
+      </marker>
+      <marker id="e2Gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#FBBF24"/>
+      </marker>
+    </defs>
+    <rect x="1" y="1" width="678" height="306" rx="14" fill="url(#ex2Bg)" stroke="#7CEEFF" stroke-opacity="0.32" stroke-width="1.5"/>
+    <!-- Midtskille -->
+    <line x1="366" y1="22" x2="366" y2="286" stroke="rgba(144, 224, 239, 0.22)" stroke-dasharray="4 4" stroke-width="1.4"/>
+    <!-- VENSTRE PANEL: ADDISJONSMETODEN -->
+    <text x="190" y="32" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="middle">1. ADDISJONSMETODEN (FINNE c₁ OG c₂)</text>
+    <!-- Boks for ligning 1 (ganget med 2) -->
+    <rect x="26" y="48" width="320" height="44" rx="10" fill="rgba(124, 238, 255, 0.08)" stroke="rgba(124, 238, 255, 0.35)" stroke-width="1.3"/>
+    <text x="42" y="75" fill="#CBD5E1" font-family="Georgia, serif" font-size="14.5">1 = c₁ + c₂</text>
+    <text x="132" y="75" fill="#FBBF24" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700">× 2  ⇒</text>
+    <text x="192" y="75" fill="#FFFFFF" font-family="Georgia, serif" font-size="15.5" font-weight="700">2 = 2c₁</text>
+    <rect x="258" y="55" width="76" height="30" rx="7" fill="rgba(244, 114, 182, 0.18)" stroke="#F472B6" stroke-width="1.4"/>
+    <text x="296" y="75" fill="#F472B6" font-family="Georgia, serif" font-size="15" font-weight="700" text-anchor="middle">+ 2c₂</text>
+    <!-- Boks for ligning 2 -->
+    <rect x="26" y="102" width="320" height="44" rx="10" fill="rgba(196, 181, 253, 0.08)" stroke="rgba(196, 181, 253, 0.35)" stroke-width="1.3"/>
+    <text x="42" y="129" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="12">Fra y′(0) = 10:</text>
+    <text x="150" y="129" fill="#C4B5FD" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700">+</text>
+    <text x="182" y="129" fill="#FFFFFF" font-family="Georgia, serif" font-size="15.5" font-weight="700">10 = 4c₁</text>
+    <rect x="258" y="109" width="76" height="30" rx="7" fill="rgba(244, 114, 182, 0.18)" stroke="#F472B6" stroke-width="1.4"/>
+    <text x="296" y="129" fill="#F472B6" font-family="Georgia, serif" font-size="15" font-weight="700" text-anchor="middle">− 2c₂</text>
+    <!-- Strek under (sum) -->
+    <line x1="175" y1="158" x2="342" y2="158" stroke="#7CEEFF" stroke-width="2"/>
+    <text x="182" y="182" fill="#7CEEFF" font-family="Georgia, serif" font-size="17" font-weight="700">12 = 6c₁</text>
+    <text x="296" y="180" fill="#FDA4AF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Kanselleres (= 0)!</text>
+    <!-- Resultatbokser c1 og c2 -->
+    <rect x="26" y="204" width="152" height="78" rx="10" fill="rgba(124, 238, 255, 0.12)" stroke="#7CEEFF" stroke-width="1.5"/>
+    <text x="102" y="227" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">DEL PÅ 6</text>
+    <text x="102" y="253" fill="#FFFFFF" font-family="Georgia, serif" font-size="18" font-weight="700" text-anchor="middle">c₁ = 12/6 = 2</text>
+    <text x="102" y="272" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11" text-anchor="middle">Første konstant låst!</text>
+    <rect x="194" y="204" width="152" height="78" rx="10" fill="rgba(196, 181, 253, 0.12)" stroke="#C4B5FD" stroke-width="1.5"/>
+    <text x="270" y="227" fill="#C4B5FD" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">SETT INN I 1 = c₁ + c₂</text>
+    <text x="270" y="253" fill="#FFFFFF" font-family="Georgia, serif" font-size="18" font-weight="700" text-anchor="middle">c₂ = 1 − 2 = −1</text>
+    <text x="270" y="272" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11" text-anchor="middle">Andre konstant låst!</text>
+    <!-- HØYRE PANEL: GRAF AV DEN PARTIKULÆRE LØSNINGEN -->
+    <text x="524" y="32" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="middle">2. LØSNINGSKURVEN y(t) = 2e⁴ᵗ − e⁻²ᵗ</text>
+    <!-- Akser (origo t=0, y=0 ved x=515, y=195) -->
+    <line x1="400" y1="195" x2="646" y2="195" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#e2Axis)"/>
+    <line x1="515" y1="258" x2="515" y2="54" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#e2Axis)"/>
+    <text x="654" y="200" fill="#CBD5E1" font-family="Georgia, serif" font-size="14" font-style="italic">t</text>
+    <text x="515" y="46" fill="#CBD5E1" font-family="Georgia, serif" font-size="14" font-style="italic" text-anchor="middle">y</text>
+    <text x="506" y="211" fill="#94A3B8" font-family="Georgia, serif" font-size="12" text-anchor="end">0</text>
+    <text x="505" y="181" fill="#CBD5E1" font-family="Georgia, serif" font-size="12" text-anchor="end">1</text>
+    <!-- Kurven y(t) = 2e^(4t) - e^(-2t) -->
+    <path d="M 437 217 C 460 209, 488 194, 515 177 C 542 158, 565 130, 580 108 C 591 91, 599 74, 606 58" fill="none" stroke="#7CEEFF" stroke-width="3.2"/>
+    <!-- Tangentpil i (0, 1) med stigningstall y'(0) = 10 -->
+    <line x1="484" y1="198.6" x2="567" y2="141" stroke="#FBBF24" stroke-dasharray="4 3" stroke-width="2.2" marker-end="url(#e2Gold)"/>
+    <!-- Startpunkt (0, 1) -->
+    <circle cx="515" cy="177" r="5.5" fill="#FBBF24" stroke="#171436" stroke-width="1.6"/>
+    <!-- Etiketter på grafen -->
+    <text x="456" y="160" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Startpunkt</text>
+    <text x="456" y="174" fill="#FBBF24" font-family="Georgia, serif" font-size="12.5" font-weight="700" text-anchor="middle">y(0) = 1</text>
+    <text x="604" y="156" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Tangent</text>
+    <text x="604" y="170" fill="#FBBF24" font-family="Georgia, serif" font-size="12.5" font-weight="700" text-anchor="middle">y′(0) = 10</text>
+    <text x="524" y="284" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" text-anchor="middle">Begge betingelsene sammen låser fast én unik kurve!</text>
+  </svg>
+</div>
+
+*(Kjapp dobbeltsjekk av svaret $y(t) = 2e^{4t} - e^{-2t}$: $y(0) = 2(1) - 1 = 1$, og $y'(t) = 8e^{4t} + 2e^{-2t} \implies y'(0) = 8 + 2 = 10$ – begge startbetingelsene stemmer på prikken!)*
+
+---
+
+<!-- LIM INN RESTEN AV NOTATENE HER -->
+
+## Hurtigoppsummering (Del 1 – Ulike reelle røtter)
+
+| Steg / begrep | Formel / regel | Viktig å huske |
+| :--- | :--- | :--- |
+| **Standardform** | $a y'' + b y' + c y = 0$ | 2. orden ($y''$), lineær i $y$, homogen ($= 0$), og faste tall $a, b, c$. |
+| **Karakteristisk ligning (Steg 1)** | $a r^2 + b r + c = 0$ | Kommer direkte fra $y(t) = e^{rt} \implies e^{rt}(ar^2 + br + c) = 0$ der $e^{rt} \neq 0$. |
+| **Løs og stopp-sjekk (Steg 2)** | Faktorisering / andregradsformel | 2. grad $\implies$ alltid 2 røtter ($r_1, r_2$). **Stopp alltid** og sjekk om de er ulike reelle, like (dobbeltrot) eller komplekse! |
+| **Generell løsning (Steg 3)** | $y(t) = c_1 e^{r_1 t} + c_2 e^{r_2 t}$ | **Kun** for ulike reelle røtter ($r_1 \neq r_2$). Rekkefølgen på $r_1$ og $r_2$ spiller ingen rolle. |
+| **Superposisjonsprinsippet** | $y = c_1 y_1 + c_2 y_2$ | Begrunner hvorfor summen av $e^{r_1 t}$ og $e^{r_2 t}$ gir alle løsningene. |
+| **Startverdiproblem / IVP (Steg 4)** | $y(t_0)$ og $y'(t_0)$ | Finn $y'(t)$, sett inn $t_0$ i begge, og løs $2 \times 2$-systemet (f.eks. med addisjonsmetoden) for $c_1$ og $c_2$. |
+
+---
+
+[← Tilbake til Intro: Andreordens differensialligninger (oversikt)](andreordens-differensialligninger-reelle-losninger-intro.qmd) | [Tilbake til Matematikkforberedelse](matematikk-forberedelse.qmd) | [Tilbake til Fagene mine](fag.qmd)

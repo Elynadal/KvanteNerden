@@ -28,11 +28,11 @@ Vektorregning, Newtons lover, polarkoordinater, statikk, dreieimpuls og bevaring
 ::: {.forside-kort}
 ![](images/difflikning-bilde.jpg){fig-alt="Krittavle i et lyst studierom med formler og grafer for Taylorpolynomer, separable differensialligninger, retningsfelt og delvis integrasjon." class="kort-bilde"}
 
-[Verktøykasse · Del 1 & 2 klare]{.kort-tag}
+[Verktøykasse · 4 deler klare]{.kort-tag}
 
 [Matematikkforberedelse](matematikk-forberedelse.qmd){.kort-tittel}
 
-Matematisk repetisjon med fantasikart, steg-for-steg-oppskrifter og fullt utregnede eksempler i separable og lineære førsteordens differensialligninger – og etter hvert Taylorpolynomer.
+Matematisk repetisjon med fantasikart, diagrammer og fullt utregnede eksempler i separable, lineære førsteordens og andreordens differensialligninger – og etter hvert Taylorpolynomer.
 
 [Åpne matteforberedelsen →](matematikk-forberedelse.qmd){.kort-knapp}
 :::
