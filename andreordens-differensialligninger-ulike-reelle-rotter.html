@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Steg-for-steg-gjennomgang av andreordens lineære homogene differensialligninger med konstante koeffisienter og ulike reelle røtter: terminologi, superposisjonsprinsippet, beviset for den karakteristiske ligningen og to fullt utregnede eksempler med startverdiproblem (IVP).">
+<meta name="description" content="Steg-for-steg-gjennomgang av andreordens lineære homogene differensialligninger med konstante koeffisienter og ulike reelle røtter: terminologi, superposisjonsprinsippet, beviset for den karakteristiske ligningen og fem fullt utregnede eksempler – inkludert brøkrøtter, manglende y'-ledd og irrasjonelle røtter.">
 
 <title>Andreordens homogene differensialligninger – Ulike reelle røtter – KvanteNerden</title>
 <style>
@@ -125,7 +125,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="styles.css">
 <meta property="og:title" content="Andreordens homogene differensialligninger – Ulike reelle røtter – KvanteNerden">
-<meta property="og:description" content="Steg-for-steg-gjennomgang av andreordens lineære homogene differensialligninger med konstante koeffisienter og ulike reelle røtter: terminologi, superposisjonsprinsippet, beviset for den karakteristiske ligningen og to fullt utregnede eksempler med startverdiproblem (IVP).">
+<meta property="og:description" content="Steg-for-steg-gjennomgang av andreordens lineære homogene differensialligninger med konstante koeffisienter og ulike reelle røtter: terminologi, superposisjonsprinsippet, beviset for den karakteristiske ligningen og fem fullt utregnede eksempler – inkludert brøkrøtter, manglende y'-ledd og irrasjonelle røtter.">
 <meta property="og:image" content="https://kvantenerden.no/images/andreordens-ulike-reelle-rotter.jpg">
 <meta property="og:site_name" content="KvanteNerden">
 <meta property="og:locale" content="nb_NO">
@@ -133,7 +133,7 @@ window.Quarto = {
 <meta property="og:image:width" content="2688">
 <meta property="og:image:alt" content="Mørk krittavle-oversikt over andreordens homogene differensialligninger med ulike reelle røtter i seks ruter: definisjon, karakteristisk ligning, diskriminant, superposisjon, gjennomregnet eksempel og startverdiproblem.">
 <meta name="twitter:title" content="Andreordens homogene differensialligninger – Ulike reelle røtter – KvanteNerden">
-<meta name="twitter:description" content="Steg-for-steg-gjennomgang av andreordens lineære homogene differensialligninger med konstante koeffisienter og ulike reelle røtter: terminologi, superposisjonsprinsippet, beviset for den karakteristiske ligningen og to fullt utregnede eksempler med startverdiproblem (IVP).">
+<meta name="twitter:description" content="Steg-for-steg-gjennomgang av andreordens lineære homogene differensialligninger med konstante koeffisienter og ulike reelle røtter: terminologi, superposisjonsprinsippet, beviset for den karakteristiske ligningen og fem fullt utregnede eksempler – inkludert brøkrøtter, manglende y'-ledd og irrasjonelle røtter.">
 <meta name="twitter:image" content="https://kvantenerden.no/images/andreordens-ulike-reelle-rotter.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image:alt" content="Mørk krittavle-oversikt over andreordens homogene differensialligninger med ulike reelle røtter i seks ruter: definisjon, karakteristisk ligning, diskriminant, superposisjon, gjennomregnet eksempel og startverdiproblem.">
@@ -372,8 +372,11 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#eksempel-1-finn-den-generelle-løsningen" id="toc-eksempel-1-finn-den-generelle-løsningen" class="nav-link" data-scroll-target="#eksempel-1-finn-den-generelle-løsningen">Eksempel 1: Finn den generelle løsningen</a></li>
   <li><a href="#eksempel-2-løs-et-startverdiproblem-ivp-med-to-startbetingelser" id="toc-eksempel-2-løs-et-startverdiproblem-ivp-med-to-startbetingelser" class="nav-link" data-scroll-target="#eksempel-2-løs-et-startverdiproblem-ivp-med-to-startbetingelser">Eksempel 2: Løs et startverdiproblem (IVP) med to startbetingelser</a></li>
+  <li><a href="#eksempel-3-startverdiproblem-ivp-med-a-neq-1-brøkrot-og-brøkregning" id="toc-eksempel-3-startverdiproblem-ivp-med-a-neq-1-brøkrot-og-brøkregning" class="nav-link" data-scroll-target="#eksempel-3-startverdiproblem-ivp-med-a-neq-1-brøkrot-og-brøkregning">Eksempel 3: Startverdiproblem (IVP) med <span class="math inline">a \neq 1</span>, brøkrot og brøkregning</a></li>
+  <li><a href="#eksempel-4-den-klassiske-fellen-når-y-leddet-mangler" id="toc-eksempel-4-den-klassiske-fellen-når-y-leddet-mangler" class="nav-link" data-scroll-target="#eksempel-4-den-klassiske-fellen-når-y-leddet-mangler">Eksempel 4: Den klassiske fellen – når <span class="math inline">y'</span>-leddet mangler!</a></li>
+  <li><a href="#eksempel-5-andregradsformelen-og-irrasjonelle-røtter-ser-komplekst-ut-men-er-reelt" id="toc-eksempel-5-andregradsformelen-og-irrasjonelle-røtter-ser-komplekst-ut-men-er-reelt" class="nav-link" data-scroll-target="#eksempel-5-andregradsformelen-og-irrasjonelle-røtter-ser-komplekst-ut-men-er-reelt">Eksempel 5: Andregradsformelen og irrasjonelle røtter (ser komplekst ut – men er reelt!)</a></li>
   </ul></li>
-  <li><a href="#hurtigoppsummering-del-1-ulike-reelle-røtter" id="toc-hurtigoppsummering-del-1-ulike-reelle-røtter" class="nav-link" data-scroll-target="#hurtigoppsummering-del-1-ulike-reelle-røtter">Hurtigoppsummering (Del 1 – Ulike reelle røtter)</a></li>
+  <li><a href="#hurtigoppsummering-hele-verktøykassen-ulike-reelle-røtter" id="toc-hurtigoppsummering-hele-verktøykassen-ulike-reelle-røtter" class="nav-link" data-scroll-target="#hurtigoppsummering-hele-verktøykassen-ulike-reelle-røtter">Hurtigoppsummering – hele verktøykassen (Ulike reelle røtter)</a></li>
   </ul>
 </nav>
     </div>
@@ -388,7 +391,7 @@ window.Quarto = {
 
 <div>
   <div class="description">
-    Steg-for-steg-gjennomgang av andreordens lineære homogene differensialligninger med konstante koeffisienter og ulike reelle røtter: terminologi, superposisjonsprinsippet, beviset for den karakteristiske ligningen og to fullt utregnede eksempler med startverdiproblem (IVP).
+    Steg-for-steg-gjennomgang av andreordens lineære homogene differensialligninger med konstante koeffisienter og ulike reelle røtter: terminologi, superposisjonsprinsippet, beviset for den karakteristiske ligningen og fem fullt utregnede eksempler – inkludert brøkrøtter, manglende <span class="math inline">y'</span>-ledd og irrasjonelle røtter.
   </div>
 </div>
 
@@ -641,12 +644,237 @@ y(t) = 2e^{4t} + (-1)e^{-2t} = 2e^{4t} - e^{-2t}
 </div>
 <p><em>(Kjapp dobbeltsjekk av svaret <span class="math inline">y(t) = 2e^{4t} - e^{-2t}</span>: <span class="math inline">y(0) = 2(1) - 1 = 1</span>, og <span class="math inline">y'(t) = 8e^{4t} + 2e^{-2t} \implies y'(0) = 8 + 2 = 10</span> – begge startbetingelsene stemmer på prikken!)</em></p>
 <hr>
-<!-- LIM INN RESTEN AV NOTATENE HER -->
+</section>
+</section>
+<section id="eksempel-3-startverdiproblem-ivp-med-a-neq-1-brøkrot-og-brøkregning" class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-3-startverdiproblem-ivp-med-a-neq-1-brøkrot-og-brøkregning">Eksempel 3: Startverdiproblem (IVP) med <span class="math inline">a \neq 1</span>, brøkrot og brøkregning</h3>
+<p>Løs startverdiproblemet:</p>
+<p><span class="math display">
+3y'' + 2y' - 8y = 0, \qquad y(0) = -6, \quad y'(0) = -18
+</span></p>
+<p>Her har vi <span class="math inline">a = 3</span>, <span class="math inline">b = 2</span> og <span class="math inline">c = -8</span>. Legg merke til at koeffisienten foran <span class="math inline">y''</span> ikke er <span class="math inline">1</span> denne gangen, noe som ofte gir en brøk som én av røttene – men oppskriften vår fungerer <strong>nøyaktig</strong> på samme måte!</p>
+<section id="steg-1-skriv-opp-den-karakteristiske-ligningen-1" class="level4">
+<h4 class="anchored" data-anchor-id="steg-1-skriv-opp-den-karakteristiske-ligningen-1">Steg 1: Skriv opp den karakteristiske ligningen</h4>
+<p>Vi erstatter <span class="math inline">y'' \to r^2</span>, <span class="math inline">y' \to r</span> og <span class="math inline">y \to 1</span>:</p>
+<p><span class="math display">
+3r^2 + 2r - 8 = 0
+</span></p>
+</section>
+<section id="steg-2-løs-for-r-stopp-og-sjekk-1" class="level4">
+<h4 class="anchored" data-anchor-id="steg-2-løs-for-r-stopp-og-sjekk-1">Steg 2: Løs for <span class="math inline">r</span> (stopp og sjekk!)</h4>
+<p>Vi faktoriserer venstresiden til to parenteser:</p>
+<p><span class="math display">
+(3r - 4)(r + 2) = 0
+</span></p>
+<p><em>(Kjapp kontroll ved å gange ut: <span class="math inline">3r \cdot r + 3r \cdot 2 - 4 \cdot r - 4 \cdot 2 = 3r^2 + 6r - 4r - 8 = 3r^2 + 2r - 8</span> – stemmer på prikken! Føles det usikkert å faktorisere når <span class="math inline">a \neq 1</span>, kan du alltid bruke andregradsformelen i stedet.)</em></p>
+<p>Vi setter hver parentes lik null:</p>
+<ul>
+<li><p><span class="math inline">3r - 4 = 0 \implies 3r = 4 \implies r_1 = \dfrac{4}{3}</span></p></li>
+<li><p><span class="math inline">r + 2 = 0 \implies r_2 = -2</span></p></li>
+<li><p><strong>Stopp-sjekk:</strong> Begge røttene (<span class="math inline">\frac{4}{3}</span> og <span class="math inline">-2</span>) er <strong>ulike, reelle tall</strong>! Da bruker vi hovedformen vår for ulike reelle røtter.</p></li>
+</ul>
+</section>
+<section id="steg-3-skriv-opp-den-generelle-løsningen-1" class="level4">
+<h4 class="anchored" data-anchor-id="steg-3-skriv-opp-den-generelle-løsningen-1">Steg 3: Skriv opp den generelle løsningen</h4>
+<p><span class="math display">
+y(t) = c_1 e^{\frac{4}{3}t} + c_2 e^{-2t}
+</span></p>
+</section>
+<section id="steg-4-bruk-startbetingelsene-y0--6-og-y0--18" class="level4">
+<h4 class="anchored" data-anchor-id="steg-4-bruk-startbetingelsene-y0--6-og-y0--18">Steg 4: Bruk startbetingelsene <span class="math inline">y(0) = -6</span> og <span class="math inline">y'(0) = -18</span></h4>
+<p>Først deriverer vi <span class="math inline">y(t)</span> én gang med kjerneregelen for å få uttrykket for <span class="math inline">y'(t)</span>:</p>
+<p><span class="math display">
+y'(t) = \frac{4}{3}c_1 e^{\frac{4}{3}t} - 2c_2 e^{-2t}
+</span></p>
+<p>Nå setter vi <span class="math inline">t = 0</span> inn i begge ligningene (og husker at <span class="math inline">e^0 = 1</span>):</p>
+<ol type="1">
+<li><strong>Fra <span class="math inline">y(0) = -6</span>:</strong> <span class="math display">
+-6 = c_1 e^{\frac{4}{3}(0)} + c_2 e^{-2(0)} \quad \implies \quad -6 = c_1 + c_2
+</span></li>
+<li><strong>Fra <span class="math inline">y'(0) = -18</span>:</strong> <span class="math display">
+-18 = \frac{4}{3}c_1 e^{\frac{4}{3}(0)} - 2c_2 e^{-2(0)} \quad \implies \quad -18 = \frac{4}{3}c_1 - 2c_2
+</span></li>
+</ol>
+<p>Her passer <strong>addisjonsmetoden (eliminasjon)</strong> perfekt igjen: den andre ligningen har <span class="math inline">-2c_2</span>, så hvis vi ganger hele den første ligningen med <strong><span class="math inline">2</span></strong>, får vi <span class="math inline">+2c_2</span> som slår ut <span class="math inline">-2c_2</span>!</p>
+<ol type="1">
+<li><strong>Gang ligning 1 med <span class="math inline">2</span>:</strong> <span class="math display">
+2(-6) = 2(c_1 + c_2) \quad \implies \quad -12 = 2c_1 + 2c_2
+</span></li>
+<li><strong>Legg ligningene sammen loddrett:</strong> <span class="math display">
+\begin{aligned}
+-12 &amp;= 2c_1 + 2c_2 \\
++\; (-18) &amp;= \frac{4}{3}c_1 - 2c_2 \\ \hline
+-30 &amp;= \left(2 + \frac{4}{3}\right)c_1
+\end{aligned}
+</span></li>
+<li><strong>Rydd brøken rolig med fellesnevner <span class="math inline">3</span>:</strong> <span class="math display">
+2 + \frac{4}{3} = \frac{6}{3} + \frac{4}{3} = \frac{10}{3}
+</span> Dermed får vi: <span class="math display">
+-30 = \frac{10}{3}c_1
+</span></li>
+<li><strong>Gang begge sider med <span class="math inline">3</span> for å bli kvitt nevneren, og del på <span class="math inline">10</span>:</strong> <span class="math display">
+-90 = 10c_1 \quad \implies \quad c_1 = -9
+</span></li>
+<li><strong>Sett <span class="math inline">c_1 = -9</span> tilbake inn i den enkleste ligningen (<span class="math inline">-6 = c_1 + c_2</span>):</strong> <span class="math display">
+-6 = -9 + c_2 \quad \implies \quad c_2 = -6 + 9 = 3
+</span></li>
+</ol>
+</section>
+<section id="svar-den-partikulære-løsningen-1" class="level4">
+<h4 class="anchored" data-anchor-id="svar-den-partikulære-løsningen-1">Svar: Den partikulære løsningen</h4>
+<p>Vi setter <span class="math inline">c_1 = -9</span> og <span class="math inline">c_2 = 3</span> inn i den generelle løsningen vår:</p>
+<p><span class="math display">
+y(t) = -9e^{\frac{4}{3}t} + 3e^{-2t}
+</span></p>
+<p><em>(Kjapp dobbeltsjekk ved <span class="math inline">t = 0</span>: <span class="math inline">y(0) = -9 + 3 = -6</span>, og <span class="math inline">y'(0) = \frac{4}{3}(-9) - 2(3) = -12 - 6 = -18</span> – begge startbetingelsene sitter på prikken!)</em></p>
+<hr>
+</section>
+</section>
+<section id="eksempel-4-den-klassiske-fellen-når-y-leddet-mangler" class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-4-den-klassiske-fellen-når-y-leddet-mangler">Eksempel 4: Den klassiske fellen – når <span class="math inline">y'</span>-leddet mangler!</h3>
+<p>Finn den generelle løsningen til differensialligningen:</p>
+<p><span class="math display">
+y'' - 9y = 0
+</span></p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advarsel</span>KLASSISK FEIL – stopp opp akkurat her!
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Dette er en av de aller vanligste feilene i hele temaet! Når det mangler et <span class="math inline">y'</span>-ledd, er det utrolig fristende å skrive <span class="math inline">r^2 - 9r = 0</span> på autopilot – <strong>men det er feil!</strong></p>
+<p>Husk gullregelen: &gt; <strong><span class="math inline">r</span> representerer antallet derivasjoner – IKKE bokstaven <span class="math inline">y</span>!</strong></p>
+<ul>
+<li><span class="math inline">y''</span> er <strong>2. deriverte</strong> <span class="math inline">\longrightarrow r^2</span></li>
+<li><span class="math inline">y'</span> er <strong>1. deriverte</strong> <span class="math inline">\longrightarrow r^1 = r</span></li>
+<li><span class="math inline">y</span> er <strong>0. deriverte</strong> (ikke derivert!) <span class="math inline">\longrightarrow r^0 = 1</span></li>
+</ul>
+<p>Når et ledd mangler, skriv det gjerne ut med <strong><span class="math inline">0</span></strong> foran for å være 100 % trygg:</p>
+<p><span class="math display">
+1y'' + 0y' - 9y = 0 \quad \implies \quad a = 1, \quad b = 0, \quad c = -9
+</span></p>
+</div>
+</div>
+<p>Figuren under viser hele denne oversettelsen og setter den klassiske feilen rett ved siden av den riktige metoden, så den fester seg for godt:</p>
+<div style="margin: 1.5rem 0; text-align: center;">
+<p><svg viewbox="0 0 680 310" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram som viser at r representerer antall derivasjoner og ikke y: y'' blir r^2, y' blir r og y blir r^0 = 1. Under sammenlignes den klassiske feilen r^2 - 9r = 0 med riktig oppsett 1y'' + 0y' - 9y = 0 som gir r^2 - 9 = 0 og røttene r = 3 og r = -3."> <defs> <lineargradient id="trapBg" x1="0%" y1="0%" x2="100%" y2="100%"> <stop offset="0%" stop-color="#171436"></stop> <stop offset="55%" stop-color="#1A1E42"></stop> <stop offset="100%" stop-color="#10253B"></stop> </lineargradient> </defs> <rect x="1" y="1" width="678" height="308" rx="14" fill="url(#trapBg)" stroke="#7CEEFF" stroke-opacity="0.32" stroke-width="1.5"></rect> <text x="340" y="28" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" letter-spacing="0.4">GULLREGEL: r REPRESENTERER DERIVASJONENE – IKKE y!</text> <!-- Tre oversettelsesbokser øverst --> <rect x="30" y="46" width="186" height="68" rx="10" fill="rgba(124, 238, 255, 0.10)" stroke="#7CEEFF" stroke-width="1.6"></rect> <text x="123" y="75" fill="#FFFFFF" font-family="Georgia, serif" font-size="18.5" font-weight="700" text-anchor="middle">y″ → r²</text> <text x="123" y="99" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" text-anchor="middle">2. derivert = r i 2. potens</text> <rect x="247" y="46" width="186" height="68" rx="10" fill="rgba(196, 181, 253, 0.10)" stroke="#C4B5FD" stroke-width="1.6"></rect> <text x="340" y="75" fill="#FFFFFF" font-family="Georgia, serif" font-size="18.5" font-weight="700" text-anchor="middle">y′ → r¹ = r</text> <text x="340" y="99" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" text-anchor="middle">1. derivert = r i 1. potens</text> <rect x="464" y="46" width="186" height="68" rx="10" fill="rgba(251, 191, 36, 0.12)" stroke="#FBBF24" stroke-width="1.8"></rect> <text x="557" y="75" fill="#FDE68A" font-family="Georgia, serif" font-size="18.5" font-weight="700" text-anchor="middle">y → r⁰ = 1</text> <text x="557" y="99" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">0. derivert = ingen r!</text> <!-- Skillelinje --> <line x1="30" y1="131" x2="650" y2="131" stroke="rgba(144, 224, 239, 0.22)" stroke-dasharray="4 4" stroke-width="1.3"></line> <!-- Venstre boks: KLASSISK FEIL --> <rect x="30" y="148" width="298" height="140" rx="12" fill="rgba(244, 114, 182, 0.09)" stroke="#F472B6" stroke-width="1.7"></rect> <rect x="59" y="158" width="240" height="22" rx="11" fill="rgba(244, 114, 182, 0.22)"></rect> <text x="179" y="173" fill="#FDA4AF" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">✗ KLASSISK FEIL (IKKE GJØR DETTE!)</text> <text x="179" y="203" fill="#CBD5E1" font-family="Georgia, serif" font-size="14.5" text-anchor="middle">y″ − 9y = 0</text> <text x="179" y="229" fill="#F472B6" font-family="Georgia, serif" font-size="17" font-weight="700" text-anchor="middle">r² − 9r = 0 ✗</text> <text x="179" y="253" fill="#E2E8F0" font-family="Georgia, serif" font-size="13.5" text-anchor="middle">r(r − 9) = 0 ⇒ r = 0, 9</text> <text x="179" y="275" fill="#FDA4AF" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" text-anchor="middle">Feil: Byttet ut y med r i stedet for 1!</text> <!-- Høyre boks: RIKTIG --> <rect x="352" y="148" width="298" height="140" rx="12" fill="rgba(124, 238, 255, 0.09)" stroke="#7CEEFF" stroke-width="1.7"></rect> <rect x="381" y="158" width="240" height="22" rx="11" fill="rgba(124, 238, 255, 0.22)"></rect> <text x="501" y="173" fill="#7CEEFF" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">✓ RIKTIG (SKRIV INN SKJULT 0y′!)</text> <text x="501" y="203" fill="#CBD5E1" font-family="Georgia, serif" font-size="14.5" text-anchor="middle">1y″ + 0y′ − 9y = 0</text> <text x="501" y="229" fill="#7CEEFF" font-family="Georgia, serif" font-size="16" font-weight="700" text-anchor="middle">r² + 0r − 9 = 0 ⇒ r² − 9 = 0 ✓</text> <text x="501" y="253" fill="#FFFFFF" font-family="Georgia, serif" font-size="13.5" text-anchor="middle">(r − 3)(r + 3) = 0 ⇒ r = 3, −3</text> <text x="501" y="275" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">Riktig: To ulike reelle røtter (+3 og −3)!</text> </svg></p>
+</div>
+<section id="steg-1-karakteristisk-ligning-1" class="level4">
+<h4 class="anchored" data-anchor-id="steg-1-karakteristisk-ligning-1">Steg 1: Karakteristisk ligning</h4>
+<p>Med <span class="math inline">a = 1</span>, <span class="math inline">b = 0</span> og <span class="math inline">c = -9</span> blir den karakteristiske ligningen:</p>
+<p><span class="math display">
+1r^2 + 0r - 9 = 0 \quad \implies \quad r^2 - 9 = 0
+</span></p>
+</section>
+<section id="steg-2-løs-for-r-stopp-og-sjekk-2" class="level4">
+<h4 class="anchored" data-anchor-id="steg-2-løs-for-r-stopp-og-sjekk-2">Steg 2: Løs for <span class="math inline">r</span> (stopp og sjekk!)</h4>
+<p>Vi bruker konjugatsetningen (<span class="math inline">a^2 - b^2 = (a - b)(a + b)</span>):</p>
+<p><span class="math display">
+(r - 3)(r + 3) = 0 \quad \implies \quad r_1 = 3 \quad \text{og} \quad r_2 = -3
+</span></p>
+<p><em>(Du kan også flytte <span class="math inline">-9</span> over til <span class="math inline">r^2 = 9</span> og ta kvadratroten – bare husk <strong><span class="math inline">\pm</span></strong>, så du får begge røttene <span class="math inline">+3</span> og <span class="math inline">-3</span>!)</em></p>
+<ul>
+<li><strong>Stopp-sjekk:</strong> <span class="math inline">+3</span> og <span class="math inline">-3</span> er to <strong>ulike, reelle røtter</strong>!</li>
+</ul>
+</section>
+<section id="steg-3-sett-inn-i-den-generelle-formen" class="level4">
+<h4 class="anchored" data-anchor-id="steg-3-sett-inn-i-den-generelle-formen">Steg 3: Sett inn i den generelle formen</h4>
+<p><span class="math display">
+y(t) = c_1 e^{3t} + c_2 e^{-3t}
+</span></p>
+<hr>
+</section>
+</section>
+<section id="eksempel-5-andregradsformelen-og-irrasjonelle-røtter-ser-komplekst-ut-men-er-reelt" class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-5-andregradsformelen-og-irrasjonelle-røtter-ser-komplekst-ut-men-er-reelt">Eksempel 5: Andregradsformelen og irrasjonelle røtter (ser komplekst ut – men er reelt!)</h3>
+<p>Finn den generelle løsningen til differensialligningen:</p>
+<p><span class="math display">
+y'' - 6y' - 2y = 0
+</span></p>
+<p>Her leser vi av koeffisientene: <span class="math inline">a = 1</span>, <span class="math inline">b = -6</span> og <span class="math inline">c = -2</span>.</p>
+<section id="steg-1-karakteristisk-ligning-2" class="level4">
+<h4 class="anchored" data-anchor-id="steg-1-karakteristisk-ligning-2">Steg 1: Karakteristisk ligning</h4>
+<p><span class="math display">
+r^2 - 6r - 2 = 0
+</span></p>
+</section>
+<section id="steg-2-løs-med-andregradsformelen-stopp-og-sjekk" class="level4">
+<h4 class="anchored" data-anchor-id="steg-2-løs-med-andregradsformelen-stopp-og-sjekk">Steg 2: Løs med andregradsformelen (stopp og sjekk!)</h4>
+<p>Finnes det to heltall som ganges til <span class="math inline">-2</span> og legges sammen til <span class="math inline">-6</span>? Nei! Så snart en andregradsligning ikke lar seg faktorisere pent i hodet, henter vi rett og slett frem <strong>andregradsformelen</strong>:</p>
+<p><span class="math display">
+r = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+</span></p>
+<p>Vi setter inn <span class="math inline">a = 1</span>, <span class="math inline">b = -6</span> og <span class="math inline">c = -2</span> (pass godt på alle minustegnene!):</p>
+<p><span class="math display">
+r = \frac{-(-6) \pm \sqrt{(-6)^2 - 4(1)(-2)}}{2(1)}
+</span></p>
+<p>Inni rottegnet gir <span class="math inline">(-6)^2 = +36</span> og <span class="math inline">-4(1)(-2) = +8</span>:</p>
+<p><span class="math display">
+r = \frac{6 \pm \sqrt{36 + 8}}{2} = \frac{6 \pm \sqrt{44}}{2}
+</span></p>
+<p>Nå forenkler vi kvadratroten <span class="math inline">\sqrt{44}</span> ved å finne det største kvadrattallet som går opp i <span class="math inline">44</span> (nemlig <span class="math inline">4</span>, siden <span class="math inline">44 = 4 \cdot 11</span>):</p>
+<p><span class="math display">
+\sqrt{44} = \sqrt{4 \cdot 11} = \sqrt{4}\cdot\sqrt{11} = 2\sqrt{11}
+</span></p>
+<p>Da kan vi dele <strong>begge</strong> leddene i telleren på <span class="math inline">2</span> <em>(husk å alltid dele hele telleren, ikke bare <span class="math inline">6</span>-tallet!)</em>:</p>
+<p><span class="math display">
+r = \frac{6 \pm 2\sqrt{11}}{2} = \frac{6}{2} \pm \frac{2\sqrt{11}}{2} = 3 \pm \sqrt{11}
+</span></p>
+<p>Dermed har vi de to røttene:</p>
+<p><span class="math display">
+r_1 = 3 + \sqrt{11} \qquad \text{og} \qquad r_2 = 3 - \sqrt{11}
+</span></p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advarsel</span>Ser ut som en kompleks rot – men er IKKE det!
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Når man ser et uttrykk med <strong><span class="math inline">\pm</span> og en kvadratrot</strong> som <span class="math inline">3 \pm \sqrt{11}</span>, er det fort gjort å kveppe litt og tro at man har fått komplekse røtter!</p>
+<p><strong>Sjekk alltid fortegnet inni kvadratroten (<span class="math inline">\Delta = b^2 - 4ac</span>):</strong></p>
+<ul>
+<li>Her var tallet under rottegnet <strong><span class="math inline">+44</span></strong> (positivt!), så <span class="math inline">\sqrt{11} \approx 3{,}32</span> er et helt vanlig reelt tall!</li>
+<li>Det gir de to helt ekte, ulike <strong>reelle</strong> tallene <span class="math inline">r_1 = 3 + \sqrt{11} \approx 6{,}32</span> og <span class="math inline">r_2 = 3 - \sqrt{11} \approx -0{,}32</span>.</li>
+<li><strong>Komplekse røtter</strong> får du <em>bare</em> når tallet under rottegnet er <strong>negativt</strong> (som <span class="math inline">\sqrt{-44} = 2i\sqrt{11}</span>)!</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="steg-3-sett-inn-i-den-generelle-formen-1" class="level4">
+<h4 class="anchored" data-anchor-id="steg-3-sett-inn-i-den-generelle-formen-1">Steg 3: Sett inn i den generelle formen</h4>
+<p>Vi legger begge de irrasjonelle røttene inn i parentes oppe i eksponenten så hele roten ganges med <span class="math inline">t</span>:</p>
+<p><span class="math display">
+y(t) = c_1 e^{(3 + \sqrt{11})t} + c_2 e^{(3 - \sqrt{11})t}
+</span></p>
+<hr>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tips</span>Liten ekstra merknad om startbetingelser (IVP)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>I både Eksempel 2 og Eksempel 3 var startbetingelsene oppgitt ved <strong><span class="math inline">t = 0</span></strong> (<span class="math inline">y(0)</span> og <span class="math inline">y'(0)</span>). Startbetingelsene <em>må</em> ikke være ved null – en oppgave kan like gjerne gi <span class="math inline">y(1)</span> og <span class="math inline">y'(1)</span> – men de er <strong>som regel oppgitt ved <span class="math inline">0</span></strong> fordi <span class="math inline">e^0 = 1</span> gjør <span class="math inline">2 \times 2</span>-ligningssettet kjempepent å løse!</p>
+<p><em>(Hvis du møter en oppgave der startbetingelsen ikke er ved <span class="math inline">0</span>, bruker du akkurat samme metode – og ser etter en felles <span class="math inline">e</span>-faktor du kan dele bort på begge sider, slik vi viste i Eksempel 5 på <a href="./andreordens-differensialligninger-reelle-losninger-intro.html">intro-siden</a>.)</em></p>
+</div>
+</div>
+<hr>
 </section>
 </section>
 </section>
-<section id="hurtigoppsummering-del-1-ulike-reelle-røtter" class="level2">
-<h2 class="anchored" data-anchor-id="hurtigoppsummering-del-1-ulike-reelle-røtter">Hurtigoppsummering (Del 1 – Ulike reelle røtter)</h2>
+<section id="hurtigoppsummering-hele-verktøykassen-ulike-reelle-røtter" class="level2">
+<h2 class="anchored" data-anchor-id="hurtigoppsummering-hele-verktøykassen-ulike-reelle-røtter">Hurtigoppsummering – hele verktøykassen (Ulike reelle røtter)</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -655,41 +883,46 @@ y(t) = 2e^{4t} + (-1)e^{-2t} = 2e^{4t} - e^{-2t}
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">Steg / begrep</th>
+<th style="text-align: left;">Steg / tema</th>
 <th style="text-align: left;">Formel / regel</th>
-<th style="text-align: left;">Viktig å huske</th>
+<th style="text-align: left;">Viktig å huske (og klassiske feller!)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><strong>Standardform</strong></td>
 <td style="text-align: left;"><span class="math inline">a y'' + b y' + c y = 0</span></td>
-<td style="text-align: left;">2. orden (<span class="math inline">y''</span>), lineær i <span class="math inline">y</span>, homogen (<span class="math inline">= 0</span>), og faste tall <span class="math inline">a, b, c</span>.</td>
+<td style="text-align: left;">2. orden (<span class="math inline">y''</span>), lineær i <span class="math inline">y</span> (kun 1. potens), homogen (<span class="math inline">= 0</span>), og konstante tall <span class="math inline">a, b, c</span>.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Karakteristisk ligning (Steg 1)</strong></td>
 <td style="text-align: left;"><span class="math inline">a r^2 + b r + c = 0</span></td>
-<td style="text-align: left;">Kommer direkte fra <span class="math inline">y(t) = e^{rt} \implies e^{rt}(ar^2 + br + c) = 0</span> der <span class="math inline">e^{rt} \neq 0</span>.</td>
+<td style="text-align: left;">Fra <span class="math inline">y(t) = e^{rt} \implies e^{rt}(ar^2 + br + c) = 0</span> (siden <span class="math inline">e^{rt} \neq 0</span>). Husk: <strong><span class="math inline">r</span> står for antall derivasjoner</strong>, så <span class="math inline">y'' \to r^2</span>, <span class="math inline">y' \to r</span>, og <strong><span class="math inline">y \to 1</span></strong>!</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong>Løs og stopp-sjekk (Steg 2)</strong></td>
-<td style="text-align: left;">Faktorisering / andregradsformel</td>
-<td style="text-align: left;">2. grad <span class="math inline">\implies</span> alltid 2 røtter (<span class="math inline">r_1, r_2</span>). <strong>Stopp alltid</strong> og sjekk om de er ulike reelle, like (dobbeltrot) eller komplekse!</td>
+<td style="text-align: left;"><strong>Manglende <span class="math inline">y'</span>-ledd</strong></td>
+<td style="text-align: left;"><span class="math inline">y'' - 9y = 0 \implies r^2 - 9 = 0</span></td>
+<td style="text-align: left;"><strong>Klassisk felle (Eksempel 4):</strong> Skriv inn skjult <span class="math inline">+ 0y'</span> så du ikke ved uhell skriver <span class="math inline">r^2 - 9r = 0</span>!</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Løs &amp; stopp-sjekk (Steg 2)</strong></td>
+<td style="text-align: left;">Faktorisering eller <span class="math inline">r = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}</span></td>
+<td style="text-align: left;">Grad 2 <span class="math inline">\implies</span> alltid 2 røtter. <strong>Stopp alltid</strong> før steg 3 og sjekk om røttene er ulike reelle, like (dobbeltrot) eller komplekse!</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Irrasjonelle røtter</strong></td>
+<td style="text-align: left;">F.eks. <span class="math inline">r = 3 \pm \sqrt{11}</span></td>
+<td style="text-align: left;"><strong>Ikke komplekse (Eksempel 5)!</strong> Så lenge tallet inni rottegnet er <strong>positivt</strong> (<span class="math inline">\Delta &gt; 0</span>), er det to ulike, reelle røtter. Husk parentes i eksponenten: <span class="math inline">e^{(3+\sqrt{11})t}</span>.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Generell løsning (Steg 3)</strong></td>
 <td style="text-align: left;"><span class="math inline">y(t) = c_1 e^{r_1 t} + c_2 e^{r_2 t}</span></td>
-<td style="text-align: left;"><strong>Kun</strong> for ulike reelle røtter (<span class="math inline">r_1 \neq r_2</span>). Rekkefølgen på <span class="math inline">r_1</span> og <span class="math inline">r_2</span> spiller ingen rolle.</td>
+<td style="text-align: left;"><strong>Kun</strong> for ulike reelle røtter (<span class="math inline">r_1 \neq r_2</span>). Bygger på <strong>superposisjonsprinsippet</strong> (<span class="math inline">y = c_1 y_1 + c_2 y_2</span>). Rekkefølgen på <span class="math inline">r_1</span> og <span class="math inline">r_2</span> spiller ingen rolle.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong>Superposisjonsprinsippet</strong></td>
-<td style="text-align: left;"><span class="math inline">y = c_1 y_1 + c_2 y_2</span></td>
-<td style="text-align: left;">Begrunner hvorfor summen av <span class="math inline">e^{r_1 t}</span> og <span class="math inline">e^{r_2 t}</span> gir alle løsningene.</td>
-</tr>
-<tr class="even">
 <td style="text-align: left;"><strong>Startverdiproblem / IVP (Steg 4)</strong></td>
-<td style="text-align: left;"><span class="math inline">y(t_0)</span> og <span class="math inline">y'(t_0)</span></td>
-<td style="text-align: left;">Finn <span class="math inline">y'(t)</span>, sett inn <span class="math inline">t_0</span> i begge, og løs <span class="math inline">2 \times 2</span>-systemet (f.eks. med addisjonsmetoden) for <span class="math inline">c_1</span> og <span class="math inline">c_2</span>.</td>
+<td style="text-align: left;">To betingelser: <span class="math inline">y(t_0)</span> og <span class="math inline">y'(t_0)</span></td>
+<td style="text-align: left;">Deriver <span class="math inline">y(t)</span> for å få <span class="math inline">y'(t)</span>, sett inn <span class="math inline">t_0</span> (oftest <span class="math inline">0</span>, der <span class="math inline">e^0 = 1</span>), og løs <span class="math inline">2 \times 2</span>-systemet (f.eks. med addisjonsmetoden og fellesnevner ved brøker, Eksempel 2 og 3).</td>
 </tr>
 </tbody>
 </table>
