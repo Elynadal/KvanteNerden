@@ -109,13 +109,23 @@ Skiftenøkkel-intuisjon, de tre måtene å regne ut kraftmoment på (formel, vin
 :::
 
 ::: {.forside-kort}
-[Rotasjon · Del 2 · Kommer snart]{.kort-tag .kort-tag-snart}
+[Rotasjon · Del 2 · Intro klar]{.kort-tag}
 
-[Vinkelhastighet, treghetsmoment og spinn](#sentrale-temaer-og-notater){.kort-tittel}
+[Spinn og dreieimpuls (Angular Momentum)](spinn-dreieimpuls-intro.qmd){.kort-tittel}
 
-Neste steg i grunnmuren: vinkelhastighet ($\omega$), vinkelakselerasjon ($\alpha$), treghetsmoment ($I$) og hvordan kraftmoment driver rotasjon og spinn ($\mathbf{L}$).
+Hva spinn egentlig er ($\mathbf{r} \times \mathbf{p}$ og $I\omega$), hvorfor rett linje har spinn, broen til kraftmoment, dreiestolen, Walter Lewins sykkelhjul-demo og fire utregnede eksempler.
 
-[Se planen under ↓](#sentrale-temaer-og-notater){.kort-knapp}
+[Åpne Spinn & dreieimpuls →](spinn-dreieimpuls-intro.qmd){.kort-knapp}
+:::
+
+::: {.forside-kort}
+[Rotasjon · Walter Lewin (MIT 8.01)]{.kort-tag}
+
+[Spinn & kraftmoment – Forelesningsnotater](spinn-kraftmoment-walter-lewin.qmd){.kort-tittel}
+
+Samlet formelboks, iboende vs. punktavhengig egenskap, fallende stein, Solen og Jorden, roterende skive og full utregning av *Ice Skater's Delight* (Del 1).
+
+[Åpne notatene →](spinn-kraftmoment-walter-lewin.qmd){.kort-knapp}
 :::
 
 :::

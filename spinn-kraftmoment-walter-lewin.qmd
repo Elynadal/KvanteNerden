@@ -1,0 +1,469 @@
+---
+title: "Walter Lewin – Spinn, kraftmoment og bevaring av spinn (Forelesningsnotater)"
+description: "Pedagogisk gjennomgang av notatene mine fra Walter Lewins MIT 8.01-forelesning om Angular Momentum, Torques and Conservation of Angular Momentum: referansepunkt Q, iboende vs. punktavhengig egenskap, fallende stein, Solen og Jorden, roterende skive og Ice Skater's Delight med sylinder-utregning."
+image: images/fys1105-bilde.jpg
+image-alt: "Klassisk fysikklaboratorium med gyroskop i messing, fjærpendler, skråplan, notatbøker og krittavle med formler som L = T - V."
+---
+
+::: {.callout-note appearance="simple"}
+**Om kilder og arbeidsmåte:** Dette notatet bygger på mine egne håndskrevne notater fra Walter Lewins MIT 8.01-forelesning *«Angular Momentum, Torques and Conservation of Angular Momentum»* på YouTube, og bygger rett videre på grunnmuren i [Kraftmoment – helt fra bunnen av](kraftmoment-intro.qmd) og [Spinn og dreieimpuls – helt fra bunnen av](spinn-dreieimpuls-intro.qmd). Her renskriver og pakker Gemini ut hvert steg og spørsmål jeg noterte underveis *(Del 1 – første halvdel av forelesningen)*.
+:::
+
+I denne første halvdelen av forelesningen tar Walter Lewin oss med fra definisjonen av spinn for én enkelt partikkel, via et av fysikkens mest tankevekkende skiller (hvorfor valg av punkt $Q$ betyr *alt*), over til planetbaner og utledningen av $\frac{d\vec{L}_Q}{dt} = \vec{\tau}_Q$, og helt frem til en roterende skive og det berømte dreiestol-eksperimentet **«Ice Skater's Delight»** – komplett med tall og sylinder-modell!
+
+---
+
+## Alle formlene fra første halvdel (samlet på ett sted)
+
+::: {.callout-important title="Formelboks – Walter Lewin (Del 1)"}
+
+| Størrelse / lov | Formel | Huskeregel |
+| :--- | :--- | :--- |
+| **Spinn om punkt $Q$ (vektor)** | $$\vec{L}_Q = \vec{r}_Q \times \vec{p} = m(\vec{r}_Q \times \vec{v})$$ | Alltid målt relativt til et valgt punkt **$Q$** ($\vec{r}_Q$ peker *fra* $Q$ *til* partikkelen). |
+| **Størrelsen på spinnet** | $$|\vec{L}_Q| = m v r_Q \sin\theta = m v r_{Q\perp}$$ | $r_{Q\perp} = r_Q \sin\theta$ er den korteste (vinkelrette) avstanden fra $Q$ til fartsbanen. |
+| **Null spinn** | $$\vec{L}_Q = \vec{0} \quad \text{når } \vec{r}_Q \parallel \vec{v} \text{ (altså } r_{Q\perp} = 0\text{)}$$ | Hvis partikkelens bane peker rett gjennom $Q$, er spinnet om $Q$ alltid null! |
+| **Sammenhengen mellom kraftmoment og spinn** | $$\frac{d\vec{L}_Q}{dt} = \vec{r}_Q \times \vec{F} = \vec{\tau}_Q$$ | **Kraftmoment = endringsraten til spinn!** Er $\vec{\tau}_Q \neq \vec{0}$, *må* $\vec{L}_Q$ endre seg. |
+| **Bevaring av spinn** | $$\vec{\tau}_Q = \vec{0} \implies \frac{d\vec{L}_Q}{dt} = \vec{0} \implies \vec{L}_Q = \text{konstant}$$ | Null netto kraftmoment om $Q$ betyr at spinnet om $Q$ er bevart! |
+| **Fart på en roterende skive** | $$v_i = \omega r_{ic}$$ | En massebit $m_i$ i avstand $r_{ic}$ fra senter $C$ har farten $\omega r_{ic}$. |
+| **Treghetsmoment (skive / system)** | $$I_C = \sum_i m_i r_{ic}^2$$ | Summen av «masse ganget med avstand i andre potens» for alle delene! |
+| **Spinn for stivt legeme om symmetriakse** | $$\vec{L}_{\text{skive}} = I_C \vec{\omega} \qquad (L = I\omega)$$ | Gjelder alltid for rotasjon om en symmetriakse gjennom massesenteret $C$! |
+| **Treghetsmoment for massiv sylinder** | $$I_{\text{sylinder}} = \frac{1}{2}MR^2$$ | Brukes som modell for menneskekroppen med armene langs siden! |
+| **Treghetsmoment for to vekter på armlengde $r$** | $$I_{\text{ut}} = I_{\text{kropp}} + 2 m r^2$$ | To punktmasser $m$ i avstand $r$ legger til $2 m r^2$ i treghetsmoment. |
+| **Ice Skater's Delight (bevaring)** | $$I_1 \omega_1 = I_2 \omega_2$$ | Når $I$ går ned med faktor $3$, går $\omega$ **opp** med faktor $3$ (og omvendt)! |
+
+:::
+
+---
+
+## Del 1: Spinn om et punkt $Q$ – og hvorfor det IKKE er en iboende egenskap
+
+Walter Lewin starter helt fra grunnen: Se for deg en partikkel med masse $m$ og fart $\vec{v}$ (altså bevegelsesmengde $\vec{p} = m\vec{v}$). Vi velger et referansepunkt **$Q$** et sted i rommet, og trekker posisjonsvektoren **$\vec{r}_Q$** fra punktet $Q$ ut til partikkelen.
+
+Da defineres partikkelens **spinn** (*angular momentum*) **om punktet $Q$** som:
+
+$$
+\vec{L}_Q = \vec{r}_Q \times \vec{p} = m\big(\vec{r}_Q \times \vec{v}\big)
+$$
+
+Størrelsen finner vi enten med vinkelen $\theta$ mellom $\vec{r}_Q$ og $\vec{v}$, eller enda enklere ved å finne den korteste, vinkelrette avstanden **$r_{Q\perp} = r_Q \sin\theta$** fra punktet $Q$ til den rette linjen partikkelen beveger seg langs:
+
+$$
+|\vec{L}_Q| = m v r_Q \sin\theta = m v r_{Q\perp}
+$$
+
+* **Spesialtilfelle – rett mot eller bort fra $Q$:** Hvis fartsvektoren $\vec{v}$ ligger på en rett linje som går **rett gjennom $Q$**, er avstanden $r_{Q\perp} = 0$ (vinkelen er $0^\circ$ eller $180^\circ$), og da blir spinnet eksakt null:
+  $$
+  \vec{L}_Q = \vec{0}
+  $$
+
+---
+
+::: {.callout-tip title="Ditt eget spørsmål fra notatene: Hvorfor er bevegelsesmengde en iboende egenskap, mens spinn IKKE er det?"}
+
+I notatene dine stoppet du opp og skrev: *«momentum intrinsic property unlike angular momentum ??? Explain!»* – og det er et **helt sentralt** fysikkpoeng!
+
+**1. Bevegelsesmengde ($\vec{p} = m\vec{v}$) er en iboende egenskap (*intrinsic property*):**
+En bil på $1000\text{ kg}$ som kjører østover i $20\text{ m/s}$ har bevegelsesmengden $\vec{p} = 20\,000\text{ kg}\cdot\text{m/s}$ østover. Punktum! Du trenger **ikke** å velge noe origo eller punkt $Q$ i rommet for å spørre hva bilens bevegelsesmengde er – enten du måler fra Oslo, Trondheim eller Månen (så lenge du står i samme referansesystem), er $m$ og $\vec{v}$ de samme, og bilen *eier* sin egen $\vec{p}$.
+
+**2. Spinn ($\vec{L}_Q = \vec{r}_Q \times \vec{p}$) er IKKE en iboende egenskap ved partikkelen alene:**
+Spinn inneholder vektoren **$\vec{r}_Q$**, som avhenger fullstendig av **hvilket punkt $Q$ du velger å måle fra**!
+
+* Står du midt foran bilen på veien (punkt $Q_1$ på kjørelinjen), har bilen **null spinn** om deg ($\vec{L}_{Q_1} = \vec{0}$).
+* Står du $10\text{ m}$ på siden av veien (punkt $Q_2$), har **nøyaktig samme bil i nøyaktig samme øyeblikk** et enormt spinn på $200\,000\text{ kg}\cdot\text{m}^2/\text{s}$ om deg!
+* Står du på *andre* siden av veien (punkt $Q_3$), snur til og med **retningen** på spinnet stikk motsatt vei!
+
+**Kort sagt:** Spinn for en partikkel er ikke noe som «bor inni» partikkelen alene – det er en **relasjon mellom partikkelen og punktet $Q$ du valgte**. Derfor må du alltid si *«spinn om punktet $Q$»*!
+
+:::
+
+### Tavle-eksemplet: En stein som slippes i fritt fall under tyngdekraften $mg$
+
+For å banke dette poenget skikkelig inn viser Walter Lewin en superenkel situasjon: **slipp en stein fra ro** ($v = 0$ ved $t = 0$) slik at den faller rett nedover under tyngdekraften $mg$:
+
+* **Velger du et punkt $C$ rett på fallinjen** (for eksempel rett under der steinen treffer bakken): Da peker både $\vec{r}_C$ og farten $\vec{v}$ loddrett langs den samme linjen hele tiden. Vinkelen er $0^\circ$ (eller $180^\circ$), så **$\vec{L}_C = \vec{0}$ for alle tidspunkter $t$**!
+* **Velger du et punkt $Q$ litt ute til siden** (i vannrett avstand $r_{Q\perp} > 0$ fra fallinjen):
+  * Ved **$t = 0$** slipper vi steinen fra ro ($v = 0$), så da er $\vec{L}_Q = \vec{0}$.
+  * Ved **$t > 0$** har tyngdekraften gitt steinen fart $v = gt$ nedover! Nå har vi både en fart $v > 0$ og en vinkelrett avstand $r_{Q\perp} > 0$, så **$\vec{L}_Q \neq \vec{0}$** – og spinnet om $Q$ bare vokser og vokser mens steinen faller! *(Hvorfor? Fordi tyngdekraften $mg$ utøver et kraftmoment $\tau_Q = r_{Q\perp} mg \neq 0$ om punktet $Q$, men null kraftmoment om punktet $C$!)*
+
+<div style="margin: 1.5rem 0; text-align: center;">
+  <svg viewBox="0 0 680 326" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="To-panels diagram som viser hvorfor spinn avhenger av valgt punkt Q: til venstre vises en partikkel med r_Q, p = mv og korteste avstand r_Q vinkelrett til Q; til høyre vises en stein i fritt fall under tyngdekraften mg der spinnet om punktet C på fallinjen alltid er null, mens spinnet om punktet Q ute til siden starter på null ved t = 0 og blir ulik null når steinen faller for t større enn 0.">
+    <defs>
+      <linearGradient id="wl1Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#171436"/>
+        <stop offset="55%" stop-color="#1A1E42"/>
+        <stop offset="100%" stop-color="#10253B"/>
+      </linearGradient>
+      <marker id="w1Cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#7CEEFF"/>
+      </marker>
+      <marker id="w1Pink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#F472B6"/>
+      </marker>
+    </defs>
+    <rect x="1" y="1" width="678" height="324" rx="14" fill="url(#wl1Bg)" stroke="#7CEEFF" stroke-opacity="0.32" stroke-width="1.5"/>
+    <text x="340" y="27" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" letter-spacing="0.4">SPINN AVHENGER ALLTID AV PUNKTET Q DU VELGER!</text>
+    <!-- Midtskille -->
+    <line x1="340" y1="44" x2="340" y2="266" stroke="rgba(144, 224, 239, 0.22)" stroke-dasharray="4 4" stroke-width="1.4"/>
+    <!-- VENSTRE PANEL: PARTIKKEL OG REFERANSEPUNKT Q -->
+    <text x="170" y="56" fill="#7CEEFF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">1. DEFINISJON:  L_Q = r_Q × p</text>
+    <!-- Fartslinje -->
+    <line x1="42" y1="106" x2="314" y2="106" stroke="rgba(244, 114, 182, 0.42)" stroke-dasharray="5 4" stroke-width="1.7"/>
+    <!-- Vinkelrett avstand r_Q_perp i gull -->
+    <line x1="96" y1="202" x2="96" y2="106" stroke="#FBBF24" stroke-width="3" stroke-dasharray="5 3"/>
+    <path d="M 96 118 L 108 118 L 108 106" fill="none" stroke="#FBBF24" stroke-width="1.5"/>
+    <text x="86" y="158" fill="#FBBF24" font-family="Georgia, serif" font-size="13.5" font-weight="700" text-anchor="end">r_Q⊥</text>
+    <!-- Posisjonsvektor r_Q fra Q(96,202) til partikkel(212,106) -->
+    <line x1="96" y1="202" x2="207" y2="110" stroke="#7CEEFF" stroke-width="2.8" marker-end="url(#w1Cyan)"/>
+    <text x="164" y="170" fill="#7CEEFF" font-family="Georgia, serif" font-size="14.5" font-weight="700">r_Q</text>
+    <!-- Bevegelsesmengde p = mv -->
+    <line x1="212" y1="106" x2="294" y2="106" stroke="#F472B6" stroke-width="3.2" marker-end="url(#w1Pink)"/>
+    <text x="256" y="92" fill="#F472B6" font-family="Georgia, serif" font-size="13" font-weight="700" text-anchor="middle">p = mv</text>
+    <!-- Partikkel m -->
+    <circle cx="212" cy="106" r="5.5" fill="#FFFFFF" stroke="#171436" stroke-width="1.5"/>
+    <text x="200" y="93" fill="#E2E8F0" font-family="Georgia, serif" font-size="12.5" font-style="italic" text-anchor="end">m</text>
+    <!-- Punkt Q -->
+    <circle cx="96" cy="202" r="5.5" fill="#FBBF24" stroke="#171436" stroke-width="1.5"/>
+    <text x="82" y="210" fill="#FDE68A" font-family="Georgia, serif" font-size="14" font-weight="700" text-anchor="end">Q</text>
+    <!-- Liten regelboks venstre -->
+    <rect x="26" y="222" width="288" height="36" rx="8" fill="rgba(255, 255, 255, 0.05)" stroke="rgba(124, 238, 255, 0.28)" stroke-width="1.2"/>
+    <text x="170" y="244" fill="#E2E8F0" font-family="Georgia, serif" font-size="12.5" text-anchor="middle">|L_Q| = m v r_Q⊥   (treffer banen Q ⇒ L_Q = 0)</text>
+    <!-- HØYRE PANEL: FALLENDE STEIN (C VS Q) -->
+    <text x="510" y="56" fill="#F472B6" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">2. FRITT FALL:  PUNKT C VS. PUNKT Q</text>
+    <!-- Loddrett fallinje ved x = 448 -->
+    <line x1="448" y1="78" x2="448" y2="252" stroke="rgba(148, 163, 184, 0.48)" stroke-dasharray="5 4" stroke-width="1.6"/>
+    <!-- Stein ved t = 0 -->
+    <circle cx="448" cy="88" r="5" fill="#171436" stroke="#94A3B8" stroke-width="2"/>
+    <text x="434" y="92" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" text-anchor="end">t = 0 (v = 0)</text>
+    <!-- Stein ved t > 0 -->
+    <circle cx="448" cy="148" r="6" fill="#FFFFFF" stroke="#171436" stroke-width="1.5"/>
+    <text x="434" y="152" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" text-anchor="end">t &gt; 0</text>
+    <!-- Kraft og fart rett nedover -->
+    <line x1="448" y1="154" x2="448" y2="208" stroke="#F472B6" stroke-width="3.2" marker-end="url(#w1Pink)"/>
+    <text x="434" y="188" fill="#F472B6" font-family="Georgia, serif" font-size="13" font-weight="700" text-anchor="end">mg, p</text>
+    <!-- Punkt C rett på fallinjen -->
+    <circle cx="448" cy="240" r="5.5" fill="#7CEEFF" stroke="#171436" stroke-width="1.5"/>
+    <text x="434" y="244" fill="#7CEEFF" font-family="Georgia, serif" font-size="13.5" font-weight="700" text-anchor="end">C</text>
+    <text x="460" y="244" fill="#7CEEFF" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700">L_C = 0 alltid!</text>
+    <!-- Punkt Q ute til siden -->
+    <circle cx="585" cy="202" r="5.5" fill="#FBBF24" stroke="#171436" stroke-width="1.5"/>
+    <text x="600" y="206" fill="#FDE68A" font-family="Georgia, serif" font-size="14" font-weight="700">Q</text>
+    <!-- Posisjonsvektor r_Q fra Q(585,202) til fallende stein(448,148) -->
+    <line x1="585" y1="202" x2="455" y2="151" stroke="#7CEEFF" stroke-width="2.6" marker-end="url(#w1Cyan)"/>
+    <text x="530" y="167" fill="#7CEEFF" font-family="Georgia, serif" font-size="14" font-weight="700">r_Q</text>
+    <!-- Forklaring ved Q -->
+    <rect x="518" y="216" width="142" height="44" rx="8" fill="rgba(251, 191, 36, 0.10)" stroke="rgba(251, 191, 36, 0.38)" stroke-width="1.2"/>
+    <text x="589" y="234" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11" text-anchor="middle">t = 0  ⇒  L_Q = 0</text>
+    <text x="589" y="251" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">t &gt; 0  ⇒  L_Q ≠ 0!</text>
+    <!-- Bunnlinje -->
+    <rect x="26" y="276" width="628" height="36" rx="9" fill="rgba(124, 238, 255, 0.10)" stroke="rgba(124, 238, 255, 0.35)" stroke-width="1.3"/>
+    <text x="340" y="299" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" text-anchor="middle">p = mv er en iboende egenskap ved objektet – mens L_Q = r_Q × p alltid avhenger av hvor du setter Q!</text>
+  </svg>
+</div>
+
+---
+
+## Del 2: Solen og Jorden – og utledningen av $\dfrac{d\vec{L}_Q}{dt} = \vec{\tau}_Q$
+
+Nå tar Walter Lewin et fantastisk eksempel fra verdensrommet: **Jorden som går i bane rundt Solen** (som ligger i punktet **$C$**).
+
+Hvis vi ser på Jordens bane om Solen $C$:
+
+* Posisjonsvektoren **$\vec{r}_C$** endrer retning hele tiden mens Jorden farer rundt i banen sin (og lengden endrer seg litt også i en ellipsebane!).
+* Fartsvektoren **$\vec{v}$** endrer også retning hele tiden!
+* **Likevel** holder kryssproduktet $\vec{r}_C \times \vec{v}$ seg **helt uendret** – i en sirkelbane har det fast størrelse:
+  $$
+  |\vec{L}_C| = m|\vec{r}_C \times \vec{v}| = m r v = \text{konstant!}
+  $$
+* **MEN – og dette er et superviktig poeng fra notatene dine:** Spinnet er **kun bevart om punktet $C$ (Solen)**! Velger du et annet referansepunkt **$Q$** et stykke unna Solen, er $\vec{L}_Q$ **ikke** bevart!
+
+*Hvorfor det?* For å bevise det utleder Walter Lewin sammenhengen mellom spinn og kraftmoment rett på tavla!
+
+### Utledningen på 3 linjer: Deriver $\vec{L}_Q = \vec{r}_Q \times \vec{p}$
+
+Vi deriverer begge sider med hensyn på tid $t$, og bruker **produktregelen for kryssprodukt** *(husk alltid rekkefølgen!)*:
+
+$$
+\frac{d\vec{L}_Q}{dt} = \left(\frac{d\vec{r}_Q}{dt}\right) \times \vec{p} \;+\; \vec{r}_Q \times \left(\frac{d\vec{p}}{dt}\right)
+$$
+
+Se på hvert av de to leddene:
+
+1. **Første ledd:** $\dfrac{d\vec{r}_Q}{dt} = \vec{v}$, og $\vec{p} = m\vec{v}$. Dermed står det $\vec{v} \times (m\vec{v}) = m(\vec{v} \times \vec{v}) = \vec{0}$ *(kryssproduktet av en vektor med seg selv er alltid null!)*.
+2. **Andre ledd:** Fra Newtons 2. lov er $\dfrac{d\vec{p}}{dt} = \vec{F}$. Da står det $\vec{r}_Q \times \vec{F}$ – som er selve definisjonen på **kraftmomentet $\vec{\tau}_Q$** om punktet $Q$!
+
+Dermed står vi igjen med hovedloven:
+
+$$
+\frac{d\vec{L}_Q}{dt} = \vec{r}_Q \times \vec{F} = \vec{\tau}_Q
+$$
+
+> **To gullregler rett ut av formelen:**
+> * **Hvis det virker et kraftmoment ($\vec{\tau}_Q \neq \vec{0}$):** Da **må** spinnet $\vec{L}_Q$ endre seg!
+> * **Hvis det IKKE virker noe kraftmoment ($\vec{\tau}_Q = \vec{0}$):** Da er $\frac{d\vec{L}_Q}{dt} = \vec{0}$ – ingen endring i spinn, altså er **$\vec{L}_Q$ bevart**!
+
+### Tilbake til Solen og Jorden – nå faller brikken på plass!
+
+Se på figuren under for å se *nøyaktig* hvorfor spinnet er bevart om Solen ($C$), men **ikke** om punktet $Q$:
+
+<div style="margin: 1.5rem 0; text-align: center;">
+  <svg viewBox="0 0 680 318" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram av Jorden i bane rundt Solen C og et annet punkt Q utenfor sentrum: tyngdekraften F peker alltid rett mot Solen C slik at r_C og F er parallelle og gir null kraftmoment og bevart spinn L_C; om punktet Q peker derimot ikke F mot Q, så r_Q kryss F er ulik null og spinnet L_Q er ikke bevart.">
+    <defs>
+      <linearGradient id="wl2Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#171436"/>
+        <stop offset="55%" stop-color="#1A1E42"/>
+        <stop offset="100%" stop-color="#10253B"/>
+      </linearGradient>
+      <marker id="w2Cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#7CEEFF"/>
+      </marker>
+      <marker id="w2Pink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#F472B6"/>
+      </marker>
+      <marker id="w2Lilac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#C4B5FD"/>
+      </marker>
+    </defs>
+    <rect x="1" y="1" width="678" height="316" rx="14" fill="url(#wl2Bg)" stroke="#7CEEFF" stroke-opacity="0.32" stroke-width="1.5"/>
+    <text x="340" y="27" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" letter-spacing="0.4">SOLEN OG JORDEN: BEVART OM C – MEN IKKE OM Q!</text>
+    <!-- Jordbanen (sirkel sentrert i C = (205, 170), radius 96) -->
+    <circle cx="205" cy="170" r="96" fill="none" stroke="rgba(144, 224, 239, 0.32)" stroke-dasharray="5 5" stroke-width="1.7"/>
+    <!-- Solen C -->
+    <circle cx="205" cy="170" r="17" fill="rgba(251, 191, 36, 0.28)" stroke="#FBBF24" stroke-width="2.2"/>
+    <circle cx="205" cy="170" r="8" fill="#FBBF24"/>
+    <text x="205" y="204" fill="#FDE68A" font-family="Georgia, serif" font-size="13" font-weight="700" text-anchor="middle">C (Solen)</text>
+    <!-- Punkt Q utenfor sentrum -->
+    <circle cx="68" cy="242" r="5.5" fill="#C4B5FD" stroke="#171436" stroke-width="1.5"/>
+    <text x="54" y="247" fill="#C4B5FD" font-family="Georgia, serif" font-size="14" font-weight="700" text-anchor="end">Q</text>
+    <!-- Stiplet r_Q fra Q(68, 242) til Jorden(279, 108) -->
+    <line x1="68" y1="242" x2="271" y2="113" stroke="#C4B5FD" stroke-dasharray="5 3" stroke-width="2.4" marker-end="url(#w2Lilac)"/>
+    <text x="128" y="185" fill="#C4B5FD" font-family="Georgia, serif" font-size="14" font-weight="700">r_Q</text>
+    <!-- Posisjonsvektor r_C fra Solen mot Jorden (lett forskjøvet ned/høyre) -->
+    <line x1="215" y1="168" x2="276" y2="117" stroke="#7CEEFF" stroke-width="2.8" marker-end="url(#w2Cyan)"/>
+    <text x="262" y="154" fill="#7CEEFF" font-family="Georgia, serif" font-size="14" font-weight="700">r_C</text>
+    <!-- Tyngdekraft F fra Jorden rett inn mot Solen (lett forskjøvet opp/venstre) -->
+    <line x1="274" y1="104" x2="225" y2="145" stroke="#F472B6" stroke-width="3" marker-end="url(#w2Pink)"/>
+    <text x="235" y="114" fill="#F472B6" font-family="Georgia, serif" font-size="14.5" font-weight="700">F</text>
+    <!-- Fart v tangentielt ved Jorden(279, 108) -->
+    <line x1="279" y1="108" x2="245" y2="66" stroke="#7CEEFF" stroke-width="2.8" marker-end="url(#w2Cyan)"/>
+    <text x="233" y="68" fill="#7CEEFF" font-family="Georgia, serif" font-size="14.5" font-weight="700">v</text>
+    <!-- Jorden -->
+    <circle cx="279" cy="108" r="7.5" fill="#7CEEFF" stroke="#171436" stroke-width="1.6"/>
+    <text x="294" y="100" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">Jorden</text>
+    <!-- Høyre øvre boks: OM PUNKT C -->
+    <rect x="406" y="48" width="252" height="114" rx="12" fill="rgba(124, 238, 255, 0.09)" stroke="#7CEEFF" stroke-width="1.6"/>
+    <text x="532" y="70" fill="#7CEEFF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">✓ OM SOLEN (PUNKT C)</text>
+    <text x="532" y="92" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" text-anchor="middle">Tyngdekraften F peker rett mot C</text>
+    <text x="532" y="114" fill="#FFFFFF" font-family="Georgia, serif" font-size="13" font-weight="700" text-anchor="middle">τ_C = r_C × F = 0  (vinkel 180°)</text>
+    <text x="532" y="136" fill="#7CEEFF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">⇒ L_C er 100 % BEVART!</text>
+    <text x="532" y="153" fill="#CBD5E1" font-family="Georgia, serif" font-size="11.5" text-anchor="middle">(|L_C| = m r v er konstant)</text>
+    <!-- Høyre nedre boks: OM PUNKT Q -->
+    <rect x="406" y="178" width="252" height="114" rx="12" fill="rgba(244, 114, 182, 0.09)" stroke="#F472B6" stroke-width="1.6"/>
+    <text x="532" y="200" fill="#F472B6" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">✗ OM ET ANNET PUNKT (Q)</text>
+    <text x="532" y="222" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" text-anchor="middle">F peker IKKE mot punktet Q!</text>
+    <text x="532" y="244" fill="#FFFFFF" font-family="Georgia, serif" font-size="13" font-weight="700" text-anchor="middle">τ_Q = r_Q × F ≠ 0</text>
+    <text x="532" y="266" fill="#FDA4AF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">⇒ L_Q endrer seg (IKKE bevart!)</text>
+    <text x="532" y="283" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11" text-anchor="middle">Valg av punkt C gjør fysikken enkel!</text>
+  </svg>
+</div>
+
+---
+
+## Del 3: Nytt eksempel – En roterende skive (og fødselen til $I_C\omega$!)
+
+Hvordan går vi fra én liten partikkel til et helt **stivt legeme** som snurrer rundt – for eksempel en rund **skive** med total masse $M$, radius $R$, senter i $C$ og vinkelhastighet $\omega$?
+
+Walter Lewin deler skiven mentalt opp i millioner av bittesmå massebiter $m_i$, der bit nummer $i$ ligger i avstand **$r_{ic}$** fra sentrum $C$ og har farten **$v_i$** langs sirkelen:
+
+1. **Spinn for én liten bit $m_i$:** Fordi farten $v_i$ står vinkelrett ($90^\circ$) på radien $r_{ic}$, er spinnet til bit $i$ om senteret $C$:
+   $$
+   L_{ci} = m_i r_{ic} v_i
+   $$
+2. **Oversett fra vanlig fart $v_i$ til vinkelhastighet $\omega$:** Alle bitene på en stiv skive bruker like lang tid på én runde (de har *samme* vinkelhastighet $\omega$), men en bit langt ute må flytte seg fortere i meter per sekund enn en bit nær midten:
+   $$
+   v_i = \omega r_{ic}
+   $$
+   Setter vi $v_i = \omega r_{ic}$ rett inn i uttrykket over, dukker $r_{ic}^2$ opp!
+   $$
+   L_{ci} = m_i r_{ic}(\omega r_{ic}) = m_i r_{ic}^2 \omega
+   $$
+3. **Legg sammen alle massebitene i hele skiven:** Siden alle bitene har felles $\omega$, kan vi trekke $\omega$ utenfor summen:
+   $$
+   L_{\text{skive}} = \sum_i L_{ci} = \omega \underbrace{\sum_i m_i r_{ic}^2}_{I_C} = I_C \omega
+   $$
+
+Den store summen $\sum_i m_i r_{ic}^2$ er selve definisjonen på **treghetsmomentet** (*moment of inertia*) **$I_C$** om aksen gjennom senteret $C$!
+
+På vektorform får vi den enkle, kraftige hovedformelen:
+
+$$
+\vec{L}_{\text{skive}} = I_C \vec{\omega}
+$$
+
+::: {.callout-note title="Egenrotasjon (spin angular momentum) vs. banespinn (orbital angular momentum)"}
+
+På slutten av skive-utledningen nevner Walter Lewin et skikkelig kult skille (med **Jorden** som eksempel!):
+
+* **Egenrotasjon (*spin angular momentum*):** Når et symmetrisk legeme (som skiven, eller Jorden som snurrer rundt sin egen nord–sør-akse) roterer rundt en symmetriakse gjennom sitt eget massesenter $C$, gjelder **$\vec{L} = I_C\vec{\omega}$ alltid** – og det fantastiske er at for ren egenrotasjon **trenger du ikke engang å spesifisere et referansepunkt $Q$**! Det har samme verdi uansett hvilket punkt du velger!
+* **Banespinn (*orbital angular momentum*):** Når hele Jorden i tillegg farer i bane rundt Solen, kommer *banespinn* om Solen på toppen – og *den* delen avhenger av hvilket punkt du velger (akkurat som i Del 2)!
+
+:::
+
+---
+
+## Del 4: «Ice Skater's Delight» – Walter Lewins dreiestol-utregning!
+
+Nå bruker Walter Lewin alt dette på sitt klassiske live-eksperiment: **«Ice Skater's Delight»**! En person med masse **$M = 75\text{ kg}$** står på en nesten friksjonsfri dreieskive og holder **to tunge vekter på $m = 1{,}8\text{ kg}$ hver** i hendene.
+
+### Steg 1: Hvorfor er spinnet bevart?
+To loddrette krefter virker på personen: tyngdekraften $Mg$ rett ned og normalkraften $N$ rett opp fra gulvet/platen. De utligner hverandre ($N = Mg$) og virker langs rotasjonsaksen – altså **null netto ytre kraftmoment** ($\vec{\tau}_{\text{ext}} = \vec{0}$)!
+
+Når personen trekker armene inn mot kroppen, skjer det bare **indre krefter** mellom kropp og armer. Dermed er spinnet **$L = I\omega$ helt bevart**:
+
+* Trekker du armene **inn** $\implies$ treghetsmomentet **$I$ går ned** $\implies$ vinkelhastigheten **$\omega$ må gå opp**!
+* Strekker du armene **ut** igjen $\implies$ treghetsmomentet **$I$ går opp** $\implies$ vinkelhastigheten **$\omega$ går ned**!
+
+::: {.callout-warning title="To bittesmå feller å holde tunga rett i munnen på!"}
+
+1. **Hva går ned med faktor 3 – og hva er konstant?**
+   Når armene trekkes inn i regnestykket under, er det **treghetsmomentet $I$** som går **ned** med en faktor på $3$ (fra $4{,}5$ til $1{,}5$), og **vinkelhastigheten $\omega$** som går **opp** med en faktor på $3$ – mens selve **spinnet $L = I\omega$** forblir **100 % konstant** hele tiden!
+2. **Høyrehåndsregelen for retningen på $\vec{L}$:**
+   I notatene stod det *«$\vec{L} \uparrow$ goes up»*. Husk høyrehåndsregelen (flaskekork-trikset!): Når tommelen $\vec{L}$ peker rett **oppover** ($\uparrow$), krøller fingrene på høyre hånd **mot klokka** sett ovenfra! *(Hadde personen snurret med klokka sett ovenfra, ville tommelen $\vec{L}$ pekt rett nedover $\downarrow$.)*
+
+:::
+
+### Steg 2: Walter Lewins geniale fysiker-overslag (sylinder-modellen!)
+
+Hvordan kan vi regne ut treghetsmomentet til et helt menneske uten en 3D-skanner? Vi gjør det fysikere er best på: **modellerer kroppen som en enkel massiv sylinder** med masse **$M = 75\text{ kg}$** og radius **$R = 20\text{ cm} = 0{,}20\text{ m}$**!
+
+#### 1. Armene langs siden / trukket inn ($I_{\text{inn}}$)
+For en massiv sylinder om sin egen midtakse er treghetsmomentet $I = \frac{1}{2}MR^2$:
+
+$$
+I_{\text{inn}} \approx \frac{1}{2} M R^2 = \frac{1}{2}(75\text{ kg})(0{,}20\text{ m})^2 = \frac{1}{2} \cdot 75 \cdot 0{,}04\text{ kg}\cdot\text{m}^2 = 1{,}5\text{ kg}\cdot\text{m}^2
+$$
+
+*(Selv med de to vektene holdt tett inntil brystet ved $r \approx 0{,}20\text{ m}$, legger de bare til bittelille $2 \cdot 1{,}8 \cdot (0{,}20)^2 \approx 0{,}14\text{ kg}\cdot\text{m}^2$ – så $I_{\text{inn}} \approx 1{,}5\text{ kg}\cdot\text{m}^2$ er et knallbra overslag!)*
+
+#### 2. Armene strakt rett ut ($I_{\text{ut}}$)
+Nå holder personen én vekt på **$m = 1{,}8\text{ kg}$** i hver hånd, i avstand **$r = 90\text{ cm} = 0{,}90\text{ m}$** fra rotasjonsaksen! Hver vekt er omtrent en punktmasse som bidrar med $mr^2$, så begge til sammen legger til $2mr^2$:
+
+$$
+I_{\text{ut}} = I_{\text{kropp}} + 2 m r^2 = 1{,}5\text{ kg}\cdot\text{m}^2 + 2(1{,}8\text{ kg})(0{,}90\text{ m})^2
+$$
+
+Vi regner ut det nye leddet rolig: $(0{,}90)^2 = 0{,}81$, og $2 \cdot 1{,}8 \cdot 0{,}81 = 3{,}6 \cdot 0{,}81 = 2{,}916\text{ kg}\cdot\text{m}^2 \approx 3{,}0\text{ kg}\cdot\text{m}^2$:
+
+$$
+I_{\text{ut}} = 1{,}5 + 2{,}92 = 4{,}42\text{ kg}\cdot\text{m}^2 \approx 4{,}5\text{ kg}\cdot\text{m}^2
+$$
+
+#### 3. Resultatet – en ren faktor på 3!
+Se på forholdet mellom treghetsmomentet med armene ut og armene inn:
+
+$$
+\frac{I_{\text{ut}}}{I_{\text{inn}}} \approx \frac{4{,}5\text{ kg}\cdot\text{m}^2}{1{,}5\text{ kg}\cdot\text{m}^2} = 3
+$$
+
+Siden $I_{\text{ut}}\,\omega_{\text{ut}} = I_{\text{inn}}\,\omega_{\text{inn}}$, betyr dette at i det øyeblikket personen trekker armene tett inn til kroppen, **tredobles rotasjonshastigheten ($\omega_{\text{inn}} \approx 3\,\omega_{\text{ut}}$)** – og når armene strekkes ut igjen, faller farten rett tilbake til én tredjedel!
+
+<div style="margin: 1.5rem 0; text-align: center;">
+  <svg viewBox="0 0 680 344" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="To-panels diagram av den roterende skiven og Walter Lewins sylindermodell for Ice Skater's Delight: til venstre vises massebiten m_i i avstand r_ic på skiven som summerer seg opp til I_C = sum m_i r_ic^2; til høyre sammenlignes menneskekroppen som sylinder på 75 kg med radius 20 cm (I_inn = 1,5 kg m^2) mot armer ut med to 1,8 kg vekter i 90 cm avstand (I_ut ca 4,5 kg m^2), som gir en faktor 3 økning i vinkelhastighet omega.">
+    <defs>
+      <linearGradient id="wl3Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#171436"/>
+        <stop offset="55%" stop-color="#1A1E42"/>
+        <stop offset="100%" stop-color="#10253B"/>
+      </linearGradient>
+      <marker id="w3Cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#7CEEFF"/>
+      </marker>
+      <marker id="w3Pink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#F472B6"/>
+      </marker>
+      <marker id="w3Gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#FBBF24"/>
+      </marker>
+    </defs>
+    <rect x="1" y="1" width="678" height="342" rx="14" fill="url(#wl3Bg)" stroke="#7CEEFF" stroke-opacity="0.32" stroke-width="1.5"/>
+    <text x="340" y="27" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" letter-spacing="0.4">FRA ROTERENDE SKIVE TIL «ICE SKATER'S DELIGHT»</text>
+    <!-- VENSTRE BOKS: ROTERENDE SKIVE -->
+    <rect x="20" y="44" width="286" height="236" rx="12" fill="rgba(124, 238, 255, 0.08)" stroke="#7CEEFF" stroke-width="1.6"/>
+    <text x="163" y="66" fill="#7CEEFF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">1. SKIVEN:  L_skive = I_C · ω</text>
+    <!-- Skive sentrert i (163, 148), radius 56 -->
+    <circle cx="163" cy="148" r="56" fill="rgba(124, 238, 255, 0.11)" stroke="#94A3B8" stroke-width="2.5"/>
+    <!-- Rotasjonspil omega -->
+    <path d="M 103 130 A 64 64 0 0 1 136 88" fill="none" stroke="#7CEEFF" stroke-width="2.4" marker-end="url(#w3Cyan)"/>
+    <text x="96" y="102" fill="#7CEEFF" font-family="Georgia, serif" font-size="15" font-weight="700">ω</text>
+    <!-- Senter C og radius r_ic ut til massebit m_i -->
+    <line x1="163" y1="148" x2="201" y2="128" stroke="#FBBF24" stroke-width="2.4"/>
+    <circle cx="163" cy="148" r="4.5" fill="#FBBF24"/>
+    <text x="150" y="160" fill="#FDE68A" font-family="Georgia, serif" font-size="13" font-weight="700" text-anchor="end">C</text>
+    <text x="180" y="131" fill="#FBBF24" font-family="Georgia, serif" font-size="12" font-weight="700">r_ic</text>
+    <!-- Liten massebit m_i + fartspil v_i -->
+    <line x1="201" y1="128" x2="181" y2="91" stroke="#F472B6" stroke-width="2.8" marker-end="url(#w3Pink)"/>
+    <rect x="196" y="123" width="10" height="10" rx="2" fill="#F472B6" stroke="#171436" stroke-width="1.2"/>
+    <text x="210" y="142" fill="#FDA4AF" font-family="Georgia, serif" font-size="12" font-weight="700">m_i</text>
+    <text x="214" y="100" fill="#F472B6" font-family="Georgia, serif" font-size="12" font-weight="700">v_i = ω r_ic</text>
+    <!-- Formler under skiven -->
+    <text x="163" y="226" fill="#E2E8F0" font-family="Georgia, serif" font-size="12" text-anchor="middle">L_ci = m_i r_ic v_i = m_i r_ic² ω</text>
+    <text x="163" y="246" fill="#FFFFFF" font-family="Georgia, serif" font-size="13" font-weight="700" text-anchor="middle">L_skive = ω ∑(m_i r_ic²) = I_C ω</text>
+    <text x="163" y="266" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="11" text-anchor="middle">I_C = treghetsmomentet gjennom C</text>
+    <!-- HØYRE BOKS: ICE SKATER'S DELIGHT (SYLINDERMODELL) -->
+    <rect x="322" y="44" width="338" height="236" rx="12" fill="rgba(196, 181, 253, 0.08)" stroke="#C4B5FD" stroke-width="1.6"/>
+    <text x="491" y="66" fill="#C4B5FD" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">2. SYLINDERMODELLEN (M = 75 kg)</text>
+    <!-- Sub-figur A: Armer inn (sylinder ved x=402) -->
+    <line x1="402" y1="80" x2="402" y2="180" stroke="#FBBF24" stroke-dasharray="3 3" stroke-width="1.5"/>
+    <line x1="402" y1="104" x2="402" y2="79" stroke="#FBBF24" stroke-width="2.4" marker-end="url(#w3Gold)"/>
+    <text x="414" y="90" fill="#FDE68A" font-family="Georgia, serif" font-size="12" font-weight="700">L ↑</text>
+    <!-- Sylinder kropp A -->
+    <path d="M 382 108 L 382 164 A 20 6 0 0 0 422 164 L 422 108" fill="rgba(244, 114, 182, 0.16)" stroke="#F472B6" stroke-width="1.8"/>
+    <ellipse cx="402" cy="108" rx="20" ry="6" fill="rgba(244, 114, 182, 0.25)" stroke="#F472B6" stroke-width="1.8"/>
+    <line x1="402" y1="108" x2="422" y2="108" stroke="#FFFFFF" stroke-width="1.4"/>
+    <text x="430" y="112" fill="#FDA4AF" font-family="Georgia, serif" font-size="11">R=0,2m</text>
+    <text x="402" y="198" fill="#F472B6" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Armer INN</text>
+    <text x="402" y="215" fill="#FFFFFF" font-family="Georgia, serif" font-size="12" font-weight="700" text-anchor="middle">I_inn = ½MR²</text>
+    <text x="402" y="232" fill="#FDA4AF" font-family="Georgia, serif" font-size="12.5" font-weight="700" text-anchor="middle">= 1,5 kg·m²</text>
+    <!-- Sub-figur B: Armer ut (sylinder + 2 vekter ved x=570) -->
+    <line x1="570" y1="80" x2="570" y2="180" stroke="#FBBF24" stroke-dasharray="3 3" stroke-width="1.5"/>
+    <line x1="570" y1="104" x2="570" y2="79" stroke="#FBBF24" stroke-width="2.4" marker-end="url(#w3Gold)"/>
+    <text x="582" y="90" fill="#FDE68A" font-family="Georgia, serif" font-size="12" font-weight="700">L ↑</text>
+    <!-- Sylinder kropp B + utstrakte armer og vekter -->
+    <path d="M 552 108 L 552 164 A 18 5.5 0 0 0 588 164 L 588 108" fill="rgba(124, 238, 255, 0.14)" stroke="#7CEEFF" stroke-width="1.8"/>
+    <ellipse cx="570" cy="108" rx="18" ry="5.5" fill="rgba(124, 238, 255, 0.24)" stroke="#7CEEFF" stroke-width="1.8"/>
+    <line x1="506" y1="126" x2="634" y2="126" stroke="#CBD5E1" stroke-width="4.5" stroke-linecap="round"/>
+    <rect x="494" y="116" width="14" height="20" rx="3" fill="#FBBF24" stroke="#171436" stroke-width="1.2"/>
+    <rect x="632" y="116" width="14" height="20" rx="3" fill="#FBBF24" stroke="#171436" stroke-width="1.2"/>
+    <text x="501" y="150" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" text-anchor="middle">1,8 kg</text>
+    <text x="639" y="150" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" text-anchor="middle">1,8 kg</text>
+    <text x="606" y="118" fill="#90E0EF" font-family="Georgia, serif" font-size="10.5" text-anchor="middle">r = 0,9 m</text>
+    <text x="570" y="198" fill="#7CEEFF" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Armer UT</text>
+    <text x="570" y="215" fill="#FFFFFF" font-family="Georgia, serif" font-size="12" font-weight="700" text-anchor="middle">1,5 + 2·1,8·(0,9)²</text>
+    <text x="570" y="232" fill="#7CEEFF" font-family="Georgia, serif" font-size="12.5" font-weight="700" text-anchor="middle">≈ 4,5 kg·m²</text>
+    <!-- Oppsummeringslinje inni høyre boks -->
+    <rect x="338" y="244" width="306" height="26" rx="7" fill="rgba(251, 191, 36, 0.14)" stroke="rgba(251, 191, 36, 0.4)" stroke-width="1.1"/>
+    <text x="491" y="261" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Armer inn: I ned 3× (4,5 → 1,5)  ⇒  ω OPP 3×!</text>
+    <!-- Bunnlinje -->
+    <rect x="20" y="292" width="640" height="38" rx="10" fill="rgba(124, 238, 255, 0.10)" stroke="rgba(124, 238, 255, 0.35)" stroke-width="1.3"/>
+    <text x="340" y="316" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" text-anchor="middle">N = mg (loddrett balanse) og null netto kraftmoment  ⇒  L = I · ω forblir helt BEVART!</text>
+  </svg>
+</div>
+
+---
+
+<!-- LIM INN ANDRE HALVDEL AV WALTER LEWIN HER -->
+
+## Hurtigoppsummering – Del 1 av Walter Lewins forelesning
+
+| Tema i forelesningen | Nøkkelpoeng |
+| :--- | :--- |
+| **$\vec{p}$ vs. $\vec{L}_Q$** | Bevegelsesmengde $\vec{p} = m\vec{v}$ er en *iboende* egenskap; spinn $\vec{L}_Q = \vec{r}_Q \times \vec{p}$ avhenger alltid av valgt referansepunkt $Q$. |
+| **Fallende stein** | Om et punkt $C$ på fallinjen er $\vec{L}_C = \vec{0}$ alltid. Om et punkt $Q$ til siden er $\vec{L}_Q = \vec{0}$ ved $t = 0$, men $\vec{L}_Q \neq \vec{0}$ for $t > 0$! |
+| **Solen og Jorden** | Tyngdekraften $\vec{F}$ peker rett mot Solen ($C$), så $\vec{\tau}_C = \vec{r}_C \times \vec{F} = \vec{0} \implies \vec{L}_C$ er bevart – **kun om $C$**, ikke om et annet punkt $Q$! |
+| **$\dfrac{d\vec{L}_Q}{dt} = \vec{\tau}_Q$** | Utledet med produktregelen for kryssprodukt ($\vec{v} \times \vec{p} = \vec{0}$). Kraftmoment endrer spinn; null kraftmoment bevarer spinn. |
+| **Roterende skive** | Summering av $L_{ci} = m_i r_{ic}^2 \omega$ gir $\vec{L}_{\text{skive}} = I_C \vec{\omega}$ der $I_C = \sum m_i r_{ic}^2$ er treghetsmomentet. |
+| **Egenrotasjon vs. banespinn** | Egenrotasjon (*spin angular momentum*) om symmetriakse gjennom massesenteret avhenger ikke av punkt $Q$, i motsetning til banespinn (*orbital*). |
+| **Ice Skater's Delight** | $M = 75\text{ kg}$, $R = 20\text{ cm} \implies I_{\text{inn}} = \frac{1}{2}MR^2 = 1{,}5\text{ kg}\cdot\text{m}^2$. Med to $1{,}8\text{ kg}$ vekter ved $90\text{ cm}$ blir $I_{\text{ut}} \approx 4{,}5\text{ kg}\cdot\text{m}^2$. Armer inn: $I$ ned $3\times \implies \omega$ opp $3\times$! |
+
+---
+
+[← Tilbake til Spinn og dreieimpuls (intro)](spinn-dreieimpuls-intro.qmd) | [Se også: Kraftmoment (intro)](kraftmoment-intro.qmd) | [Tilbake til Klassisk mekanikk (FYS1105)](fys1105.qmd)

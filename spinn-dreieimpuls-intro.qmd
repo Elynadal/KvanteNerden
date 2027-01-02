@@ -1,0 +1,794 @@
+---
+title: "Spinn og dreieimpuls (Angular Momentum) – Helt fra bunnen av"
+description: "En grundig og visuell innføring i spinn / dreieimpuls (angular momentum) helt fra null: intuisjon, hvorfor en partikkel i rett linje har spinn, sammenhengen med kraftmoment, bevaring av spinn på dreiestolen og Walter Lewins sykkelhjul-triks, pluss fire fullt utregnede eksempler."
+image: images/fys1105-bilde.jpg
+image-alt: "Klassisk fysikklaboratorium med gyroskop i messing, fjærpendler, skråplan, notatbøker og krittavle med formler som L = T - V."
+---
+
+::: {.callout-note appearance="simple"}
+**Om kilder og arbeidsmåte:** Dette er min grunnmur og introduksjon til **spinn / dreieimpuls** (*angular momentum*) før jeg ser Walter Lewins MIT-forelesning på YouTube om *Torque, Angular Momentum and Conservation of Angular Momentum*. Her bygger jeg hele forståelsen helt fra bunnen av sammen med Gemini – og fyller på med egne video-notater nederst på siden etterpå.
+:::
+
+På [forrige side om kraftmoment](kraftmoment-intro.qmd) ble vi kjent med **kraftens rotasjons-tvilling** ($\boldsymbol{\tau} = \mathbf{r} \times \mathbf{F}$). Nå møter vi den andre hovedpersonen i hele rotasjonsfysikken – selve tvillingen til **bevegelsesmengde** ($\mathbf{p} = m\mathbf{v}$):
+
+**Spinn** – også kalt **dreieimpuls** eller **angulærmoment** (på engelsk *angular momentum*).
+
+::: {.callout-tip title="Kjapp norsk–engelsk ordbok (før du starter videoen!)"}
+
+Det finnes tre norske ord som alle oversetter det engelske **angular momentum** (symbol **$\mathbf{L}$** eller **$\boldsymbol{\ell}$**):
+
+* **Spinn** – det korte, levende ordet som brukes masse i FYS1105 på UiO og i moderne norsk fysikk.
+* **Dreieimpuls** – det klassiske norske fagordet (sier rett ut hva det er: *impuls/bevegelsesmengde i en dreining!*).
+* **Angulærmoment** – fornorsking av engelsk *angular momentum* (du møter dette også i forelesninger).
+
+**Liten obs til kvantefysikken senere (FYS1140 og Ising-modellen):**
+I klassisk mekanikk (FYS1105) betyr **spinn** rett og slett vanlig dreieimpuls for kuler, planeter og hjul som beveger seg eller roterer. Når du senere møter ordet *spinn* i kvantemekanikk (som spinn-opp $|\uparrow\rangle$ og spinn-ned $|\downarrow\rangle$ i [Ising-modellen](ising-modellen-forberedelse.qmd)), er det kvanteverdenens innebygde variant av akkurat den samme størrelsen!
+
+:::
+
+---
+
+## Del 1: Hva er egentlig spinn (dreieimpuls)?
+
+Tenk først tilbake på vanlig **bevegelsesmengde** (*linear momentum*) fra [Del 1 i Klassisk mekanikk](klassisk-mekanikk-forberedelse.qmd):
+
+$$
+\mathbf{p} = m\mathbf{v}
+$$
+
+Bevegelsesmengde måler hvor mye **«rettlinjet futt»** en gjenstand har – altså hvor vanskelig det er å stoppe den! En tung lastebil i jevn fart har enormt mye bevegelsesmengde, mens en lett tennisball i lav fart har lite.
+
+**Spinn (dreieimpuls, $\mathbf{L}$)** er nøyaktig den samme ideen – bare for **rotasjon**:
+
+> **Spinn måler hvor mye «rotasjons-futt» en gjenstand har rundt et punkt eller en akse – altså hvor vanskelig det er å stoppe eller snu rotasjonen!**
+
+Det aller fineste er at spinn opptrer i **to drakter** i fysikken – én for en enkelt liten partikkel som flyr rundt, og én for et helt stivt hjul eller en kropp som snurrer – men innerst inne er de **100 % samme størrelse**!
+
+### Drakt 1: Én enkelt partikkel (punktmasse) – $\boldsymbol{\ell} = \mathbf{r} \times \mathbf{p}$
+
+For én partikkel med posisjonsvektor $\mathbf{r}$ (målt **fra** et valgt referansepunkt $O$ **ut til** partikkelen) og bevegelsesmengde $\mathbf{p} = m\mathbf{v}$, definerer vi spinnet som kryssproduktet:
+
+$$
+\boldsymbol{\ell} = \mathbf{r} \times \mathbf{p} = \mathbf{r} \times (m\mathbf{v})
+$$
+
+*(Se så lik den er kraftmomentet $\boldsymbol{\tau} = \mathbf{r} \times \mathbf{F}$! Kraftmoment er $\mathbf{r} \times \text{kraft}$, mens spinn er $\mathbf{r} \times \text{bevegelsesmengde}$!)*
+
+Størrelsen er akkurat som ved kryssproduktet for kraftmoment:
+
+$$
+|\boldsymbol{\ell}| = r p \sin\theta = r m v \sin\theta = r_\perp m v
+$$
+
+der $\theta$ er vinkelen mellom $\mathbf{r}$ og $\mathbf{p}$, og retningen gis av **nøyaktig samme høyrehåndsregel** som kraftmoment (mot klokka $=$ ut av skjermen $+\hat{z}$, med klokka $=$ inn i skjermen $-\hat{z}$!).
+
+### Drakt 2: Et stivt legeme som snurrer rundt en fast akse – $L = I\omega$
+
+Tenk på et sykkelhjul, en karusell eller en kunstløper som snurrer rundt en symmetriakse. Hver lille bit av hjulet er jo egentlig en liten partikkel med sitt eget $\mathbf{r}_i \times \mathbf{p}_i$! Når vi legger sammen bidraget fra alle millionene av små massebiter samtidig, smelter hele summen sammen til én superenkel formel:
+
+$$
+\mathbf{L} = I\boldsymbol{\omega} \qquad (\text{størrelse: } L = I\omega)
+$$
+
+* **$I$** er **treghetsmomentet** (*moment of inertia*, målt i $\text{kg}\cdot\text{m}^2$) – rotasjonsversjonen av masse! *(Vi lager en egen side bare om $I$ etterpå, men foreløpig holder én superenkel tommelfingerregel: **$I = \sum m_i r_i^2$**. Det betyr at jo lenger **ut** fra aksen massen sitter, desto **mye større** blir $I$ – fordi avstanden $r$ står i andre potens!)*
+* **$\omega$** er **vinkelhastigheten** (*angular velocity*, målt i $\text{rad/s}$) – hvor fort gjenstanden snurrer rundt!
+
+Figuren under viser begge draktene side om side – og hvordan de kobles rett til vanlig bevegelsesmengde:
+
+<div style="margin: 1.5rem 0; text-align: center;">
+  <svg viewBox="0 0 680 326" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="To-panels diagram over de to formene for spinn (dreieimpuls): til venstre én partikkel med posisjonsvektor r og bevegelsesmengde p = mv som gir spinn l = r kryss p; til høyre et stivt hjul som roterer mot klokka med vinkelhastighet omega og treghetsmoment I som gir spinn L = I omega.">
+    <defs>
+      <linearGradient id="sp1Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#171436"/>
+        <stop offset="55%" stop-color="#1A1E42"/>
+        <stop offset="100%" stop-color="#10253B"/>
+      </linearGradient>
+      <marker id="s1Cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#7CEEFF"/>
+      </marker>
+      <marker id="s1Pink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#F472B6"/>
+      </marker>
+      <marker id="s1Gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#FBBF24"/>
+      </marker>
+    </defs>
+    <rect x="1" y="1" width="678" height="324" rx="14" fill="url(#sp1Bg)" stroke="#7CEEFF" stroke-opacity="0.32" stroke-width="1.5"/>
+    <text x="340" y="27" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" letter-spacing="0.4">TO DRAKTER AV SAMME STØRRELSE: SPINN / DREIEIMPULS (L)</text>
+    <!-- Midtskille -->
+    <line x1="340" y1="44" x2="340" y2="262" stroke="rgba(144, 224, 239, 0.22)" stroke-dasharray="4 4" stroke-width="1.4"/>
+    <!-- VENSTRE PANEL: ÉN PARTIKKEL (l = r x p) -->
+    <text x="170" y="55" fill="#7CEEFF" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">1. ÉN PARTIKKEL:  ℓ = r × p</text>
+    <!-- Forlengelse av r forbi P(205, 150) -->
+    <line x1="205" y1="150" x2="262" y2="127" stroke="rgba(124, 238, 255, 0.45)" stroke-dasharray="4 4" stroke-width="1.5"/>
+    <!-- Posisjonsvektor r fra O(72, 204) til P(205, 150) -->
+    <line x1="72" y1="204" x2="200" y2="152" stroke="#7CEEFF" stroke-width="3" marker-end="url(#s1Cyan)"/>
+    <text x="132" y="168" fill="#7CEEFF" font-family="Georgia, serif" font-size="16" font-weight="700">r</text>
+    <!-- Bevegelsesmengde p = mv fra P(205, 150) oppover mot venstre/topp -->
+    <line x1="205" y1="150" x2="232" y2="82" stroke="#F472B6" stroke-width="3.2" marker-end="url(#s1Pink)"/>
+    <text x="242" y="88" fill="#F472B6" font-family="Georgia, serif" font-size="14.5" font-weight="700">p = m v</text>
+    <!-- Vinkel theta -->
+    <path d="M 235 138 A 32 32 0 0 0 217 120" fill="none" stroke="#FBBF24" stroke-width="1.7"/>
+    <text x="241" y="120" fill="#FBBF24" font-family="Georgia, serif" font-size="13.5" font-weight="700">θ</text>
+    <!-- Origo O med ut-av-skjermen symbol for +l -->
+    <circle cx="72" cy="204" r="11" fill="#171436" stroke="#FBBF24" stroke-width="2"/>
+    <circle cx="72" cy="204" r="3.6" fill="#FBBF24"/>
+    <text x="72" y="232" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">O  (ℓ peker ut ⊙)</text>
+    <!-- Partikkel m ved P -->
+    <circle cx="205" cy="150" r="6" fill="#FFFFFF" stroke="#171436" stroke-width="1.6"/>
+    <text x="195" y="138" fill="#E2E8F0" font-family="Georgia, serif" font-size="13" font-style="italic" text-anchor="end">m</text>
+    <text x="170" y="254" fill="#CBD5E1" font-family="Georgia, serif" font-size="14" text-anchor="middle">|ℓ| = r · m · v · sin(θ)</text>
+    <!-- HØYRE PANEL: STIVT HJUL (L = I * omega) -->
+    <text x="510" y="55" fill="#C4B5FD" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">2. STIVT HJUL / KROPP:  L = I ω</text>
+    <!-- Snurrende hjul sentrert ved (510, 148), radius 56 -->
+    <circle cx="510" cy="148" r="56" fill="rgba(196, 181, 253, 0.08)" stroke="#94A3B8" stroke-width="5"/>
+    <circle cx="510" cy="148" r="56" fill="none" stroke="rgba(124, 238, 255, 0.45)" stroke-width="1.4"/>
+    <!-- Eiker -->
+    <line x1="454" y1="148" x2="566" y2="148" stroke="rgba(148, 163, 184, 0.4)" stroke-width="1.4"/>
+    <line x1="510" y1="92" x2="510" y2="204" stroke="rgba(148, 163, 184, 0.4)" stroke-width="1.4"/>
+    <line x1="470" y1="108" x2="550" y2="188" stroke="rgba(148, 163, 184, 0.4)" stroke-width="1.4"/>
+    <line x1="550" y1="108" x2="470" y2="188" stroke="rgba(148, 163, 184, 0.4)" stroke-width="1.4"/>
+    <!-- Rotasjonspil mot klokka rundt hjulet (omega) -->
+    <path d="M 578 134 A 70 70 0 0 0 526 80" fill="none" stroke="#7CEEFF" stroke-width="2.8" marker-end="url(#s1Cyan)"/>
+    <text x="588" y="96" fill="#7CEEFF" font-family="Georgia, serif" font-size="16" font-weight="700">ω</text>
+    <!-- Aksel med ut-av-skjermen symbol for L -->
+    <circle cx="510" cy="148" r="12" fill="#171436" stroke="#FBBF24" stroke-width="2.2"/>
+    <circle cx="510" cy="148" r="4" fill="#FBBF24"/>
+    <text x="414" y="146" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">L peker ut</text>
+    <text x="414" y="162" fill="#FBBF24" font-family="Georgia, serif" font-size="12" text-anchor="middle">(+ẑ, ⊙)</text>
+    <text x="510" y="232" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" text-anchor="middle">I = treghetsmoment  ·  ω = vinkelhastighet</text>
+    <text x="510" y="254" fill="#CBD5E1" font-family="Georgia, serif" font-size="14" text-anchor="middle">L = I · ω   (tvillingen til p = m · v)</text>
+    <!-- Bunnlinje med SI-enhet -->
+    <rect x="44" y="274" width="592" height="36" rx="9" fill="rgba(124, 238, 255, 0.10)" stroke="rgba(124, 238, 255, 0.35)" stroke-width="1.3"/>
+    <text x="340" y="297" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">SI-enhet for spinn:  kg · m² / s   (som er nøyaktig det samme som  N · m · s  og  J · s!)</text>
+  </svg>
+</div>
+
+*(Enhetssjekk: I $\mathbf{r} \times m\mathbf{v}$ får vi $\text{m} \cdot \text{kg} \cdot \frac{\text{m}}{\text{s}} = \text{kg}\cdot\text{m}^2/\text{s}$. Og i $I\omega$ får vi $(\text{kg}\cdot\text{m}^2) \cdot (\text{rad/s}) = \text{kg}\cdot\text{m}^2/\text{s}$, siden radianer er et rent forholdstall uten fysisk enhet! Og legg merke til $\text{J}\cdot\text{s}$ – det er nøyaktig samme enhet som **Plancks konstant $\hbar$** i kvantemekanikk, fordi $\hbar$ faktisk er kvanteverdenens grunnenhet for spinn!)*
+
+---
+
+## Del 2: Det mest overraskende poenget – En partikkel i RETT LINJE har også spinn!
+
+Før du ser Walter Lewins forelesning, er det **én** ting som nesten alltid gir studenter hakeslepp første gang de hører det – så la oss ta den med én gang:
+
+> **En gjenstand trenger IKKE å gå i sirkel for å ha spinn!**
+> Selv en fugl, en kule eller en bil som kjører **snorrett fremover i rett linje** har spinn $\boldsymbol{\ell} = \mathbf{r} \times \mathbf{p}$ rundt et punkt $O$ som ligger ved siden av veien!
+
+Hvorfor i all verden gir det mening? Tenk deg at du står på punktet $O$ ved siden av en motorvei og følger en bil som kjører rett forbi deg med øynene. Selv om bilen kjører helt rett frem, **må hodet ditt snu seg (rotere)** for å følge den! Og hvis bilen plutselig treffer ytterkanten av en svingdør eller en stang som henger på et hengsel i $O$, kommer den til å sette stangen i voldsom rotasjon!
+
+Og se på det matematiske mirakelet i figuren under – **hvis farten er konstant langs en rett linje, er spinnet $\boldsymbol{\ell}$ helt KONSTANT hele veien**, selv om både avstanden $r$ og vinkelen $\theta$ endrer seg hele tiden!
+
+<div style="margin: 1.5rem 0; text-align: center;">
+  <svg viewBox="0 0 680 306" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram av en partikkel med konstant bevegelsesmengde p = mv som flyr rett frem langs en vannrett linje over punktet O. Ved to ulike punkter P_1 og P_2 har posisjonsvektorene r_1 og r_2 helt ulik lengde og vinkel, men begge har nøyaktig samme korteste vinkelrette avstand r_perp ned til O, slik at spinnet r_perp * m * v er konstant.">
+    <defs>
+      <linearGradient id="sp2Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#171436"/>
+        <stop offset="55%" stop-color="#1A1E42"/>
+        <stop offset="100%" stop-color="#10253B"/>
+      </linearGradient>
+      <marker id="s2Cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#7CEEFF"/>
+      </marker>
+      <marker id="s2Lilac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#C4B5FD"/>
+      </marker>
+      <marker id="s2Pink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#F472B6"/>
+      </marker>
+    </defs>
+    <rect x="1" y="1" width="678" height="304" rx="14" fill="url(#sp2Bg)" stroke="#7CEEFF" stroke-opacity="0.32" stroke-width="1.5"/>
+    <text x="340" y="27" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" letter-spacing="0.4">KLASSISK WALTER LEWIN-POENG: RETT LINJE HAR OGSÅ KONSTANT SPINN!</text>
+    <!-- Rett fluktbane -->
+    <line x1="60" y1="98" x2="620" y2="98" stroke="rgba(244, 114, 182, 0.42)" stroke-dasharray="6 4" stroke-width="1.8"/>
+    <text x="95" y="84" fill="#FDA4AF" font-family="system-ui, -apple-system, sans-serif" font-size="11.5">Rett bane (konstant fart v)</text>
+    <!-- Vinkelrett avstand r_perp i gull fra O(165, 222) opp til (165, 98) -->
+    <line x1="165" y1="222" x2="165" y2="98" stroke="#FBBF24" stroke-width="3" stroke-dasharray="5 3"/>
+    <path d="M 165 111 L 178 111 L 178 98" fill="none" stroke="#FBBF24" stroke-width="1.6"/>
+    <text x="154" y="160" fill="#FBBF24" font-family="Georgia, serif" font-size="14" font-weight="700" text-anchor="end">r⊥</text>
+    <text x="154" y="176" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="11" text-anchor="end">(alltid lik!)</text>
+    <!-- Posisjonsvektor r1 fra O(165, 222) til P1(275, 98) -->
+    <line x1="165" y1="222" x2="271" y2="103" stroke="#7CEEFF" stroke-width="2.8" marker-end="url(#s2Cyan)"/>
+    <text x="206" y="158" fill="#7CEEFF" font-family="Georgia, serif" font-size="15" font-weight="700">r₁</text>
+    <!-- Posisjonsvektor r2 fra O(165, 222) til P2(475, 98) -->
+    <line x1="165" y1="222" x2="469" y2="100" stroke="#C4B5FD" stroke-width="2.8" marker-end="url(#s2Lilac)"/>
+    <text x="352" y="168" fill="#C4B5FD" font-family="Georgia, serif" font-size="15" font-weight="700">r₂</text>
+    <!-- Bevegelsesmengde p ved P1 og P2 -->
+    <line x1="275" y1="98" x2="342" y2="98" stroke="#F472B6" stroke-width="3.2" marker-end="url(#s2Pink)"/>
+    <text x="310" y="84" fill="#F472B6" font-family="Georgia, serif" font-size="13.5" font-weight="700" text-anchor="middle">p = mv</text>
+    <line x1="475" y1="98" x2="542" y2="98" stroke="#F472B6" stroke-width="3.2" marker-end="url(#s2Pink)"/>
+    <text x="510" y="84" fill="#F472B6" font-family="Georgia, serif" font-size="13.5" font-weight="700" text-anchor="middle">p = mv</text>
+    <!-- Partikler P1 og P2 -->
+    <circle cx="275" cy="98" r="5.5" fill="#7CEEFF" stroke="#171436" stroke-width="1.5"/>
+    <text x="275" y="70" fill="#7CEEFF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">P₁ (tid t₁)</text>
+    <circle cx="475" cy="98" r="5.5" fill="#C4B5FD" stroke="#171436" stroke-width="1.5"/>
+    <text x="475" y="70" fill="#C4B5FD" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">P₂ (tid t₂)</text>
+    <!-- Vinkelmerke theta_1 og theta_2 -->
+    <text x="292" y="118" fill="#7CEEFF" font-family="Georgia, serif" font-size="12.5">θ₁</text>
+    <text x="505" y="118" fill="#C4B5FD" font-family="Georgia, serif" font-size="12.5">θ₂</text>
+    <!-- Referansepunkt O med inn-i-skjermen symbol (med klokka -> minus) -->
+    <circle cx="165" cy="222" r="11" fill="#171436" stroke="#F472B6" stroke-width="2"/>
+    <line x1="159" y1="216" x2="171" y2="228" stroke="#F472B6" stroke-width="2"/>
+    <line x1="171" y1="216" x2="159" y2="228" stroke="#F472B6" stroke-width="2"/>
+    <text x="112" y="227" fill="#FFFFFF" font-family="Georgia, serif" font-size="13.5" font-weight="700" text-anchor="middle">O (⊗)</text>
+    <text x="525" y="216" fill="#FDA4AF" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" text-anchor="middle">Sett fra O går den med klokka</text>
+    <text x="525" y="232" fill="#F472B6" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">⇒ ℓ peker INN i skjermen (−ẑ)</text>
+    <!-- Bunnforklaring -->
+    <rect x="36" y="250" width="608" height="40" rx="9" fill="rgba(251, 191, 36, 0.10)" stroke="rgba(251, 191, 36, 0.35)" stroke-width="1.3"/>
+    <text x="340" y="275" fill="#FFFFFF" font-family="Georgia, serif" font-size="14" font-weight="700" text-anchor="middle">r₁ sin θ₁ = r₂ sin θ₂ = r⊥    ⇒    |ℓ| = r⊥ · m · v  er 100 % KONSTANT!</text>
+  </svg>
+</div>
+
+::: {.callout-warning title="Alltid husk referansepunktet $O$!"}
+
+Spinn (akkurat som kraftmoment!) har **ingen mening** før du har sagt *hvilket punkt $O$* du måler det rundt!
+
+* I figuren over har partikkelen spinn $|\boldsymbol{\ell}| = r_\perp m v$ om punktet $O$.
+* Men velger du et annet punkt $O'$ som ligger **midt på selve fartsbanen** til partikkelen, blir $r_\perp = 0$ (partikkelen sikter rett mot $O'$), og spinnet om $O'$ er **null**!
+
+:::
+
+---
+
+## Del 3: Den magiske broen – Hvordan kraftmoment styrer spinn!
+
+Nå kobler vi sammen [Kraftmoment-siden](kraftmoment-intro.qmd) og denne siden i **én av fysikkens aller viktigste ligninger**.
+
+Husk hvordan Newtons 2. lov fungerte for rettlinjet bevegelse:
+
+$$
+\mathbf{F} = \frac{d\mathbf{p}}{dt} \qquad \text{(Kraft er endringsraten til bevegelsesmengde)}
+$$
+
+Nå gjør vi nøyaktig det samme for rotasjon: vi deriverer spinnet $\boldsymbol{\ell} = \mathbf{r} \times \mathbf{p}$ én gang med hensyn på tid (med produktregelen for kryssprodukt):
+
+$$
+\frac{d\boldsymbol{\ell}}{dt} = \frac{d}{dt}(\mathbf{r} \times \mathbf{p}) = \underbrace{\frac{d\mathbf{r}}{dt} \times \mathbf{p}}_{\mathbf{v} \times (m\mathbf{v}) \,=\, \mathbf{0}} + \mathbf{r} \times \frac{d\mathbf{p}}{dt}
+$$
+
+Se hvor rent det blir på bare to linjer:
+
+1. Det første leddet blir $\mathbf{v} \times (m\mathbf{v}) = \mathbf{0}$ (kryssproduktet av to parallelle vektorer er alltid null!).
+2. I det andre leddet er $\frac{d\mathbf{p}}{dt} = \mathbf{F}$ (Newtons 2. lov!), så hele leddet blir $\mathbf{r} \times \mathbf{F}$ – som er **selve kraftmomentet $\boldsymbol{\tau}$**!
+
+Dermed har vi **rotasjonsversjonen av Newtons 2. lov**:
+
+$$
+\boldsymbol{\tau} = \frac{d\mathbf{L}}{dt} \qquad \text{(hos Taylor: } \boldsymbol{\Gamma} = \dot{\mathbf{L}}\text{)}
+$$
+
+*(Og for et stivt legeme der treghetsmomentet $I$ er fast, gir $\frac{d}{dt}(I\boldsymbol{\omega}) = I\frac{d\boldsymbol{\omega}}{dt} = I\boldsymbol{\alpha}$ den berømte spesialformen **$\boldsymbol{\tau} = I\boldsymbol{\alpha}$** – rotasjons-tvillingen til $\mathbf{F} = m\mathbf{a}$!)*
+
+::: {.callout-note title="Tre helt ulike ting et kraftmoment $\boldsymbol{\tau}$ kan gjøre med spinnet $\mathbf{L}$"}
+
+Fordi $\boldsymbol{\tau} = \frac{d\mathbf{L}}{dt}$ er en **vektorligning**, peker *endringen* i spinn ($d\mathbf{L}$) alltid i **samme retning som kraftmomentet $\boldsymbol{\tau}$**! Det gir tre helt ulike effekter (og den tredje er Walter Lewins absolutte favoritt!):
+
+1. **$\boldsymbol{\tau}$ peker i samme retning som $\mathbf{L}$:** Gjenstanden snurrer **fortere og fortere** ($\mathbf{L}$ blir lengre).
+2. **$\boldsymbol{\tau}$ peker stikk motsatt av $\mathbf{L}$:** Gjenstanden **bremser ned** ($\mathbf{L}$ blir kortere).
+3. **$\boldsymbol{\tau}$ står VINKELRETT på $\mathbf{L}$:** Farten øker *ikke* – i stedet **svinger selve rotasjonsaksen til siden**! Det er dette mystiske fenomenet som kalles **presesjon** (når et snurrende sykkelhjul henger i et tau og nekter å falle ned, men i stedet glir sakte rundt i sirkel!).
+
+:::
+
+---
+
+## Del 4: Bevaring av spinn (*Conservation of Angular Momentum*)
+
+Her kommer selve hovedstjernen i Walter Lewins forelesning – en av de mest universelle naturlovene i hele universet (den gjelder for alt fra snurrebasser og kunstløpere til galakser, nøytronstjerner og elektroner!).
+
+Se på hovedligningen for et helt system av partikler (som vi også beviste i [Taylor 3.5](klassisk-mekanikk-forberedelse-forste-forelesning.qmd)):
+
+$$
+\boldsymbol{\tau}_{\text{ext}} = \frac{d\mathbf{L}_{\text{tot}}}{dt}
+$$
+
+Hva skjer hvis det **ikke virker noe netto ytre kraftmoment** på systemet ($\boldsymbol{\tau}_{\text{ext}} = \mathbf{0}$)?
+
+$$
+\frac{d\mathbf{L}_{\text{tot}}}{dt} = \mathbf{0} \quad \implies \quad \mathbf{L}_{\text{tot}} = \text{KONSTANT!}
+$$
+
+> **Prinsippet om bevaring av spinn (*Conservation of Angular Momentum*):**
+> Så lenge netto ytre kraftmoment om aksen er lik null, forblir den totale spinn-vektoren $\mathbf{L}_{\text{tot}}$ **helt uendret** – både i størrelse og i retning – uansett hvor vilt delene inne i systemet dytter, trekker eller flytter på seg!
+
+### 1. Dreiestolen og kunstløper-effekten ($I_1 \omega_1 = I_2 \omega_2$)
+
+Tenk deg at du sitter på en nesten friksjonsfri dreiestol (slik Walter Lewin gjør midt i forelesningssalen!) med tunge manualer i hendene, armene strakt rett ut, og noen gir deg en rolig dytt rundt. Etter at de slipper deg, virker det **null ytre kraftmoment** rundt stolakselen ($\tau_{\text{ext}} = 0$).
+
+Da **må** spinnet $L = I\omega$ være det samme før og etter at du trekker armene tett inn mot brystet:
+
+$$
+I_1 \omega_1 = I_2 \omega_2
+$$
+
+Når du trekker de tunge vektene inn mot kroppen, blir avstanden $r$ mye mindre $\implies$ treghetsmomentet **$I$ krymper dramatisk** $\implies$ vinkelhastigheten **$\omega$ MÅ skyte i været** for å holde produktet $I \cdot \omega$ konstant!
+
+<div style="margin: 1.5rem 0; text-align: center;">
+  <svg viewBox="0 0 680 328" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram av dreiestol-eksperimentet for bevaring av spinn: til venstre sitter personen med armene rett ut og vekter langt fra aksen, som gir stort treghetsmoment I_1 = 6 og lav fart omega_1 = 2; til høyre er armene trukket tett inn til brystet, som gir lite treghetsmoment I_2 = 2 og tre ganger så høy fart omega_2 = 6, mens totalt spinn L = 12 forblir uendret.">
+    <defs>
+      <linearGradient id="sp3Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#171436"/>
+        <stop offset="55%" stop-color="#1A1E42"/>
+        <stop offset="100%" stop-color="#10253B"/>
+      </linearGradient>
+      <marker id="s3Cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#7CEEFF"/>
+      </marker>
+      <marker id="s3Pink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#F472B6"/>
+      </marker>
+      <marker id="s3Gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#FBBF24"/>
+      </marker>
+    </defs>
+    <rect x="1" y="1" width="678" height="326" rx="14" fill="url(#sp3Bg)" stroke="#7CEEFF" stroke-opacity="0.32" stroke-width="1.5"/>
+    <text x="340" y="27" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" letter-spacing="0.4">DREIESTOLEN &amp; KUNSTLØPEREN:  I₁ ω₁ = I₂ ω₂</text>
+    <!-- VENSTRE BOKS: ARMER UT -->
+    <rect x="22" y="42" width="286" height="222" rx="12" fill="rgba(124, 238, 255, 0.08)" stroke="#7CEEFF" stroke-width="1.6"/>
+    <text x="165" y="64" fill="#7CEEFF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">1. ARMER RETT UT (STORT I₁)</text>
+    <!-- Rotasjonsakse venstre -->
+    <line x1="165" y1="74" x2="165" y2="188" stroke="rgba(251, 191, 36, 0.45)" stroke-dasharray="4 3" stroke-width="1.5"/>
+    <!-- Hode, overkropp og utstrakte armer -->
+    <circle cx="165" cy="96" r="12" fill="#E2E8F0"/>
+    <rect x="151" y="110" width="28" height="44" rx="8" fill="#64748B" stroke="#CBD5E1" stroke-width="1.4"/>
+    <line x1="92" y1="122" x2="238" y2="122" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
+    <!-- Tunge vekter langt ute -->
+    <rect x="78" y="111" width="16" height="22" rx="4" fill="#FBBF24" stroke="#171436" stroke-width="1.2"/>
+    <rect x="236" y="111" width="16" height="22" rx="4" fill="#FBBF24" stroke="#171436" stroke-width="1.2"/>
+    <!-- Dreiestol-base -->
+    <ellipse cx="165" cy="172" rx="42" ry="11" fill="none" stroke="#7CEEFF" stroke-width="2.2"/>
+    <path d="M 196 179 L 207 173 L 195 168" fill="none" stroke="#7CEEFF" stroke-width="2"/>
+    <text x="165" y="206" fill="#FFFFFF" font-family="Georgia, serif" font-size="13.5" font-weight="700" text-anchor="middle">I₁ = 6,0  ·  ω₁ = 2,0 rad/s</text>
+    <text x="165" y="226" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" text-anchor="middle">Masse langt ute ⇒ snurrer rolig</text>
+    <text x="165" y="248" fill="#FDE68A" font-family="Georgia, serif" font-size="13" font-weight="700" text-anchor="middle">L = 12 kg·m²/s   (K₁ = 12 J)</text>
+    <!-- PIL I MIDTEN -->
+    <line x1="316" y1="145" x2="364" y2="145" stroke="#FBBF24" stroke-width="2.8" marker-end="url(#s3Gold)"/>
+    <text x="340" y="120" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Trekker</text>
+    <text x="340" y="134" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" text-anchor="middle">inn!</text>
+    <text x="340" y="168" fill="#90E0EF" font-family="Georgia, serif" font-size="11.5" font-weight="700" text-anchor="middle">τ_ext = 0</text>
+    <text x="340" y="184" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" text-anchor="middle">L er lik!</text>
+    <!-- HØYRE BOKS: ARMER INN -->
+    <rect x="372" y="42" width="286" height="222" rx="12" fill="rgba(244, 114, 182, 0.09)" stroke="#F472B6" stroke-width="1.6"/>
+    <text x="515" y="64" fill="#F472B6" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">2. ARMER TETT INN (LITE I₂)</text>
+    <!-- Rotasjonsakse høyre -->
+    <line x1="515" y1="74" x2="515" y2="188" stroke="rgba(251, 191, 36, 0.45)" stroke-dasharray="4 3" stroke-width="1.5"/>
+    <!-- Hode, overkropp og vekter tett inntil brystet -->
+    <circle cx="515" cy="96" r="12" fill="#E2E8F0"/>
+    <rect x="501" y="110" width="28" height="44" rx="8" fill="#64748B" stroke="#CBD5E1" stroke-width="1.4"/>
+    <rect x="491" y="115" width="14" height="20" rx="4" fill="#FBBF24" stroke="#171436" stroke-width="1.2"/>
+    <rect x="525" y="115" width="14" height="20" rx="4" fill="#FBBF24" stroke="#171436" stroke-width="1.2"/>
+    <!-- Doble raske rotasjonssirkler -->
+    <ellipse cx="515" cy="170" rx="44" ry="11" fill="none" stroke="#F472B6" stroke-width="2.6"/>
+    <ellipse cx="515" cy="176" rx="56" ry="14" fill="none" stroke="rgba(244, 114, 182, 0.55)" stroke-dasharray="5 3" stroke-width="1.8"/>
+    <path d="M 547 177 L 559 170 L 546 165" fill="none" stroke="#F472B6" stroke-width="2.2"/>
+    <text x="515" y="206" fill="#FFFFFF" font-family="Georgia, serif" font-size="13.5" font-weight="700" text-anchor="middle">I₂ = 2,0  ·  ω₂ = 6,0 rad/s</text>
+    <text x="515" y="226" fill="#FDA4AF" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">I redusert til 1/3 ⇒ 3× høyere fart!</text>
+    <text x="515" y="248" fill="#FDE68A" font-family="Georgia, serif" font-size="13" font-weight="700" text-anchor="middle">L = 12 kg·m²/s   (K₂ = 36 J!)</text>
+    <!-- Bunnlinje om energien -->
+    <rect x="22" y="276" width="636" height="36" rx="9" fill="rgba(251, 191, 36, 0.10)" stroke="rgba(251, 191, 36, 0.35)" stroke-width="1.3"/>
+    <text x="340" y="299" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Energi-overraskelse: Kinetisk energi ØKER (12 J → 36 J) – fordi musklene dine gjør arbeid når du drar vektene inn!</text>
+  </svg>
+</div>
+
+---
+
+### 2. Walter Lewins berømte sykkelhjul-triks (forstå det FØR han gjør det!)
+
+I forelesningen gjør Walter Lewin et eksperiment som ser ut som ren magi hvis man ikke tenker med **vektorer** – men som blir 100 % krystallklart på ti sekunder når du følger pilene:
+
+1. **Før snuing:** En person sitter helt stille på en friksjonsfri dreiestol og holder et raskt snurrende sykkelhjul vannrett foran seg (sett ovenfra snurrer hjulet **mot klokka**).
+   * Hjulet har spinn **$\mathbf{L}_{\text{hjul}} = +L_0$** rett **opp** ($+\hat{z}$).
+   * Personen + stolen står stille: $\mathbf{L}_{\text{stol}} = 0$.
+   * **Totalt spinn for hele systemet (hjul + person + stol):** $\mathbf{L}_{\text{tot}} = +L_0$ (opp).
+2. **Selve trikset:** Personen **snur sykkelhjulet helt opp-ned** ($180^\circ$)!
+   * Alle kreftene som brukes til å snu hjulet skjer *mellom personen og hjulet* – det er altså bare **indre krefter** i systemet! Det virker **null ytre kraftmoment** rundt stolakselen ($\tau_{\text{ext},z} = 0$).
+   * Derfor **MÅ det totale spinnet fortsatt være $+L_0$ rett opp!**
+3. **Etter snuing:** Nå som hjulet er snudd opp-ned, peker hjulets spinn rett **ned**: $\mathbf{L}_{\text{hjul}} = -L_0$!
+   * For at summen $\mathbf{L}_{\text{stol}} + \mathbf{L}_{\text{hjul}}$ fortsatt skal bli $+L_0$, **MÅ personen og stolen begynne å snurre mot klokka med DOBBELT så stort spinn ($+2L_0$)**!
+   $$
+   \mathbf{L}_{\text{stol}} + (-L_0) = +L_0 \quad \implies \quad \mathbf{L}_{\text{stol}} = +2L_0
+   $$
+
+Se hele regnestykket visuelt i figuren under – dette er ren fysikk-glede:
+
+<div style="margin: 1.5rem 0; text-align: center;">
+  <svg viewBox="0 0 680 314" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tre-stegs diagram av Walter Lewins sykkelhjul-eksperiment på dreiestol: før snuing har hjulet spinn pluss L_0 oppover og stolen null; under snuing skjer kun indre krefter slik at totalt spinn må forbli pluss L_0; etter snuing har hjulet spinn minus L_0 nedover, så stolen og personen må begynne å snurre oppover med pluss 2 L_0 slik at summen fortsatt blir pluss L_0.">
+    <defs>
+      <linearGradient id="sp4Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#171436"/>
+        <stop offset="55%" stop-color="#1A1E42"/>
+        <stop offset="100%" stop-color="#10253B"/>
+      </linearGradient>
+      <marker id="s4Cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#7CEEFF"/>
+      </marker>
+      <marker id="s4Pink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#F472B6"/>
+      </marker>
+      <marker id="s4Gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#FBBF24"/>
+      </marker>
+    </defs>
+    <rect x="1" y="1" width="678" height="312" rx="14" fill="url(#sp4Bg)" stroke="#7CEEFF" stroke-opacity="0.32" stroke-width="1.5"/>
+    <text x="340" y="27" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" letter-spacing="0.4">WALTER LEWINS SYKKELHJUL-DEMO: HVORFOR FÅR STOLEN +2L₀?</text>
+    <!-- BOKS 1: FØR -->
+    <rect x="20" y="44" width="198" height="248" rx="12" fill="rgba(124, 238, 255, 0.08)" stroke="#7CEEFF" stroke-width="1.6"/>
+    <text x="119" y="66" fill="#7CEEFF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">1. FØR SNUING</text>
+    <!-- Hjul flatt sett fra siden + pil opp (+L0) -->
+    <ellipse cx="119" cy="148" rx="44" ry="12" fill="rgba(124, 238, 255, 0.14)" stroke="#94A3B8" stroke-width="2.5"/>
+    <line x1="119" y1="148" x2="119" y2="90" stroke="#7CEEFF" stroke-width="3.6" marker-end="url(#s4Cyan)"/>
+    <text x="130" y="108" fill="#7CEEFF" font-family="Georgia, serif" font-size="14" font-weight="700">+L₀</text>
+    <text x="119" y="182" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" text-anchor="middle">Hjul: +L₀ (opp)</text>
+    <text x="119" y="200" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" text-anchor="middle">Stol + deg: 0 (i ro)</text>
+    <rect x="36" y="236" width="166" height="40" rx="8" fill="rgba(124, 238, 255, 0.14)" stroke="#7CEEFF" stroke-width="1.2"/>
+    <text x="119" y="261" fill="#FFFFFF" font-family="Georgia, serif" font-size="13.5" font-weight="700" text-anchor="middle">L_tot = +L₀ (opp)</text>
+    <!-- BOKS 2: SNUR HJULET -->
+    <rect x="234" y="44" width="212" height="248" rx="12" fill="rgba(251, 191, 36, 0.08)" stroke="#FBBF24" stroke-width="1.6"/>
+    <text x="340" y="66" fill="#FBBF24" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">2. DU SNUR HJULET 180°</text>
+    <!-- Bøyd snu-pil -->
+    <path d="M 308 112 A 34 34 0 1 1 308 164" fill="none" stroke="#FBBF24" stroke-width="3" marker-end="url(#s4Gold)"/>
+    <text x="340" y="143" fill="#FFFFFF" font-family="Georgia, serif" font-size="15" font-weight="700" text-anchor="middle">180°</text>
+    <text x="340" y="196" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" text-anchor="middle">Bare indre krefter mellom</text>
+    <text x="340" y="212" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" text-anchor="middle">hendene dine og hjulet!</text>
+    <rect x="250" y="236" width="180" height="40" rx="8" fill="rgba(251, 191, 36, 0.14)" stroke="#FBBF24" stroke-width="1.2"/>
+    <text x="340" y="254" fill="#FDE68A" font-family="Georgia, serif" font-size="12.5" font-weight="700" text-anchor="middle">τ_ext = 0</text>
+    <text x="340" y="270" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="11" text-anchor="middle">⇒ L_tot MÅ fortsatt være +L₀!</text>
+    <!-- BOKS 3: ETTER -->
+    <rect x="462" y="44" width="198" height="248" rx="12" fill="rgba(196, 181, 253, 0.09)" stroke="#C4B5FD" stroke-width="1.6"/>
+    <text x="561" y="66" fill="#C4B5FD" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">3. ETTER SNUING</text>
+    <!-- Hjul snudd ned (-L0 rosa) til venstre i boksen -->
+    <line x1="518" y1="126" x2="518" y2="178" stroke="#F472B6" stroke-width="3.4" marker-end="url(#s4Pink)"/>
+    <text x="492" y="156" fill="#F472B6" font-family="Georgia, serif" font-size="13.5" font-weight="700" text-anchor="middle">−L₀</text>
+    <text x="518" y="198" fill="#FDA4AF" font-family="system-ui, -apple-system, sans-serif" font-size="11" text-anchor="middle">Hjul</text>
+    <!-- Stol + person får +2L0 (dobbel cyan pil opp) til høyre i boksen -->
+    <line x1="596" y1="180" x2="596" y2="84" stroke="#7CEEFF" stroke-width="4" marker-end="url(#s4Cyan)"/>
+    <text x="624" y="132" fill="#7CEEFF" font-family="Georgia, serif" font-size="14" font-weight="700" text-anchor="middle">+2L₀</text>
+    <text x="596" y="198" fill="#7CEEFF" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Stol + deg!</text>
+    <text x="561" y="220" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11" text-anchor="middle">Du begynner å snurre rundt!</text>
+    <rect x="476" y="236" width="170" height="40" rx="8" fill="rgba(124, 238, 255, 0.14)" stroke="#7CEEFF" stroke-width="1.2"/>
+    <text x="561" y="261" fill="#FFFFFF" font-family="Georgia, serif" font-size="13" font-weight="700" text-anchor="middle">+2L₀ + (−L₀) = +L₀ ✓</text>
+  </svg>
+</div>
+
+---
+
+## Del 5: Fire eksempler – steg for steg fra lett til eksamensnivå
+
+La oss regne gjennom fire typiske oppgaver som dekker absolutt hele bredden i Walter Lewins forelesning og starten av FYS1105 – helt rolig og med fulle enheter hele veien!
+
+---
+
+### Eksempel 1: Broen mellom de to formlene ($\mathbf{r} \times \mathbf{p}$ gir akkurat det samme som $I\omega$!)
+
+En stein med masse $m = 2{,}0\text{ kg}$ svinges rundt i en horisontal sirkel med radius $r = 1{,}5\text{ m}$ med konstant fart $v = 6{,}0\text{ m/s}$ (mot klokka). Finn spinnet til steinen rundt sentrum av sirkelen på **to** måter!
+
+#### Måte 1: Partikkelformelen ($\boldsymbol{\ell} = \mathbf{r} \times \mathbf{p}$)
+I en sirkel står farten $\mathbf{v}$ alltid **vinkelrett** ($90^\circ$) på radien $\mathbf{r}$, så $\sin 90^\circ = 1$. Siden steinen går mot klokka, er spinnet positivt ($+\hat{z}$, ut av planet):
+
+$$
+\ell_z = +r m v \sin 90^\circ = (1{,}5\text{ m})(2{,}0\text{ kg})(6{,}0\text{ m/s}) = +18\text{ kg}\cdot\text{m}^2/\text{s}
+$$
+
+#### Måte 2: Rotasjonsformelen ($L = I\omega$)
+* **Treghetsmomentet** til én punktmasse i avstand $r$ er $I = m r^2$:
+  $$
+  I = (2{,}0\text{ kg})(1{,}5\text{ m})^2 = 2{,}0 \cdot 2{,}25\text{ kg}\cdot\text{m}^2 = 4{,}5\text{ kg}\cdot\text{m}^2
+  $$
+* **Vinkelhastigheten** er $\omega = \dfrac{v}{r}$ *(husk fra [polarkoordinat-notatet](klassisk-mekanikk-polarkoordinater.qmd) at $v_\phi = r\omega$!)*:
+  $$
+  \omega = \frac{6{,}0\text{ m/s}}{1{,}5\text{ m}} = 4{,}0\text{ rad/s}
+  $$
+* Nå ganger vi $I$ og $\omega$ sammen:
+  $$
+  L_z = +I\omega = (4{,}5\text{ kg}\cdot\text{m}^2)(4{,}0\text{ rad/s}) = +18\text{ kg}\cdot\text{m}^2/\text{s}
+  $$
+
+**Eksakt samme svar ($18\text{ kg}\cdot\text{m}^2/\text{s}$)!** De to formlene er bare to måter å skrive den samme fysikken på!
+
+---
+
+### Eksempel 2: Partikkel i rett linje forbi origo (bevis med både $r_\perp$ og kryssprodukt!)
+
+En partikkel med masse $m = 3{,}0\text{ kg}$ flyr snorrett mot høyre langs linjen $y = 4{,}0\text{ m}$ med konstant fart $\mathbf{v} = (5{,}0\hat{x} + 0\hat{y})\text{ m/s}$. Finn spinnet $\boldsymbol{\ell}$ om origo $O = (0, 0)$ i det øyeblikket partikkelen passerer punktet $P = (2{,}0\text{ m},\ 4{,}0\text{ m})$.
+
+<div style="margin: 1.5rem 0; text-align: center;">
+  <svg viewBox="0 0 680 340" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" role="img" aria-label="Diagram til Eksempel 2 av en partikkel på 3,0 kg som flyr rett mot høyre langs linjen y = 4,0 m med bevegelsesmengde p = (15, 0) kg m/s. Ved punktet P = (2,0 m, 4,0 m) vises posisjonsvektoren r fra origo O, den vinkelrette avstanden r_perp = y = 4,0 m langs y-aksen, x = 2,0 m som faller bort, med-klokka retning inn i skjermen, og en oversiktsboks med både geometrisk utregning og 2D-kryssprodukt som begge gir -60 kg m^2/s.">
+    <defs>
+      <linearGradient id="spEx2Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#171436"/>
+        <stop offset="55%" stop-color="#1A1E42"/>
+        <stop offset="100%" stop-color="#10253B"/>
+      </linearGradient>
+      <marker id="se2Axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"/>
+      </marker>
+      <marker id="se2Cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#7CEEFF"/>
+      </marker>
+      <marker id="se2Pink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#F472B6"/>
+      </marker>
+    </defs>
+    <rect x="1" y="1" width="678" height="338" rx="14" fill="url(#spEx2Bg)" stroke="#7CEEFF" stroke-opacity="0.32" stroke-width="1.5"/>
+    <text x="340" y="27" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" letter-spacing="0.4">EKSEMPEL 2: PARTIKKEL I RETT LINJE FORBI ORIGO</text>
+    <!-- Akser (origo O ved x=112, y=256; skala 1 m = 36 px) -->
+    <line x1="82" y1="256" x2="400" y2="256" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#se2Axis)"/>
+    <line x1="112" y1="282" x2="112" y2="56" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#se2Axis)"/>
+    <text x="409" y="261" fill="#CBD5E1" font-family="Georgia, serif" font-size="14" font-style="italic">x</text>
+    <text x="112" y="48" fill="#CBD5E1" font-family="Georgia, serif" font-size="14" font-style="italic" text-anchor="middle">y</text>
+    <!-- Vannrett fluktlinje y = 4,0 m (y_svg = 112) -->
+    <line x1="82" y1="112" x2="398" y2="112" stroke="rgba(244, 114, 182, 0.42)" stroke-dasharray="6 4" stroke-width="1.8"/>
+    <text x="346" y="131" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11" text-anchor="middle">linjen y = 4,0 m</text>
+    <!-- Vinkelrett avstand r_perp = y = 4,0 m i gull langs y-aksen -->
+    <line x1="112" y1="256" x2="112" y2="112" stroke="#FBBF24" stroke-width="3.8"/>
+    <path d="M 112 124 L 124 124 L 124 112" fill="none" stroke="#FBBF24" stroke-width="1.6"/>
+    <text x="100" y="178" fill="#FBBF24" font-family="Georgia, serif" font-size="13" font-weight="700" text-anchor="end">r⊥ = 4,0 m</text>
+    <text x="100" y="195" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="11" text-anchor="end">(y-koordinat)</text>
+    <!-- Stiplet projeksjonslinje ned til x = 2,0 m -->
+    <line x1="184" y1="112" x2="184" y2="256" stroke="rgba(196, 181, 253, 0.48)" stroke-dasharray="4 4" stroke-width="1.5"/>
+    <line x1="184" y1="251" x2="184" y2="261" stroke="#C4B5FD" stroke-width="1.8"/>
+    <text x="184" y="277" fill="#C4B5FD" font-family="Georgia, serif" font-size="12.5" font-weight="700" text-anchor="middle">x = 2,0 m</text>
+    <text x="184" y="294" fill="#C4B5FD" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-style="italic" text-anchor="middle">(ganges med p_y = 0!)</text>
+    <!-- Posisjonsvektor r fra O(112, 256) til P(184, 112) -->
+    <line x1="112" y1="256" x2="181" y2="118" stroke="#7CEEFF" stroke-width="3" marker-end="url(#se2Cyan)"/>
+    <text x="142" y="166" fill="#7CEEFF" font-family="Georgia, serif" font-size="16" font-weight="700">r</text>
+    <!-- Bevegelsesmengde p = (15, 0) kg*m/s fra P(184, 112) rett mot høyre -->
+    <line x1="184" y1="112" x2="294" y2="112" stroke="#F472B6" stroke-width="3.5" marker-end="url(#se2Pink)"/>
+    <text x="260" y="96" fill="#F472B6" font-family="Georgia, serif" font-size="12.5" font-weight="700" text-anchor="middle">p = (15, 0) kg·m/s</text>
+    <text x="260" y="79" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11" text-anchor="middle">m = 3,0 kg,  v = 5,0 m/s</text>
+    <!-- Partikkelen ved P = (2, 4) -->
+    <circle cx="184" cy="112" r="5.5" fill="#FFFFFF" stroke="#171436" stroke-width="1.6"/>
+    <text x="174" y="96" fill="#FFFFFF" font-family="Georgia, serif" font-size="12.5" font-weight="700" text-anchor="end">P = (2, 4)</text>
+    <!-- Origo O med inn-i-skjermen symbol (kryss i sirkel) -->
+    <circle cx="112" cy="256" r="10" fill="#171436" stroke="#F472B6" stroke-width="2"/>
+    <line x1="106.5" y1="250.5" x2="117.5" y2="261.5" stroke="#F472B6" stroke-width="2"/>
+    <line x1="117.5" y1="250.5" x2="106.5" y2="261.5" stroke="#F472B6" stroke-width="2"/>
+    <text x="98" y="277" fill="#FFFFFF" font-family="Georgia, serif" font-size="12.5" font-weight="700" text-anchor="end">O (0, 0)</text>
+    <text x="98" y="294" fill="#F472B6" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" text-anchor="end">ℓ inn (⊗)</text>
+    <!-- Retningsboks (med klokka -> negativt) i det åpne feltet -->
+    <rect x="224" y="160" width="168" height="64" rx="10" fill="rgba(244, 114, 182, 0.10)" stroke="rgba(244, 114, 182, 0.42)" stroke-width="1.3"/>
+    <path d="M 239 182 A 13 13 0 1 1 248 205" fill="none" stroke="#F472B6" stroke-width="2.4" marker-end="url(#se2Pink)"/>
+    <text x="272" y="182" fill="#F472B6" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">Med klokka</text>
+    <text x="272" y="198" fill="#FDA4AF" font-family="Georgia, serif" font-size="11.5">⇒ negativt (−ẑ)</text>
+    <text x="272" y="214" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="10.5">Sett fra origo O</text>
+    <!-- Høyre oversiktsboks: Begge metodene -->
+    <rect x="428" y="46" width="232" height="272" rx="12" fill="rgba(255, 255, 255, 0.05)" stroke="rgba(144, 224, 239, 0.3)" stroke-width="1.3"/>
+    <text x="544" y="70" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">TO MÅTER – SAMME SVAR</text>
+    <!-- Måte 1 -->
+    <text x="442" y="98" fill="#FBBF24" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">1. Geometrisk (−r⊥ · p):</text>
+    <text x="442" y="116" fill="#E2E8F0" font-family="Georgia, serif" font-size="12">r⊥ = 4,0 m,  p = 15 kg·m/s</text>
+    <text x="442" y="135" fill="#FFFFFF" font-family="Georgia, serif" font-size="12.5" font-weight="700">ℓ_z = −(4,0)(15) = −60</text>
+    <!-- Skillelinje -->
+    <line x1="442" y1="149" x2="646" y2="149" stroke="rgba(144, 224, 239, 0.2)" stroke-dasharray="4 4" stroke-width="1.2"/>
+    <!-- Måte 2 -->
+    <text x="442" y="169" fill="#7CEEFF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">2. Kryssprodukt (x p_y − y p_x):</text>
+    <text x="442" y="187" fill="#E2E8F0" font-family="Georgia, serif" font-size="12">r = (2, 4),   p = (15, 0)</text>
+    <text x="442" y="205" fill="#FFFFFF" font-family="Georgia, serif" font-size="12.5" font-weight="700">ℓ_z = (2)(0) − (4)(15)</text>
+    <text x="442" y="223" fill="#7CEEFF" font-family="Georgia, serif" font-size="12.5" font-weight="700">     = 0 − 60 = −60</text>
+    <!-- Aha-poeng -->
+    <text x="544" y="246" fill="#C4B5FD" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">x-verdien ganges alltid med 0!</text>
+    <text x="544" y="262" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11" text-anchor="middle">Samme spinn langs hele linjen</text>
+    <!-- Felles svarboks nederst -->
+    <rect x="440" y="274" width="208" height="34" rx="8" fill="rgba(124, 238, 255, 0.14)" stroke="#7CEEFF" stroke-width="1.3"/>
+    <text x="544" y="295" fill="#FFFFFF" font-family="Georgia, serif" font-size="13" font-weight="700" text-anchor="middle">ℓ_z = −60 kg·m²/s  (⊗)</text>
+  </svg>
+</div>
+
+#### Steg 1: Finn bevegelsesmengden $\mathbf{p} = m\mathbf{v}$
+$$
+\mathbf{p} = (3{,}0\text{ kg})(5{,}0\hat{x}\text{ m/s}) = (15\hat{x} + 0\hat{y})\text{ kg}\cdot\text{m/s}
+$$
+
+#### Måte 1: Geometrisk med vinkelrett avstand $r_\perp$
+Den korteste avstanden fra origo $O = (0, 0)$ opp til den vannrette linjen $y = 4{,}0\text{ m}$ er rett og slett $r_\perp = 4{,}0\text{ m}$. Sett fra origo passerer partikkelen over oss mot høyre – altså **med klokka** (negativt, $-\hat{z}$, inn i skjermen):
+
+$$
+\ell_z = -r_\perp p = -(4{,}0\text{ m})(15\text{ kg}\cdot\text{m/s}) = -60\text{ kg}\cdot\text{m}^2/\text{s}
+$$
+
+#### Måte 2: 2D-kryssprodukt på komponentform ($\ell_z = x p_y - y p_x$)
+Vi setter inn $\mathbf{r} = (2{,}0\text{ m},\ 4{,}0\text{ m})$ og $\mathbf{p} = (15\text{ kg}\cdot\text{m/s},\ 0)$:
+
+$$
+\ell_z = x p_y - y p_x = (2{,}0\text{ m})(0) - (4{,}0\text{ m})(15\text{ kg}\cdot\text{m/s}) = -60\text{ kg}\cdot\text{m}^2/\text{s}
+$$
+
+> **Aha-øyeblikk:** Se på første ledd: $(x)(0) = 0$! Koordinaten **$x$ forsvant helt ut av svaret!** Enten partikkelen er ved $x = -500\text{ m}$, $x = 2{,}0\text{ m}$ eller $x = +1000\text{ m}$, blir spinnet om origo alltid eksakt **$-60\text{ kg}\cdot\text{m}^2/\text{s}$**!
+
+---
+
+### Eksempel 3: Dreiestolen – ny fart OG hvor den ekstra energien kommer fra!
+
+Du sitter på en friksjonsfri dreiestol med tunge manualer rett ut til siden, slik at ditt samlede treghetsmoment er $I_1 = 6{,}0\text{ kg}\cdot\text{m}^2$, og du snurrer rolig med vinkelhastighet $\omega_1 = 2{,}0\text{ rad/s}$. Så trekker du armene og vektene tett inn mot brystet, slik at treghetsmomentet reduseres til $I_2 = 2{,}0\text{ kg}\cdot\text{m}^2$.
+
+1. Hva blir din nye vinkelhastighet $\omega_2$?
+2. Hvor mye endret den kinetiske rotasjonsenergien ($K = \frac{1}{2}I\omega^2$) seg?
+
+#### Del 1: Finn ny vinkelhastighet $\omega_2$ med bevaring av spinn
+Siden stolen er friksjonsfri, er det ytre kraftmomentet $\tau_{\text{ext}} = 0$, og spinnet er bevart:
+
+$$
+I_1 \omega_1 = I_2 \omega_2
+$$
+
+Vi løser symbolsk for $\omega_2$ først, og setter deretter inn tall med enheter:
+
+$$
+\omega_2 = \frac{I_1}{I_2}\,\omega_1 = \frac{6{,}0\text{ kg}\cdot\text{m}^2}{2{,}0\text{ kg}\cdot\text{m}^2} \cdot 2{,}0\text{ rad/s} = 3 \cdot 2{,}0\text{ rad/s} = 6{,}0\text{ rad/s}
+$$
+
+*(Treghetsmomentet ble delt på $3$, så vinkelhastigheten ble ganget med $3$! Spinnet er fortsatt $L = 6{,}0 \cdot 2{,}0 = 2{,}0 \cdot 6{,}0 = 12\text{ kg}\cdot\text{m}^2/\text{s}$.)*
+
+#### Del 2: Sammenlign kinetisk energi før og etter!
+* **Før ($K_1$):**
+  $$
+  K_1 = \frac{1}{2}I_1 \omega_1^2 = \frac{1}{2}(6{,}0\text{ kg}\cdot\text{m}^2)(2{,}0\text{ rad/s})^2 = 3{,}0 \cdot 4{,}0\text{ J} = 12\text{ J}
+  $$
+* **Etter ($K_2$):**
+  $$
+  K_2 = \frac{1}{2}I_2 \omega_2^2 = \frac{1}{2}(2{,}0\text{ kg}\cdot\text{m}^2)(6{,}0\text{ rad/s})^2 = 1{,}0 \cdot 36\text{ J} = 36\text{ J}
+  $$
+* **Økning i kinetisk energi:**
+  $$
+  \Delta K = K_2 - K_1 = 36\text{ J} - 12\text{ J} = +24\text{ J}
+  $$
+
+**Hvor kom de ekstra $24\text{ J}$ fra?** De ble ikke skapt ut av ingenting! Når du snurrer rundt, kjenner du at manualene vil slenges utover – så armene dine må bruke muskelkraft på å dra vektene innover mot kroppen. Det mekaniske arbeidet $W = +24\text{ J}$ som musklene dine gjør, går rett inn i ekstra rotasjonsenergi!
+
+---
+
+### Eksempel 4: Roterende karusell som fanger en tung sekk (rotasjonskollisjon!)
+
+En friksjonsfri karusellplate har treghetsmoment $I_{\text{plate}} = 40\text{ kg}\cdot\text{m}^2$ og radius $R = 2{,}0\text{ m}$. Den snurrer jevnt med $\omega_1 = 3{,}0\text{ rad/s}$. Plutselig slippes en tung sekk med masse $m = 5{,}0\text{ kg}$ rett ovenfra (loddrett ned) og lander helt ytterst på kanten ($r = 2{,}0\text{ m}$), der den blir liggende fast. Hva blir den nye vinkelhastigheten $\omega_2$?
+
+<div style="margin: 1.5rem 0; text-align: center;">
+  <svg viewBox="0 0 680 344" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" role="img" aria-label="Før- og etter-diagram for Eksempel 4 med en friksjonsfri karusellplate som fanger en 5,0 kg sekk på kanten ved R = 2,0 m. Før landing har platen I_1 = 40 kg m^2, vinkelhastighet 3,0 rad/s, spinn 120 kg m^2/s og energi 180 J, mens sekken faller rett ned med spinn 0. Etter landing gir sekken et ekstra treghetsmoment m R^2 = 20 kg m^2 slik at samlet I_2 = 60 kg m^2 og farten synker til 2,0 rad/s. Spinnet er fortsatt 120 kg m^2/s, mens kinetisk energi synker til 120 J fordi 60 J går tapt som varme i friksjonen.">
+    <defs>
+      <linearGradient id="spEx4Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#171436"/>
+        <stop offset="55%" stop-color="#1A1E42"/>
+        <stop offset="100%" stop-color="#10253B"/>
+      </linearGradient>
+      <marker id="se4Cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#7CEEFF"/>
+      </marker>
+      <marker id="se4Lilac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#C4B5FD"/>
+      </marker>
+      <marker id="se4Gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#FBBF24"/>
+      </marker>
+    </defs>
+    <rect x="1" y="1" width="678" height="342" rx="14" fill="url(#spEx4Bg)" stroke="#7CEEFF" stroke-opacity="0.32" stroke-width="1.5"/>
+    <text x="340" y="27" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" letter-spacing="0.4">EKSEMPEL 4: ROTASJONSKOLLISJON PÅ KARUSELLEN</text>
+    <!-- VENSTRE BOKS: 1. FØR LANDING -->
+    <rect x="20" y="44" width="286" height="236" rx="12" fill="rgba(124, 238, 255, 0.08)" stroke="#7CEEFF" stroke-width="1.6"/>
+    <text x="163" y="66" fill="#7CEEFF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">1. FØR LANDING  (I₁ = 40 kg·m²)</text>
+    <!-- Fallende sekk over høyre kant -->
+    <rect x="208" y="82" width="48" height="28" rx="8" fill="rgba(251, 191, 36, 0.22)" stroke="#FBBF24" stroke-width="1.8"/>
+    <text x="232" y="100" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">5,0 kg</text>
+    <line x1="232" y1="112" x2="232" y2="162" stroke="#FBBF24" stroke-dasharray="4 3" stroke-width="2.4" marker-end="url(#se4Gold)"/>
+    <text x="198" y="94" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" text-anchor="end">Slippes rett ned</text>
+    <text x="198" y="109" fill="#CBD5E1" font-family="Georgia, serif" font-size="11" text-anchor="end">(L_sekk = 0)</text>
+    <!-- Karusellplate (3D-skive) venstre -->
+    <path d="M 81 178 L 81 187 A 82 22 0 0 0 245 187 L 245 178 A 82 22 0 0 1 81 178 Z" fill="#334155" stroke="#64748B" stroke-width="1.3"/>
+    <ellipse cx="163" cy="178" rx="82" ry="22" fill="rgba(124, 238, 255, 0.14)" stroke="#7CEEFF" stroke-width="1.8"/>
+    <!-- Midtaksel og radius R venstre -->
+    <line x1="163" y1="178" x2="163" y2="140" stroke="#94A3B8" stroke-width="2.6" stroke-linecap="round"/>
+    <line x1="163" y1="178" x2="85" y2="178" stroke="#90E0EF" stroke-width="1.8"/>
+    <ellipse cx="163" cy="178" rx="6.5" ry="2.8" fill="#FBBF24"/>
+    <text x="122" y="172" fill="#90E0EF" font-family="Georgia, serif" font-size="11.5" font-weight="700" text-anchor="middle">R = 2,0 m</text>
+    <!-- Rask rotasjonspil under skiven -->
+    <path d="M 102 204 Q 163 222 224 204" fill="none" stroke="#7CEEFF" stroke-width="2.8" marker-end="url(#se4Cyan)"/>
+    <text x="163" y="232" fill="#7CEEFF" font-family="Georgia, serif" font-size="13" font-weight="700" text-anchor="middle">ω₁ = 3,0 rad/s</text>
+    <!-- Nøkkeltall venstre -->
+    <text x="163" y="252" fill="#FFFFFF" font-family="Georgia, serif" font-size="12.5" font-weight="700" text-anchor="middle">L_før = 40 · 3,0 = 120 kg·m²/s</text>
+    <text x="163" y="270" fill="#CBD5E1" font-family="Georgia, serif" font-size="11.5" text-anchor="middle">K_før = ½ · 40 · 3,0² = 180 J</text>
+    <!-- MIDTEN: OVERGANGSPIL -->
+    <text x="340" y="124" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Indre</text>
+    <text x="340" y="138" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" text-anchor="middle">friksjon</text>
+    <line x1="312" y1="156" x2="366" y2="156" stroke="#FBBF24" stroke-width="2.8" marker-end="url(#se4Gold)"/>
+    <text x="340" y="179" fill="#7CEEFF" font-family="Georgia, serif" font-size="12" font-weight="700" text-anchor="middle">τ_ext = 0</text>
+    <text x="340" y="196" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="11" text-anchor="middle">L bevart!</text>
+    <!-- HØYRE BOKS: 2. ETTER LANDING -->
+    <rect x="374" y="44" width="286" height="236" rx="12" fill="rgba(196, 181, 253, 0.09)" stroke="#C4B5FD" stroke-width="1.6"/>
+    <text x="517" y="66" fill="#C4B5FD" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">2. ETTER LANDING  (I₂ = 60 kg·m²)</text>
+    <!-- Forklaringsboks for sekkens treghetsmoment -->
+    <rect x="424" y="78" width="186" height="44" rx="8" fill="rgba(251, 191, 36, 0.12)" stroke="rgba(251, 191, 36, 0.45)" stroke-width="1.2"/>
+    <text x="517" y="96" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Sekken legger til treghetsmoment:</text>
+    <text x="517" y="113" fill="#FFFFFF" font-family="Georgia, serif" font-size="11.5" font-weight="700" text-anchor="middle">I_sekk = m R² = 5 · 2² = 20 kg·m²</text>
+    <line x1="586" y1="122" x2="586" y2="144" stroke="#FBBF24" stroke-dasharray="3 3" stroke-width="1.6"/>
+    <!-- Karusellplate (3D-skive) høyre -->
+    <path d="M 435 178 L 435 187 A 82 22 0 0 0 599 187 L 599 178 A 82 22 0 0 1 435 178 Z" fill="#334155" stroke="#64748B" stroke-width="1.3"/>
+    <ellipse cx="517" cy="178" rx="82" ry="22" fill="rgba(196, 181, 253, 0.15)" stroke="#C4B5FD" stroke-width="1.8"/>
+    <!-- Midtaksel og avstand r ut til sekken -->
+    <line x1="517" y1="178" x2="517" y2="140" stroke="#94A3B8" stroke-width="2.6" stroke-linecap="round"/>
+    <line x1="517" y1="178" x2="586" y2="178" stroke="#FBBF24" stroke-width="2"/>
+    <ellipse cx="517" cy="178" rx="6.5" ry="2.8" fill="#FBBF24"/>
+    <text x="546" y="193" fill="#FDE68A" font-family="Georgia, serif" font-size="11.5" font-weight="700" text-anchor="middle">r = 2,0 m</text>
+    <!-- Sekken liggende fast på høyre kant -->
+    <rect x="562" y="148" width="48" height="28" rx="8" fill="rgba(251, 191, 36, 0.28)" stroke="#FBBF24" stroke-width="1.9"/>
+    <text x="586" y="166" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">5,0 kg</text>
+    <!-- Saktere rotasjonspil under skiven -->
+    <path d="M 474 205 Q 517 219 560 205" fill="none" stroke="#C4B5FD" stroke-width="2.8" marker-end="url(#se4Lilac)"/>
+    <text x="517" y="232" fill="#C4B5FD" font-family="Georgia, serif" font-size="13" font-weight="700" text-anchor="middle">ω₂ = 120 / 60 = 2,0 rad/s</text>
+    <!-- Nøkkeltall høyre -->
+    <text x="517" y="252" fill="#FFFFFF" font-family="Georgia, serif" font-size="12.5" font-weight="700" text-anchor="middle">L_etter = 60 · 2,0 = 120 kg·m²/s ✓</text>
+    <text x="517" y="270" fill="#FDA4AF" font-family="Georgia, serif" font-size="11.5" font-weight="700" text-anchor="middle">K_etter = ½ · 60 · 2,0² = 120 J</text>
+    <!-- Bunnlinje: Energi vs. spinn -->
+    <rect x="20" y="292" width="640" height="38" rx="10" fill="rgba(244, 114, 182, 0.10)" stroke="rgba(244, 114, 182, 0.38)" stroke-width="1.3"/>
+    <text x="340" y="316" fill="#FDA4AF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Spinn er 100 % bevart (120 = 120), men 60 J går tapt som varme i friksjonen (uelastisk kollisjon)!</text>
+  </svg>
+</div>
+
+#### Steg 1: Sjekk om spinnet er bevart!
+Vi velger systemet til å være **karusell + sekk samlet**. Når sekken treffer platen, skjer det en brå friksjonskraft mellom sekken og platen (den drar sekken opp i fart og bremser platen), men fordi begge er *inne i systemet*, er dette bare et par av indre kraft/motkraft-momenter som kansellerer hverandre! Tyngdekraften og støttekraften peker parallelt med rotasjonsaksen og gir null kraftmoment rundt aksen. Altså er $\tau_{\text{ext},z} = 0$, og **spinnet $L_z$ er bevart!**
+
+#### Steg 2: Regn ut spinnet før sekken lander
+Før sekken lander, faller den bare rett ned uten å rotere rundt aksen ($L_{\text{sekk, før}} = 0$). Bare karusellen har spinn:
+
+$$
+L_{\text{før}} = I_{\text{plate}}\,\omega_1 = (40\text{ kg}\cdot\text{m}^2)(3{,}0\text{ rad/s}) = 120\text{ kg}\cdot\text{m}^2/\text{s}
+$$
+
+#### Steg 3: Finn nytt samlet treghetsmoment etter landing
+Sekken ligger nå fast i avstand $R = 2{,}0\text{ m}$ fra aksen og bidrar med sitt eget treghetsmoment $I_{\text{sekk}} = m R^2$:
+
+$$
+I_{\text{sekk}} = (5{,}0\text{ kg})(2{,}0\text{ m})^2 = 5{,}0 \cdot 4{,}0\text{ kg}\cdot\text{m}^2 = 20\text{ kg}\cdot\text{m}^2
+$$
+
+Det nye samlede treghetsmomentet for karusell + sekk blir:
+
+$$
+I_{\text{etter}} = I_{\text{plate}} + I_{\text{sekk}} = 40\text{ kg}\cdot\text{m}^2 + 20\text{ kg}\cdot\text{m}^2 = 60\text{ kg}\cdot\text{m}^2
+$$
+
+#### Steg 4: Sett $L_{\text{før}} = L_{\text{etter}}$ og løs for $\omega_2$
+
+$$
+I_{\text{etter}}\,\omega_2 = L_{\text{før}} \quad \implies \quad \omega_2 = \frac{120\text{ kg}\cdot\text{m}^2/\text{s}}{60\text{ kg}\cdot\text{m}^2} = 2{,}0\text{ rad/s}
+$$
+
+> **Fornuftssjekk:** Når vi legger mer masse på kanten av karusellen, blir den tyngre å dra rundt ($I$ økte fra $40$ til $60$), så farten *må* gå ned (fra $3{,}0$ til $2{,}0\text{ rad/s}$). Og merk: her *synker* den kinetiske energien (fra $180\text{ J}$ til $120\text{ J}$), fordi dette er en uelastisk kollisjon der $60\text{ J}$ blir til varme i friksjonen da sekken skled fast på platen!
+
+---
+
+## Del 6: Seerguide – fem ting å kose seg med i Walter Lewins forelesning!
+
+::: {.callout-tip title="Nå er du 100 % klar for Walter Lewin (MIT 8.01)!"}
+
+Mens du ser forelesningen på YouTube, legg merke til disse fem klassiske øyeblikkene – nå kjenner du igjen fysikken bak hvert eneste ett:
+
+1. **Valg av punkt $O$ (origin):** Walter Lewin er ekstremt nøye på at du alltid må si *«angular momentum relative to point $O$»* – og viser hvordan en partikkel i rett linje har konstant spinn $\ell = r_\perp m v$ rundt $O$!
+2. **Hovedligningen $\vec{\tau} = \dfrac{d\vec{L}}{dt}$:** Se hvordan han knytter kraftmomentet direkte til endringen i spinn, og hva som skjer når $\vec{\tau} = \vec{0}$.
+3. **Dreiestolen med manualer:** Når han (eller en student) trekker manualene inn mot brystet, øker farten dramatisk – og legg merke til poenget om hvorfor den kinetiske energien øker!
+4. **Sykkelhjulet på dreiestolen:** Følg retningen på $\vec{L}$-vektoren med høyrehåndsregelen når han snur hjulet opp-ned – nå vet du allerede på forhånd hvilken vei stolen må snurre (og hvorfor den får $+2L_0$)!
+5. **Kollisjon mellom prosjektil og stang / skive:** Når en kule i rett linje treffer en stang som henger i et hengsel, er vanlig bevegelsesmengde *ikke* bevart (fordi hengselet gir en ytre kraft!), **men spinn om selve hengselet ER bevart** (fordi hengselkraften har $r = 0$ og gir null kraftmoment!). Det er et av de smarteste eksamenstriksene i hele mekanikken!
+
+:::
+
+---
+
+## Egne notater fra Walter Lewins forelesning
+
+- **[Walter Lewin – Spinn, kraftmoment og bevaring av spinn (forelesningsnotater, Del 1) →](spinn-kraftmoment-walter-lewin.qmd)**
+
+
+---
+
+## Hurtigoppsummering – Spinn og dreieimpuls
+
+| Begrep / lov | Formel / symbol | Det viktigste å huske |
+| :--- | :--- | :--- |
+| **Spinn (én partikkel)** | $\boldsymbol{\ell} = \mathbf{r} \times \mathbf{p} = \mathbf{r} \times (m\mathbf{v})$ | Størrelse: $|\boldsymbol{\ell}| = r m v \sin\theta = r_\perp m v$. Avhenger alltid av valgt referansepunkt $O$! |
+| **Spinn (stivt legeme)** | $\mathbf{L} = I\boldsymbol{\omega}$ *(størrelse $L = I\omega$)* | Rotasjons-tvillingen til $\mathbf{p} = m\mathbf{v}$. For én punktmasse i sirkel er $I = mr^2$ og $v = r\omega$, som gir eksakt det samme! |
+| **Rettlinjet bevegelse** | $|\boldsymbol{\ell}| = r_\perp m v = \text{konstant}$ | En partikkel i rett linje har også spinn om punkter utenfor banen ($r_\perp \neq 0$)! |
+| **Komponentform (2D)** | $\ell_z = x p_y - y p_x$ | Gir både riktig størrelse og riktig fortegn ($+$ mot klokka, $-$ med klokka) automatisk! |
+| **SI-enhet** | $\text{kg}\cdot\text{m}^2/\text{s}$ *(også $\text{N}\cdot\text{m}\cdot\text{s}$ eller $\text{J}\cdot\text{s}$)* | Samme enhet som Plancks konstant $\hbar$ i kvantemekanikk! |
+| **Rotasjonsloven (N2L)** | $\boldsymbol{\tau}_{\text{ext}} = \dfrac{d\mathbf{L}}{dt}$ *(Taylor: $\boldsymbol{\Gamma}^{\text{ext}} = \dot{\mathbf{L}}$)* | Kraftmoment endrer spinn – og endringen $d\mathbf{L}$ peker alltid i samme retning som $\boldsymbol{\tau}$! |
+| **Bevaring av spinn** | $\boldsymbol{\tau}_{\text{ext}} = \mathbf{0} \implies \mathbf{L} = \text{konstant}$ | Gir $I_1 \omega_1 = I_2 \omega_2$ (dreiestolen) og forklarer sykkelhjul-trikset ($+2L_0 + (-L_0) = +L_0$). |
+| **Energi ved $I$-endring** | $K_{\text{rot}} = \dfrac{1}{2}I\omega^2$ | Spinn kan være bevart selv om kinetisk energi *øker* (muskelarbeid) eller *minker* (uelastisk kollisjon/friksjon)! |
+
+---
+
+[← Forrige: Kraftmoment – helt fra bunnen av](kraftmoment-intro.qmd) | [Se også: Strategi, statikk og dreieimpuls (Taylor 3.4–3.5)](klassisk-mekanikk-forberedelse-forste-forelesning.qmd) | [Tilbake til Klassisk mekanikk (FYS1105)](fys1105.qmd)
