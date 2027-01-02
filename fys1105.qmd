@@ -1,15 +1,121 @@
 ---
 title: "Klassisk mekanikk (FYS1105)"
-description: "Studienotater, utledninger og intuisjon fra FYS1105 Klassisk mekanikk – vektorregning, Newtons lover, kartesiske og polare koordinater, statikk, dreieimpuls, Lagrange- og Hamilton-formalisme og svingninger."
+description: "Forberedelser, studienotater, utledninger og intuisjon fra FYS1105 Klassisk mekanikk – med tydelig skille mellom grunnmuren før semesterstart og pensumtemaene i selve faget."
 image: images/fys1105-bilde.jpg
 image-alt: "Klassisk fysikklaboratorium med gyroskop i messing, fjærpendler, skråplan, notatbøker og krittavle med formler som L = T - V."
 ---
 
 ![](images/fys1105-bilde.jpg){fig-alt="Realistisk bilde av et klassisk fysikklaboratorium i varmt dagslys med et gammelt arbeidsbord i tre, gyroskop i messing, fjærpendler, skråplan, åpne notatbøker og en krittavle med formler fra klassisk mekanikk som L = T - V og faseromsbaner" width="100%"}
 
-Her samler jeg notater, utledninger og intuisjon fra FYS1105.
+Her samler jeg først **forberedelsene** jeg bygger før semesterstart for å få grunnmuren helt på plass, og deretter **notatene fra selve emnet** etter hvert som forelesningene i FYS1105 ruller i gang.
 
-## Hva emnet handler om
+---
+
+## Forberedelse til faget
+
+Før vi dykker ned i mer avansert klassisk mekanikk, bruker jeg tiden før semesterstart på å bygge opp et bunnsolid fundament fra bunnen av – både gjennom starten av *Classical Mechanics* av John R. Taylor og gjennom egne grunnmurssider og forelesningsnotater om rotasjon.
+
+### Del A: Grunnmuren fra Taylor (Kapittel 1 og 3)
+
+Her jobber jeg meg steg for steg gjennom vektorregning, Newtons lover, koordinatsystemer, statisk likevekt og bevaringslover før første forelesning:
+
+::: {.forside-kort-grid}
+
+::: {.forside-kort}
+[Forberedelse · Del 1]{.kort-tag}
+
+[Vektorer, derivasjon og Newtons lover](klassisk-mekanikk-forberedelse.qmd){.kort-tittel}
+
+Rom, tid, posisjonsvektorer, prikk- og kryssprodukt, kraftmoment, prikknotasjon for derivasjon, punktmasse, bevegelsesmengde og Newtons to første lover.
+
+[Åpne Del 1 →](klassisk-mekanikk-forberedelse.qmd){.kort-knapp}
+:::
+
+::: {.forside-kort}
+[Forberedelse · Del 2]{.kort-tag}
+
+[Differensialligninger, inertialsystemer og bevegelsesmengde](klassisk-mekanikk-forberedelse-2.qmd){.kort-tittel}
+
+Newtons 2. lov som andreordens differensialligning, inertialsystemer, Newtons 3. lov, sentralkrefter og beviset for bevaring av bevegelsesmengde.
+
+[Åpne Del 2 →](klassisk-mekanikk-forberedelse-2.qmd){.kort-knapp}
+:::
+
+::: {.forside-kort}
+[Forberedelse · Del 3]{.kort-tag}
+
+[Kartesiske og polare koordinater (Taylor 1.6–1.7)](klassisk-mekanikk-polarkoordinater.qmd){.kort-tittel}
+
+Roterende enhetsvektorer, steg-for-steg-utledning av fart, sentripetal- og coriolisakselerasjon i polarkoordinater, og en visuell gjennomgang av skateboardet i en half-pipe.
+
+[Åpne Del 3 →](klassisk-mekanikk-polarkoordinater.qmd){.kort-knapp}
+:::
+
+::: {.forside-kort}
+[Forberedelse · Første forelesning]{.kort-tag}
+
+[Strategi, statikk og dreieimpuls (Taylor 3.4–3.5)](klassisk-mekanikk-forberedelse-forste-forelesning.qmd){.kort-tittel}
+
+Hvorfor klassisk mekanikk er viktig, seks-stegs-strategien for problemløsning, statisk likevekt med utregnet bjelkeeksempel, samt dreieimpuls og kraftmoment for én og flere partikler.
+
+[Åpne forberedelsen →](klassisk-mekanikk-forberedelse-forste-forelesning.qmd){.kort-knapp}
+:::
+
+:::
+
+### Del B: Rotasjon helt fra bunnen av (Kraftmoment, spinn og treghetsmoment)
+
+Fordi rotasjon er noe av det viktigste vi møter tidlig i FYS1105, bygger jeg en egen, visuell oppfriskning helt fra null – med introduksjoner, diagrammer og egne notater fra YouTube-forelesninger:
+
+::: {.forside-kort-grid}
+
+::: {.forside-kort}
+[Forberedelse · Rotasjon 1]{.kort-tag}
+
+[Kraftmoment – helt fra bunnen av](kraftmoment-intro.qmd){.kort-tittel}
+
+Skiftenøkkel-intuisjon, de tre måtene å regne ut kraftmoment på (formel, vinkelrett kraft og kraftarm), høyrehåndsregelen, 3D-kryssprodukt, fire eksempler og rotasjons-ordboken.
+
+[Åpne Kraftmoment →](kraftmoment-intro.qmd){.kort-knapp}
+:::
+
+::: {.forside-kort}
+[Forberedelse · Rotasjon 2]{.kort-tag}
+
+[Spinn og dreieimpuls (Angular Momentum)](spinn-dreieimpuls-intro.qmd){.kort-tittel}
+
+Hva spinn egentlig er ($\mathbf{r} \times \mathbf{p}$ og $I\omega$), hvorfor rett linje har spinn, broen til kraftmoment, dreiestolen, Walter Lewins sykkelhjul-demo og fire utregnede eksempler.
+
+[Åpne Spinn & dreieimpuls →](spinn-dreieimpuls-intro.qmd){.kort-knapp}
+:::
+
+::: {.forside-kort}
+[Forberedelse · Walter Lewin (MIT 8.01)]{.kort-tag}
+
+[Spinn & kraftmoment – Forelesningsnotater](spinn-kraftmoment-walter-lewin.qmd){.kort-tittel}
+
+Samlet formelboks, iboende vs. punktavhengig egenskap, fallende stein, Solen og Jorden, roterende skive og full utregning av *Ice Skater's Delight* (Del 1).
+
+[Åpne notatene →](spinn-kraftmoment-walter-lewin.qmd){.kort-knapp}
+:::
+
+::: {.forside-kort}
+[Forberedelse · Kommer snart]{.kort-tag .kort-tag-snart}
+
+[Treghetsmoment og vinkelhastighet](#hva-jeg-skal-laere-i-faget){.kort-tittel}
+
+Neste brikke i oppfriskningen før semesterstart: vinkelhastighet ($\omega$), vinkelakselerasjon ($\alpha$), treghetsmoment ($I = \int r^2\,dm$), Steiners teorem og rulling uten sluring.
+
+[Se koblingen til pensum ↓](#hva-jeg-skal-laere-i-faget){.kort-knapp}
+:::
+
+:::
+
+---
+
+## Hva jeg skal lære i selve faget {#hva-jeg-skal-laere-i-faget}
+
+Alt over dette skillet er forberedelsene mine før oppstart. Herfra og nedover samler jeg **selve emnet FYS1105** – hva faget handler om, læringsmålene, og alle forelesningsnotatene, utledningene og simuleringene som vokser frem gjennom semesteret.
 
 FYS1105 tar klassisk mekanikk et stort steg videre fra grunnleggende Newton-fysikk og viser hvordan både enkle og svært komplekse fysiske systemer kan beskrives med kraftige, elegante prinsipper – fra broer i ro og planeter i bane til roterende referansesystemer, kaos, væskestrømmer og selve broen over til moderne kvantefysikk: **Lagrange- og Hamilton-mekanikk**.
 
@@ -17,15 +123,15 @@ Samtidig knytter emnet analytisk matematikk tett sammen med **numerisk simulerin
 
 ### De fem hovedpilarene i emnet
 
-| Hovedtema | Hva vi jobber med |
+| Hovedtema | Hva vi jobber med i FYS1105 |
 | :--- | :--- |
-| **Statikk, rotasjon og tyngdekraft** | Kraftmoment og enkel statikk, rotasjonsbevegelse for stive legemer (treghetsmoment og spinn), tolegemeproblemer, sentralkrefter og Keplers lover. |
-| **Svingninger, kaos og referansesystemer** | Rekkeutvikling i potensialbrønner for å finne frekvens og periode, kaotiske dynamiske systemer (med numerisk integrasjon), samt akselererende og roterende referansesystemer med pseudokrefter som Coriolis- og sentrifugalkraft. |
-| **Analytisk mekanikk (Lagrange & Hamilton)** | Minste virknings prinsipp, Euler–Lagrange-ligningene for systemer med og uten føringer, det viktigste i Hamilton-mekanikk, og sammenligning mellom numeriske simuleringer og analytiske løsninger. |
-| **Vektorfelter og vektoranalyse** | Fysiske, koordinatuavhengige tolkninger av gradient, divergens og curl, samt hovedsetningene Stokes' teorem og divergensteoremet. |
-| **Kontinuumsmekanikk (fluider og faste stoffer)** | Grunnleggende ligninger i fluidmekanikk og viskositet, i tillegg til spenning og deformasjon i faste stoffer. |
+| **1. Statikk, rotasjon og tyngdekraft** | Kraftmoment og enkel statikk, rotasjonsbevegelse for stive legemer (treghetsmoment og spinn), tolegemeproblemer, sentralkrefter og Keplers lover. |
+| **2. Svingninger, kaos og referansesystemer** | Rekkeutvikling i potensialbrønner for å finne frekvens og periode, kaotiske dynamiske systemer (med numerisk integrasjon), samt akselererende og roterende referansesystemer med pseudokrefter som Coriolis- og sentrifugalkraft. |
+| **3. Analytisk mekanikk (Lagrange & Hamilton)** | Minste virknings prinsipp, Euler–Lagrange-ligningene for systemer med og uten føringer, det viktigste i Hamilton-mekanikk, og sammenligning mellom numeriske simuleringer og analytiske løsninger. |
+| **4. Vektorfelter og vektoranalyse** | Fysiske, koordinatuavhengige tolkninger av gradient, divergens og curl, samt hovedsetningene Stokes' teorem og divergensteoremet. |
+| **5. Kontinuumsmekanikk (fluider og faste stoffer)** | Grunnleggende ligninger i fluidmekanikk og viskositet, i tillegg til spenning og deformasjon i faste stoffer. |
 
-::: {.callout-note title="Fullstendige læringsmål – etter å ha fullført emnet skal jeg kunne…" collapse="true"}
+::: {.callout-note title="Fullstendige læringsmål – etter å ha fullført FYS1105 skal jeg kunne…" collapse="true"}
 
 - **Statikk og kraftmoment:** Bruke definisjonen av kraftmoment og elementær statikk til å analysere enkle statiske problemer.
 - **Rotasjon av stive legemer:** Beskrive rotasjonsbevegelsen til et stivt legeme ved hjelp av kraftmoment, treghetsmoment og spinn (dreieimpuls), og løse bevegelsesligningene i spesielle tilfeller.
@@ -40,111 +146,18 @@ Samtidig knytter emnet analytisk matematikk tett sammen med **numerisk simulerin
 
 :::
 
----
+### Pensumtemaer og kommende emnenotater
 
-## Forberedelse til faget
+*(Her fyller jeg på med nye sider, forelesningsnotater, oppgaveløsninger og Python-simuleringer etter hvert som temaene gjennomgås i faget!)*
 
-Før vi dykker ned i mer avansert mekanikk, lønner det seg å ha grunnmuren helt på plass. Jeg jobber meg gjennom starten av *Classical Mechanics* av Taylor og samler steg-for-steg-gjennomganger av notatene mine:
-
-::: {.forside-kort-grid}
-
-::: {.forside-kort}
-[Del 1 · Grunnmuren]{.kort-tag}
-
-[Vektorer, derivasjon og Newtons lover](klassisk-mekanikk-forberedelse.qmd){.kort-tittel}
-
-Rom, tid, posisjonsvektorer, prikk- og kryssprodukt, kraftmoment, prikknotasjon for derivasjon, punktmasse, bevegelsesmengde og Newtons to første lover.
-
-[Åpne Del 1 →](klassisk-mekanikk-forberedelse.qmd){.kort-knapp}
-:::
-
-::: {.forside-kort}
-[Del 2 · Bevaringslover]{.kort-tag}
-
-[Differensialligninger, inertialsystemer og bevegelsesmengde](klassisk-mekanikk-forberedelse-2.qmd){.kort-tittel}
-
-Newtons 2. lov som andreordens differensialligning, inertialsystemer, Newtons 3. lov, sentralkrefter og beviset for bevaring av bevegelsesmengde.
-
-[Åpne Del 2 →](klassisk-mekanikk-forberedelse-2.qmd){.kort-knapp}
-:::
-
-::: {.forside-kort}
-[Del 3 · Taylor 1.6–1.7]{.kort-tag}
-
-[Kartesiske og polare koordinater](klassisk-mekanikk-polarkoordinater.qmd){.kort-tittel}
-
-Roterende enhetsvektorer, steg-for-steg-utledning av fart, sentripetal- og coriolisakselerasjon i polarkoordinater, og en visuell gjennomgang av skateboardet i en half-pipe.
-
-[Åpne Del 3 →](klassisk-mekanikk-polarkoordinater.qmd){.kort-knapp}
-:::
-
-::: {.forside-kort}
-[Første forelesning · Taylor 3.4–3.5]{.kort-tag}
-
-[Strategi, statikk og dreieimpuls](klassisk-mekanikk-forberedelse-forste-forelesning.qmd){.kort-tittel}
-
-Hvorfor klassisk mekanikk er viktig, seks-stegs-strategien for problemløsning, statisk likevekt med utregnet bjelkeeksempel, samt dreieimpuls og kraftmoment for én og flere partikler.
-
-[Åpne forberedelsen →](klassisk-mekanikk-forberedelse-forste-forelesning.qmd){.kort-knapp}
-:::
-
-:::
-
----
-
-## Rotasjon – Kraftmoment, treghetsmoment og spinn
-
-Her bygger jeg opp rotasjonsmekanikken helt fra bunnen av – med introduksjoner, diagrammer og egne notater fra videoer og oppgaver:
-
-::: {.forside-kort-grid}
-
-::: {.forside-kort}
-[Rotasjon · Del 1 · Intro klar]{.kort-tag}
-
-[Kraftmoment – helt fra bunnen av](kraftmoment-intro.qmd){.kort-tittel}
-
-Skiftenøkkel-intuisjon, de tre måtene å regne ut kraftmoment på (formel, vinkelrett kraft og kraftarm), høyrehåndsregelen, 3D-kryssprodukt, fire eksempler og rotasjons-ordboken.
-
-[Åpne Kraftmoment →](kraftmoment-intro.qmd){.kort-knapp}
-:::
-
-::: {.forside-kort}
-[Rotasjon · Del 2 · Intro klar]{.kort-tag}
-
-[Spinn og dreieimpuls (Angular Momentum)](spinn-dreieimpuls-intro.qmd){.kort-tittel}
-
-Hva spinn egentlig er ($\mathbf{r} \times \mathbf{p}$ og $I\omega$), hvorfor rett linje har spinn, broen til kraftmoment, dreiestolen, Walter Lewins sykkelhjul-demo og fire utregnede eksempler.
-
-[Åpne Spinn & dreieimpuls →](spinn-dreieimpuls-intro.qmd){.kort-knapp}
-:::
-
-::: {.forside-kort}
-[Rotasjon · Walter Lewin (MIT 8.01)]{.kort-tag}
-
-[Spinn & kraftmoment – Forelesningsnotater](spinn-kraftmoment-walter-lewin.qmd){.kort-tittel}
-
-Samlet formelboks, iboende vs. punktavhengig egenskap, fallende stein, Solen og Jorden, roterende skive og full utregning av *Ice Skater's Delight* (Del 1).
-
-[Åpne notatene →](spinn-kraftmoment-walter-lewin.qmd){.kort-knapp}
-:::
-
-:::
-
----
-
-## Sentrale temaer og notater
-
-- [Forberedelse – Del 1: Vektorer, kraftmoment, derivasjon og Newtons lover](klassisk-mekanikk-forberedelse.qmd)
-- [Forberedelse – Del 2: Differensialligninger, inertialsystemer og bevaring av bevegelsesmengde](klassisk-mekanikk-forberedelse-2.qmd)
-- [Forberedelse – Del 3: Kartesiske og polare koordinater og skateboardet i half-pipen (Taylor 1.6–1.7)](klassisk-mekanikk-polarkoordinater.qmd)
-- [Forberedelse til første forelesning: Strategi, statikk og dreieimpuls (Taylor 3.4–3.5)](klassisk-mekanikk-forberedelse-forste-forelesning.qmd)
-- Rotasjon av stive legemer og treghetsmoment *(kommer)*
-- Tolegemeproblemer, sentralkrefter og Keplers lover *(kommer)*
-- Svingninger i potensialbrønner, rekkeutvikling og kaos *(kommer)*
-- Ikke-inertielle referansesystemer, Coriolis- og sentrifugalkrefter *(kommer)*
-- Minste virknings prinsipp, Lagrange- og Hamilton-mekanikk *(kommer)*
-- Vektoranalyse: gradient, divergens, curl, Stokes' og divergensteoremet *(kommer)*
-- Fluidmekanikk, viskositet og faste stoffer *(kommer)*
+- **Statikk og kraftmoment** – likevektsproblemer og anvendelser *(kommer i løpet av emnet)*
+- **Rotasjon av stive legemer** – kraftmoment, treghetsmoment, spinn og bevegelsesligninger *(kommer i løpet av emnet)*
+- **Tolegemeproblemer og gravitasjon** – redusert masse, sentralkrefter og Keplers lover *(kommer i løpet av emnet)*
+- **Svingninger og kaos** – Taylorutvikling i potensialbrønner, frekvens, periode og numerisk integrasjon *(kommer i løpet av emnet)*
+- **Ikke-inertielle referansesystemer** – akselererende og roterende systemer, Coriolis- og sentrifugalkrefter *(kommer i løpet av emnet)*
+- **Analytisk mekanikk** – minste virknings prinsipp, Euler–Lagrange-ligningene (med og uten føringer) og Hamilton-mekanikk *(kommer i løpet av emnet)*
+- **Vektorfelter og vektoranalyse** – gradient, divergens, curl, Stokes' teorem og divergensteoremet *(kommer i løpet av emnet)*
+- **Fluider og faste stoffer** – grunnleggende fluidmekanikk, viskositet, spenning og deformasjon *(kommer i løpet av emnet)*
 
 ---
 

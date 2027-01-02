@@ -481,8 +481,6 @@ En stang med lengde $L = 4{,}0\text{ m}$ er festet med et hengsel i bunnen $O = 
 
 **Oppgave:** Finn kraftmomentet fra loddet om hengselet $O$.
 
----
-
 <div style="margin: 1.5rem 0; text-align: center;">
   <svg viewBox="0 0 680 340" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram til Eksempel 3 av en 4 meter lang stang som står 30 grader over bakken med hengsel i origo O og en loddrett kraft på 100 N rett ned i ytterenden P = (2√3, 2). Figuren viser kraftarmen r vinkelrett = 2√3 m langs x-aksen, vinkelen 120 grader mellom forlenget r og F, samt en oversiktsboks som viser at kraftarm, formel og komponentform alle gir minus 200√3 newtonmeter.">
     <defs>
@@ -563,8 +561,6 @@ En stang med lengde $L = 4{,}0\text{ m}$ er festet med et hengsel i bunnen $O = 
     <text x="548" y="299" fill="#FFFFFF" font-family="Georgia, serif" font-size="12.5" font-weight="700" text-anchor="middle">Alle gir: −200√3 ≈ −346 N·m</text>
   </svg>
 </div>
-
----
 
 La oss løse **akkurat denne ene oppgaven** på alle tre måtene, så du ser hvor mye arbeid kraftarm-trikset sparer deg for!
 
