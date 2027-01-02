@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="nb" xml:lang="nb"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="En pedagogisk og visuell innføring i andreordens lineære homogene differensialligninger med konstante koeffisienter og reelle røtter: karakteristisk ligning, superposisjon, to ulike reelle røtter, dobbeltrot med bevis for x-leddet, fem utregnede eksempler og direkte kobling til dempede svingninger i fysikk.">
+
+<title>Differensialligninger – Del 3: Introduksjon til andreordens homogene ligninger med reelle røtter – KvanteNerden</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-a1e6d6f4cd7d3f3257769471fb45e658.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-f48fb05cf36c7d3a21b32e8ede64a95a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Ingen resultater",
+    "search-matching-documents-text": "Samsvarende dokumenter",
+    "search-copy-link-title": "Kopier link for å søke",
+    "search-hide-matches-text": "Skjul ytterlige resultater",
+    "search-more-match-text": "annet resultat i dette dokumentet",
+    "search-more-matches-text": "andre resultater i dette dokumentet",
+    "search-clear-button-title": "Tøm",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Avbryt",
+    "search-submit-button-title": "Send inn",
+    "search-label": "Søk"
+  }
+}</script>
+<script defer="" src="https://cloud.umami.is/script.js" data-website-id="caa7f47a-922f-44a0-9b31-29705d9df697"></script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+<meta property="og:title" content="Differensialligninger – Del 3: Introduksjon til andreordens homogene ligninger med reelle røtter – KvanteNerden">
+<meta property="og:description" content="En pedagogisk og visuell innføring i andreordens lineære homogene differensialligninger med konstante koeffisienter og reelle røtter: karakteristisk ligning, superposisjon, to ulike reelle røtter, dobbeltrot med bevis for x-leddet, fem utregnede eksempler og direkte kobling til dempede svingninger i fysikk.">
+<meta property="og:image" content="https://kvantenerden.no/images/diff-likning-del3-bilde.jpg">
+<meta property="og:site_name" content="KvanteNerden">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:image:height" content="900">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:alt" content="Fantasikart over reisen gjennom andreordens differensialligninger med reelle røtter, fra Inngangsporten og Karakteristiske Forvandlings-Smien via Diskriminantpasset til to ulike reelle røtter, dobbeltrot og Startbetingelsenes Borg.">
+<meta name="twitter:title" content="Differensialligninger – Del 3: Introduksjon til andreordens homogene ligninger med reelle røtter – KvanteNerden">
+<meta name="twitter:description" content="En pedagogisk og visuell innføring i andreordens lineære homogene differensialligninger med konstante koeffisienter og reelle røtter: karakteristisk ligning, superposisjon, to ulike reelle røtter, dobbeltrot med bevis for x-leddet, fem utregnede eksempler og direkte kobling til dempede svingninger i fysikk.">
+<meta name="twitter:image" content="https://kvantenerden.no/images/diff-likning-del3-bilde.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="Fantasikart over reisen gjennom andreordens differensialligninger med reelle røtter, fra Inngangsporten og Karakteristiske Forvandlings-Smien via Diskriminantpasset til to ulike reelle røtter, dobbeltrot og Startbetingelsenes Borg.">
+</head>
+
+<body class="nav-fixed quarto-dark"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Nettsted">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">KvanteNerden</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Slå på navigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Hjem</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./fag.html"> 
+<span class="menu-text">Fagene</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./blogg.html"> 
+<span class="menu-text">Blogg</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./ressurser.html"> 
+<span class="menu-text">Ressurser</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">Om meg</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Bytt mørk modus" aria-label="Bytt mørk modus"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Søk"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">På denne siden</h2>
+   
+  <ul>
+  <li><a href="#del-1-hva-betyr-alle-ordene-i-overskriften" id="toc-del-1-hva-betyr-alle-ordene-i-overskriften" class="nav-link active" data-scroll-target="#del-1-hva-betyr-alle-ordene-i-overskriften">Del 1: Hva betyr alle ordene i overskriften?</a>
+  <ul class="collapse">
+  <li><a href="#hvorfor-trenger-vi-alltid-to-byggeklosser-c_1-og-c_2" id="toc-hvorfor-trenger-vi-alltid-to-byggeklosser-c_1-og-c_2" class="nav-link" data-scroll-target="#hvorfor-trenger-vi-alltid-to-byggeklosser-c_1-og-c_2">Hvorfor trenger vi alltid <em>to</em> byggeklosser (<span class="math inline">c_1</span> og <span class="math inline">c_2</span>)?</a></li>
+  </ul></li>
+  <li><a href="#del-2-genitrekket-hvordan-vi-lager-den-karakteristiske-ligningen" id="toc-del-2-genitrekket-hvordan-vi-lager-den-karakteristiske-ligningen" class="nav-link" data-scroll-target="#del-2-genitrekket-hvordan-vi-lager-den-karakteristiske-ligningen">Del 2: Genitrekket – hvordan vi lager den karakteristiske ligningen</a>
+  <ul class="collapse">
+  <li><a href="#veikartet-de-tre-mulige-utfallene-fra-diskriminanten-delta" id="toc-veikartet-de-tre-mulige-utfallene-fra-diskriminanten-delta" class="nav-link" data-scroll-target="#veikartet-de-tre-mulige-utfallene-fra-diskriminanten-delta">Veikartet: De tre mulige utfallene fra diskriminanten <span class="math inline">\Delta</span></a></li>
+  </ul></li>
+  <li><a href="#del-3-tilfelle-1-to-ulike-reelle-røtter-delta-0" id="toc-del-3-tilfelle-1-to-ulike-reelle-røtter-delta-0" class="nav-link" data-scroll-target="#del-3-tilfelle-1-to-ulike-reelle-røtter-delta-0">Del 3: Tilfelle 1 – To ulike reelle røtter (<span class="math inline">\Delta &gt; 0</span>)</a>
+  <ul class="collapse">
+  <li><a href="#eksempel-1-finne-generell-løsning-når-a-neq-1" id="toc-eksempel-1-finne-generell-løsning-når-a-neq-1" class="nav-link" data-scroll-target="#eksempel-1-finne-generell-løsning-når-a-neq-1">Eksempel 1: Finne generell løsning når <span class="math inline">a \neq 1</span></a></li>
+  <li><a href="#eksempel-2-startverdiproblem-ivp-med-to-ulike-reelle-røtter" id="toc-eksempel-2-startverdiproblem-ivp-med-to-ulike-reelle-røtter" class="nav-link" data-scroll-target="#eksempel-2-startverdiproblem-ivp-med-to-ulike-reelle-røtter">Eksempel 2: Startverdiproblem (IVP) med to ulike reelle røtter</a></li>
+  <li><a href="#eksempel-3-hva-når-røttene-blir-kvadratrøtter-irrasjonelle-tall" id="toc-eksempel-3-hva-når-røttene-blir-kvadratrøtter-irrasjonelle-tall" class="nav-link" data-scroll-target="#eksempel-3-hva-når-røttene-blir-kvadratrøtter-irrasjonelle-tall">Eksempel 3: Hva når røttene blir kvadratrøtter (irrasjonelle tall)?</a></li>
+  </ul></li>
+  <li><a href="#del-4-tilfelle-2-én-gjentatt-reell-rot-dobbeltrot-delta-0" id="toc-del-4-tilfelle-2-én-gjentatt-reell-rot-dobbeltrot-delta-0" class="nav-link" data-scroll-target="#del-4-tilfelle-2-én-gjentatt-reell-rot-dobbeltrot-delta-0">Del 4: Tilfelle 2 – Én gjentatt reell rot / dobbeltrot (<span class="math inline">\Delta = 0</span>)</a>
+  <ul class="collapse">
+  <li><a href="#eksempel-4-dobbeltrot-med-startbetingelse-ved-x-0" id="toc-eksempel-4-dobbeltrot-med-startbetingelse-ved-x-0" class="nav-link" data-scroll-target="#eksempel-4-dobbeltrot-med-startbetingelse-ved-x-0">Eksempel 4: Dobbeltrot med startbetingelse ved <span class="math inline">x = 0</span></a></li>
+  <li><a href="#eksempel-5-dobbeltrot-når-startbetingelsen-ikke-er-ved-x-0" id="toc-eksempel-5-dobbeltrot-når-startbetingelsen-ikke-er-ved-x-0" class="nav-link" data-scroll-target="#eksempel-5-dobbeltrot-når-startbetingelsen-ikke-er-ved-x-0">Eksempel 5: Dobbeltrot når startbetingelsen IKKE er ved <span class="math inline">x = 0</span>!</a></li>
+  </ul></li>
+  <li><a href="#del-5-fysikk-intuisjon-hva-betyr-egentlig-grafene-kobling-til-fys1105" id="toc-del-5-fysikk-intuisjon-hva-betyr-egentlig-grafene-kobling-til-fys1105" class="nav-link" data-scroll-target="#del-5-fysikk-intuisjon-hva-betyr-egentlig-grafene-kobling-til-fys1105">Del 5: Fysikk-intuisjon – hva betyr egentlig grafene? (Kobling til FYS1105)</a>
+  <ul class="collapse">
+  <li><a href="#hva-fortegnet-på-de-reelle-røttene-avslører-uten-å-regne" id="toc-hva-fortegnet-på-de-reelle-røttene-avslører-uten-å-regne" class="nav-link" data-scroll-target="#hva-fortegnet-på-de-reelle-røttene-avslører-uten-å-regne">1. Hva fortegnet på de reelle røttene avslører (uten å regne!)</a></li>
+  <li><a href="#overdempet-vs.-kritisk-dempet-støtdemperen-og-dørlukkeren" id="toc-overdempet-vs.-kritisk-dempet-støtdemperen-og-dørlukkeren" class="nav-link" data-scroll-target="#overdempet-vs.-kritisk-dempet-støtdemperen-og-dørlukkeren">2. Overdempet vs.&nbsp;kritisk dempet (støtdemperen og dørlukkeren!)</a></li>
+  </ul></li>
+  <li><a href="#egne-oppgaver-fra-calcworkshop" id="toc-egne-oppgaver-fra-calcworkshop" class="nav-link" data-scroll-target="#egne-oppgaver-fra-calcworkshop">Egne oppgaver fra CalcWorkshop</a></li>
+  <li><a href="#hurtigoppsummering-andreordens-homogene-ligninger-reelle-røtter" id="toc-hurtigoppsummering-andreordens-homogene-ligninger-reelle-røtter" class="nav-link" data-scroll-target="#hurtigoppsummering-andreordens-homogene-ligninger-reelle-røtter">Hurtigoppsummering – andreordens homogene ligninger (reelle røtter)</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Differensialligninger – Del 3: Introduksjon til andreordens homogene ligninger med reelle røtter</h1>
+</div>
+
+<div>
+  <div class="description">
+    En pedagogisk og visuell innføring i andreordens lineære homogene differensialligninger med konstante koeffisienter og reelle røtter: karakteristisk ligning, superposisjon, to ulike reelle røtter, dobbeltrot med bevis for x-leddet, fem utregnede eksempler og direkte kobling til dempede svingninger i fysikk.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="images/diff-likning-del3-bilde.jpg" class="img-fluid" style="width:100.0%" alt="Fantasikart over reisen gjennom andreordens differensialligninger med reelle røtter, fra Inngangsporten ay'' + by' + cy = 0, Gjetningsskogen y = e^(rt) og Karakteristiske Forvandlings-Smien ar^2 + br + c = 0, via Diskriminantpasset til Tilfelle 1 (to ulike reelle røtter) og Tilfelle 2 (dobbeltrot med t-broen), videre over Superposisjonens Bro til Startbetingelsenes Borg og Den Partikulære Havn."></p>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Om kilder og arbeidsmåte:</strong> Dette er min forberedelse og begrepskart for andreordens differensialligninger før jeg jobber meg videre gjennom oppgavene hos <a href="https://calcworkshop.com/" target="_blank">CalcWorkshop</a>. Her bygger jeg først intuisjonen og hovedreglene for <strong>reelle røtter</strong> steg for steg sammen med Gemini – og fyller på med flere egne oppgaver etter hvert.</p>
+</div>
+</div>
+</div>
+<p>I <a href="./diffligning-forberedelse.html">Del 1: Separable differensialligninger</a> og <a href="./lineare-foersteordens-differensialligninger.html">Del 2: Lineære førsteordens differensialligninger</a> jobbet vi bare med <strong>førsteordens</strong> ligninger – altså ligninger der vi bare hadde med førstederiverten <span class="math inline">y' = \frac{dy}{dx}</span>.</p>
+<p>Nå tar vi steget opp til <strong>andreordens</strong> differensialligninger, der den <strong>andrederiverte</strong> <span class="math inline">y'' = \frac{d^2y}{dx^2}</span> er med i spillet! Det er her matematikken virkelig klikker sammen med fysikken: Newtons 2. lov (<span class="math inline">\mathbf{F} = m\ddot{\mathbf{r}}</span>) er nettopp en andreordens differensialligning, og i <a href="./klassisk-mekanikk-polarkoordinater.html">polarkoordinat-notatet</a> møtte vi allerede en smakebit med skateboardet i half-pipen (<span class="math inline">\ddot{\phi} = -\omega^2\phi</span>).</p>
+<p>Og den aller beste nyheten før vi starter? <strong>Metoden du skal lære nå er faktisk enklere algebraisk enn integrerende faktor fra Del 2!</strong> Vi trenger knapt å integrere i det hele tatt – vi skal nemlig forvandle hele differensialligningen til en vanlig andregradsligning.</p>
+<hr>
+<section id="del-1-hva-betyr-alle-ordene-i-overskriften" class="level2">
+<h2 class="anchored" data-anchor-id="del-1-hva-betyr-alle-ordene-i-overskriften">Del 1: Hva betyr alle ordene i overskriften?</h2>
+<p>Ligningstypen vi starter med, har et langt og litt skummelt navn: <em>andreordens lineær homogen differensialligning med konstante koeffisienter</em>. Men hvis vi pakker ut ett ord av gangen, er det hele kjempeenkelt:</p>
+<p><span class="math display">
+a y'' + b y' + c y = 0
+</span></p>
+<ul>
+<li><strong>Andreordens:</strong> Den høyeste deriverte som dukker opp er den <strong>andrederiverte</strong> <span class="math inline">y''</span> (og <span class="math inline">a \neq 0</span>, ellers ville <span class="math inline">y''</span> forsvunnet).</li>
+<li><strong>Lineær:</strong> Både <span class="math inline">y</span>, <span class="math inline">y'</span> og <span class="math inline">y''</span> står helt «snilt» i første potens – aldri <span class="math inline">y^2</span>, <span class="math inline">\sqrt{y}</span>, <span class="math inline">\sin(y)</span> eller <span class="math inline">y \cdot y'</span>.</li>
+<li><strong>Homogen:</strong> Høyresiden er identisk lik <strong><span class="math inline">0</span></strong>. Alle leddene inneholder enten <span class="math inline">y</span>, <span class="math inline">y'</span> eller <span class="math inline">y''</span> – ingen løse <span class="math inline">x</span>-ledd eller konstanter til slutt.</li>
+<li><strong>Konstante koeffisienter:</strong> Tallene <strong><span class="math inline">a</span>, <span class="math inline">b</span> og <span class="math inline">c</span> er helt vanlige, faste reelle tall</strong> (som <span class="math inline">2</span>, <span class="math inline">-5</span> og <span class="math inline">3</span>), ikke funksjoner av <span class="math inline">x</span>.</li>
+</ul>
+<section id="hvorfor-trenger-vi-alltid-to-byggeklosser-c_1-og-c_2" class="level3">
+<h3 class="anchored" data-anchor-id="hvorfor-trenger-vi-alltid-to-byggeklosser-c_1-og-c_2">Hvorfor trenger vi alltid <em>to</em> byggeklosser (<span class="math inline">c_1</span> og <span class="math inline">c_2</span>)?</h3>
+<p>Husker du at en førsteordens ligning alltid ga oss <strong>én</strong> fri konstant <span class="math inline">C</span>? Når ligningen er av <strong>andre orden</strong> (derivert to ganger), må vi «integrere bort» to derivasjoner – og derfor vil den generelle løsningen alltid ha <strong>nøyaktig to frie konstanter (<span class="math inline">c_1</span> og <span class="math inline">c_2</span>)</strong> og <strong>to ulike grunnløsninger (<span class="math inline">y_1</span> og <span class="math inline">y_2</span>)</strong>:</p>
+<p><span class="math display">
+y(x) = c_1 y_1(x) + c_2 y_2(x)
+</span></p>
+<p>At enhver slik blanding automatisk er en løsning, kalles <strong>superposisjonsprinsippet</strong> <em>(nøyaktig det samme ordet som i <a href="./ising-modellen-forberedelse.html">Ising-modellen</a> og kvantemekanikk – fordi begge er lineære!)</em>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tips</span>Et raskt ord du møter i forelesninger: Lineær uavhengighet og Wronskianen
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>For at <span class="math inline">y(x) = c_1 y_1(x) + c_2 y_2(x)</span> skal være den <strong>fullstendige</strong> generelle løsningen, må de to byggeklossene <span class="math inline">y_1(x)</span> og <span class="math inline">y_2(x)</span> være <strong>lineært uavhengige</strong>. Det betyr rett og slett at <strong>den ene ikke bare er et fast tall ganget med den andre</strong>!</p>
+<ul>
+<li><strong>Lineært uavhengige (bra!):</strong> <span class="math inline">y_1 = e^{3x}</span> og <span class="math inline">y_2 = e^{-2x}</span> – ingen fast konstant kan gange <span class="math inline">e^{3x}</span> om til <span class="math inline">e^{-2x}</span> for alle <span class="math inline">x</span>.</li>
+<li><strong>Lineært avhengige (ikke nok!):</strong> <span class="math inline">y_1 = e^{3x}</span> og <span class="math inline">y_2 = 5e^{3x}</span> – de er egentlig bare samme funksjon! Da kan du slå dem sammen til <span class="math inline">(c_1 + 5c_2)e^{3x} = C e^{3x}</span>, og du har mistet den andre konstanten din.</li>
+</ul>
+<p>Hvis du noen gang vil sjekke formelt om to løsninger er lineært uavhengige, regner matematikere ut en liten <span class="math inline">2 \times 2</span>-determinant kalt <strong>Wronskianen</strong> (<em>the Wronskian</em>):</p>
+<p><span class="math display">
+W(y_1, y_2) = \det\begin{bmatrix} y_1 &amp; y_2 \\ y_1' &amp; y_2' \end{bmatrix} = y_1 y_2' - y_2 y_1'
+</span></p>
+<p>Så lenge <span class="math inline">W(y_1, y_2) \neq 0</span>, er de to løsningene garantert lineært uavhengige – og sammen utgjør de hele løsningsfamilien!</p>
+</div>
+</div>
+<p>Og når oppgaven er et <strong>startverdiproblem (IVP)</strong> for en andreordens ligning, får du alltid <strong>to</strong> startbetingelser: én for selve verdien <strong><span class="math inline">y(x_0)</span></strong> og én for stigningen/farten <strong><span class="math inline">y'(x_0)</span></strong> – nok til å låse fast både <span class="math inline">c_1</span> og <span class="math inline">c_2</span>!</p>
+<hr>
+</section>
+</section>
+<section id="del-2-genitrekket-hvordan-vi-lager-den-karakteristiske-ligningen" class="level2">
+<h2 class="anchored" data-anchor-id="del-2-genitrekket-hvordan-vi-lager-den-karakteristiske-ligningen">Del 2: Genitrekket – hvordan vi lager den karakteristiske ligningen</h2>
+<p>Se på ligningen <span class="math inline">a y'' + b y' + c y = 0</span> med friske øyne. Den ber oss finne en funksjon <span class="math inline">y(x)</span> slik at når vi legger sammen:</p>
+<ul>
+<li><span class="math inline">c</span> ganger funksjonen selv,</li>
+<li><span class="math inline">b</span> ganger dens førstederiverte, og</li>
+<li><span class="math inline">a</span> ganger dens andrederiverte,</li>
+</ul>
+<p>så kansellerer alt sammen til eksakt <strong><span class="math inline">0</span></strong> for alle <span class="math inline">x</span>!</p>
+<p>For at <span class="math inline">y</span>, <span class="math inline">y'</span> og <span class="math inline">y''</span> skal klare å kansellere hverandre overalt på tallinjen, må de være laget av nøyaktig samme «materiale». Og hvilken funksjon i hele kalkulus beholder sin egen form hver eneste gang vi deriverer den – bare ganget med et nytt tall foran?</p>
+<p><strong>Eksponentialfunksjonen!</strong> Derfor gjetter vi en løsning på formen (på fagspråket kalt en <em>ansatz</em>):</p>
+<p><span class="math display">
+y(x) = e^{rx}
+</span></p>
+<p>der <span class="math inline">r</span> er et ukjent tall vi skal finne. Vi deriverer to ganger med kjerneregelen:</p>
+<p><span class="math display">
+y = e^{rx}, \qquad y' = r e^{rx}, \qquad y'' = r^2 e^{rx}
+</span></p>
+<p>Nå setter vi alle tre rett inn i differensialligningen <span class="math inline">a y'' + b y' + c y = 0</span>:</p>
+<p><span class="math display">
+a\big(r^2 e^{rx}\big) + b\big(r e^{rx}\big) + c\big(e^{rx}\big) = 0
+</span></p>
+<p>Alle tre leddene har den felles faktoren <span class="math inline">e^{rx}</span>, så vi trekker den utenfor en parentes:</p>
+<p><span class="math display">
+e^{rx}\big(a r^2 + b r + c\big) = 0
+</span></p>
+<p>Nå skjer det avgjørende: <strong><span class="math inline">e^{rx}</span> er alltid strengt større enn null</strong> – uansett hva <span class="math inline">r</span> og <span class="math inline">x</span> er, kan <span class="math inline">e^{rx}</span> aldri bli lik <span class="math inline">0</span>! For at produktet skal bli null, <strong>må parentesen være lik null</strong>:</p>
+<p><span class="math display">
+a r^2 + b r + c = 0
+</span></p>
+<p>Dette kalles den <strong>karakteristiske ligningen</strong> (<em>characteristic equation</em> eller <em>auxiliary equation</em>). Du har nettopp gjort en andreordens differensialligning om til en vanlig andregradsligning!</p>
+<section id="veikartet-de-tre-mulige-utfallene-fra-diskriminanten-delta" class="level3">
+<h3 class="anchored" data-anchor-id="veikartet-de-tre-mulige-utfallene-fra-diskriminanten-delta">Veikartet: De tre mulige utfallene fra diskriminanten <span class="math inline">\Delta</span></h3>
+<p>Når vi løser <span class="math inline">a r^2 + b r + c = 0</span> med andregradsformelen,</p>
+<p><span class="math display">
+r = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+</span></p>
+<p>styrer <strong>diskriminanten <span class="math inline">\Delta = b^2 - 4ac</span></strong> (tallet under rottegnet) hele løsningen. Diagrammet under gir deg hele veikartet på ett brett – i denne delen fokuserer vi på de <strong>to reelle tilfellene</strong> til venstre og i midten:</p>
+<div style="margin: 1.5rem 0; text-align: center;">
+<p><svg viewbox="0 0 680 392" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Beslutningskart for andreordens homogene differensialligninger: fra a y'' + b y' + c y = 0 til den karakteristiske ligningen a r^2 + b r + c = 0 og diskriminanten Delta = b^2 - 4ac, som forgrener seg til tre tilfeller: to ulike reelle røtter, én dobbeltrot og komplekse røtter."> <defs> <lineargradient id="odeBg" x1="0%" y1="0%" x2="100%" y2="100%"> <stop offset="0%" stop-color="#171436"></stop> <stop offset="55%" stop-color="#1A1E42"></stop> <stop offset="100%" stop-color="#10253B"></stop> </lineargradient> <marker id="oCyan" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6.5" markerheight="6.5" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="#7CEEFF"></path> </marker> <marker id="oPink" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6.5" markerheight="6.5" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="#F472B6"></path> </marker> <marker id="oLilac" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6.5" markerheight="6.5" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="#C4B5FD"></path> </marker> <marker id="oGold" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6.5" markerheight="6.5" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="#FBBF24"></path> </marker> </defs> <rect x="1" y="1" width="678" height="390" rx="14" fill="url(#odeBg)" stroke="#7CEEFF" stroke-opacity="0.32" stroke-width="1.5"></rect> <text x="340" y="26" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" letter-spacing="0.4">VEIKART: FRA ANDREORDENS DIFFLIGNING TIL LØSNING</text> <!-- Boks 1: Diffligning --> <rect x="170" y="40" width="340" height="46" rx="11" fill="rgba(124, 238, 255, 0.12)" stroke="#7CEEFF" stroke-width="1.8"></rect> <text x="340" y="69" fill="#FFFFFF" font-family="Georgia, serif" font-size="19" font-weight="700" text-anchor="middle">a y″ + b y′ + c y = 0</text> <!-- Pil 1 ned --> <line x1="340" y1="86" x2="340" y2="117" stroke="#FBBF24" stroke-width="2.2" marker-end="url(#oGold)"></line> <text x="352" y="106" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">Prøv y = eʳˣ (y″ → r², y′ → r, y → 1)</text> <!-- Boks 2: Karakteristisk ligning --> <rect x="155" y="122" width="370" height="60" rx="11" fill="rgba(251, 191, 36, 0.11)" stroke="#FBBF24" stroke-width="1.8"></rect> <text x="340" y="146" fill="#FFFFFF" font-family="Georgia, serif" font-size="17.5" font-weight="700" text-anchor="middle">Karakteristisk ligning: a r² + b r + c = 0</text> <text x="340" y="169" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">Sjekk diskriminanten: Δ = b² − 4ac</text> <!-- Tre grener nedover --> <path d="M 240 182 L 122 224" fill="none" stroke="#7CEEFF" stroke-width="2.2" marker-end="url(#oCyan)"></path> <line x1="340" y1="182" x2="340" y2="224" stroke="#F472B6" stroke-width="2.2" marker-end="url(#oPink)"></line> <path d="M 440 182 L 558 224" fill="none" stroke="#C4B5FD" stroke-dasharray="5 3" stroke-width="2" marker-end="url(#oLilac)"></path> <!-- Boks 3A: Tilfelle 1 (Delta > 0) --> <rect x="20" y="230" width="204" height="142" rx="12" fill="rgba(124, 238, 255, 0.10)" stroke="#7CEEFF" stroke-width="1.8"></rect> <rect x="65" y="240" width="114" height="20" rx="10" fill="rgba(124, 238, 255, 0.22)"></rect> <text x="122" y="254" fill="#7CEEFF" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" text-anchor="middle">TILFELLE 1 · Δ &gt; 0</text> <text x="122" y="280" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="middle">To ulike reelle røtter</text> <text x="122" y="300" fill="#CBD5E1" font-family="Georgia, serif" font-size="13.5" text-anchor="middle">r₁ ≠ r₂ (reelle tall)</text> <text x="122" y="330" fill="#7CEEFF" font-family="Georgia, serif" font-size="14.5" font-weight="700" text-anchor="middle">y = c₁eʳ¹ˣ + c₂eʳ²ˣ</text> <text x="122" y="356" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" text-anchor="middle">✓ Dekkes på denne siden</text> <!-- Boks 3B: Tilfelle 2 (Delta = 0) --> <rect x="238" y="230" width="204" height="142" rx="12" fill="rgba(244, 114, 182, 0.10)" stroke="#F472B6" stroke-width="1.8"></rect> <rect x="283" y="240" width="114" height="20" rx="10" fill="rgba(244, 114, 182, 0.22)"></rect> <text x="340" y="254" fill="#F472B6" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" text-anchor="middle">TILFELLE 2 · Δ = 0</text> <text x="340" y="280" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Én gjentatt reell rot</text> <text x="340" y="300" fill="#CBD5E1" font-family="Georgia, serif" font-size="13.5" text-anchor="middle">r₁ = r₂ = r (dobbeltrot)</text> <text x="340" y="330" fill="#F472B6" font-family="Georgia, serif" font-size="14.5" font-weight="700" text-anchor="middle">y = c₁eʳˣ + c₂ x eʳˣ</text> <text x="340" y="356" fill="#FDA4AF" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" text-anchor="middle">✓ Dekkes på denne siden</text> <!-- Boks 3C: Tilfelle 3 (Delta < 0) --> <rect x="456" y="230" width="204" height="142" rx="12" fill="rgba(196, 181, 253, 0.06)" stroke="#C4B5FD" stroke-dasharray="5 4" stroke-width="1.5"></rect> <rect x="501" y="240" width="114" height="20" rx="10" fill="rgba(196, 181, 253, 0.16)"></rect> <text x="558" y="254" fill="#C4B5FD" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" text-anchor="middle">TILFELLE 3 · Δ &lt; 0</text> <text x="558" y="280" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Komplekse røtter</text> <text x="558" y="300" fill="#94A3B8" font-family="Georgia, serif" font-size="13.5" text-anchor="middle">r = α ± iβ</text> <text x="558" y="328" fill="#C4B5FD" font-family="Georgia, serif" font-size="12.5" text-anchor="middle">eᵅˣ(c₁cos βx + c₂sin βx)</text> <text x="558" y="356" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11" text-anchor="middle">Neste runde (svingninger)</text> </svg></p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Fem-stegs-oppskriften for alle andreordens homogene ligninger med reelle røtter
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>Skriv på standardform:</strong> Samle alle ledd på venstre side så ligningen står som <span class="math inline">ay'' + by' + cy = 0</span>.</li>
+<li><strong>Lag den karakteristiske ligningen:</strong> Erstatt <span class="math inline">y'' \to r^2</span>, <span class="math inline">y' \to r</span> og <span class="math inline">y \to 1</span>, slik at du får <span class="math inline">ar^2 + br + c = 0</span>. <em>(Obs: Pass på at et rent <span class="math inline">y</span>-ledd blir til <span class="math inline">c \cdot 1 = c</span>, <strong>ikke</strong> <span class="math inline">c \cdot r</span>!)</em></li>
+<li><strong>Finn røttene <span class="math inline">r_1</span> og <span class="math inline">r_2</span>:</strong> Faktoriser hvis du ser faktorene lett, eller bruk andregradsformelen <span class="math inline">r = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}</span>.</li>
+<li><strong>Skriv opp den generelle løsningen:</strong>
+<ul>
+<li>Hvis <span class="math inline">r_1 \neq r_2</span> (to ulike reelle røtter): <span class="math inline">y(x) = c_1 e^{r_1 x} + c_2 e^{r_2 x}</span>.</li>
+<li>Hvis <span class="math inline">r_1 = r_2 = r</span> (dobbeltrot): <span class="math inline">y(x) = c_1 e^{rx} + c_2 x e^{rx}</span>.</li>
+</ul></li>
+<li><strong>Hvis du har et startverdiproblem (IVP):</strong> Deriver <span class="math inline">y(x)</span> én gang for å finne <span class="math inline">y'(x)</span> <em>(husk produktregelen i Tilfelle 2!)</em>, sett inn startbetingelsene <span class="math inline">y(x_0)</span> og <span class="math inline">y'(x_0)</span>, og løs de to ligningene med to ukjente for <span class="math inline">c_1</span> og <span class="math inline">c_2</span>.</li>
+</ol>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="del-3-tilfelle-1-to-ulike-reelle-røtter-delta-0" class="level2">
+<h2 class="anchored" data-anchor-id="del-3-tilfelle-1-to-ulike-reelle-røtter-delta-0">Del 3: Tilfelle 1 – To ulike reelle røtter (<span class="math inline">\Delta &gt; 0</span>)</h2>
+<p>Når diskriminanten er strengt positiv (<span class="math inline">b^2 - 4ac &gt; 0</span>), får vi <strong>to forskjellige reelle tall</strong> <span class="math inline">r_1</span> og <span class="math inline">r_2</span>. Det gir oss automatisk to lineært uavhengige løsninger, <span class="math inline">e^{r_1 x}</span> og <span class="math inline">e^{r_2 x}</span>, som vi kombinerer med superposisjonsprinsippet:</p>
+<p><span class="math display">
+y(x) = c_1 e^{r_1 x} + c_2 e^{r_2 x}
+</span></p>
+<p><em>(Det spiller overhodet ingen rolle hvilken rot du kaller <span class="math inline">r_1</span> og hvilken du kaller <span class="math inline">r_2</span> – rekkefølgen på de to leddene gir eksakt samme løsningsfamilie!)</em></p>
+<hr>
+<section id="eksempel-1-finne-generell-løsning-når-a-neq-1" class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-1-finne-generell-løsning-når-a-neq-1">Eksempel 1: Finne generell løsning når <span class="math inline">a \neq 1</span></h3>
+<p>Finn den generelle løsningen til differensialligningen:</p>
+<p><span class="math display">
+2y'' - 5y' - 3y = 0
+</span></p>
+<section id="steg-1-og-2-karakteristisk-ligning" class="level4">
+<h4 class="anchored" data-anchor-id="steg-1-og-2-karakteristisk-ligning">Steg 1 og 2: Karakteristisk ligning</h4>
+<p>Ligningen står allerede pent på standardform med <span class="math inline">a = 2</span>, <span class="math inline">b = -5</span> og <span class="math inline">c = -3</span>. Vi oversetter direkte til den karakteristiske ligningen:</p>
+<p><span class="math display">
+2r^2 - 5r - 3 = 0
+</span></p>
+</section>
+<section id="steg-3-løs-for-r" class="level4">
+<h4 class="anchored" data-anchor-id="steg-3-løs-for-r">Steg 3: Løs for <span class="math inline">r</span></h4>
+<p>Her kan vi enten faktorisere til <span class="math inline">(2r + 1)(r - 3) = 0</span> eller bruke andregradsformelen for å være 100 % trygge:</p>
+<p><span class="math display">
+r = \frac{-(-5) \pm \sqrt{(-5)^2 - 4(2)(-3)}}{2(2)} = \frac{5 \pm \sqrt{25 + 24}}{4} = \frac{5 \pm \sqrt{49}}{4} = \frac{5 \pm 7}{4}
+</span></p>
+<p>Det gir to ulike, reelle røtter:</p>
+<ul>
+<li><span class="math inline">r_1 = \dfrac{5 + 7}{4} = \dfrac{12}{4} = 3</span></li>
+<li><span class="math inline">r_2 = \dfrac{5 - 7}{4} = \dfrac{-2}{4} = -\dfrac{1}{2}</span></li>
+</ul>
+</section>
+<section id="steg-4-skriv-opp-den-generelle-løsningen" class="level4">
+<h4 class="anchored" data-anchor-id="steg-4-skriv-opp-den-generelle-løsningen">Steg 4: Skriv opp den generelle løsningen</h4>
+<p>Siden <span class="math inline">r_1 \neq r_2</span>, setter vi begge rett inn i malen:</p>
+<p><span class="math display">
+y(x) = c_1 e^{3x} + c_2 e^{-\frac{1}{2}x}
+</span></p>
+<p>Ferdig! Ingen integrasjon, ingen integrerende faktor – og gyldighetsintervallet er hele tallinjen <span class="math inline">(-\infty, \infty)</span>.</p>
+<hr>
+</section>
+</section>
+<section id="eksempel-2-startverdiproblem-ivp-med-to-ulike-reelle-røtter" class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-2-startverdiproblem-ivp-med-to-ulike-reelle-røtter">Eksempel 2: Startverdiproblem (IVP) med to ulike reelle røtter</h3>
+<p>Løs startverdiproblemet:</p>
+<p><span class="math display">
+y'' - y' - 6y = 0, \qquad y(0) = 4, \quad y'(0) = 2
+</span></p>
+<section id="steg-13-karakteristisk-ligning-og-røtter" class="level4">
+<h4 class="anchored" data-anchor-id="steg-13-karakteristisk-ligning-og-røtter">Steg 1–3: Karakteristisk ligning og røtter</h4>
+<p>Vi bytter <span class="math inline">y'' \to r^2</span>, <span class="math inline">y' \to r</span> og <span class="math inline">y \to 1</span>:</p>
+<p><span class="math display">
+r^2 - r - 6 = 0
+</span></p>
+<p>Vi leter etter to tall som ganges til <span class="math inline">-6</span> og legges sammen til <span class="math inline">-1</span> – det er <span class="math inline">-3</span> og <span class="math inline">+2</span>:</p>
+<p><span class="math display">
+(r - 3)(r + 2) = 0 \quad \implies \quad r_1 = 3, \quad r_2 = -2
+</span></p>
+</section>
+<section id="steg-4-generell-løsning-og-dens-deriverte" class="level4">
+<h4 class="anchored" data-anchor-id="steg-4-generell-løsning-og-dens-deriverte">Steg 4: Generell løsning og dens deriverte</h4>
+<p>Den generelle løsningen blir:</p>
+<p><span class="math display">
+y(x) = c_1 e^{3x} + c_2 e^{-2x}
+</span></p>
+<p>For å kunne bruke den andre startbetingelsen (<span class="math inline">y'(0) = 2</span>), deriverer vi <span class="math inline">y(x)</span> én gang med kjerneregelen:</p>
+<p><span class="math display">
+y'(x) = 3c_1 e^{3x} - 2c_2 e^{-2x}
+</span></p>
+</section>
+<section id="steg-5-sett-inn-startbetingelsene-og-løs-for-c_1-og-c_2" class="level4">
+<h4 class="anchored" data-anchor-id="steg-5-sett-inn-startbetingelsene-og-løs-for-c_1-og-c_2">Steg 5: Sett inn startbetingelsene og løs for <span class="math inline">c_1</span> og <span class="math inline">c_2</span></h4>
+<p>Husk at <span class="math inline">e^0 = 1</span>, noe som gjør startbetingelser ved <span class="math inline">x = 0</span> ekstra snille:</p>
+<ol type="1">
+<li><strong>Fra <span class="math inline">y(0) = 4</span>:</strong> <span class="math display">
+c_1 e^0 + c_2 e^0 = 4 \quad \implies \quad c_1 + c_2 = 4
+</span></li>
+<li><strong>Fra <span class="math inline">y'(0) = 2</span>:</strong> <span class="math display">
+3c_1 e^0 - 2c_2 e^0 = 2 \quad \implies \quad 3c_1 - 2c_2 = 2
+</span></li>
+</ol>
+<p>Nå har vi et vanlig lite ligningssett med to ligninger og to ukjente! Fra ligning 1 får vi <span class="math inline">c_2 = 4 - c_1</span>, som vi setter inn i ligning 2:</p>
+<p><span class="math display">
+3c_1 - 2(4 - c_1) = 2
+</span></p>
+<p><span class="math display">
+3c_1 - 8 + 2c_1 = 2 \quad \implies \quad 5c_1 = 10 \quad \implies \quad c_1 = 2
+</span></p>
+<p>Da finner vi <span class="math inline">c_2</span> med én gang: <span class="math inline">c_2 = 4 - c_1 = 4 - 2 = 2</span>.</p>
+<p>Den ferdige, entydige løsningen på startverdiproblemet er:</p>
+<p><span class="math display">
+y(x) = 2e^{3x} + 2e^{-2x}
+</span></p>
+<p><em>(Kjapp kontroll ved <span class="math inline">x = 0</span>: <span class="math inline">y(0) = 2 + 2 = 4</span> og <span class="math inline">y'(0) = 3(2) - 2(2) = 6 - 4 = 2</span> – begge startbetingelsene stemmer på prikken!)</em></p>
+<hr>
+</section>
+</section>
+<section id="eksempel-3-hva-når-røttene-blir-kvadratrøtter-irrasjonelle-tall" class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-3-hva-når-røttene-blir-kvadratrøtter-irrasjonelle-tall">Eksempel 3: Hva når røttene blir kvadratrøtter (irrasjonelle tall)?</h3>
+<p>Løs differensialligningen:</p>
+<p><span class="math display">
+y'' - 4y' + y = 0
+</span></p>
+<section id="steg-13-karakteristisk-ligning-og-andregradsformelen" class="level4">
+<h4 class="anchored" data-anchor-id="steg-13-karakteristisk-ligning-og-andregradsformelen">Steg 1–3: Karakteristisk ligning og andregradsformelen</h4>
+<p>Den karakteristiske ligningen er:</p>
+<p><span class="math display">
+r^2 - 4r + 1 = 0
+</span></p>
+<p>Denne lar seg ikke faktorisere med pene heltall, så vi bruker andregradsformelen:</p>
+<p><span class="math display">
+r = \frac{-(-4) \pm \sqrt{(-4)^2 - 4(1)(1)}}{2(1)} = \frac{4 \pm \sqrt{16 - 4}}{2} = \frac{4 \pm \sqrt{12}}{2}
+</span></p>
+<p>Vi forenkler kvadratroten <span class="math inline">\sqrt{12} = \sqrt{4 \cdot 3} = 2\sqrt{3}</span> og forkorter hele brøken med <span class="math inline">2</span>:</p>
+<p><span class="math display">
+r = \frac{4 \pm 2\sqrt{3}}{2} = 2 \pm \sqrt{3}
+</span></p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advarsel</span>Ikke bli skremt av <span class="math inline">\sqrt{3}</span> – dette er fortsatt Tilfelle 1!
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Mange studenter ser «<span class="math inline">\pm</span>» med en kvadratrot og tror et øyeblikk at dette er komplekse røtter! Men tallet under rottegnet er <strong>positivt</strong> (<span class="math inline">\Delta = 12 &gt; 0</span>), så <span class="math inline">2 + \sqrt{3} \approx 3{,}73</span> og <span class="math inline">2 - \sqrt{3} \approx 0{,}27</span> er to helt vanlige, ulike <strong>reelle</strong> tall!</p>
+</div>
+</div>
+</section>
+<section id="steg-4-generell-løsning" class="level4">
+<h4 class="anchored" data-anchor-id="steg-4-generell-løsning">Steg 4: Generell løsning</h4>
+<p>Vi pakker bare hele roten pent inn i parentes oppe i eksponenten:</p>
+<p><span class="math display">
+y(x) = c_1 e^{(2 + \sqrt{3})x} + c_2 e^{(2 - \sqrt{3})x}
+</span></p>
+<hr>
+</section>
+</section>
+</section>
+<section id="del-4-tilfelle-2-én-gjentatt-reell-rot-dobbeltrot-delta-0" class="level2">
+<h2 class="anchored" data-anchor-id="del-4-tilfelle-2-én-gjentatt-reell-rot-dobbeltrot-delta-0">Del 4: Tilfelle 2 – Én gjentatt reell rot / dobbeltrot (<span class="math inline">\Delta = 0</span>)</h2>
+<p>Hva skjer hvis diskriminanten treffer akkurat null (<span class="math inline">b^2 - 4ac = 0</span>)? Da gir andregradsformelen bare <strong>ett</strong> reelt tall (en dobbeltrot):</p>
+<p><span class="math display">
+r_1 = r_2 = r = -\frac{b}{2a}
+</span></p>
+<p>Hvis vi nå blindt prøvde å bruke formelen fra Tilfelle 1, ville vi fått:</p>
+<p><span class="math display">
+y(x) = c_1 e^{rx} + c_2 e^{rx} = (c_1 + c_2)e^{rx} = C e^{rx}
+</span></p>
+<p>Ser du problemet? De to leddene er <strong>lineært avhengige</strong> og kollapser til én eneste konstant <span class="math inline">C</span>! Vi har funnet den første løsningen <span class="math inline">y_1(x) = e^{rx}</span>, men for en andreordens ligning mangler vi fortsatt en andre, lineært uavhengig løsning <span class="math inline">y_2(x)</span>.</p>
+<p><strong>Løsningen er å gange den andre kopien med <span class="math inline">x</span>:</strong></p>
+<p><span class="math display">
+y(x) = c_1 e^{rx} + c_2 x e^{rx}
+</span></p>
+<p><em>(Skrives også ofte kompakt med felles faktor utenfor: <span class="math inline">y(x) = (c_1 + c_2 x)e^{rx}</span>.)</em></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Beviset på 4 linjer: Hvorfor virker egentlig <span class="math inline">y_2(x) = x e^{rx}</span> bare ved dobbeltrot?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Det føles mye tryggere å bruke en regel når man har sett <em>hvorfor</em> den virker! La oss derivere <span class="math inline">y_2 = x e^{rx}</span> to ganger ved hjelp av produktregelen:</p>
+<ul>
+<li><span class="math inline">y_2 = x e^{rx}</span></li>
+<li><span class="math inline">y_2' = 1 \cdot e^{rx} + x(r e^{rx}) = (1 + rx)e^{rx}</span></li>
+<li><span class="math inline">y_2'' = r e^{rx} + (1 + rx)(r e^{rx}) = (2r + r^2 x)e^{rx}</span></li>
+</ul>
+<p>Nå setter vi alle tre inn i <span class="math inline">a y_2'' + b y_2' + c y_2</span>, og sorterer alt som har <span class="math inline">x</span> for seg, og alt uten <span class="math inline">x</span> for seg:</p>
+<p><span class="math display">
+a y_2'' + b y_2' + c y_2 = e^{rx}\Big[\, x\underbrace{\big(ar^2 + br + c\big)}_{=\,0} \;+\; \underbrace{\big(2ar + b\big)}_{=\,0} \,\Big] = 0
+</span></p>
+<p>Se hvorfor begge parentesene blir null samtidig:</p>
+<ol type="1">
+<li><strong><span class="math inline">ar^2 + br + c = 0</span></strong> fordi <span class="math inline">r</span> er en rot i den karakteristiske ligningen.</li>
+<li><strong><span class="math inline">2ar + b = 0</span></strong> <em>utelukkende</em> fordi <span class="math inline">r</span> er en <strong>dobbeltrot</strong> (<span class="math inline">r = -\frac{b}{2a} \iff 2ar + b = 0</span>)!</li>
+</ol>
+<p>Og Wronskianen blir <span class="math inline">W(e^{rx}, x e^{rx}) = e^{2rx} \neq 0</span>, så de to løsningene er garantert lineært uavhengige!</p>
+</div>
+</div>
+<hr>
+<section id="eksempel-4-dobbeltrot-med-startbetingelse-ved-x-0" class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-4-dobbeltrot-med-startbetingelse-ved-x-0">Eksempel 4: Dobbeltrot med startbetingelse ved <span class="math inline">x = 0</span></h3>
+<p>Løs startverdiproblemet:</p>
+<p><span class="math display">
+y'' + 6y' + 9y = 0, \qquad y(0) = 2, \quad y'(0) = -1
+</span></p>
+<section id="steg-13-karakteristisk-ligning-og-dobbeltrot" class="level4">
+<h4 class="anchored" data-anchor-id="steg-13-karakteristisk-ligning-og-dobbeltrot">Steg 1–3: Karakteristisk ligning og dobbeltrot</h4>
+<p><span class="math display">
+r^2 + 6r + 9 = 0 \quad \implies \quad (r + 3)^2 = 0 \quad \implies \quad r = -3 \text{ (dobbeltrot)}
+</span></p>
+</section>
+<section id="steg-4-generell-løsning-og-dens-deriverte-pass-på-produktregelen" class="level4">
+<h4 class="anchored" data-anchor-id="steg-4-generell-løsning-og-dens-deriverte-pass-på-produktregelen">Steg 4: Generell løsning og dens deriverte (pass på produktregelen!)</h4>
+<p>Siden <span class="math inline">r = -3</span> er en dobbeltrot, ganger vi det andre leddet med <span class="math inline">x</span>:</p>
+<p><span class="math display">
+y(x) = c_1 e^{-3x} + c_2 x e^{-3x}
+</span></p>
+<blockquote class="blockquote">
+<p><strong>Den vanligste feilen i Tilfelle 2:</strong> Når du deriverer <span class="math inline">c_2 x e^{-3x}</span>, er det et produkt av <strong>to</strong> <span class="math inline">x</span>-funksjoner (<span class="math inline">x</span> og <span class="math inline">e^{-3x}</span>) – du <strong>må</strong> bruke produktregelen <span class="math inline">(u \cdot v)' = u'v + uv'</span>!</p>
+</blockquote>
+<p><span class="math display">
+\begin{aligned}
+y'(x) &amp;= -3c_1 e^{-3x} + c_2\Big(1 \cdot e^{-3x} + x\big(-3e^{-3x}\big)\Big) \\
+&amp;= -3c_1 e^{-3x} + c_2 e^{-3x} - 3c_2 x e^{-3x}
+\end{aligned}
+</span></p>
+</section>
+<section id="steg-5-sett-inn-startbetingelsene-y0-2-og-y0--1" class="level4">
+<h4 class="anchored" data-anchor-id="steg-5-sett-inn-startbetingelsene-y0-2-og-y0--1">Steg 5: Sett inn startbetingelsene <span class="math inline">y(0) = 2</span> og <span class="math inline">y'(0) = -1</span></h4>
+<p>Ved <span class="math inline">x = 0</span> forsvinner alle ledd med <span class="math inline">x</span> foran øyeblikkelig, og <span class="math inline">e^0 = 1</span>:</p>
+<ol type="1">
+<li><strong>Fra <span class="math inline">y(0) = 2</span>:</strong> <span class="math display">
+c_1(1) + c_2(0)(1) = 2 \quad \implies \quad c_1 = 2
+</span></li>
+<li><strong>Fra <span class="math inline">y'(0) = -1</span>:</strong> <span class="math display">
+-3c_1(1) + c_2(1) - 3c_2(0)(1) = -1 \quad \implies \quad -3c_1 + c_2 = -1
+</span></li>
+</ol>
+<p>Setter vi inn <span class="math inline">c_1 = 2</span>, får vi:</p>
+<p><span class="math display">
+-3(2) + c_2 = -1 \quad \implies \quad -6 + c_2 = -1 \quad \implies \quad c_2 = 5
+</span></p>
+<p>Den ferdige løsningen blir:</p>
+<p><span class="math display">
+y(x) = 2e^{-3x} + 5xe^{-3x} = (2 + 5x)e^{-3x}
+</span></p>
+<hr>
+</section>
+</section>
+<section id="eksempel-5-dobbeltrot-når-startbetingelsen-ikke-er-ved-x-0" class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-5-dobbeltrot-når-startbetingelsen-ikke-er-ved-x-0">Eksempel 5: Dobbeltrot når startbetingelsen IKKE er ved <span class="math inline">x = 0</span>!</h3>
+<p>I oppgavesamlinger (som CalcWorkshop) dukker det ofte opp startverdiproblemer ved <span class="math inline">x_0 = 1</span> eller <span class="math inline">x_0 = 2</span> i stedet for <span class="math inline">x_0 = 0</span>. Da er det ett lite algebra-triks som gjør regningen superryddig: <strong>del bort den felles <span class="math inline">e</span>-faktoren med én gang!</strong></p>
+<p>Løs startverdiproblemet:</p>
+<p><span class="math display">
+y'' - 2y' + y = 0, \qquad y(1) = 3e, \quad y'(1) = 5e
+</span></p>
+<section id="steg-13-karakteristisk-ligning" class="level4">
+<h4 class="anchored" data-anchor-id="steg-13-karakteristisk-ligning">Steg 1–3: Karakteristisk ligning</h4>
+<p><span class="math display">
+r^2 - 2r + 1 = 0 \quad \implies \quad (r - 1)^2 = 0 \quad \implies \quad r = 1 \text{ (dobbeltrot)}
+</span></p>
+</section>
+<section id="steg-4-generell-løsning-og-derivert" class="level4">
+<h4 class="anchored" data-anchor-id="steg-4-generell-løsning-og-derivert">Steg 4: Generell løsning og derivert</h4>
+<p>Vi bruker dobbeltrot-formen <span class="math inline">y(x) = c_1 e^x + c_2 x e^x</span>, og deriverer med produktregelen:</p>
+<p><span class="math display">
+y'(x) = c_1 e^x + c_2\big(1 \cdot e^x + x e^x\big) = (c_1 + c_2 + c_2 x)e^x
+</span></p>
+</section>
+<section id="steg-5-sett-inn-x-1-og-forkort-bort-e" class="level4">
+<h4 class="anchored" data-anchor-id="steg-5-sett-inn-x-1-og-forkort-bort-e">Steg 5: Sett inn <span class="math inline">x = 1</span> og forkort bort <span class="math inline">e</span>!</h4>
+<ol type="1">
+<li><strong>Fra <span class="math inline">y(1) = 3e</span>:</strong> <span class="math display">
+(c_1 + c_2 \cdot 1)e^1 = 3e \quad \xrightarrow{\text{del på } e} \quad c_1 + c_2 = 3
+</span></li>
+<li><strong>Fra <span class="math inline">y'(1) = 5e</span>:</strong> <span class="math display">
+(c_1 + c_2 + c_2 \cdot 1)e^1 = 5e \quad \xrightarrow{\text{del på } e} \quad c_1 + 2c_2 = 5
+</span></li>
+</ol>
+<p>Trekker vi ligning 1 fra ligning 2, faller <span class="math inline">c_1</span> rett bort:</p>
+<p><span class="math display">
+(c_1 + 2c_2) - (c_1 + c_2) = 5 - 3 \quad \implies \quad c_2 = 2
+</span></p>
+<p>Da gir ligning 1 med én gang <span class="math inline">c_1 = 3 - 2 = 1</span>, og vi lander på den rene løsningen:</p>
+<p><span class="math display">
+y(x) = e^x + 2x e^x = (1 + 2x)e^x
+</span></p>
+<hr>
+</section>
+</section>
+</section>
+<section id="del-5-fysikk-intuisjon-hva-betyr-egentlig-grafene-kobling-til-fys1105" class="level2">
+<h2 class="anchored" data-anchor-id="del-5-fysikk-intuisjon-hva-betyr-egentlig-grafene-kobling-til-fys1105">Del 5: Fysikk-intuisjon – hva betyr egentlig grafene? (Kobling til FYS1105)</h2>
+<p>Før du hopper over i regneoppgaver, er det gull verdt å se <em>hva slags bevegelser</em> disse formlene faktisk beskriver i naturen!</p>
+<section id="hva-fortegnet-på-de-reelle-røttene-avslører-uten-å-regne" class="level3">
+<h3 class="anchored" data-anchor-id="hva-fortegnet-på-de-reelle-røttene-avslører-uten-å-regne">1. Hva fortegnet på de reelle røttene avslører (uten å regne!)</h3>
+<ul>
+<li><strong>Negative røtter (<span class="math inline">r &lt; 0</span>):</strong> <span class="math inline">e^{rx} \to 0</span> når <span class="math inline">x \to \infty</span>. Systemet er <strong>stabilt</strong> og faller tilbake til ro (demping). <em>(Merk at selv med en <span class="math inline">x</span> foran i Tilfelle 2, vinner den fallende eksponentialfunksjonen alltid over <span class="math inline">x</span>: <span class="math inline">x e^{-2x} \to 0</span>!)</em></li>
+<li><strong>Positive røtter (<span class="math inline">r &gt; 0</span>):</strong> <span class="math inline">e^{rx} \to \infty</span> når <span class="math inline">x \to \infty</span>. Systemet er <strong>ustabilt</strong> og vokser eksponentielt (som en blyant som tipper over fra spissen).</li>
+<li><strong>Rot lik null (<span class="math inline">r = 0</span>):</strong> <span class="math inline">e^{0 \cdot x} = 1</span>, som gir en helt vanlig konstant <span class="math inline">c_1</span> i løsningen (skjer når <span class="math inline">c = 0</span> i ligningen).</li>
+</ul>
+</section>
+<section id="overdempet-vs.-kritisk-dempet-støtdemperen-og-dørlukkeren" class="level3">
+<h3 class="anchored" data-anchor-id="overdempet-vs.-kritisk-dempet-støtdemperen-og-dørlukkeren">2. Overdempet vs.&nbsp;kritisk dempet (støtdemperen og dørlukkeren!)</h3>
+<p>Tenk på en <strong>dempet fjær</strong> – eller en hydraulisk dørlukker på en tung ytterdør – med masse <span class="math inline">m</span>, friksjon/demping <span class="math inline">b</span> og fjærstivhet <span class="math inline">k</span>. Newtons 2. lov gir nøyaktig vår andreordens homogene differensialligning:</p>
+<p><span class="math display">
+m\ddot{x} + b\dot{x} + kx = 0
+</span></p>
+<p>Anta at vi drar døren ut til posisjon <span class="math inline">x(0) = 1</span> og slipper den rolig fra hvile (<span class="math inline">\dot{x}(0) = 0</span>) med fast fjærforhold <span class="math inline">k/m = 4</span>. Se på figuren under hva som skjer når vi skrur på ulik mengde demping <span class="math inline">b</span>:</p>
+<div style="margin: 1.5rem 0; text-align: center;">
+<p><svg viewbox="0 0 680 342" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Graf som sammenligner tre løsninger av en dempet fjær som slippes fra x(0) = 1 med null startfart: overdempet bevegelse med to ulike negative reelle røtter siger sakte mot null, kritisk dempet bevegelse med dobbeltrot faller raskest mulig til null uten å svinge, mens underdempet bevegelse med komplekse røtter svinger forbi null."> <defs> <lineargradient id="dampBg" x1="0%" y1="0%" x2="100%" y2="100%"> <stop offset="0%" stop-color="#171436"></stop> <stop offset="55%" stop-color="#1A1E42"></stop> <stop offset="100%" stop-color="#10253B"></stop> </lineargradient> <marker id="dAxis" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"></path> </marker> </defs> <rect x="1" y="1" width="678" height="340" rx="14" fill="url(#dampBg)" stroke="#7CEEFF" stroke-opacity="0.32" stroke-width="1.5"></rect> <text x="260" y="28" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">DEMPET FJÆR: OVERDEMPET VS. KRITISK DEMPET</text> <!-- Stiplede støttelinjer --> <line x1="75" y1="75" x2="445" y2="75" stroke="rgba(148, 163, 184, 0.18)" stroke-dasharray="4 4" stroke-width="1.2"></line> <line x1="75" y1="150" x2="445" y2="150" stroke="rgba(148, 163, 184, 0.14)" stroke-dasharray="4 4" stroke-width="1.1"></line> <!-- Akser (x=0 ved y=225, x=1 ved y=75) --> <line x1="65" y1="225" x2="455" y2="225" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#dAxis)"></line> <line x1="75" y1="312" x2="75" y2="46" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#dAxis)"></line> <text x="462" y="230" fill="#CBD5E1" font-family="Georgia, serif" font-size="14.5" font-style="italic">t</text> <text x="75" y="38" fill="#CBD5E1" font-family="Georgia, serif" font-size="14.5" font-style="italic" text-anchor="middle">x(t)</text> <!-- Merker på y-aksen --> <text x="64" y="80" fill="#CBD5E1" font-family="Georgia, serif" font-size="13" text-anchor="end">1</text> <text x="64" y="155" fill="#94A3B8" font-family="Georgia, serif" font-size="12.5" text-anchor="end">0,5</text> <text x="64" y="230" fill="#94A3B8" font-family="Georgia, serif" font-size="13" text-anchor="end">0</text> <text x="64" y="304" fill="#94A3B8" font-family="Georgia, serif" font-size="12.5" text-anchor="end">−0,5</text> <!-- Merker på t-aksen --> <line x1="167.5" y1="220" x2="167.5" y2="230" stroke="#94A3B8" stroke-width="1.3"></line> <line x1="260" y1="220" x2="260" y2="230" stroke="#94A3B8" stroke-width="1.3"></line> <line x1="352.5" y1="220" x2="352.5" y2="230" stroke="#94A3B8" stroke-width="1.3"></line> <line x1="445" y1="220" x2="445" y2="230" stroke="#94A3B8" stroke-width="1.3"></line> <text x="167.5" y="245" fill="#94A3B8" font-family="Georgia, serif" font-size="12.5" text-anchor="middle">1</text> <text x="260" y="245" fill="#94A3B8" font-family="Georgia, serif" font-size="12.5" text-anchor="middle">2</text> <text x="352.5" y="245" fill="#94A3B8" font-family="Georgia, serif" font-size="12.5" text-anchor="middle">3</text> <text x="445" y="245" fill="#94A3B8" font-family="Georgia, serif" font-size="12.5" text-anchor="middle">4</text> <!-- Kurve 3 (Sniktitt: Underdempet, stiplet lilla) --> <path d="M 75 75 C 102 75, 134 152, 162 225 C 184 282, 206 292, 225 292 C 254 292, 286 258, 312 225 C 336 196, 358 195, 375 195 C 402 195, 424 214, 445 220" fill="none" stroke="rgba(196, 181, 253, 0.72)" stroke-dasharray="5 4" stroke-width="2.2"></path> <text x="235" y="314" fill="#C4B5FD" font-family="system-ui, -apple-system, sans-serif" font-size="11" text-anchor="middle">Underdempet (Δ &lt; 0): svinger forbi 0!</text> <!-- Kurve 1 (Overdempet, cyan: r1=-0.5, r2=-8) --> <path d="M 75 75 C 96 75, 110 92, 121.3 100.5 C 142 115, 155 122, 167.5 128 C 192 140, 228 156, 260 166.2 C 306 180, 352 189.3, 445 203.4" fill="none" stroke="#7CEEFF" stroke-width="3.2"></path> <text x="348" y="168" fill="#7CEEFF" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Overdempet (Δ &gt; 0)</text> <!-- Kurve 2 (Kritisk dempet, rosa: r=-2, (1+2t)e^(-2t)) --> <path d="M 75 75 C 98 75, 112 102, 121.3 114.6 C 142 142, 155 154, 167.5 164.1 C 192 184, 222 202, 260 211.2 C 306 220, 352 223, 445 224.5" fill="none" stroke="#F472B6" stroke-width="3.2"></path> <text x="228" y="186" fill="#F472B6" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Kritisk dempet (Δ = 0)</text> <!-- Startpunkt (0, 1) --> <circle cx="75" cy="75" r="5.5" fill="#FBBF24" stroke="#171436" stroke-width="1.6"></circle> <text x="86" y="65" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700">Start: x(0) = 1, x′(0) = 0</text> <!-- Forklaringsboks til høyre --> <rect x="472" y="48" width="192" height="256" rx="12" fill="rgba(255, 255, 255, 0.05)" stroke="rgba(144, 224, 239, 0.3)" stroke-width="1.3"></rect> <text x="568" y="74" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">SLIK LESER DU GRAFEN</text> <text x="486" y="102" fill="#7CEEFF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">Overdempet (Δ &gt; 0):</text> <text x="486" y="119" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="11.5">To ulike negative røtter.</text> <text x="486" y="135" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11.5">For mye friksjon → døren</text> <text x="486" y="150" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11.5">siger tregt og sakte igjen.</text> <text x="486" y="180" fill="#F472B6" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">Kritisk dempet (Δ = 0):</text> <text x="486" y="197" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="11.5">Dobbeltrot med (1 + 2t)e⁻²ᵗ.</text> <text x="486" y="213" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11.5">Raskest mulig tilbake til ro</text> <text x="486" y="228" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11.5">uten å slå eller gynge!</text> <text x="486" y="258" fill="#C4B5FD" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">Underdempet (Δ &lt; 0):</text> <text x="486" y="275" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11.5">Komplekse røtter → svinger</text> <text x="486" y="290" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11.5">frem og tilbake (neste steg).</text> </svg></p>
+</div>
+<p>Det er nettopp denne balansen ingeniører regner seg frem til når de designer støtdempere i biler eller dørlukkere i korridorer: målet er å treffe <strong>dobbeltroten (<span class="math inline">\Delta = 0</span>)</strong> – kritisk demping – så systemet faller raskest mulig til ro uten å gynge opp og ned!</p>
+<hr>
+</section>
+</section>
+<section id="egne-oppgaver-fra-calcworkshop" class="level2">
+<h2 class="anchored" data-anchor-id="egne-oppgaver-fra-calcworkshop">Egne oppgaver fra CalcWorkshop</h2>
+<p><em>(Klar for påfyll! Etter hvert som jeg jobber meg gjennom oppgavene og eksemplene hos CalcWorkshop, fyller jeg på med egne fullt utregnede gjennomganger her.)</em></p>
+<hr>
+</section>
+<section id="hurtigoppsummering-andreordens-homogene-ligninger-reelle-røtter" class="level2">
+<h2 class="anchored" data-anchor-id="hurtigoppsummering-andreordens-homogene-ligninger-reelle-røtter">Hurtigoppsummering – andreordens homogene ligninger (reelle røtter)</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Begrep / steg</th>
+<th style="text-align: left;">Formel / regel</th>
+<th style="text-align: left;">Det viktigste å huske</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Standardform</strong></td>
+<td style="text-align: left;"><span class="math inline">a y'' + b y' + c y = 0</span></td>
+<td style="text-align: left;">Alle ledd på venstre side, <span class="math inline">0</span> på høyre side, og faste tall <span class="math inline">a, b, c</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Karakteristisk ligning</strong></td>
+<td style="text-align: left;"><span class="math inline">a r^2 + b r + c = 0</span></td>
+<td style="text-align: left;">Fra gjetningen <span class="math inline">y = e^{rx}</span>: bytt <span class="math inline">y'' \to r^2</span>, <span class="math inline">y' \to r</span>, og <strong><span class="math inline">y \to 1</span></strong> (ikke <span class="math inline">r</span>!).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Tilfelle 1: To ulike reelle røtter</strong></td>
+<td style="text-align: left;"><span class="math inline">\Delta = b^2 - 4ac &gt; 0 \implies r_1 \neq r_2</span><br><span class="math inline">y(x) = c_1 e^{r_1 x} + c_2 e^{r_2 x}</span></td>
+<td style="text-align: left;">Gjelder både pene heltall, brøker og irrasjonelle røtter som <span class="math inline">2 \pm \sqrt{3}</span>!</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Tilfelle 2: Dobbeltrot (gjentatt rot)</strong></td>
+<td style="text-align: left;"><span class="math inline">\Delta = b^2 - 4ac = 0 \implies r_1 = r_2 = r</span><br><span class="math inline">y(x) = c_1 e^{rx} + c_2 x e^{rx}</span></td>
+<td style="text-align: left;">Husk <strong><span class="math inline">x</span>-faktoren</strong> i andre ledd for å beholde to lineært uavhengige løsninger – og husk <strong>produktregelen</strong> når du finner <span class="math inline">y'(x)</span>!</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Startverdiproblem (IVP)</strong></td>
+<td style="text-align: left;">Krever <strong>to</strong> betingelser: <span class="math inline">y(x_0)</span> og <span class="math inline">y'(x_0)</span></td>
+<td style="text-align: left;">Deriver <span class="math inline">y(x)</span> én gang, sett inn <span class="math inline">x_0</span> i begge, og løs et <span class="math inline">2 \times 2</span>-ligningssett for <span class="math inline">c_1</span> og <span class="math inline">c_2</span>. Ved <span class="math inline">x_0 \neq 0</span> kan du ofte dele ut <span class="math inline">e^{r x_0}</span> først!</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Lineær uavhengighet / Wronskianen</strong></td>
+<td style="text-align: left;"><span class="math inline">W(y_1, y_2) = y_1 y_2' - y_2 y_1' \neq 0</span></td>
+<td style="text-align: left;">Garanterer at <span class="math inline">y_1</span> og <span class="math inline">y_2</span> ikke bare er multipler av hverandre, slik at vi har funnet <em>alle</em> løsninger.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Gyldighetsintervall</strong></td>
+<td style="text-align: left;"><span class="math inline">(-\infty, \infty)</span></td>
+<td style="text-align: left;">Alle løsninger bygget av <span class="math inline">e^{rx}</span> og <span class="math inline">x e^{rx}</span> er glatte og deriverbare på hele tallinjen!</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Fysikk-tolkning (<span class="math inline">m\ddot{x} + b\dot{x} + kx = 0</span>)</strong></td>
+<td style="text-align: left;"><span class="math inline">\Delta &gt; 0</span>: Overdempet<br><span class="math inline">\Delta = 0</span>: Kritisk dempet</td>
+<td style="text-align: left;">Negative reelle røtter gir demping mot <span class="math inline">0</span>; kritisk demping (<span class="math inline">\Delta = 0</span>) gir raskest retur til ro uten svingning.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<p><a href="./lineare-foersteordens-differensialligninger.html">← Forrige: Del 2 – Lineære førsteordens differensialligninger</a> | - <strong><a href="./andreordens-differensialligninger-ulike-reelle-rotter.html">Andreordens homogene ligninger: Ulike reelle røtter (CalcWorkshop-notater og oppgaver) →</a> | - </strong><a href="./matematikk-forberedelse.html">Tilbake til Matematikkforberedelse</a> | - <a href="./fag.html">Tilbake til Fagene mine</a></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Bytt mørk modus");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Bytt mørk modus");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopiert!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopiert!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/kvantenerden\.no");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+            // default icon
+            link.classList.add("external");
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Rullbar kode","output":"Rullbare utdata"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
