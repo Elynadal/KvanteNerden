@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://kvantenerden.no/spinn-kraftmoment-walter-lewin.html</loc>
+    <lastmod>2027-01-02T13:39:51.499Z</lastmod>
+  </url>
+  <url>
     <loc>https://kvantenerden.no/ressurser.html</loc>
     <lastmod>2026-12-31T11:41:56.098Z</lastmod>
   </url>
@@ -58,7 +62,7 @@
   </url>
   <url>
     <loc>https://kvantenerden.no/fys1105.html</loc>
-    <lastmod>2027-01-02T11:45:16.824Z</lastmod>
+    <lastmod>2027-01-02T13:41:33.077Z</lastmod>
   </url>
   <url>
     <loc>https://kvantenerden.no/index.html</loc>
@@ -87,5 +91,9 @@
   <url>
     <loc>https://kvantenerden.no/posts/forste-innlegg.html</loc>
     <lastmod>2027-01-01T21:37:15.801Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kvantenerden.no/spinn-dreieimpuls-intro.html</loc>
+    <lastmod>2027-01-02T13:40:38.535Z</lastmod>
   </url>
 </urlset>

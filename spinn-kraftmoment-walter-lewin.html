@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="nb" xml:lang="nb"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Pedagogisk gjennomgang av notatene mine fra Walter Lewins MIT 8.01-forelesning om Angular Momentum, Torques and Conservation of Angular Momentum: referansepunkt Q, iboende vs.&nbsp;punktavhengig egenskap, fallende stein, Solen og Jorden, roterende skive og Ice Skater’s Delight med sylinder-utregning.">
+
+<title>Walter Lewin – Spinn, kraftmoment og bevaring av spinn (Forelesningsnotater) – KvanteNerden</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-a1e6d6f4cd7d3f3257769471fb45e658.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-f48fb05cf36c7d3a21b32e8ede64a95a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Ingen resultater",
+    "search-matching-documents-text": "Samsvarende dokumenter",
+    "search-copy-link-title": "Kopier link for å søke",
+    "search-hide-matches-text": "Skjul ytterlige resultater",
+    "search-more-match-text": "annet resultat i dette dokumentet",
+    "search-more-matches-text": "andre resultater i dette dokumentet",
+    "search-clear-button-title": "Tøm",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Avbryt",
+    "search-submit-button-title": "Send inn",
+    "search-label": "Søk"
+  }
+}</script>
+<script defer="" src="https://cloud.umami.is/script.js" data-website-id="caa7f47a-922f-44a0-9b31-29705d9df697"></script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+<meta property="og:title" content="Walter Lewin – Spinn, kraftmoment og bevaring av spinn (Forelesningsnotater) – KvanteNerden">
+<meta property="og:description" content="Pedagogisk gjennomgang av notatene mine fra Walter Lewins MIT 8.01-forelesning om Angular Momentum, Torques and Conservation of Angular Momentum: referansepunkt Q, iboende vs.&nbsp;punktavhengig egenskap, fallende stein, Solen og Jorden, roterende skive og Ice Skater’s Delight med sylinder-utregning.">
+<meta property="og:image" content="https://kvantenerden.no/images/fys1105-bilde.jpg">
+<meta property="og:site_name" content="KvanteNerden">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:image:height" content="900">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:alt" content="Klassisk fysikklaboratorium med gyroskop i messing, fjærpendler, skråplan, notatbøker og krittavle med formler som L = T - V.">
+<meta name="twitter:title" content="Walter Lewin – Spinn, kraftmoment og bevaring av spinn (Forelesningsnotater) – KvanteNerden">
+<meta name="twitter:description" content="Pedagogisk gjennomgang av notatene mine fra Walter Lewins MIT 8.01-forelesning om Angular Momentum, Torques and Conservation of Angular Momentum: referansepunkt Q, iboende vs.&nbsp;punktavhengig egenskap, fallende stein, Solen og Jorden, roterende skive og Ice Skater’s Delight med sylinder-utregning.">
+<meta name="twitter:image" content="https://kvantenerden.no/images/fys1105-bilde.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="Klassisk fysikklaboratorium med gyroskop i messing, fjærpendler, skråplan, notatbøker og krittavle med formler som L = T - V.">
+</head>
+
+<body class="nav-fixed quarto-dark"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Nettsted">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">KvanteNerden</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Slå på navigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Hjem</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./fag.html"> 
+<span class="menu-text">Fagene</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./blogg.html"> 
+<span class="menu-text">Blogg</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./ressurser.html"> 
+<span class="menu-text">Ressurser</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">Om meg</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Bytt mørk modus" aria-label="Bytt mørk modus"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Søk"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">På denne siden</h2>
+   
+  <ul>
+  <li><a href="#alle-formlene-fra-første-halvdel-samlet-på-ett-sted" id="toc-alle-formlene-fra-første-halvdel-samlet-på-ett-sted" class="nav-link active" data-scroll-target="#alle-formlene-fra-første-halvdel-samlet-på-ett-sted">Alle formlene fra første halvdel (samlet på ett sted)</a></li>
+  <li><a href="#del-1-spinn-om-et-punkt-q-og-hvorfor-det-ikke-er-en-iboende-egenskap" id="toc-del-1-spinn-om-et-punkt-q-og-hvorfor-det-ikke-er-en-iboende-egenskap" class="nav-link" data-scroll-target="#del-1-spinn-om-et-punkt-q-og-hvorfor-det-ikke-er-en-iboende-egenskap">Del 1: Spinn om et punkt <span class="math inline">Q</span> – og hvorfor det IKKE er en iboende egenskap</a>
+  <ul class="collapse">
+  <li><a href="#tavle-eksemplet-en-stein-som-slippes-i-fritt-fall-under-tyngdekraften-mg" id="toc-tavle-eksemplet-en-stein-som-slippes-i-fritt-fall-under-tyngdekraften-mg" class="nav-link" data-scroll-target="#tavle-eksemplet-en-stein-som-slippes-i-fritt-fall-under-tyngdekraften-mg">Tavle-eksemplet: En stein som slippes i fritt fall under tyngdekraften <span class="math inline">mg</span></a></li>
+  </ul></li>
+  <li><a href="#del-2-solen-og-jorden-og-utledningen-av-dfracdvecl_qdt-vectau_q" id="toc-del-2-solen-og-jorden-og-utledningen-av-dfracdvecl_qdt-vectau_q" class="nav-link" data-scroll-target="#del-2-solen-og-jorden-og-utledningen-av-dfracdvecl_qdt-vectau_q">Del 2: Solen og Jorden – og utledningen av <span class="math inline">\dfrac{d\vec{L}_Q}{dt} = \vec{\tau}_Q</span></a>
+  <ul class="collapse">
+  <li><a href="#utledningen-på-3-linjer-deriver-vecl_q-vecr_q-times-vecp" id="toc-utledningen-på-3-linjer-deriver-vecl_q-vecr_q-times-vecp" class="nav-link" data-scroll-target="#utledningen-på-3-linjer-deriver-vecl_q-vecr_q-times-vecp">Utledningen på 3 linjer: Deriver <span class="math inline">\vec{L}_Q = \vec{r}_Q \times \vec{p}</span></a></li>
+  <li><a href="#tilbake-til-solen-og-jorden-nå-faller-brikken-på-plass" id="toc-tilbake-til-solen-og-jorden-nå-faller-brikken-på-plass" class="nav-link" data-scroll-target="#tilbake-til-solen-og-jorden-nå-faller-brikken-på-plass">Tilbake til Solen og Jorden – nå faller brikken på plass!</a></li>
+  </ul></li>
+  <li><a href="#del-3-nytt-eksempel-en-roterende-skive-og-fødselen-til-i_comega" id="toc-del-3-nytt-eksempel-en-roterende-skive-og-fødselen-til-i_comega" class="nav-link" data-scroll-target="#del-3-nytt-eksempel-en-roterende-skive-og-fødselen-til-i_comega">Del 3: Nytt eksempel – En roterende skive (og fødselen til <span class="math inline">I_C\omega</span>!)</a></li>
+  <li><a href="#del-4-ice-skaters-delight-walter-lewins-dreiestol-utregning" id="toc-del-4-ice-skaters-delight-walter-lewins-dreiestol-utregning" class="nav-link" data-scroll-target="#del-4-ice-skaters-delight-walter-lewins-dreiestol-utregning">Del 4: «Ice Skater’s Delight» – Walter Lewins dreiestol-utregning!</a>
+  <ul class="collapse">
+  <li><a href="#steg-1-hvorfor-er-spinnet-bevart" id="toc-steg-1-hvorfor-er-spinnet-bevart" class="nav-link" data-scroll-target="#steg-1-hvorfor-er-spinnet-bevart">Steg 1: Hvorfor er spinnet bevart?</a></li>
+  <li><a href="#steg-2-walter-lewins-geniale-fysiker-overslag-sylinder-modellen" id="toc-steg-2-walter-lewins-geniale-fysiker-overslag-sylinder-modellen" class="nav-link" data-scroll-target="#steg-2-walter-lewins-geniale-fysiker-overslag-sylinder-modellen">Steg 2: Walter Lewins geniale fysiker-overslag (sylinder-modellen!)</a></li>
+  </ul></li>
+  <li><a href="#hurtigoppsummering-del-1-av-walter-lewins-forelesning" id="toc-hurtigoppsummering-del-1-av-walter-lewins-forelesning" class="nav-link" data-scroll-target="#hurtigoppsummering-del-1-av-walter-lewins-forelesning">Hurtigoppsummering – Del 1 av Walter Lewins forelesning</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Walter Lewin – Spinn, kraftmoment og bevaring av spinn (Forelesningsnotater)</h1>
+</div>
+
+<div>
+  <div class="description">
+    Pedagogisk gjennomgang av notatene mine fra Walter Lewins MIT 8.01-forelesning om Angular Momentum, Torques and Conservation of Angular Momentum: referansepunkt Q, iboende vs.&nbsp;punktavhengig egenskap, fallende stein, Solen og Jorden, roterende skive og Ice Skater’s Delight med sylinder-utregning.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Om kilder og arbeidsmåte:</strong> Dette notatet bygger på mine egne håndskrevne notater fra Walter Lewins MIT 8.01-forelesning <em>«Angular Momentum, Torques and Conservation of Angular Momentum»</em> på YouTube, og bygger rett videre på grunnmuren i <a href="./kraftmoment-intro.html">Kraftmoment – helt fra bunnen av</a> og <a href="./spinn-dreieimpuls-intro.html">Spinn og dreieimpuls – helt fra bunnen av</a>. Her renskriver og pakker Gemini ut hvert steg og spørsmål jeg noterte underveis <em>(Del 1 – første halvdel av forelesningen)</em>.</p>
+</div>
+</div>
+</div>
+<p>I denne første halvdelen av forelesningen tar Walter Lewin oss med fra definisjonen av spinn for én enkelt partikkel, via et av fysikkens mest tankevekkende skiller (hvorfor valg av punkt <span class="math inline">Q</span> betyr <em>alt</em>), over til planetbaner og utledningen av <span class="math inline">\frac{d\vec{L}_Q}{dt} = \vec{\tau}_Q</span>, og helt frem til en roterende skive og det berømte dreiestol-eksperimentet <strong>«Ice Skater’s Delight»</strong> – komplett med tall og sylinder-modell!</p>
+<hr>
+<section id="alle-formlene-fra-første-halvdel-samlet-på-ett-sted" class="level2">
+<h2 class="anchored" data-anchor-id="alle-formlene-fra-første-halvdel-samlet-på-ett-sted">Alle formlene fra første halvdel (samlet på ett sted)</h2>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Viktig</span>Formelboks – Walter Lewin (Del 1)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Størrelse / lov</th>
+<th style="text-align: left;">Formel</th>
+<th style="text-align: left;">Huskeregel</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Spinn om punkt <span class="math inline">Q</span> (vektor)</strong></td>
+<td style="text-align: left;"><span class="math display">\vec{L}_Q = \vec{r}_Q \times \vec{p} = m(\vec{r}_Q \times \vec{v})</span></td>
+<td style="text-align: left;">Alltid målt relativt til et valgt punkt <strong><span class="math inline">Q</span></strong> (<span class="math inline">\vec{r}_Q</span> peker <em>fra</em> <span class="math inline">Q</span> <em>til</em> partikkelen).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Størrelsen på spinnet</strong></td>
+<td style="text-align: left;"><span class="math display">|\vec{L}_Q| = m v r_Q \sin\theta = m v r_{Q\perp}</span></td>
+<td style="text-align: left;"><span class="math inline">r_{Q\perp} = r_Q \sin\theta</span> er den korteste (vinkelrette) avstanden fra <span class="math inline">Q</span> til fartsbanen.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Null spinn</strong></td>
+<td style="text-align: left;"><span class="math display">\vec{L}_Q = \vec{0} \quad \text{når } \vec{r}_Q \parallel \vec{v} \text{ (altså } r_{Q\perp} = 0\text{)}</span></td>
+<td style="text-align: left;">Hvis partikkelens bane peker rett gjennom <span class="math inline">Q</span>, er spinnet om <span class="math inline">Q</span> alltid null!</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Sammenhengen mellom kraftmoment og spinn</strong></td>
+<td style="text-align: left;"><span class="math display">\frac{d\vec{L}_Q}{dt} = \vec{r}_Q \times \vec{F} = \vec{\tau}_Q</span></td>
+<td style="text-align: left;"><strong>Kraftmoment = endringsraten til spinn!</strong> Er <span class="math inline">\vec{\tau}_Q \neq \vec{0}</span>, <em>må</em> <span class="math inline">\vec{L}_Q</span> endre seg.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Bevaring av spinn</strong></td>
+<td style="text-align: left;"><span class="math display">\vec{\tau}_Q = \vec{0} \implies \frac{d\vec{L}_Q}{dt} = \vec{0} \implies \vec{L}_Q = \text{konstant}</span></td>
+<td style="text-align: left;">Null netto kraftmoment om <span class="math inline">Q</span> betyr at spinnet om <span class="math inline">Q</span> er bevart!</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Fart på en roterende skive</strong></td>
+<td style="text-align: left;"><span class="math display">v_i = \omega r_{ic}</span></td>
+<td style="text-align: left;">En massebit <span class="math inline">m_i</span> i avstand <span class="math inline">r_{ic}</span> fra senter <span class="math inline">C</span> har farten <span class="math inline">\omega r_{ic}</span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Treghetsmoment (skive / system)</strong></td>
+<td style="text-align: left;"><span class="math display">I_C = \sum_i m_i r_{ic}^2</span></td>
+<td style="text-align: left;">Summen av «masse ganget med avstand i andre potens» for alle delene!</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Spinn for stivt legeme om symmetriakse</strong></td>
+<td style="text-align: left;"><span class="math display">\vec{L}_{\text{skive}} = I_C \vec{\omega} \qquad (L = I\omega)</span></td>
+<td style="text-align: left;">Gjelder alltid for rotasjon om en symmetriakse gjennom massesenteret <span class="math inline">C</span>!</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Treghetsmoment for massiv sylinder</strong></td>
+<td style="text-align: left;"><span class="math display">I_{\text{sylinder}} = \frac{1}{2}MR^2</span></td>
+<td style="text-align: left;">Brukes som modell for menneskekroppen med armene langs siden!</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Treghetsmoment for to vekter på armlengde <span class="math inline">r</span></strong></td>
+<td style="text-align: left;"><span class="math display">I_{\text{ut}} = I_{\text{kropp}} + 2 m r^2</span></td>
+<td style="text-align: left;">To punktmasser <span class="math inline">m</span> i avstand <span class="math inline">r</span> legger til <span class="math inline">2 m r^2</span> i treghetsmoment.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Ice Skater’s Delight (bevaring)</strong></td>
+<td style="text-align: left;"><span class="math display">I_1 \omega_1 = I_2 \omega_2</span></td>
+<td style="text-align: left;">Når <span class="math inline">I</span> går ned med faktor <span class="math inline">3</span>, går <span class="math inline">\omega</span> <strong>opp</strong> med faktor <span class="math inline">3</span> (og omvendt)!</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<hr>
+</section>
+<section id="del-1-spinn-om-et-punkt-q-og-hvorfor-det-ikke-er-en-iboende-egenskap" class="level2">
+<h2 class="anchored" data-anchor-id="del-1-spinn-om-et-punkt-q-og-hvorfor-det-ikke-er-en-iboende-egenskap">Del 1: Spinn om et punkt <span class="math inline">Q</span> – og hvorfor det IKKE er en iboende egenskap</h2>
+<p>Walter Lewin starter helt fra grunnen: Se for deg en partikkel med masse <span class="math inline">m</span> og fart <span class="math inline">\vec{v}</span> (altså bevegelsesmengde <span class="math inline">\vec{p} = m\vec{v}</span>). Vi velger et referansepunkt <strong><span class="math inline">Q</span></strong> et sted i rommet, og trekker posisjonsvektoren <strong><span class="math inline">\vec{r}_Q</span></strong> fra punktet <span class="math inline">Q</span> ut til partikkelen.</p>
+<p>Da defineres partikkelens <strong>spinn</strong> (<em>angular momentum</em>) <strong>om punktet <span class="math inline">Q</span></strong> som:</p>
+<p><span class="math display">
+\vec{L}_Q = \vec{r}_Q \times \vec{p} = m\big(\vec{r}_Q \times \vec{v}\big)
+</span></p>
+<p>Størrelsen finner vi enten med vinkelen <span class="math inline">\theta</span> mellom <span class="math inline">\vec{r}_Q</span> og <span class="math inline">\vec{v}</span>, eller enda enklere ved å finne den korteste, vinkelrette avstanden <strong><span class="math inline">r_{Q\perp} = r_Q \sin\theta</span></strong> fra punktet <span class="math inline">Q</span> til den rette linjen partikkelen beveger seg langs:</p>
+<p><span class="math display">
+|\vec{L}_Q| = m v r_Q \sin\theta = m v r_{Q\perp}
+</span></p>
+<ul>
+<li><strong>Spesialtilfelle – rett mot eller bort fra <span class="math inline">Q</span>:</strong> Hvis fartsvektoren <span class="math inline">\vec{v}</span> ligger på en rett linje som går <strong>rett gjennom <span class="math inline">Q</span></strong>, er avstanden <span class="math inline">r_{Q\perp} = 0</span> (vinkelen er <span class="math inline">0^\circ</span> eller <span class="math inline">180^\circ</span>), og da blir spinnet eksakt null: <span class="math display">
+\vec{L}_Q = \vec{0}
+</span></li>
+</ul>
+<hr>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tips</span>Ditt eget spørsmål fra notatene: Hvorfor er bevegelsesmengde en iboende egenskap, mens spinn IKKE er det?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>I notatene dine stoppet du opp og skrev: <em>«momentum intrinsic property unlike angular momentum ??? Explain!»</em> – og det er et <strong>helt sentralt</strong> fysikkpoeng!</p>
+<p><strong>1. Bevegelsesmengde (<span class="math inline">\vec{p} = m\vec{v}</span>) er en iboende egenskap (<em>intrinsic property</em>):</strong> En bil på <span class="math inline">1000\text{ kg}</span> som kjører østover i <span class="math inline">20\text{ m/s}</span> har bevegelsesmengden <span class="math inline">\vec{p} = 20\,000\text{ kg}\cdot\text{m/s}</span> østover. Punktum! Du trenger <strong>ikke</strong> å velge noe origo eller punkt <span class="math inline">Q</span> i rommet for å spørre hva bilens bevegelsesmengde er – enten du måler fra Oslo, Trondheim eller Månen (så lenge du står i samme referansesystem), er <span class="math inline">m</span> og <span class="math inline">\vec{v}</span> de samme, og bilen <em>eier</em> sin egen <span class="math inline">\vec{p}</span>.</p>
+<p><strong>2. Spinn (<span class="math inline">\vec{L}_Q = \vec{r}_Q \times \vec{p}</span>) er IKKE en iboende egenskap ved partikkelen alene:</strong> Spinn inneholder vektoren <strong><span class="math inline">\vec{r}_Q</span></strong>, som avhenger fullstendig av <strong>hvilket punkt <span class="math inline">Q</span> du velger å måle fra</strong>!</p>
+<ul>
+<li>Står du midt foran bilen på veien (punkt <span class="math inline">Q_1</span> på kjørelinjen), har bilen <strong>null spinn</strong> om deg (<span class="math inline">\vec{L}_{Q_1} = \vec{0}</span>).</li>
+<li>Står du <span class="math inline">10\text{ m}</span> på siden av veien (punkt <span class="math inline">Q_2</span>), har <strong>nøyaktig samme bil i nøyaktig samme øyeblikk</strong> et enormt spinn på <span class="math inline">200\,000\text{ kg}\cdot\text{m}^2/\text{s}</span> om deg!</li>
+<li>Står du på <em>andre</em> siden av veien (punkt <span class="math inline">Q_3</span>), snur til og med <strong>retningen</strong> på spinnet stikk motsatt vei!</li>
+</ul>
+<p><strong>Kort sagt:</strong> Spinn for en partikkel er ikke noe som «bor inni» partikkelen alene – det er en <strong>relasjon mellom partikkelen og punktet <span class="math inline">Q</span> du valgte</strong>. Derfor må du alltid si <em>«spinn om punktet <span class="math inline">Q</span>»</em>!</p>
+</div>
+</div>
+<section id="tavle-eksemplet-en-stein-som-slippes-i-fritt-fall-under-tyngdekraften-mg" class="level3">
+<h3 class="anchored" data-anchor-id="tavle-eksemplet-en-stein-som-slippes-i-fritt-fall-under-tyngdekraften-mg">Tavle-eksemplet: En stein som slippes i fritt fall under tyngdekraften <span class="math inline">mg</span></h3>
+<p>For å banke dette poenget skikkelig inn viser Walter Lewin en superenkel situasjon: <strong>slipp en stein fra ro</strong> (<span class="math inline">v = 0</span> ved <span class="math inline">t = 0</span>) slik at den faller rett nedover under tyngdekraften <span class="math inline">mg</span>:</p>
+<ul>
+<li><strong>Velger du et punkt <span class="math inline">C</span> rett på fallinjen</strong> (for eksempel rett under der steinen treffer bakken): Da peker både <span class="math inline">\vec{r}_C</span> og farten <span class="math inline">\vec{v}</span> loddrett langs den samme linjen hele tiden. Vinkelen er <span class="math inline">0^\circ</span> (eller <span class="math inline">180^\circ</span>), så <strong><span class="math inline">\vec{L}_C = \vec{0}</span> for alle tidspunkter <span class="math inline">t</span></strong>!</li>
+<li><strong>Velger du et punkt <span class="math inline">Q</span> litt ute til siden</strong> (i vannrett avstand <span class="math inline">r_{Q\perp} &gt; 0</span> fra fallinjen):
+<ul>
+<li>Ved <strong><span class="math inline">t = 0</span></strong> slipper vi steinen fra ro (<span class="math inline">v = 0</span>), så da er <span class="math inline">\vec{L}_Q = \vec{0}</span>.</li>
+<li>Ved <strong><span class="math inline">t &gt; 0</span></strong> har tyngdekraften gitt steinen fart <span class="math inline">v = gt</span> nedover! Nå har vi både en fart <span class="math inline">v &gt; 0</span> og en vinkelrett avstand <span class="math inline">r_{Q\perp} &gt; 0</span>, så <strong><span class="math inline">\vec{L}_Q \neq \vec{0}</span></strong> – og spinnet om <span class="math inline">Q</span> bare vokser og vokser mens steinen faller! <em>(Hvorfor? Fordi tyngdekraften <span class="math inline">mg</span> utøver et kraftmoment <span class="math inline">\tau_Q = r_{Q\perp} mg \neq 0</span> om punktet <span class="math inline">Q</span>, men null kraftmoment om punktet <span class="math inline">C</span>!)</em></li>
+</ul></li>
+</ul>
+<div style="margin: 1.5rem 0; text-align: center;">
+<p><svg viewbox="0 0 680 326" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="To-panels diagram som viser hvorfor spinn avhenger av valgt punkt Q: til venstre vises en partikkel med r_Q, p = mv og korteste avstand r_Q vinkelrett til Q; til høyre vises en stein i fritt fall under tyngdekraften mg der spinnet om punktet C på fallinjen alltid er null, mens spinnet om punktet Q ute til siden starter på null ved t = 0 og blir ulik null når steinen faller for t større enn 0."> <defs> <lineargradient id="wl1Bg" x1="0%" y1="0%" x2="100%" y2="100%"> <stop offset="0%" stop-color="#171436"></stop> <stop offset="55%" stop-color="#1A1E42"></stop> <stop offset="100%" stop-color="#10253B"></stop> </lineargradient> <marker id="w1Cyan" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6.5" markerheight="6.5" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="#7CEEFF"></path> </marker> <marker id="w1Pink" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6.5" markerheight="6.5" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="#F472B6"></path> </marker> </defs> <rect x="1" y="1" width="678" height="324" rx="14" fill="url(#wl1Bg)" stroke="#7CEEFF" stroke-opacity="0.32" stroke-width="1.5"></rect> <text x="340" y="27" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" letter-spacing="0.4">SPINN AVHENGER ALLTID AV PUNKTET Q DU VELGER!</text> <!-- Midtskille --> <line x1="340" y1="44" x2="340" y2="266" stroke="rgba(144, 224, 239, 0.22)" stroke-dasharray="4 4" stroke-width="1.4"></line> <!-- VENSTRE PANEL: PARTIKKEL OG REFERANSEPUNKT Q --> <text x="170" y="56" fill="#7CEEFF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">1. DEFINISJON: L_Q = r_Q × p</text> <!-- Fartslinje --> <line x1="42" y1="106" x2="314" y2="106" stroke="rgba(244, 114, 182, 0.42)" stroke-dasharray="5 4" stroke-width="1.7"></line> <!-- Vinkelrett avstand r_Q_perp i gull --> <line x1="96" y1="202" x2="96" y2="106" stroke="#FBBF24" stroke-width="3" stroke-dasharray="5 3"></line> <path d="M 96 118 L 108 118 L 108 106" fill="none" stroke="#FBBF24" stroke-width="1.5"></path> <text x="86" y="158" fill="#FBBF24" font-family="Georgia, serif" font-size="13.5" font-weight="700" text-anchor="end">r_Q⊥</text> <!-- Posisjonsvektor r_Q fra Q(96,202) til partikkel(212,106) --> <line x1="96" y1="202" x2="207" y2="110" stroke="#7CEEFF" stroke-width="2.8" marker-end="url(#w1Cyan)"></line> <text x="164" y="170" fill="#7CEEFF" font-family="Georgia, serif" font-size="14.5" font-weight="700">r_Q</text> <!-- Bevegelsesmengde p = mv --> <line x1="212" y1="106" x2="294" y2="106" stroke="#F472B6" stroke-width="3.2" marker-end="url(#w1Pink)"></line> <text x="256" y="92" fill="#F472B6" font-family="Georgia, serif" font-size="13" font-weight="700" text-anchor="middle">p = mv</text> <!-- Partikkel m --> <circle cx="212" cy="106" r="5.5" fill="#FFFFFF" stroke="#171436" stroke-width="1.5"></circle> <text x="200" y="93" fill="#E2E8F0" font-family="Georgia, serif" font-size="12.5" font-style="italic" text-anchor="end">m</text> <!-- Punkt Q --> <circle cx="96" cy="202" r="5.5" fill="#FBBF24" stroke="#171436" stroke-width="1.5"></circle> <text x="82" y="210" fill="#FDE68A" font-family="Georgia, serif" font-size="14" font-weight="700" text-anchor="end">Q</text> <!-- Liten regelboks venstre --> <rect x="26" y="222" width="288" height="36" rx="8" fill="rgba(255, 255, 255, 0.05)" stroke="rgba(124, 238, 255, 0.28)" stroke-width="1.2"></rect> <text x="170" y="244" fill="#E2E8F0" font-family="Georgia, serif" font-size="12.5" text-anchor="middle">|L_Q| = m v r_Q⊥ (treffer banen Q ⇒ L_Q = 0)</text> <!-- HØYRE PANEL: FALLENDE STEIN (C VS Q) --> <text x="510" y="56" fill="#F472B6" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">2. FRITT FALL: PUNKT C VS. PUNKT Q</text> <!-- Loddrett fallinje ved x = 448 --> <line x1="448" y1="78" x2="448" y2="252" stroke="rgba(148, 163, 184, 0.48)" stroke-dasharray="5 4" stroke-width="1.6"></line> <!-- Stein ved t = 0 --> <circle cx="448" cy="88" r="5" fill="#171436" stroke="#94A3B8" stroke-width="2"></circle> <text x="434" y="92" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" text-anchor="end">t = 0 (v = 0)</text> <!-- Stein ved t > 0 --> <circle cx="448" cy="148" r="6" fill="#FFFFFF" stroke="#171436" stroke-width="1.5"></circle> <text x="434" y="152" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" text-anchor="end">t &gt; 0</text> <!-- Kraft og fart rett nedover --> <line x1="448" y1="154" x2="448" y2="208" stroke="#F472B6" stroke-width="3.2" marker-end="url(#w1Pink)"></line> <text x="434" y="188" fill="#F472B6" font-family="Georgia, serif" font-size="13" font-weight="700" text-anchor="end">mg, p</text> <!-- Punkt C rett på fallinjen --> <circle cx="448" cy="240" r="5.5" fill="#7CEEFF" stroke="#171436" stroke-width="1.5"></circle> <text x="434" y="244" fill="#7CEEFF" font-family="Georgia, serif" font-size="13.5" font-weight="700" text-anchor="end">C</text> <text x="460" y="244" fill="#7CEEFF" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700">L_C = 0 alltid!</text> <!-- Punkt Q ute til siden --> <circle cx="585" cy="202" r="5.5" fill="#FBBF24" stroke="#171436" stroke-width="1.5"></circle> <text x="600" y="206" fill="#FDE68A" font-family="Georgia, serif" font-size="14" font-weight="700">Q</text> <!-- Posisjonsvektor r_Q fra Q(585,202) til fallende stein(448,148) --> <line x1="585" y1="202" x2="455" y2="151" stroke="#7CEEFF" stroke-width="2.6" marker-end="url(#w1Cyan)"></line> <text x="530" y="167" fill="#7CEEFF" font-family="Georgia, serif" font-size="14" font-weight="700">r_Q</text> <!-- Forklaring ved Q --> <rect x="518" y="216" width="142" height="44" rx="8" fill="rgba(251, 191, 36, 0.10)" stroke="rgba(251, 191, 36, 0.38)" stroke-width="1.2"></rect> <text x="589" y="234" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11" text-anchor="middle">t = 0 ⇒ L_Q = 0</text> <text x="589" y="251" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">t &gt; 0 ⇒ L_Q ≠ 0!</text> <!-- Bunnlinje --> <rect x="26" y="276" width="628" height="36" rx="9" fill="rgba(124, 238, 255, 0.10)" stroke="rgba(124, 238, 255, 0.35)" stroke-width="1.3"></rect> <text x="340" y="299" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" text-anchor="middle">p = mv er en iboende egenskap ved objektet – mens L_Q = r_Q × p alltid avhenger av hvor du setter Q!</text> </svg></p>
+</div>
+<hr>
+</section>
+</section>
+<section id="del-2-solen-og-jorden-og-utledningen-av-dfracdvecl_qdt-vectau_q" class="level2">
+<h2 class="anchored" data-anchor-id="del-2-solen-og-jorden-og-utledningen-av-dfracdvecl_qdt-vectau_q">Del 2: Solen og Jorden – og utledningen av <span class="math inline">\dfrac{d\vec{L}_Q}{dt} = \vec{\tau}_Q</span></h2>
+<p>Nå tar Walter Lewin et fantastisk eksempel fra verdensrommet: <strong>Jorden som går i bane rundt Solen</strong> (som ligger i punktet <strong><span class="math inline">C</span></strong>).</p>
+<p>Hvis vi ser på Jordens bane om Solen <span class="math inline">C</span>:</p>
+<ul>
+<li>Posisjonsvektoren <strong><span class="math inline">\vec{r}_C</span></strong> endrer retning hele tiden mens Jorden farer rundt i banen sin (og lengden endrer seg litt også i en ellipsebane!).</li>
+<li>Fartsvektoren <strong><span class="math inline">\vec{v}</span></strong> endrer også retning hele tiden!</li>
+<li><strong>Likevel</strong> holder kryssproduktet <span class="math inline">\vec{r}_C \times \vec{v}</span> seg <strong>helt uendret</strong> – i en sirkelbane har det fast størrelse: <span class="math display">
+|\vec{L}_C| = m|\vec{r}_C \times \vec{v}| = m r v = \text{konstant!}
+</span></li>
+<li><strong>MEN – og dette er et superviktig poeng fra notatene dine:</strong> Spinnet er <strong>kun bevart om punktet <span class="math inline">C</span> (Solen)</strong>! Velger du et annet referansepunkt <strong><span class="math inline">Q</span></strong> et stykke unna Solen, er <span class="math inline">\vec{L}_Q</span> <strong>ikke</strong> bevart!</li>
+</ul>
+<p><em>Hvorfor det?</em> For å bevise det utleder Walter Lewin sammenhengen mellom spinn og kraftmoment rett på tavla!</p>
+<section id="utledningen-på-3-linjer-deriver-vecl_q-vecr_q-times-vecp" class="level3">
+<h3 class="anchored" data-anchor-id="utledningen-på-3-linjer-deriver-vecl_q-vecr_q-times-vecp">Utledningen på 3 linjer: Deriver <span class="math inline">\vec{L}_Q = \vec{r}_Q \times \vec{p}</span></h3>
+<p>Vi deriverer begge sider med hensyn på tid <span class="math inline">t</span>, og bruker <strong>produktregelen for kryssprodukt</strong> <em>(husk alltid rekkefølgen!)</em>:</p>
+<p><span class="math display">
+\frac{d\vec{L}_Q}{dt} = \left(\frac{d\vec{r}_Q}{dt}\right) \times \vec{p} \;+\; \vec{r}_Q \times \left(\frac{d\vec{p}}{dt}\right)
+</span></p>
+<p>Se på hvert av de to leddene:</p>
+<ol type="1">
+<li><strong>Første ledd:</strong> <span class="math inline">\dfrac{d\vec{r}_Q}{dt} = \vec{v}</span>, og <span class="math inline">\vec{p} = m\vec{v}</span>. Dermed står det <span class="math inline">\vec{v} \times (m\vec{v}) = m(\vec{v} \times \vec{v}) = \vec{0}</span> <em>(kryssproduktet av en vektor med seg selv er alltid null!)</em>.</li>
+<li><strong>Andre ledd:</strong> Fra Newtons 2. lov er <span class="math inline">\dfrac{d\vec{p}}{dt} = \vec{F}</span>. Da står det <span class="math inline">\vec{r}_Q \times \vec{F}</span> – som er selve definisjonen på <strong>kraftmomentet <span class="math inline">\vec{\tau}_Q</span></strong> om punktet <span class="math inline">Q</span>!</li>
+</ol>
+<p>Dermed står vi igjen med hovedloven:</p>
+<p><span class="math display">
+\frac{d\vec{L}_Q}{dt} = \vec{r}_Q \times \vec{F} = \vec{\tau}_Q
+</span></p>
+<blockquote class="blockquote">
+<p><strong>To gullregler rett ut av formelen:</strong> * <strong>Hvis det virker et kraftmoment (<span class="math inline">\vec{\tau}_Q \neq \vec{0}</span>):</strong> Da <strong>må</strong> spinnet <span class="math inline">\vec{L}_Q</span> endre seg! * <strong>Hvis det IKKE virker noe kraftmoment (<span class="math inline">\vec{\tau}_Q = \vec{0}</span>):</strong> Da er <span class="math inline">\frac{d\vec{L}_Q}{dt} = \vec{0}</span> – ingen endring i spinn, altså er <strong><span class="math inline">\vec{L}_Q</span> bevart</strong>!</p>
+</blockquote>
+</section>
+<section id="tilbake-til-solen-og-jorden-nå-faller-brikken-på-plass" class="level3">
+<h3 class="anchored" data-anchor-id="tilbake-til-solen-og-jorden-nå-faller-brikken-på-plass">Tilbake til Solen og Jorden – nå faller brikken på plass!</h3>
+<p>Se på figuren under for å se <em>nøyaktig</em> hvorfor spinnet er bevart om Solen (<span class="math inline">C</span>), men <strong>ikke</strong> om punktet <span class="math inline">Q</span>:</p>
+<div style="margin: 1.5rem 0; text-align: center;">
+<p><svg viewbox="0 0 680 318" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram av Jorden i bane rundt Solen C og et annet punkt Q utenfor sentrum: tyngdekraften F peker alltid rett mot Solen C slik at r_C og F er parallelle og gir null kraftmoment og bevart spinn L_C; om punktet Q peker derimot ikke F mot Q, så r_Q kryss F er ulik null og spinnet L_Q er ikke bevart."> <defs> <lineargradient id="wl2Bg" x1="0%" y1="0%" x2="100%" y2="100%"> <stop offset="0%" stop-color="#171436"></stop> <stop offset="55%" stop-color="#1A1E42"></stop> <stop offset="100%" stop-color="#10253B"></stop> </lineargradient> <marker id="w2Cyan" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6.5" markerheight="6.5" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="#7CEEFF"></path> </marker> <marker id="w2Pink" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6.5" markerheight="6.5" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="#F472B6"></path> </marker> <marker id="w2Lilac" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6.5" markerheight="6.5" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="#C4B5FD"></path> </marker> </defs> <rect x="1" y="1" width="678" height="316" rx="14" fill="url(#wl2Bg)" stroke="#7CEEFF" stroke-opacity="0.32" stroke-width="1.5"></rect> <text x="340" y="27" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" letter-spacing="0.4">SOLEN OG JORDEN: BEVART OM C – MEN IKKE OM Q!</text> <!-- Jordbanen (sirkel sentrert i C = (205, 170), radius 96) --> <circle cx="205" cy="170" r="96" fill="none" stroke="rgba(144, 224, 239, 0.32)" stroke-dasharray="5 5" stroke-width="1.7"></circle> <!-- Solen C --> <circle cx="205" cy="170" r="17" fill="rgba(251, 191, 36, 0.28)" stroke="#FBBF24" stroke-width="2.2"></circle> <circle cx="205" cy="170" r="8" fill="#FBBF24"></circle> <text x="205" y="204" fill="#FDE68A" font-family="Georgia, serif" font-size="13" font-weight="700" text-anchor="middle">C (Solen)</text> <!-- Punkt Q utenfor sentrum --> <circle cx="68" cy="242" r="5.5" fill="#C4B5FD" stroke="#171436" stroke-width="1.5"></circle> <text x="54" y="247" fill="#C4B5FD" font-family="Georgia, serif" font-size="14" font-weight="700" text-anchor="end">Q</text> <!-- Stiplet r_Q fra Q(68, 242) til Jorden(279, 108) --> <line x1="68" y1="242" x2="271" y2="113" stroke="#C4B5FD" stroke-dasharray="5 3" stroke-width="2.4" marker-end="url(#w2Lilac)"></line> <text x="128" y="185" fill="#C4B5FD" font-family="Georgia, serif" font-size="14" font-weight="700">r_Q</text> <!-- Posisjonsvektor r_C fra Solen mot Jorden (lett forskjøvet ned/høyre) --> <line x1="215" y1="168" x2="276" y2="117" stroke="#7CEEFF" stroke-width="2.8" marker-end="url(#w2Cyan)"></line> <text x="262" y="154" fill="#7CEEFF" font-family="Georgia, serif" font-size="14" font-weight="700">r_C</text> <!-- Tyngdekraft F fra Jorden rett inn mot Solen (lett forskjøvet opp/venstre) --> <line x1="274" y1="104" x2="225" y2="145" stroke="#F472B6" stroke-width="3" marker-end="url(#w2Pink)"></line> <text x="235" y="114" fill="#F472B6" font-family="Georgia, serif" font-size="14.5" font-weight="700">F</text> <!-- Fart v tangentielt ved Jorden(279, 108) --> <line x1="279" y1="108" x2="245" y2="66" stroke="#7CEEFF" stroke-width="2.8" marker-end="url(#w2Cyan)"></line> <text x="233" y="68" fill="#7CEEFF" font-family="Georgia, serif" font-size="14.5" font-weight="700">v</text> <!-- Jorden --> <circle cx="279" cy="108" r="7.5" fill="#7CEEFF" stroke="#171436" stroke-width="1.6"></circle> <text x="294" y="100" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">Jorden</text> <!-- Høyre øvre boks: OM PUNKT C --> <rect x="406" y="48" width="252" height="114" rx="12" fill="rgba(124, 238, 255, 0.09)" stroke="#7CEEFF" stroke-width="1.6"></rect> <text x="532" y="70" fill="#7CEEFF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">✓ OM SOLEN (PUNKT C)</text> <text x="532" y="92" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" text-anchor="middle">Tyngdekraften F peker rett mot C</text> <text x="532" y="114" fill="#FFFFFF" font-family="Georgia, serif" font-size="13" font-weight="700" text-anchor="middle">τ_C = r_C × F = 0 (vinkel 180°)</text> <text x="532" y="136" fill="#7CEEFF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">⇒ L_C er 100 % BEVART!</text> <text x="532" y="153" fill="#CBD5E1" font-family="Georgia, serif" font-size="11.5" text-anchor="middle">(|L_C| = m r v er konstant)</text> <!-- Høyre nedre boks: OM PUNKT Q --> <rect x="406" y="178" width="252" height="114" rx="12" fill="rgba(244, 114, 182, 0.09)" stroke="#F472B6" stroke-width="1.6"></rect> <text x="532" y="200" fill="#F472B6" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">✗ OM ET ANNET PUNKT (Q)</text> <text x="532" y="222" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" text-anchor="middle">F peker IKKE mot punktet Q!</text> <text x="532" y="244" fill="#FFFFFF" font-family="Georgia, serif" font-size="13" font-weight="700" text-anchor="middle">τ_Q = r_Q × F ≠ 0</text> <text x="532" y="266" fill="#FDA4AF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">⇒ L_Q endrer seg (IKKE bevart!)</text> <text x="532" y="283" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11" text-anchor="middle">Valg av punkt C gjør fysikken enkel!</text> </svg></p>
+</div>
+<hr>
+</section>
+</section>
+<section id="del-3-nytt-eksempel-en-roterende-skive-og-fødselen-til-i_comega" class="level2">
+<h2 class="anchored" data-anchor-id="del-3-nytt-eksempel-en-roterende-skive-og-fødselen-til-i_comega">Del 3: Nytt eksempel – En roterende skive (og fødselen til <span class="math inline">I_C\omega</span>!)</h2>
+<p>Hvordan går vi fra én liten partikkel til et helt <strong>stivt legeme</strong> som snurrer rundt – for eksempel en rund <strong>skive</strong> med total masse <span class="math inline">M</span>, radius <span class="math inline">R</span>, senter i <span class="math inline">C</span> og vinkelhastighet <span class="math inline">\omega</span>?</p>
+<p>Walter Lewin deler skiven mentalt opp i millioner av bittesmå massebiter <span class="math inline">m_i</span>, der bit nummer <span class="math inline">i</span> ligger i avstand <strong><span class="math inline">r_{ic}</span></strong> fra sentrum <span class="math inline">C</span> og har farten <strong><span class="math inline">v_i</span></strong> langs sirkelen:</p>
+<ol type="1">
+<li><strong>Spinn for én liten bit <span class="math inline">m_i</span>:</strong> Fordi farten <span class="math inline">v_i</span> står vinkelrett (<span class="math inline">90^\circ</span>) på radien <span class="math inline">r_{ic}</span>, er spinnet til bit <span class="math inline">i</span> om senteret <span class="math inline">C</span>: <span class="math display">
+L_{ci} = m_i r_{ic} v_i
+</span></li>
+<li><strong>Oversett fra vanlig fart <span class="math inline">v_i</span> til vinkelhastighet <span class="math inline">\omega</span>:</strong> Alle bitene på en stiv skive bruker like lang tid på én runde (de har <em>samme</em> vinkelhastighet <span class="math inline">\omega</span>), men en bit langt ute må flytte seg fortere i meter per sekund enn en bit nær midten: <span class="math display">
+v_i = \omega r_{ic}
+</span> Setter vi <span class="math inline">v_i = \omega r_{ic}</span> rett inn i uttrykket over, dukker <span class="math inline">r_{ic}^2</span> opp! <span class="math display">
+L_{ci} = m_i r_{ic}(\omega r_{ic}) = m_i r_{ic}^2 \omega
+</span></li>
+<li><strong>Legg sammen alle massebitene i hele skiven:</strong> Siden alle bitene har felles <span class="math inline">\omega</span>, kan vi trekke <span class="math inline">\omega</span> utenfor summen: <span class="math display">
+L_{\text{skive}} = \sum_i L_{ci} = \omega \underbrace{\sum_i m_i r_{ic}^2}_{I_C} = I_C \omega
+</span></li>
+</ol>
+<p>Den store summen <span class="math inline">\sum_i m_i r_{ic}^2</span> er selve definisjonen på <strong>treghetsmomentet</strong> (<em>moment of inertia</em>) <strong><span class="math inline">I_C</span></strong> om aksen gjennom senteret <span class="math inline">C</span>!</p>
+<p>På vektorform får vi den enkle, kraftige hovedformelen:</p>
+<p><span class="math display">
+\vec{L}_{\text{skive}} = I_C \vec{\omega}
+</span></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Egenrotasjon (spin angular momentum) vs.&nbsp;banespinn (orbital angular momentum)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>På slutten av skive-utledningen nevner Walter Lewin et skikkelig kult skille (med <strong>Jorden</strong> som eksempel!):</p>
+<ul>
+<li><strong>Egenrotasjon (<em>spin angular momentum</em>):</strong> Når et symmetrisk legeme (som skiven, eller Jorden som snurrer rundt sin egen nord–sør-akse) roterer rundt en symmetriakse gjennom sitt eget massesenter <span class="math inline">C</span>, gjelder <strong><span class="math inline">\vec{L} = I_C\vec{\omega}</span> alltid</strong> – og det fantastiske er at for ren egenrotasjon <strong>trenger du ikke engang å spesifisere et referansepunkt <span class="math inline">Q</span></strong>! Det har samme verdi uansett hvilket punkt du velger!</li>
+<li><strong>Banespinn (<em>orbital angular momentum</em>):</strong> Når hele Jorden i tillegg farer i bane rundt Solen, kommer <em>banespinn</em> om Solen på toppen – og <em>den</em> delen avhenger av hvilket punkt du velger (akkurat som i Del 2)!</li>
+</ul>
+</div>
+</div>
+<hr>
+</section>
+<section id="del-4-ice-skaters-delight-walter-lewins-dreiestol-utregning" class="level2">
+<h2 class="anchored" data-anchor-id="del-4-ice-skaters-delight-walter-lewins-dreiestol-utregning">Del 4: «Ice Skater’s Delight» – Walter Lewins dreiestol-utregning!</h2>
+<p>Nå bruker Walter Lewin alt dette på sitt klassiske live-eksperiment: <strong>«Ice Skater’s Delight»</strong>! En person med masse <strong><span class="math inline">M = 75\text{ kg}</span></strong> står på en nesten friksjonsfri dreieskive og holder <strong>to tunge vekter på <span class="math inline">m = 1{,}8\text{ kg}</span> hver</strong> i hendene.</p>
+<section id="steg-1-hvorfor-er-spinnet-bevart" class="level3">
+<h3 class="anchored" data-anchor-id="steg-1-hvorfor-er-spinnet-bevart">Steg 1: Hvorfor er spinnet bevart?</h3>
+<p>To loddrette krefter virker på personen: tyngdekraften <span class="math inline">Mg</span> rett ned og normalkraften <span class="math inline">N</span> rett opp fra gulvet/platen. De utligner hverandre (<span class="math inline">N = Mg</span>) og virker langs rotasjonsaksen – altså <strong>null netto ytre kraftmoment</strong> (<span class="math inline">\vec{\tau}_{\text{ext}} = \vec{0}</span>)!</p>
+<p>Når personen trekker armene inn mot kroppen, skjer det bare <strong>indre krefter</strong> mellom kropp og armer. Dermed er spinnet <strong><span class="math inline">L = I\omega</span> helt bevart</strong>:</p>
+<ul>
+<li>Trekker du armene <strong>inn</strong> <span class="math inline">\implies</span> treghetsmomentet <strong><span class="math inline">I</span> går ned</strong> <span class="math inline">\implies</span> vinkelhastigheten <strong><span class="math inline">\omega</span> må gå opp</strong>!</li>
+<li>Strekker du armene <strong>ut</strong> igjen <span class="math inline">\implies</span> treghetsmomentet <strong><span class="math inline">I</span> går opp</strong> <span class="math inline">\implies</span> vinkelhastigheten <strong><span class="math inline">\omega</span> går ned</strong>!</li>
+</ul>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advarsel</span>To bittesmå feller å holde tunga rett i munnen på!
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>Hva går ned med faktor 3 – og hva er konstant?</strong> Når armene trekkes inn i regnestykket under, er det <strong>treghetsmomentet <span class="math inline">I</span></strong> som går <strong>ned</strong> med en faktor på <span class="math inline">3</span> (fra <span class="math inline">4{,}5</span> til <span class="math inline">1{,}5</span>), og <strong>vinkelhastigheten <span class="math inline">\omega</span></strong> som går <strong>opp</strong> med en faktor på <span class="math inline">3</span> – mens selve <strong>spinnet <span class="math inline">L = I\omega</span></strong> forblir <strong>100 % konstant</strong> hele tiden!</li>
+<li><strong>Høyrehåndsregelen for retningen på <span class="math inline">\vec{L}</span>:</strong> I notatene stod det <em>«<span class="math inline">\vec{L} \uparrow</span> goes up»</em>. Husk høyrehåndsregelen (flaskekork-trikset!): Når tommelen <span class="math inline">\vec{L}</span> peker rett <strong>oppover</strong> (<span class="math inline">\uparrow</span>), krøller fingrene på høyre hånd <strong>mot klokka</strong> sett ovenfra! <em>(Hadde personen snurret med klokka sett ovenfra, ville tommelen <span class="math inline">\vec{L}</span> pekt rett nedover <span class="math inline">\downarrow</span>.)</em></li>
+</ol>
+</div>
+</div>
+</section>
+<section id="steg-2-walter-lewins-geniale-fysiker-overslag-sylinder-modellen" class="level3">
+<h3 class="anchored" data-anchor-id="steg-2-walter-lewins-geniale-fysiker-overslag-sylinder-modellen">Steg 2: Walter Lewins geniale fysiker-overslag (sylinder-modellen!)</h3>
+<p>Hvordan kan vi regne ut treghetsmomentet til et helt menneske uten en 3D-skanner? Vi gjør det fysikere er best på: <strong>modellerer kroppen som en enkel massiv sylinder</strong> med masse <strong><span class="math inline">M = 75\text{ kg}</span></strong> og radius <strong><span class="math inline">R = 20\text{ cm} = 0{,}20\text{ m}</span></strong>!</p>
+<section id="armene-langs-siden-trukket-inn-i_textinn" class="level4">
+<h4 class="anchored" data-anchor-id="armene-langs-siden-trukket-inn-i_textinn">1. Armene langs siden / trukket inn (<span class="math inline">I_{\text{inn}}</span>)</h4>
+<p>For en massiv sylinder om sin egen midtakse er treghetsmomentet <span class="math inline">I = \frac{1}{2}MR^2</span>:</p>
+<p><span class="math display">
+I_{\text{inn}} \approx \frac{1}{2} M R^2 = \frac{1}{2}(75\text{ kg})(0{,}20\text{ m})^2 = \frac{1}{2} \cdot 75 \cdot 0{,}04\text{ kg}\cdot\text{m}^2 = 1{,}5\text{ kg}\cdot\text{m}^2
+</span></p>
+<p><em>(Selv med de to vektene holdt tett inntil brystet ved <span class="math inline">r \approx 0{,}20\text{ m}</span>, legger de bare til bittelille <span class="math inline">2 \cdot 1{,}8 \cdot (0{,}20)^2 \approx 0{,}14\text{ kg}\cdot\text{m}^2</span> – så <span class="math inline">I_{\text{inn}} \approx 1{,}5\text{ kg}\cdot\text{m}^2</span> er et knallbra overslag!)</em></p>
+</section>
+<section id="armene-strakt-rett-ut-i_textut" class="level4">
+<h4 class="anchored" data-anchor-id="armene-strakt-rett-ut-i_textut">2. Armene strakt rett ut (<span class="math inline">I_{\text{ut}}</span>)</h4>
+<p>Nå holder personen én vekt på <strong><span class="math inline">m = 1{,}8\text{ kg}</span></strong> i hver hånd, i avstand <strong><span class="math inline">r = 90\text{ cm} = 0{,}90\text{ m}</span></strong> fra rotasjonsaksen! Hver vekt er omtrent en punktmasse som bidrar med <span class="math inline">mr^2</span>, så begge til sammen legger til <span class="math inline">2mr^2</span>:</p>
+<p><span class="math display">
+I_{\text{ut}} = I_{\text{kropp}} + 2 m r^2 = 1{,}5\text{ kg}\cdot\text{m}^2 + 2(1{,}8\text{ kg})(0{,}90\text{ m})^2
+</span></p>
+<p>Vi regner ut det nye leddet rolig: <span class="math inline">(0{,}90)^2 = 0{,}81</span>, og <span class="math inline">2 \cdot 1{,}8 \cdot 0{,}81 = 3{,}6 \cdot 0{,}81 = 2{,}916\text{ kg}\cdot\text{m}^2 \approx 3{,}0\text{ kg}\cdot\text{m}^2</span>:</p>
+<p><span class="math display">
+I_{\text{ut}} = 1{,}5 + 2{,}92 = 4{,}42\text{ kg}\cdot\text{m}^2 \approx 4{,}5\text{ kg}\cdot\text{m}^2
+</span></p>
+</section>
+<section id="resultatet-en-ren-faktor-på-3" class="level4">
+<h4 class="anchored" data-anchor-id="resultatet-en-ren-faktor-på-3">3. Resultatet – en ren faktor på 3!</h4>
+<p>Se på forholdet mellom treghetsmomentet med armene ut og armene inn:</p>
+<p><span class="math display">
+\frac{I_{\text{ut}}}{I_{\text{inn}}} \approx \frac{4{,}5\text{ kg}\cdot\text{m}^2}{1{,}5\text{ kg}\cdot\text{m}^2} = 3
+</span></p>
+<p>Siden <span class="math inline">I_{\text{ut}}\,\omega_{\text{ut}} = I_{\text{inn}}\,\omega_{\text{inn}}</span>, betyr dette at i det øyeblikket personen trekker armene tett inn til kroppen, <strong>tredobles rotasjonshastigheten (<span class="math inline">\omega_{\text{inn}} \approx 3\,\omega_{\text{ut}}</span>)</strong> – og når armene strekkes ut igjen, faller farten rett tilbake til én tredjedel!</p>
+<div style="margin: 1.5rem 0; text-align: center;">
+<p><svg viewbox="0 0 680 344" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="To-panels diagram av den roterende skiven og Walter Lewins sylindermodell for Ice Skater's Delight: til venstre vises massebiten m_i i avstand r_ic på skiven som summerer seg opp til I_C = sum m_i r_ic^2; til høyre sammenlignes menneskekroppen som sylinder på 75 kg med radius 20 cm (I_inn = 1,5 kg m^2) mot armer ut med to 1,8 kg vekter i 90 cm avstand (I_ut ca 4,5 kg m^2), som gir en faktor 3 økning i vinkelhastighet omega."> <defs> <lineargradient id="wl3Bg" x1="0%" y1="0%" x2="100%" y2="100%"> <stop offset="0%" stop-color="#171436"></stop> <stop offset="55%" stop-color="#1A1E42"></stop> <stop offset="100%" stop-color="#10253B"></stop> </lineargradient> <marker id="w3Cyan" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6.5" markerheight="6.5" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="#7CEEFF"></path> </marker> <marker id="w3Pink" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6.5" markerheight="6.5" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="#F472B6"></path> </marker> <marker id="w3Gold" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="#FBBF24"></path> </marker> </defs> <rect x="1" y="1" width="678" height="342" rx="14" fill="url(#wl3Bg)" stroke="#7CEEFF" stroke-opacity="0.32" stroke-width="1.5"></rect> <text x="340" y="27" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" letter-spacing="0.4">FRA ROTERENDE SKIVE TIL «ICE SKATER’S DELIGHT»</text> <!-- VENSTRE BOKS: ROTERENDE SKIVE --> <rect x="20" y="44" width="286" height="236" rx="12" fill="rgba(124, 238, 255, 0.08)" stroke="#7CEEFF" stroke-width="1.6"></rect> <text x="163" y="66" fill="#7CEEFF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">1. SKIVEN: L_skive = I_C · ω</text> <!-- Skive sentrert i (163, 148), radius 56 --> <circle cx="163" cy="148" r="56" fill="rgba(124, 238, 255, 0.11)" stroke="#94A3B8" stroke-width="2.5"></circle> <!-- Rotasjonspil omega --> <path d="M 103 130 A 64 64 0 0 1 136 88" fill="none" stroke="#7CEEFF" stroke-width="2.4" marker-end="url(#w3Cyan)"></path> <text x="96" y="102" fill="#7CEEFF" font-family="Georgia, serif" font-size="15" font-weight="700">ω</text> <!-- Senter C og radius r_ic ut til massebit m_i --> <line x1="163" y1="148" x2="201" y2="128" stroke="#FBBF24" stroke-width="2.4"></line> <circle cx="163" cy="148" r="4.5" fill="#FBBF24"></circle> <text x="150" y="160" fill="#FDE68A" font-family="Georgia, serif" font-size="13" font-weight="700" text-anchor="end">C</text> <text x="180" y="131" fill="#FBBF24" font-family="Georgia, serif" font-size="12" font-weight="700">r_ic</text> <!-- Liten massebit m_i + fartspil v_i --> <line x1="201" y1="128" x2="181" y2="91" stroke="#F472B6" stroke-width="2.8" marker-end="url(#w3Pink)"></line> <rect x="196" y="123" width="10" height="10" rx="2" fill="#F472B6" stroke="#171436" stroke-width="1.2"></rect> <text x="210" y="142" fill="#FDA4AF" font-family="Georgia, serif" font-size="12" font-weight="700">m_i</text> <text x="214" y="100" fill="#F472B6" font-family="Georgia, serif" font-size="12" font-weight="700">v_i = ω r_ic</text> <!-- Formler under skiven --> <text x="163" y="226" fill="#E2E8F0" font-family="Georgia, serif" font-size="12" text-anchor="middle">L_ci = m_i r_ic v_i = m_i r_ic² ω</text> <text x="163" y="246" fill="#FFFFFF" font-family="Georgia, serif" font-size="13" font-weight="700" text-anchor="middle">L_skive = ω ∑(m_i r_ic²) = I_C ω</text> <text x="163" y="266" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="11" text-anchor="middle">I_C = treghetsmomentet gjennom C</text> <!-- HØYRE BOKS: ICE SKATER'S DELIGHT (SYLINDERMODELL) --> <rect x="322" y="44" width="338" height="236" rx="12" fill="rgba(196, 181, 253, 0.08)" stroke="#C4B5FD" stroke-width="1.6"></rect> <text x="491" y="66" fill="#C4B5FD" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">2. SYLINDERMODELLEN (M = 75 kg)</text> <!-- Sub-figur A: Armer inn (sylinder ved x=402) --> <line x1="402" y1="80" x2="402" y2="180" stroke="#FBBF24" stroke-dasharray="3 3" stroke-width="1.5"></line> <line x1="402" y1="104" x2="402" y2="79" stroke="#FBBF24" stroke-width="2.4" marker-end="url(#w3Gold)"></line> <text x="414" y="90" fill="#FDE68A" font-family="Georgia, serif" font-size="12" font-weight="700">L ↑</text> <!-- Sylinder kropp A --> <path d="M 382 108 L 382 164 A 20 6 0 0 0 422 164 L 422 108" fill="rgba(244, 114, 182, 0.16)" stroke="#F472B6" stroke-width="1.8"></path> <ellipse cx="402" cy="108" rx="20" ry="6" fill="rgba(244, 114, 182, 0.25)" stroke="#F472B6" stroke-width="1.8"></ellipse> <line x1="402" y1="108" x2="422" y2="108" stroke="#FFFFFF" stroke-width="1.4"></line> <text x="430" y="112" fill="#FDA4AF" font-family="Georgia, serif" font-size="11">R=0,2m</text> <text x="402" y="198" fill="#F472B6" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Armer INN</text> <text x="402" y="215" fill="#FFFFFF" font-family="Georgia, serif" font-size="12" font-weight="700" text-anchor="middle">I_inn = ½MR²</text> <text x="402" y="232" fill="#FDA4AF" font-family="Georgia, serif" font-size="12.5" font-weight="700" text-anchor="middle">= 1,5 kg·m²</text> <!-- Sub-figur B: Armer ut (sylinder + 2 vekter ved x=570) --> <line x1="570" y1="80" x2="570" y2="180" stroke="#FBBF24" stroke-dasharray="3 3" stroke-width="1.5"></line> <line x1="570" y1="104" x2="570" y2="79" stroke="#FBBF24" stroke-width="2.4" marker-end="url(#w3Gold)"></line> <text x="582" y="90" fill="#FDE68A" font-family="Georgia, serif" font-size="12" font-weight="700">L ↑</text> <!-- Sylinder kropp B + utstrakte armer og vekter --> <path d="M 552 108 L 552 164 A 18 5.5 0 0 0 588 164 L 588 108" fill="rgba(124, 238, 255, 0.14)" stroke="#7CEEFF" stroke-width="1.8"></path> <ellipse cx="570" cy="108" rx="18" ry="5.5" fill="rgba(124, 238, 255, 0.24)" stroke="#7CEEFF" stroke-width="1.8"></ellipse> <line x1="506" y1="126" x2="634" y2="126" stroke="#CBD5E1" stroke-width="4.5" stroke-linecap="round"></line> <rect x="494" y="116" width="14" height="20" rx="3" fill="#FBBF24" stroke="#171436" stroke-width="1.2"></rect> <rect x="632" y="116" width="14" height="20" rx="3" fill="#FBBF24" stroke="#171436" stroke-width="1.2"></rect> <text x="501" y="150" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" text-anchor="middle">1,8 kg</text> <text x="639" y="150" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" text-anchor="middle">1,8 kg</text> <text x="606" y="118" fill="#90E0EF" font-family="Georgia, serif" font-size="10.5" text-anchor="middle">r = 0,9 m</text> <text x="570" y="198" fill="#7CEEFF" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Armer UT</text> <text x="570" y="215" fill="#FFFFFF" font-family="Georgia, serif" font-size="12" font-weight="700" text-anchor="middle">1,5 + 2·1,8·(0,9)²</text> <text x="570" y="232" fill="#7CEEFF" font-family="Georgia, serif" font-size="12.5" font-weight="700" text-anchor="middle">≈ 4,5 kg·m²</text> <!-- Oppsummeringslinje inni høyre boks --> <rect x="338" y="244" width="306" height="26" rx="7" fill="rgba(251, 191, 36, 0.14)" stroke="rgba(251, 191, 36, 0.4)" stroke-width="1.1"></rect> <text x="491" y="261" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Armer inn: I ned 3× (4,5 → 1,5) ⇒ ω OPP 3×!</text> <!-- Bunnlinje --> <rect x="20" y="292" width="640" height="38" rx="10" fill="rgba(124, 238, 255, 0.10)" stroke="rgba(124, 238, 255, 0.35)" stroke-width="1.3"></rect> <text x="340" y="316" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" text-anchor="middle">N = mg (loddrett balanse) og null netto kraftmoment ⇒ L = I · ω forblir helt BEVART!</text> </svg></p>
+</div>
+<hr>
+<!-- LIM INN ANDRE HALVDEL AV WALTER LEWIN HER -->
+</section>
+</section>
+</section>
+<section id="hurtigoppsummering-del-1-av-walter-lewins-forelesning" class="level2">
+<h2 class="anchored" data-anchor-id="hurtigoppsummering-del-1-av-walter-lewins-forelesning">Hurtigoppsummering – Del 1 av Walter Lewins forelesning</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tema i forelesningen</th>
+<th style="text-align: left;">Nøkkelpoeng</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong><span class="math inline">\vec{p}</span> vs.&nbsp;<span class="math inline">\vec{L}_Q</span></strong></td>
+<td style="text-align: left;">Bevegelsesmengde <span class="math inline">\vec{p} = m\vec{v}</span> er en <em>iboende</em> egenskap; spinn <span class="math inline">\vec{L}_Q = \vec{r}_Q \times \vec{p}</span> avhenger alltid av valgt referansepunkt <span class="math inline">Q</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Fallende stein</strong></td>
+<td style="text-align: left;">Om et punkt <span class="math inline">C</span> på fallinjen er <span class="math inline">\vec{L}_C = \vec{0}</span> alltid. Om et punkt <span class="math inline">Q</span> til siden er <span class="math inline">\vec{L}_Q = \vec{0}</span> ved <span class="math inline">t = 0</span>, men <span class="math inline">\vec{L}_Q \neq \vec{0}</span> for <span class="math inline">t &gt; 0</span>!</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Solen og Jorden</strong></td>
+<td style="text-align: left;">Tyngdekraften <span class="math inline">\vec{F}</span> peker rett mot Solen (<span class="math inline">C</span>), så <span class="math inline">\vec{\tau}_C = \vec{r}_C \times \vec{F} = \vec{0} \implies \vec{L}_C</span> er bevart – <strong>kun om <span class="math inline">C</span></strong>, ikke om et annet punkt <span class="math inline">Q</span>!</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><span class="math inline">\dfrac{d\vec{L}_Q}{dt} = \vec{\tau}_Q</span></strong></td>
+<td style="text-align: left;">Utledet med produktregelen for kryssprodukt (<span class="math inline">\vec{v} \times \vec{p} = \vec{0}</span>). Kraftmoment endrer spinn; null kraftmoment bevarer spinn.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Roterende skive</strong></td>
+<td style="text-align: left;">Summering av <span class="math inline">L_{ci} = m_i r_{ic}^2 \omega</span> gir <span class="math inline">\vec{L}_{\text{skive}} = I_C \vec{\omega}</span> der <span class="math inline">I_C = \sum m_i r_{ic}^2</span> er treghetsmomentet.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Egenrotasjon vs.&nbsp;banespinn</strong></td>
+<td style="text-align: left;">Egenrotasjon (<em>spin angular momentum</em>) om symmetriakse gjennom massesenteret avhenger ikke av punkt <span class="math inline">Q</span>, i motsetning til banespinn (<em>orbital</em>).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Ice Skater’s Delight</strong></td>
+<td style="text-align: left;"><span class="math inline">M = 75\text{ kg}</span>, <span class="math inline">R = 20\text{ cm} \implies I_{\text{inn}} = \frac{1}{2}MR^2 = 1{,}5\text{ kg}\cdot\text{m}^2</span>. Med to <span class="math inline">1{,}8\text{ kg}</span> vekter ved <span class="math inline">90\text{ cm}</span> blir <span class="math inline">I_{\text{ut}} \approx 4{,}5\text{ kg}\cdot\text{m}^2</span>. Armer inn: <span class="math inline">I</span> ned <span class="math inline">3\times \implies \omega</span> opp <span class="math inline">3\times</span>!</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<p><a href="./spinn-dreieimpuls-intro.html">← Tilbake til Spinn og dreieimpuls (intro)</a> | <a href="./kraftmoment-intro.html">Se også: Kraftmoment (intro)</a> | <a href="./fys1105.html">Tilbake til Klassisk mekanikk (FYS1105)</a></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Bytt mørk modus");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Bytt mørk modus");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopiert!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopiert!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/kvantenerden\.no");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+            // default icon
+            link.classList.add("external");
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Rullbar kode","output":"Rullbare utdata"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
