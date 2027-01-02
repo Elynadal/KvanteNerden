@@ -42,7 +42,7 @@ Fem-stegs-oppskriften, implisitt og eksplisitt løsning, startverdiproblemer (IV
 
 [Lineære førsteordens differensialligninger](lineare-foersteordens-differensialligninger.qmd){.kort-tittel}
 
-Overgangen fra separable ligninger, standardform, homogen vs. inhomogen, fem-stegs-oppskriften med integrerende faktor, gyldighetsintervall og flere utregnede oppgaver.
+Overgangen fra separable ligninger, standardform, homogen vs. inhomogen, fem-stegs-oppskriften med integrerende faktor, gyldighetsintervall og seks fullt utregnede oppgaver.
 
 [Åpne Del 2 →](lineare-foersteordens-differensialligninger.qmd){.kort-knapp}
 :::
@@ -50,6 +50,16 @@ Overgangen fra separable ligninger, standardform, homogen vs. inhomogen, fem-ste
 :::
 
 ---
+
+::: {.forside-kort}
+[Del 3 · Andreordens (reelle røtter)]{.kort-tag}
+
+[Andreordens homogene differensialligninger](andreordens-differensialligninger.qmd){.kort-tittel}
+
+Karakteristisk ligning, veikart med diskriminanten, to ulike reelle røtter, dobbeltrot med bevis for $x$-leddet, fem utregnede eksempler og overdempet vs. kritisk dempet bevegelse.
+
+[Åpne Del 3 →](andreordens-differensialligninger-reelle-losninger-intro.qmd){.kort-knapp}
+:::
 
 ## Taylorpolynomer og trygg algebra
 

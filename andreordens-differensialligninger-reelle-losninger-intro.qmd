@@ -1,0 +1,619 @@
+---
+title: "Differensialligninger – Del 3: Introduksjon til andreordens homogene ligninger med reelle røtter"
+description: "En pedagogisk og visuell innføring i andreordens lineære homogene differensialligninger med konstante koeffisienter og reelle røtter: karakteristisk ligning, superposisjon, to ulike reelle røtter, dobbeltrot med bevis for x-leddet, fem utregnede eksempler og direkte kobling til dempede svingninger i fysikk."
+image: images/difflikning-bilde.jpg
+image-alt: "Krittavle i et lyst studierom med formler og grafer for Taylorpolynomer, differensialligninger, retningsfelt og integrasjon."
+---
+
+::: {.callout-note appearance="simple"}
+**Om kilder og arbeidsmåte:** Dette er min forberedelse og begrepskart for andreordens differensialligninger før jeg jobber meg videre gjennom oppgavene hos [CalcWorkshop](https://calcworkshop.com/){target="_blank"}. Her bygger jeg først intuisjonen og hovedreglene for **reelle røtter** steg for steg sammen med Gemini – og fyller på med flere egne oppgaver etter hvert.
+:::
+
+I [Del 1: Separable differensialligninger](diffligning-forberedelse.qmd) og [Del 2: Lineære førsteordens differensialligninger](lineare-foersteordens-differensialligninger.qmd) jobbet vi bare med **førsteordens** ligninger – altså ligninger der vi bare hadde med førstederiverten $y' = \frac{dy}{dx}$.
+
+Nå tar vi steget opp til **andreordens** differensialligninger, der den **andrederiverte** $y'' = \frac{d^2y}{dx^2}$ er med i spillet! Det er her matematikken virkelig klikker sammen med fysikken: Newtons 2. lov ($\mathbf{F} = m\ddot{\mathbf{r}}$) er nettopp en andreordens differensialligning, og i [polarkoordinat-notatet](klassisk-mekanikk-polarkoordinater.qmd) møtte vi allerede en smakebit med skateboardet i half-pipen ($\ddot{\phi} = -\omega^2\phi$).
+
+Og den aller beste nyheten før vi starter? **Metoden du skal lære nå er faktisk enklere algebraisk enn integrerende faktor fra Del 2!** Vi trenger knapt å integrere i det hele tatt – vi skal nemlig forvandle hele differensialligningen til en vanlig andregradsligning.
+
+---
+
+## Del 1: Hva betyr alle ordene i overskriften?
+
+Ligningstypen vi starter med, har et langt og litt skummelt navn: *andreordens lineær homogen differensialligning med konstante koeffisienter*. Men hvis vi pakker ut ett ord av gangen, er det hele kjempeenkelt:
+
+$$
+a y'' + b y' + c y = 0
+$$
+
+* **Andreordens:** Den høyeste deriverte som dukker opp er den **andrederiverte** $y''$ (og $a \neq 0$, ellers ville $y''$ forsvunnet).
+* **Lineær:** Både $y$, $y'$ og $y''$ står helt «snilt» i første potens – aldri $y^2$, $\sqrt{y}$, $\sin(y)$ eller $y \cdot y'$.
+* **Homogen:** Høyresiden er identisk lik **$0$**. Alle leddene inneholder enten $y$, $y'$ eller $y''$ – ingen løse $x$-ledd eller konstanter til slutt.
+* **Konstante koeffisienter:** Tallene **$a$, $b$ og $c$ er helt vanlige, faste reelle tall** (som $2$, $-5$ og $3$), ikke funksjoner av $x$.
+
+### Hvorfor trenger vi alltid *to* byggeklosser ($c_1$ og $c_2$)?
+
+Husker du at en førsteordens ligning alltid ga oss **én** fri konstant $C$? Når ligningen er av **andre orden** (derivert to ganger), må vi «integrere bort» to derivasjoner – og derfor vil den generelle løsningen alltid ha **nøyaktig to frie konstanter ($c_1$ og $c_2$)** og **to ulike grunnløsninger ($y_1$ og $y_2$)**:
+
+$$
+y(x) = c_1 y_1(x) + c_2 y_2(x)
+$$
+
+At enhver slik blanding automatisk er en løsning, kalles **superposisjonsprinsippet** *(nøyaktig det samme ordet som i [Ising-modellen](ising-modellen-forberedelse.qmd) og kvantemekanikk – fordi begge er lineære!)*.
+
+::: {.callout-tip title="Et raskt ord du møter i forelesninger: Lineær uavhengighet og Wronskianen"}
+
+For at $y(x) = c_1 y_1(x) + c_2 y_2(x)$ skal være den **fullstendige** generelle løsningen, må de to byggeklossene $y_1(x)$ og $y_2(x)$ være **lineært uavhengige**. Det betyr rett og slett at **den ene ikke bare er et fast tall ganget med den andre**!
+
+* **Lineært uavhengige (bra!):** $y_1 = e^{3x}$ og $y_2 = e^{-2x}$ – ingen fast konstant kan gange $e^{3x}$ om til $e^{-2x}$ for alle $x$.
+* **Lineært avhengige (ikke nok!):** $y_1 = e^{3x}$ og $y_2 = 5e^{3x}$ – de er egentlig bare samme funksjon! Da kan du slå dem sammen til $(c_1 + 5c_2)e^{3x} = C e^{3x}$, og du har mistet den andre konstanten din.
+
+Hvis du noen gang vil sjekke formelt om to løsninger er lineært uavhengige, regner matematikere ut en liten $2 \times 2$-determinant kalt **Wronskianen** (*the Wronskian*):
+
+$$
+W(y_1, y_2) = \det\begin{bmatrix} y_1 & y_2 \\ y_1' & y_2' \end{bmatrix} = y_1 y_2' - y_2 y_1'
+$$
+
+Så lenge $W(y_1, y_2) \neq 0$, er de to løsningene garantert lineært uavhengige – og sammen utgjør de hele løsningsfamilien!
+
+:::
+
+Og når oppgaven er et **startverdiproblem (IVP)** for en andreordens ligning, får du alltid **to** startbetingelser: én for selve verdien **$y(x_0)$** og én for stigningen/farten **$y'(x_0)$** – nok til å låse fast både $c_1$ og $c_2$!
+
+---
+
+## Del 2: Genitrekket – hvordan vi lager den karakteristiske ligningen
+
+Se på ligningen $a y'' + b y' + c y = 0$ med friske øyne. Den ber oss finne en funksjon $y(x)$ slik at når vi legger sammen:
+
+* $c$ ganger funksjonen selv,
+* $b$ ganger dens førstederiverte, og
+* $a$ ganger dens andrederiverte,
+
+så kansellerer alt sammen til eksakt **$0$** for alle $x$!
+
+For at $y$, $y'$ og $y''$ skal klare å kansellere hverandre overalt på tallinjen, må de være laget av nøyaktig samme «materiale». Og hvilken funksjon i hele kalkulus beholder sin egen form hver eneste gang vi deriverer den – bare ganget med et nytt tall foran?
+
+**Eksponentialfunksjonen!** Derfor gjetter vi en løsning på formen (på fagspråket kalt en *ansatz*):
+
+$$
+y(x) = e^{rx}
+$$
+
+der $r$ er et ukjent tall vi skal finne. Vi deriverer to ganger med kjerneregelen:
+
+$$
+y = e^{rx}, \qquad y' = r e^{rx}, \qquad y'' = r^2 e^{rx}
+$$
+
+Nå setter vi alle tre rett inn i differensialligningen $a y'' + b y' + c y = 0$:
+
+$$
+a\big(r^2 e^{rx}\big) + b\big(r e^{rx}\big) + c\big(e^{rx}\big) = 0
+$$
+
+Alle tre leddene har den felles faktoren $e^{rx}$, så vi trekker den utenfor en parentes:
+
+$$
+e^{rx}\big(a r^2 + b r + c\big) = 0
+$$
+
+Nå skjer det avgjørende: **$e^{rx}$ er alltid strengt større enn null** – uansett hva $r$ og $x$ er, kan $e^{rx}$ aldri bli lik $0$! For at produktet skal bli null, **må parentesen være lik null**:
+
+$$
+a r^2 + b r + c = 0
+$$
+
+Dette kalles den **karakteristiske ligningen** (*characteristic equation* eller *auxiliary equation*). Du har nettopp gjort en andreordens differensialligning om til en vanlig andregradsligning!
+
+### Veikartet: De tre mulige utfallene fra diskriminanten $\Delta$
+
+Når vi løser $a r^2 + b r + c = 0$ med andregradsformelen,
+
+$$
+r = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+$$
+
+styrer **diskriminanten $\Delta = b^2 - 4ac$** (tallet under rottegnet) hele løsningen. Diagrammet under gir deg hele veikartet på ett brett – i denne delen fokuserer vi på de **to reelle tilfellene** til venstre og i midten:
+
+<div style="margin: 1.5rem 0; text-align: center;">
+  <svg viewBox="0 0 680 392" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Beslutningskart for andreordens homogene differensialligninger: fra a y'' + b y' + c y = 0 til den karakteristiske ligningen a r^2 + b r + c = 0 og diskriminanten Delta = b^2 - 4ac, som forgrener seg til tre tilfeller: to ulike reelle røtter, én dobbeltrot og komplekse røtter.">
+    <defs>
+      <linearGradient id="odeBg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#171436"/>
+        <stop offset="55%" stop-color="#1A1E42"/>
+        <stop offset="100%" stop-color="#10253B"/>
+      </linearGradient>
+      <marker id="oCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#7CEEFF"/>
+      </marker>
+      <marker id="oPink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#F472B6"/>
+      </marker>
+      <marker id="oLilac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#C4B5FD"/>
+      </marker>
+      <marker id="oGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#FBBF24"/>
+      </marker>
+    </defs>
+    <rect x="1" y="1" width="678" height="390" rx="14" fill="url(#odeBg)" stroke="#7CEEFF" stroke-opacity="0.32" stroke-width="1.5"/>
+    <text x="340" y="26" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" letter-spacing="0.4">VEIKART: FRA ANDREORDENS DIFFLIGNING TIL LØSNING</text>
+    <!-- Boks 1: Diffligning -->
+    <rect x="170" y="40" width="340" height="46" rx="11" fill="rgba(124, 238, 255, 0.12)" stroke="#7CEEFF" stroke-width="1.8"/>
+    <text x="340" y="69" fill="#FFFFFF" font-family="Georgia, serif" font-size="19" font-weight="700" text-anchor="middle">a y″ + b y′ + c y = 0</text>
+    <!-- Pil 1 ned -->
+    <line x1="340" y1="86" x2="340" y2="117" stroke="#FBBF24" stroke-width="2.2" marker-end="url(#oGold)"/>
+    <text x="352" y="106" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">Prøv y = eʳˣ  (y″ → r², y′ → r, y → 1)</text>
+    <!-- Boks 2: Karakteristisk ligning -->
+    <rect x="155" y="122" width="370" height="60" rx="11" fill="rgba(251, 191, 36, 0.11)" stroke="#FBBF24" stroke-width="1.8"/>
+    <text x="340" y="146" fill="#FFFFFF" font-family="Georgia, serif" font-size="17.5" font-weight="700" text-anchor="middle">Karakteristisk ligning:  a r² + b r + c = 0</text>
+    <text x="340" y="169" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">Sjekk diskriminanten:  Δ = b² − 4ac</text>
+    <!-- Tre grener nedover -->
+    <path d="M 240 182 L 122 224" fill="none" stroke="#7CEEFF" stroke-width="2.2" marker-end="url(#oCyan)"/>
+    <line x1="340" y1="182" x2="340" y2="224" stroke="#F472B6" stroke-width="2.2" marker-end="url(#oPink)"/>
+    <path d="M 440 182 L 558 224" fill="none" stroke="#C4B5FD" stroke-dasharray="5 3" stroke-width="2" marker-end="url(#oLilac)"/>
+    <!-- Boks 3A: Tilfelle 1 (Delta > 0) -->
+    <rect x="20" y="230" width="204" height="142" rx="12" fill="rgba(124, 238, 255, 0.10)" stroke="#7CEEFF" stroke-width="1.8"/>
+    <rect x="65" y="240" width="114" height="20" rx="10" fill="rgba(124, 238, 255, 0.22)"/>
+    <text x="122" y="254" fill="#7CEEFF" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" text-anchor="middle">TILFELLE 1 · Δ &gt; 0</text>
+    <text x="122" y="280" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="middle">To ulike reelle røtter</text>
+    <text x="122" y="300" fill="#CBD5E1" font-family="Georgia, serif" font-size="13.5" text-anchor="middle">r₁ ≠ r₂  (reelle tall)</text>
+    <text x="122" y="330" fill="#7CEEFF" font-family="Georgia, serif" font-size="14.5" font-weight="700" text-anchor="middle">y = c₁eʳ¹ˣ + c₂eʳ²ˣ</text>
+    <text x="122" y="356" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" text-anchor="middle">✓ Dekkes på denne siden</text>
+    <!-- Boks 3B: Tilfelle 2 (Delta = 0) -->
+    <rect x="238" y="230" width="204" height="142" rx="12" fill="rgba(244, 114, 182, 0.10)" stroke="#F472B6" stroke-width="1.8"/>
+    <rect x="283" y="240" width="114" height="20" rx="10" fill="rgba(244, 114, 182, 0.22)"/>
+    <text x="340" y="254" fill="#F472B6" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" text-anchor="middle">TILFELLE 2 · Δ = 0</text>
+    <text x="340" y="280" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Én gjentatt reell rot</text>
+    <text x="340" y="300" fill="#CBD5E1" font-family="Georgia, serif" font-size="13.5" text-anchor="middle">r₁ = r₂ = r  (dobbeltrot)</text>
+    <text x="340" y="330" fill="#F472B6" font-family="Georgia, serif" font-size="14.5" font-weight="700" text-anchor="middle">y = c₁eʳˣ + c₂ x eʳˣ</text>
+    <text x="340" y="356" fill="#FDA4AF" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" text-anchor="middle">✓ Dekkes på denne siden</text>
+    <!-- Boks 3C: Tilfelle 3 (Delta < 0) -->
+    <rect x="456" y="230" width="204" height="142" rx="12" fill="rgba(196, 181, 253, 0.06)" stroke="#C4B5FD" stroke-dasharray="5 4" stroke-width="1.5"/>
+    <rect x="501" y="240" width="114" height="20" rx="10" fill="rgba(196, 181, 253, 0.16)"/>
+    <text x="558" y="254" fill="#C4B5FD" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" text-anchor="middle">TILFELLE 3 · Δ &lt; 0</text>
+    <text x="558" y="280" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Komplekse røtter</text>
+    <text x="558" y="300" fill="#94A3B8" font-family="Georgia, serif" font-size="13.5" text-anchor="middle">r = α ± iβ</text>
+    <text x="558" y="328" fill="#C4B5FD" font-family="Georgia, serif" font-size="12.5" text-anchor="middle">eᵅˣ(c₁cos βx + c₂sin βx)</text>
+    <text x="558" y="356" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11" text-anchor="middle">Neste runde (svingninger)</text>
+  </svg>
+</div>
+
+::: {.callout-note title="Fem-stegs-oppskriften for alle andreordens homogene ligninger med reelle røtter"}
+
+1. **Skriv på standardform:** Samle alle ledd på venstre side så ligningen står som $ay'' + by' + cy = 0$.
+2. **Lag den karakteristiske ligningen:** Erstatt $y'' \to r^2$, $y' \to r$ og $y \to 1$, slik at du får $ar^2 + br + c = 0$. *(Obs: Pass på at et rent $y$-ledd blir til $c \cdot 1 = c$, **ikke** $c \cdot r$!)*
+3. **Finn røttene $r_1$ og $r_2$:** Faktoriser hvis du ser faktorene lett, eller bruk andregradsformelen $r = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$.
+4. **Skriv opp den generelle løsningen:**
+   * Hvis $r_1 \neq r_2$ (to ulike reelle røtter): $y(x) = c_1 e^{r_1 x} + c_2 e^{r_2 x}$.
+   * Hvis $r_1 = r_2 = r$ (dobbeltrot): $y(x) = c_1 e^{rx} + c_2 x e^{rx}$.
+5. **Hvis du har et startverdiproblem (IVP):** Deriver $y(x)$ én gang for å finne $y'(x)$ *(husk produktregelen i Tilfelle 2!)*, sett inn startbetingelsene $y(x_0)$ og $y'(x_0)$, og løs de to ligningene med to ukjente for $c_1$ og $c_2$.
+
+:::
+
+---
+
+## Del 3: Tilfelle 1 – To ulike reelle røtter ($\Delta > 0$)
+
+Når diskriminanten er strengt positiv ($b^2 - 4ac > 0$), får vi **to forskjellige reelle tall** $r_1$ og $r_2$. Det gir oss automatisk to lineært uavhengige løsninger, $e^{r_1 x}$ og $e^{r_2 x}$, som vi kombinerer med superposisjonsprinsippet:
+
+$$
+y(x) = c_1 e^{r_1 x} + c_2 e^{r_2 x}
+$$
+
+*(Det spiller overhodet ingen rolle hvilken rot du kaller $r_1$ og hvilken du kaller $r_2$ – rekkefølgen på de to leddene gir eksakt samme løsningsfamilie!)*
+
+---
+
+### Eksempel 1: Finne generell løsning når $a \neq 1$
+
+Finn den generelle løsningen til differensialligningen:
+
+$$
+2y'' - 5y' - 3y = 0
+$$
+
+#### Steg 1 og 2: Karakteristisk ligning
+Ligningen står allerede pent på standardform med $a = 2$, $b = -5$ og $c = -3$. Vi oversetter direkte til den karakteristiske ligningen:
+
+$$
+2r^2 - 5r - 3 = 0
+$$
+
+#### Steg 3: Løs for $r$
+Her kan vi enten faktorisere til $(2r + 1)(r - 3) = 0$ eller bruke andregradsformelen for å være 100 % trygge:
+
+$$
+r = \frac{-(-5) \pm \sqrt{(-5)^2 - 4(2)(-3)}}{2(2)} = \frac{5 \pm \sqrt{25 + 24}}{4} = \frac{5 \pm \sqrt{49}}{4} = \frac{5 \pm 7}{4}
+$$
+
+Det gir to ulike, reelle røtter:
+
+* $r_1 = \dfrac{5 + 7}{4} = \dfrac{12}{4} = 3$
+* $r_2 = \dfrac{5 - 7}{4} = \dfrac{-2}{4} = -\dfrac{1}{2}$
+
+#### Steg 4: Skriv opp den generelle løsningen
+Siden $r_1 \neq r_2$, setter vi begge rett inn i malen:
+
+$$
+y(x) = c_1 e^{3x} + c_2 e^{-\frac{1}{2}x}
+$$
+
+Ferdig! Ingen integrasjon, ingen integrerende faktor – og gyldighetsintervallet er hele tallinjen $(-\infty, \infty)$.
+
+---
+
+### Eksempel 2: Startverdiproblem (IVP) med to ulike reelle røtter
+
+Løs startverdiproblemet:
+
+$$
+y'' - y' - 6y = 0, \qquad y(0) = 4, \quad y'(0) = 2
+$$
+
+#### Steg 1–3: Karakteristisk ligning og røtter
+Vi bytter $y'' \to r^2$, $y' \to r$ og $y \to 1$:
+
+$$
+r^2 - r - 6 = 0
+$$
+
+Vi leter etter to tall som ganges til $-6$ og legges sammen til $-1$ – det er $-3$ og $+2$:
+
+$$
+(r - 3)(r + 2) = 0 \quad \implies \quad r_1 = 3, \quad r_2 = -2
+$$
+
+#### Steg 4: Generell løsning og dens deriverte
+Den generelle løsningen blir:
+
+$$
+y(x) = c_1 e^{3x} + c_2 e^{-2x}
+$$
+
+For å kunne bruke den andre startbetingelsen ($y'(0) = 2$), deriverer vi $y(x)$ én gang med kjerneregelen:
+
+$$
+y'(x) = 3c_1 e^{3x} - 2c_2 e^{-2x}
+$$
+
+#### Steg 5: Sett inn startbetingelsene og løs for $c_1$ og $c_2$
+Husk at $e^0 = 1$, noe som gjør startbetingelser ved $x = 0$ ekstra snille:
+
+1. **Fra $y(0) = 4$:**
+   $$
+   c_1 e^0 + c_2 e^0 = 4 \quad \implies \quad c_1 + c_2 = 4
+   $$
+2. **Fra $y'(0) = 2$:**
+   $$
+   3c_1 e^0 - 2c_2 e^0 = 2 \quad \implies \quad 3c_1 - 2c_2 = 2
+   $$
+
+Nå har vi et vanlig lite ligningssett med to ligninger og to ukjente! Fra ligning 1 får vi $c_2 = 4 - c_1$, som vi setter inn i ligning 2:
+
+$$
+3c_1 - 2(4 - c_1) = 2
+$$
+
+$$
+3c_1 - 8 + 2c_1 = 2 \quad \implies \quad 5c_1 = 10 \quad \implies \quad c_1 = 2
+$$
+
+Da finner vi $c_2$ med én gang: $c_2 = 4 - c_1 = 4 - 2 = 2$.
+
+Den ferdige, entydige løsningen på startverdiproblemet er:
+
+$$
+y(x) = 2e^{3x} + 2e^{-2x}
+$$
+
+*(Kjapp kontroll ved $x = 0$: $y(0) = 2 + 2 = 4$ og $y'(0) = 3(2) - 2(2) = 6 - 4 = 2$ – begge startbetingelsene stemmer på prikken!)*
+
+---
+
+### Eksempel 3: Hva når røttene blir kvadratrøtter (irrasjonelle tall)?
+
+Løs differensialligningen:
+
+$$
+y'' - 4y' + y = 0
+$$
+
+#### Steg 1–3: Karakteristisk ligning og andregradsformelen
+Den karakteristiske ligningen er:
+
+$$
+r^2 - 4r + 1 = 0
+$$
+
+Denne lar seg ikke faktorisere med pene heltall, så vi bruker andregradsformelen:
+
+$$
+r = \frac{-(-4) \pm \sqrt{(-4)^2 - 4(1)(1)}}{2(1)} = \frac{4 \pm \sqrt{16 - 4}}{2} = \frac{4 \pm \sqrt{12}}{2}
+$$
+
+Vi forenkler kvadratroten $\sqrt{12} = \sqrt{4 \cdot 3} = 2\sqrt{3}$ og forkorter hele brøken med $2$:
+
+$$
+r = \frac{4 \pm 2\sqrt{3}}{2} = 2 \pm \sqrt{3}
+$$
+
+::: {.callout-warning title="Ikke bli skremt av $\sqrt{3}$ – dette er fortsatt Tilfelle 1!"}
+
+Mange studenter ser «$\pm$» med en kvadratrot og tror et øyeblikk at dette er komplekse røtter! Men tallet under rottegnet er **positivt** ($\Delta = 12 > 0$), så $2 + \sqrt{3} \approx 3{,}73$ og $2 - \sqrt{3} \approx 0{,}27$ er to helt vanlige, ulike **reelle** tall!
+
+:::
+
+#### Steg 4: Generell løsning
+Vi pakker bare hele roten pent inn i parentes oppe i eksponenten:
+
+$$
+y(x) = c_1 e^{(2 + \sqrt{3})x} + c_2 e^{(2 - \sqrt{3})x}
+$$
+
+---
+
+## Del 4: Tilfelle 2 – Én gjentatt reell rot / dobbeltrot ($\Delta = 0$)
+
+Hva skjer hvis diskriminanten treffer akkurat null ($b^2 - 4ac = 0$)? Da gir andregradsformelen bare **ett** reelt tall (en dobbeltrot):
+
+$$
+r_1 = r_2 = r = -\frac{b}{2a}
+$$
+
+Hvis vi nå blindt prøvde å bruke formelen fra Tilfelle 1, ville vi fått:
+
+$$
+y(x) = c_1 e^{rx} + c_2 e^{rx} = (c_1 + c_2)e^{rx} = C e^{rx}
+$$
+
+Ser du problemet? De to leddene er **lineært avhengige** og kollapser til én eneste konstant $C$! Vi har funnet den første løsningen $y_1(x) = e^{rx}$, men for en andreordens ligning mangler vi fortsatt en andre, lineært uavhengig løsning $y_2(x)$.
+
+**Løsningen er å gange den andre kopien med $x$:**
+
+$$
+y(x) = c_1 e^{rx} + c_2 x e^{rx}
+$$
+
+*(Skrives også ofte kompakt med felles faktor utenfor: $y(x) = (c_1 + c_2 x)e^{rx}$.)*
+
+::: {.callout-note title="Beviset på 4 linjer: Hvorfor virker egentlig $y_2(x) = x e^{rx}$ bare ved dobbeltrot?"}
+
+Det føles mye tryggere å bruke en regel når man har sett *hvorfor* den virker! La oss derivere $y_2 = x e^{rx}$ to ganger ved hjelp av produktregelen:
+
+* $y_2 = x e^{rx}$
+* $y_2' = 1 \cdot e^{rx} + x(r e^{rx}) = (1 + rx)e^{rx}$
+* $y_2'' = r e^{rx} + (1 + rx)(r e^{rx}) = (2r + r^2 x)e^{rx}$
+
+Nå setter vi alle tre inn i $a y_2'' + b y_2' + c y_2$, og sorterer alt som har $x$ for seg, og alt uten $x$ for seg:
+
+$$
+a y_2'' + b y_2' + c y_2 = e^{rx}\Big[\, x\underbrace{\big(ar^2 + br + c\big)}_{=\,0} \;+\; \underbrace{\big(2ar + b\big)}_{=\,0} \,\Big] = 0
+$$
+
+Se hvorfor begge parentesene blir null samtidig:
+
+1. **$ar^2 + br + c = 0$** fordi $r$ er en rot i den karakteristiske ligningen.
+2. **$2ar + b = 0$** *utelukkende* fordi $r$ er en **dobbeltrot** ($r = -\frac{b}{2a} \iff 2ar + b = 0$)!
+
+Og Wronskianen blir $W(e^{rx}, x e^{rx}) = e^{2rx} \neq 0$, så de to løsningene er garantert lineært uavhengige!
+
+:::
+
+---
+
+### Eksempel 4: Dobbeltrot med startbetingelse ved $x = 0$
+
+Løs startverdiproblemet:
+
+$$
+y'' + 6y' + 9y = 0, \qquad y(0) = 2, \quad y'(0) = -1
+$$
+
+#### Steg 1–3: Karakteristisk ligning og dobbeltrot
+
+$$
+r^2 + 6r + 9 = 0 \quad \implies \quad (r + 3)^2 = 0 \quad \implies \quad r = -3 \text{ (dobbeltrot)}
+$$
+
+#### Steg 4: Generell løsning og dens deriverte (pass på produktregelen!)
+Siden $r = -3$ er en dobbeltrot, ganger vi det andre leddet med $x$:
+
+$$
+y(x) = c_1 e^{-3x} + c_2 x e^{-3x}
+$$
+
+> **Den vanligste feilen i Tilfelle 2:** Når du deriverer $c_2 x e^{-3x}$, er det et produkt av **to** $x$-funksjoner ($x$ og $e^{-3x}$) – du **må** bruke produktregelen $(u \cdot v)' = u'v + uv'$!
+
+$$
+\begin{aligned}
+y'(x) &= -3c_1 e^{-3x} + c_2\Big(1 \cdot e^{-3x} + x\big(-3e^{-3x}\big)\Big) \\
+&= -3c_1 e^{-3x} + c_2 e^{-3x} - 3c_2 x e^{-3x}
+\end{aligned}
+$$
+
+#### Steg 5: Sett inn startbetingelsene $y(0) = 2$ og $y'(0) = -1$
+Ved $x = 0$ forsvinner alle ledd med $x$ foran øyeblikkelig, og $e^0 = 1$:
+
+1. **Fra $y(0) = 2$:**
+   $$
+   c_1(1) + c_2(0)(1) = 2 \quad \implies \quad c_1 = 2
+   $$
+2. **Fra $y'(0) = -1$:**
+   $$
+   -3c_1(1) + c_2(1) - 3c_2(0)(1) = -1 \quad \implies \quad -3c_1 + c_2 = -1
+   $$
+
+Setter vi inn $c_1 = 2$, får vi:
+
+$$
+-3(2) + c_2 = -1 \quad \implies \quad -6 + c_2 = -1 \quad \implies \quad c_2 = 5
+$$
+
+Den ferdige løsningen blir:
+
+$$
+y(x) = 2e^{-3x} + 5xe^{-3x} = (2 + 5x)e^{-3x}
+$$
+
+---
+
+### Eksempel 5: Dobbeltrot når startbetingelsen IKKE er ved $x = 0$!
+
+I oppgavesamlinger (som CalcWorkshop) dukker det ofte opp startverdiproblemer ved $x_0 = 1$ eller $x_0 = 2$ i stedet for $x_0 = 0$. Da er det ett lite algebra-triks som gjør regningen superryddig: **del bort den felles $e$-faktoren med én gang!**
+
+Løs startverdiproblemet:
+
+$$
+y'' - 2y' + y = 0, \qquad y(1) = 3e, \quad y'(1) = 5e
+$$
+
+#### Steg 1–3: Karakteristisk ligning
+
+$$
+r^2 - 2r + 1 = 0 \quad \implies \quad (r - 1)^2 = 0 \quad \implies \quad r = 1 \text{ (dobbeltrot)}
+$$
+
+#### Steg 4: Generell løsning og derivert
+Vi bruker dobbeltrot-formen $y(x) = c_1 e^x + c_2 x e^x$, og deriverer med produktregelen:
+
+$$
+y'(x) = c_1 e^x + c_2\big(1 \cdot e^x + x e^x\big) = (c_1 + c_2 + c_2 x)e^x
+$$
+
+#### Steg 5: Sett inn $x = 1$ og forkort bort $e$!
+
+1. **Fra $y(1) = 3e$:**
+   $$
+   (c_1 + c_2 \cdot 1)e^1 = 3e \quad \xrightarrow{\text{del på } e} \quad c_1 + c_2 = 3
+   $$
+2. **Fra $y'(1) = 5e$:**
+   $$
+   (c_1 + c_2 + c_2 \cdot 1)e^1 = 5e \quad \xrightarrow{\text{del på } e} \quad c_1 + 2c_2 = 5
+   $$
+
+Trekker vi ligning 1 fra ligning 2, faller $c_1$ rett bort:
+
+$$
+(c_1 + 2c_2) - (c_1 + c_2) = 5 - 3 \quad \implies \quad c_2 = 2
+$$
+
+Da gir ligning 1 med én gang $c_1 = 3 - 2 = 1$, og vi lander på den rene løsningen:
+
+$$
+y(x) = e^x + 2x e^x = (1 + 2x)e^x
+$$
+
+---
+
+## Del 5: Fysikk-intuisjon – hva betyr egentlig grafene? (Kobling til FYS1105)
+
+Før du hopper over i regneoppgaver, er det gull verdt å se *hva slags bevegelser* disse formlene faktisk beskriver i naturen!
+
+### 1. Hva fortegnet på de reelle røttene avslører (uten å regne!)
+
+* **Negative røtter ($r < 0$):** $e^{rx} \to 0$ når $x \to \infty$. Systemet er **stabilt** og faller tilbake til ro (demping). *(Merk at selv med en $x$ foran i Tilfelle 2, vinner den fallende eksponentialfunksjonen alltid over $x$: $x e^{-2x} \to 0$!)*
+* **Positive røtter ($r > 0$):** $e^{rx} \to \infty$ når $x \to \infty$. Systemet er **ustabilt** og vokser eksponentielt (som en blyant som tipper over fra spissen).
+* **Rot lik null ($r = 0$):** $e^{0 \cdot x} = 1$, som gir en helt vanlig konstant $c_1$ i løsningen (skjer når $c = 0$ i ligningen).
+
+### 2. Overdempet vs. kritisk dempet (støtdemperen og dørlukkeren!)
+
+Tenk på en **dempet fjær** – eller en hydraulisk dørlukker på en tung ytterdør – med masse $m$, friksjon/demping $b$ og fjærstivhet $k$. Newtons 2. lov gir nøyaktig vår andreordens homogene differensialligning:
+
+$$
+m\ddot{x} + b\dot{x} + kx = 0
+$$
+
+Anta at vi drar døren ut til posisjon $x(0) = 1$ og slipper den rolig fra hvile ($\dot{x}(0) = 0$) med fast fjærforhold $k/m = 4$. Se på figuren under hva som skjer når vi skrur på ulik mengde demping $b$:
+
+<div style="margin: 1.5rem 0; text-align: center;">
+  <svg viewBox="0 0 680 342" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Graf som sammenligner tre løsninger av en dempet fjær som slippes fra x(0) = 1 med null startfart: overdempet bevegelse med to ulike negative reelle røtter siger sakte mot null, kritisk dempet bevegelse med dobbeltrot faller raskest mulig til null uten å svinge, mens underdempet bevegelse med komplekse røtter svinger forbi null.">
+    <defs>
+      <linearGradient id="dampBg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#171436"/>
+        <stop offset="55%" stop-color="#1A1E42"/>
+        <stop offset="100%" stop-color="#10253B"/>
+      </linearGradient>
+      <marker id="dAxis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"/>
+      </marker>
+    </defs>
+    <rect x="1" y="1" width="678" height="340" rx="14" fill="url(#dampBg)" stroke="#7CEEFF" stroke-opacity="0.32" stroke-width="1.5"/>
+    <text x="260" y="28" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">DEMPET FJÆR: OVERDEMPET VS. KRITISK DEMPET</text>
+    <!-- Stiplede støttelinjer -->
+    <line x1="75" y1="75" x2="445" y2="75" stroke="rgba(148, 163, 184, 0.18)" stroke-dasharray="4 4" stroke-width="1.2"/>
+    <line x1="75" y1="150" x2="445" y2="150" stroke="rgba(148, 163, 184, 0.14)" stroke-dasharray="4 4" stroke-width="1.1"/>
+    <!-- Akser (x=0 ved y=225, x=1 ved y=75) -->
+    <line x1="65" y1="225" x2="455" y2="225" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#dAxis)"/>
+    <line x1="75" y1="312" x2="75" y2="46" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#dAxis)"/>
+    <text x="462" y="230" fill="#CBD5E1" font-family="Georgia, serif" font-size="14.5" font-style="italic">t</text>
+    <text x="75" y="38" fill="#CBD5E1" font-family="Georgia, serif" font-size="14.5" font-style="italic" text-anchor="middle">x(t)</text>
+    <!-- Merker på y-aksen -->
+    <text x="64" y="80" fill="#CBD5E1" font-family="Georgia, serif" font-size="13" text-anchor="end">1</text>
+    <text x="64" y="155" fill="#94A3B8" font-family="Georgia, serif" font-size="12.5" text-anchor="end">0,5</text>
+    <text x="64" y="230" fill="#94A3B8" font-family="Georgia, serif" font-size="13" text-anchor="end">0</text>
+    <text x="64" y="304" fill="#94A3B8" font-family="Georgia, serif" font-size="12.5" text-anchor="end">−0,5</text>
+    <!-- Merker på t-aksen -->
+    <line x1="167.5" y1="220" x2="167.5" y2="230" stroke="#94A3B8" stroke-width="1.3"/>
+    <line x1="260" y1="220" x2="260" y2="230" stroke="#94A3B8" stroke-width="1.3"/>
+    <line x1="352.5" y1="220" x2="352.5" y2="230" stroke="#94A3B8" stroke-width="1.3"/>
+    <line x1="445" y1="220" x2="445" y2="230" stroke="#94A3B8" stroke-width="1.3"/>
+    <text x="167.5" y="245" fill="#94A3B8" font-family="Georgia, serif" font-size="12.5" text-anchor="middle">1</text>
+    <text x="260" y="245" fill="#94A3B8" font-family="Georgia, serif" font-size="12.5" text-anchor="middle">2</text>
+    <text x="352.5" y="245" fill="#94A3B8" font-family="Georgia, serif" font-size="12.5" text-anchor="middle">3</text>
+    <text x="445" y="245" fill="#94A3B8" font-family="Georgia, serif" font-size="12.5" text-anchor="middle">4</text>
+    <!-- Kurve 3 (Sniktitt: Underdempet, stiplet lilla) -->
+    <path d="M 75 75 C 102 75, 134 152, 162 225 C 184 282, 206 292, 225 292 C 254 292, 286 258, 312 225 C 336 196, 358 195, 375 195 C 402 195, 424 214, 445 220" fill="none" stroke="rgba(196, 181, 253, 0.72)" stroke-dasharray="5 4" stroke-width="2.2"/>
+    <text x="235" y="314" fill="#C4B5FD" font-family="system-ui, -apple-system, sans-serif" font-size="11" text-anchor="middle">Underdempet (Δ &lt; 0): svinger forbi 0!</text>
+    <!-- Kurve 1 (Overdempet, cyan: r1=-0.5, r2=-8) -->
+    <path d="M 75 75 C 96 75, 110 92, 121.3 100.5 C 142 115, 155 122, 167.5 128 C 192 140, 228 156, 260 166.2 C 306 180, 352 189.3, 445 203.4" fill="none" stroke="#7CEEFF" stroke-width="3.2"/>
+    <text x="348" y="168" fill="#7CEEFF" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Overdempet (Δ &gt; 0)</text>
+    <!-- Kurve 2 (Kritisk dempet, rosa: r=-2, (1+2t)e^(-2t)) -->
+    <path d="M 75 75 C 98 75, 112 102, 121.3 114.6 C 142 142, 155 154, 167.5 164.1 C 192 184, 222 202, 260 211.2 C 306 220, 352 223, 445 224.5" fill="none" stroke="#F472B6" stroke-width="3.2"/>
+    <text x="228" y="186" fill="#F472B6" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Kritisk dempet (Δ = 0)</text>
+    <!-- Startpunkt (0, 1) -->
+    <circle cx="75" cy="75" r="5.5" fill="#FBBF24" stroke="#171436" stroke-width="1.6"/>
+    <text x="86" y="65" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700">Start: x(0) = 1, x′(0) = 0</text>
+    <!-- Forklaringsboks til høyre -->
+    <rect x="472" y="48" width="192" height="256" rx="12" fill="rgba(255, 255, 255, 0.05)" stroke="rgba(144, 224, 239, 0.3)" stroke-width="1.3"/>
+    <text x="568" y="74" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">SLIK LESER DU GRAFEN</text>
+    <text x="486" y="102" fill="#7CEEFF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">Overdempet (Δ &gt; 0):</text>
+    <text x="486" y="119" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="11.5">To ulike negative røtter.</text>
+    <text x="486" y="135" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11.5">For mye friksjon → døren</text>
+    <text x="486" y="150" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11.5">siger tregt og sakte igjen.</text>
+    <text x="486" y="180" fill="#F472B6" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">Kritisk dempet (Δ = 0):</text>
+    <text x="486" y="197" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="11.5">Dobbeltrot med (1 + 2t)e⁻²ᵗ.</text>
+    <text x="486" y="213" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11.5">Raskest mulig tilbake til ro</text>
+    <text x="486" y="228" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11.5">uten å slå eller gynge!</text>
+    <text x="486" y="258" fill="#C4B5FD" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">Underdempet (Δ &lt; 0):</text>
+    <text x="486" y="275" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11.5">Komplekse røtter → svinger</text>
+    <text x="486" y="290" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="11.5">frem og tilbake (neste steg).</text>
+  </svg>
+</div>
+
+Det er nettopp denne balansen ingeniører regner seg frem til når de designer støtdempere i biler eller dørlukkere i korridorer: målet er å treffe **dobbeltroten ($\Delta = 0$)** – kritisk demping – så systemet faller raskest mulig til ro uten å gynge opp og ned!
+
+---
+
+## Egne oppgaver fra CalcWorkshop
+
+*(Klar for påfyll! Etter hvert som jeg jobber meg gjennom oppgavene og eksemplene hos CalcWorkshop, fyller jeg på med egne fullt utregnede gjennomganger her.)*
+
+---
+
+## Hurtigoppsummering – andreordens homogene ligninger (reelle røtter)
+
+| Begrep / steg | Formel / regel | Det viktigste å huske |
+| :--- | :--- | :--- |
+| **Standardform** | $a y'' + b y' + c y = 0$ | Alle ledd på venstre side, $0$ på høyre side, og faste tall $a, b, c$. |
+| **Karakteristisk ligning** | $a r^2 + b r + c = 0$ | Fra gjetningen $y = e^{rx}$: bytt $y'' \to r^2$, $y' \to r$, og **$y \to 1$** (ikke $r$!). |
+| **Tilfelle 1: To ulike reelle røtter** | $\Delta = b^2 - 4ac > 0 \implies r_1 \neq r_2$<br>$y(x) = c_1 e^{r_1 x} + c_2 e^{r_2 x}$ | Gjelder både pene heltall, brøker og irrasjonelle røtter som $2 \pm \sqrt{3}$! |
+| **Tilfelle 2: Dobbeltrot (gjentatt rot)** | $\Delta = b^2 - 4ac = 0 \implies r_1 = r_2 = r$<br>$y(x) = c_1 e^{rx} + c_2 x e^{rx}$ | Husk **$x$-faktoren** i andre ledd for å beholde to lineært uavhengige løsninger – og husk **produktregelen** når du finner $y'(x)$! |
+| **Startverdiproblem (IVP)** | Krever **to** betingelser: $y(x_0)$ og $y'(x_0)$ | Deriver $y(x)$ én gang, sett inn $x_0$ i begge, og løs et $2 \times 2$-ligningssett for $c_1$ og $c_2$. Ved $x_0 \neq 0$ kan du ofte dele ut $e^{r x_0}$ først! |
+| **Lineær uavhengighet / Wronskianen** | $W(y_1, y_2) = y_1 y_2' - y_2 y_1' \neq 0$ | Garanterer at $y_1$ og $y_2$ ikke bare er multipler av hverandre, slik at vi har funnet *alle* løsninger. |
+| **Gyldighetsintervall** | $(-\infty, \infty)$ | Alle løsninger bygget av $e^{rx}$ og $x e^{rx}$ er glatte og deriverbare på hele tallinjen! |
+| **Fysikk-tolkning ($m\ddot{x} + b\dot{x} + kx = 0$)** | $\Delta > 0$: Overdempet<br>$\Delta = 0$: Kritisk dempet | Negative reelle røtter gir demping mot $0$; kritisk demping ($\Delta = 0$) gir raskest retur til ro uten svingning. |
+
+---
+
+[← Forrige: Del 2 – Lineære førsteordens differensialligninger](lineare-foersteordens-differensialligninger.qmd) | [Tilbake til Matematikkforberedelse](matematikk-forberedelse.qmd) | [Tilbake til Fagene mine](fag.qmd)
