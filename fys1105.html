@@ -79,6 +79,49 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <script defer="" src="https://cloud.umami.is/script.js" data-website-id="caa7f47a-922f-44a0-9b31-29705d9df697"></script>
 
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="styles.css">
 <meta property="og:title" content="Klassisk mekanikk (FYS1105) – KvanteNerden">
@@ -323,6 +366,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#de-fem-hovedpilarene-i-emnet" id="toc-de-fem-hovedpilarene-i-emnet" class="nav-link" data-scroll-target="#de-fem-hovedpilarene-i-emnet">De fem hovedpilarene i emnet</a></li>
   </ul></li>
   <li><a href="#forberedelse-til-faget" id="toc-forberedelse-til-faget" class="nav-link" data-scroll-target="#forberedelse-til-faget">Forberedelse til faget</a></li>
+  <li><a href="#rotasjon-kraftmoment-treghetsmoment-og-spinn" id="toc-rotasjon-kraftmoment-treghetsmoment-og-spinn" class="nav-link" data-scroll-target="#rotasjon-kraftmoment-treghetsmoment-og-spinn">Rotasjon – Kraftmoment, treghetsmoment og spinn</a></li>
   <li><a href="#sentrale-temaer-og-notater" id="toc-sentrale-temaer-og-notater" class="nav-link" data-scroll-target="#sentrale-temaer-og-notater">Sentrale temaer og notater</a></li>
   </ul>
 </nav>
@@ -454,6 +498,25 @@ ul.task-list li input[type="checkbox"] {
 <p><a href="./klassisk-mekanikk-forberedelse-forste-forelesning.html" class="kort-tittel">Strategi, statikk og dreieimpuls</a></p>
 <p>Hvorfor klassisk mekanikk er viktig, seks-stegs-strategien for problemløsning, statisk likevekt med utregnet bjelkeeksempel, samt dreieimpuls og kraftmoment for én og flere partikler.</p>
 <p><a href="./klassisk-mekanikk-forberedelse-forste-forelesning.html" class="kort-knapp">Åpne forberedelsen →</a></p>
+</div>
+</div>
+<hr>
+</section>
+<section id="rotasjon-kraftmoment-treghetsmoment-og-spinn" class="level2">
+<h2 class="anchored" data-anchor-id="rotasjon-kraftmoment-treghetsmoment-og-spinn">Rotasjon – Kraftmoment, treghetsmoment og spinn</h2>
+<p>Her bygger jeg opp rotasjonsmekanikken helt fra bunnen av – med introduksjoner, diagrammer og egne notater fra videoer og oppgaver:</p>
+<div class="forside-kort-grid">
+<div class="forside-kort">
+<p><span class="kort-tag">Rotasjon · Del 1 · Intro klar</span></p>
+<p><a href="./kraftmoment-intro.html" class="kort-tittel">Kraftmoment – helt fra bunnen av</a></p>
+<p>Skiftenøkkel-intuisjon, de tre måtene å regne ut kraftmoment på (formel, vinkelrett kraft og kraftarm), høyrehåndsregelen, 3D-kryssprodukt, fire eksempler og rotasjons-ordboken.</p>
+<p><a href="./kraftmoment-intro.html" class="kort-knapp">Åpne Kraftmoment →</a></p>
+</div>
+<div class="forside-kort">
+<p><span class="kort-tag kort-tag-snart">Rotasjon · Del 2 · Kommer snart</span></p>
+<p><a href="#sentrale-temaer-og-notater" class="kort-tittel">Vinkelhastighet, treghetsmoment og spinn</a></p>
+<p>Neste steg i grunnmuren: vinkelhastighet (<span class="math inline">\omega</span>), vinkelakselerasjon (<span class="math inline">\alpha</span>), treghetsmoment (<span class="math inline">I</span>) og hvordan kraftmoment driver rotasjon og spinn (<span class="math inline">\mathbf{L}</span>).</p>
+<p><a href="#sentrale-temaer-og-notater" class="kort-knapp">Se planen under ↓</a></p>
 </div>
 </div>
 <hr>
