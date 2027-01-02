@@ -1,6 +1,6 @@
 ---
 title: "Andreordens homogene differensialligninger – Ulike reelle røtter"
-description: "Steg-for-steg-gjennomgang av andreordens lineære homogene differensialligninger med konstante koeffisienter og ulike reelle røtter: terminologi, superposisjonsprinsippet, beviset for den karakteristiske ligningen og to fullt utregnede eksempler med startverdiproblem (IVP)."
+description: "Steg-for-steg-gjennomgang av andreordens lineære homogene differensialligninger med konstante koeffisienter og ulike reelle røtter: terminologi, superposisjonsprinsippet, beviset for den karakteristiske ligningen og fem fullt utregnede eksempler – inkludert brøkrøtter, manglende $y'$-ledd og irrasjonelle røtter."
 image: images/andreordens-ulike-reelle-rotter.jpg
 image-alt: "Mørk krittavle-oversikt over andreordens homogene differensialligninger med ulike reelle røtter i seks ruter: definisjon, karakteristisk ligning, diskriminant, superposisjon, gjennomregnet eksempel og startverdiproblem."
 ---
@@ -394,18 +394,298 @@ Figuren under samler både eliminasjonsregningen til venstre og viser til høyre
 
 ---
 
-<!-- LIM INN RESTEN AV NOTATENE HER -->
+### Eksempel 3: Startverdiproblem (IVP) med $a \neq 1$, brøkrot og brøkregning
 
-## Hurtigoppsummering (Del 1 – Ulike reelle røtter)
+Løs startverdiproblemet:
 
-| Steg / begrep | Formel / regel | Viktig å huske |
+$$
+3y'' + 2y' - 8y = 0, \qquad y(0) = -6, \quad y'(0) = -18
+$$
+
+Her har vi $a = 3$, $b = 2$ og $c = -8$. Legg merke til at koeffisienten foran $y''$ ikke er $1$ denne gangen, noe som ofte gir en brøk som én av røttene – men oppskriften vår fungerer **nøyaktig** på samme måte!
+
+#### Steg 1: Skriv opp den karakteristiske ligningen
+Vi erstatter $y'' \to r^2$, $y' \to r$ og $y \to 1$:
+
+$$
+3r^2 + 2r - 8 = 0
+$$
+
+#### Steg 2: Løs for $r$ (stopp og sjekk!)
+Vi faktoriserer venstresiden til to parenteser:
+
+$$
+(3r - 4)(r + 2) = 0
+$$
+
+*(Kjapp kontroll ved å gange ut: $3r \cdot r + 3r \cdot 2 - 4 \cdot r - 4 \cdot 2 = 3r^2 + 6r - 4r - 8 = 3r^2 + 2r - 8$ – stemmer på prikken! Føles det usikkert å faktorisere når $a \neq 1$, kan du alltid bruke andregradsformelen i stedet.)*
+
+Vi setter hver parentes lik null:
+
+* $3r - 4 = 0 \implies 3r = 4 \implies r_1 = \dfrac{4}{3}$
+* $r + 2 = 0 \implies r_2 = -2$
+
+* **Stopp-sjekk:** Begge røttene ($\frac{4}{3}$ og $-2$) er **ulike, reelle tall**! Da bruker vi hovedformen vår for ulike reelle røtter.
+
+#### Steg 3: Skriv opp den generelle løsningen
+
+$$
+y(t) = c_1 e^{\frac{4}{3}t} + c_2 e^{-2t}
+$$
+
+#### Steg 4: Bruk startbetingelsene $y(0) = -6$ og $y'(0) = -18$
+
+Først deriverer vi $y(t)$ én gang med kjerneregelen for å få uttrykket for $y'(t)$:
+
+$$
+y'(t) = \frac{4}{3}c_1 e^{\frac{4}{3}t} - 2c_2 e^{-2t}
+$$
+
+Nå setter vi $t = 0$ inn i begge ligningene (og husker at $e^0 = 1$):
+
+1. **Fra $y(0) = -6$:**
+   $$
+   -6 = c_1 e^{\frac{4}{3}(0)} + c_2 e^{-2(0)} \quad \implies \quad -6 = c_1 + c_2
+   $$
+2. **Fra $y'(0) = -18$:**
+   $$
+   -18 = \frac{4}{3}c_1 e^{\frac{4}{3}(0)} - 2c_2 e^{-2(0)} \quad \implies \quad -18 = \frac{4}{3}c_1 - 2c_2
+   $$
+
+Her passer **addisjonsmetoden (eliminasjon)** perfekt igjen: den andre ligningen har $-2c_2$, så hvis vi ganger hele den første ligningen med **$2$**, får vi $+2c_2$ som slår ut $-2c_2$!
+
+1. **Gang ligning 1 med $2$:**
+   $$
+   2(-6) = 2(c_1 + c_2) \quad \implies \quad -12 = 2c_1 + 2c_2
+   $$
+2. **Legg ligningene sammen loddrett:**
+   $$
+   \begin{aligned}
+   -12 &= 2c_1 + 2c_2 \\
+   +\; (-18) &= \frac{4}{3}c_1 - 2c_2 \\ \hline
+   -30 &= \left(2 + \frac{4}{3}\right)c_1
+   \end{aligned}
+   $$
+3. **Rydd brøken rolig med fellesnevner $3$:**
+   $$
+   2 + \frac{4}{3} = \frac{6}{3} + \frac{4}{3} = \frac{10}{3}
+   $$
+   Dermed får vi:
+   $$
+   -30 = \frac{10}{3}c_1
+   $$
+4. **Gang begge sider med $3$ for å bli kvitt nevneren, og del på $10$:**
+   $$
+   -90 = 10c_1 \quad \implies \quad c_1 = -9
+   $$
+5. **Sett $c_1 = -9$ tilbake inn i den enkleste ligningen ($-6 = c_1 + c_2$):**
+   $$
+   -6 = -9 + c_2 \quad \implies \quad c_2 = -6 + 9 = 3
+   $$
+
+#### Svar: Den partikulære løsningen
+Vi setter $c_1 = -9$ og $c_2 = 3$ inn i den generelle løsningen vår:
+
+$$
+y(t) = -9e^{\frac{4}{3}t} + 3e^{-2t}
+$$
+
+*(Kjapp dobbeltsjekk ved $t = 0$: $y(0) = -9 + 3 = -6$, og $y'(0) = \frac{4}{3}(-9) - 2(3) = -12 - 6 = -18$ – begge startbetingelsene sitter på prikken!)*
+
+---
+
+### Eksempel 4: Den klassiske fellen – når $y'$-leddet mangler!
+
+Finn den generelle løsningen til differensialligningen:
+
+$$
+y'' - 9y = 0
+$$
+
+::: {.callout-warning title="KLASSISK FEIL – stopp opp akkurat her!"}
+
+Dette er en av de aller vanligste feilene i hele temaet! Når det mangler et $y'$-ledd, er det utrolig fristende å skrive $r^2 - 9r = 0$ på autopilot – **men det er feil!**
+
+Husk gullregelen:
+> **$r$ representerer antallet derivasjoner – IKKE bokstaven $y$!**
+
+* $y''$ er **2. deriverte** $\longrightarrow r^2$
+* $y'$ er **1. deriverte** $\longrightarrow r^1 = r$
+* $y$ er **0. deriverte** (ikke derivert!) $\longrightarrow r^0 = 1$
+
+Når et ledd mangler, skriv det gjerne ut med **$0$** foran for å være 100 % trygg:
+
+$$
+1y'' + 0y' - 9y = 0 \quad \implies \quad a = 1, \quad b = 0, \quad c = -9
+$$
+
+:::
+
+Figuren under viser hele denne oversettelsen og setter den klassiske feilen rett ved siden av den riktige metoden, så den fester seg for godt:
+
+<div style="margin: 1.5rem 0; text-align: center;">
+  <svg viewBox="0 0 680 310" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram som viser at r representerer antall derivasjoner og ikke y: y'' blir r^2, y' blir r og y blir r^0 = 1. Under sammenlignes den klassiske feilen r^2 - 9r = 0 med riktig oppsett 1y'' + 0y' - 9y = 0 som gir r^2 - 9 = 0 og røttene r = 3 og r = -3.">
+    <defs>
+      <linearGradient id="trapBg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#171436"/>
+        <stop offset="55%" stop-color="#1A1E42"/>
+        <stop offset="100%" stop-color="#10253B"/>
+      </linearGradient>
+    </defs>
+    <rect x="1" y="1" width="678" height="308" rx="14" fill="url(#trapBg)" stroke="#7CEEFF" stroke-opacity="0.32" stroke-width="1.5"/>
+    <text x="340" y="28" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" letter-spacing="0.4">GULLREGEL: r REPRESENTERER DERIVASJONENE – IKKE y!</text>
+    <!-- Tre oversettelsesbokser øverst -->
+    <rect x="30" y="46" width="186" height="68" rx="10" fill="rgba(124, 238, 255, 0.10)" stroke="#7CEEFF" stroke-width="1.6"/>
+    <text x="123" y="75" fill="#FFFFFF" font-family="Georgia, serif" font-size="18.5" font-weight="700" text-anchor="middle">y″  →  r²</text>
+    <text x="123" y="99" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" text-anchor="middle">2. derivert = r i 2. potens</text>
+    <rect x="247" y="46" width="186" height="68" rx="10" fill="rgba(196, 181, 253, 0.10)" stroke="#C4B5FD" stroke-width="1.6"/>
+    <text x="340" y="75" fill="#FFFFFF" font-family="Georgia, serif" font-size="18.5" font-weight="700" text-anchor="middle">y′  →  r¹ = r</text>
+    <text x="340" y="99" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" text-anchor="middle">1. derivert = r i 1. potens</text>
+    <rect x="464" y="46" width="186" height="68" rx="10" fill="rgba(251, 191, 36, 0.12)" stroke="#FBBF24" stroke-width="1.8"/>
+    <text x="557" y="75" fill="#FDE68A" font-family="Georgia, serif" font-size="18.5" font-weight="700" text-anchor="middle">y  →  r⁰ = 1</text>
+    <text x="557" y="99" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">0. derivert = ingen r!</text>
+    <!-- Skillelinje -->
+    <line x1="30" y1="131" x2="650" y2="131" stroke="rgba(144, 224, 239, 0.22)" stroke-dasharray="4 4" stroke-width="1.3"/>
+    <!-- Venstre boks: KLASSISK FEIL -->
+    <rect x="30" y="148" width="298" height="140" rx="12" fill="rgba(244, 114, 182, 0.09)" stroke="#F472B6" stroke-width="1.7"/>
+    <rect x="59" y="158" width="240" height="22" rx="11" fill="rgba(244, 114, 182, 0.22)"/>
+    <text x="179" y="173" fill="#FDA4AF" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">✗ KLASSISK FEIL (IKKE GJØR DETTE!)</text>
+    <text x="179" y="203" fill="#CBD5E1" font-family="Georgia, serif" font-size="14.5" text-anchor="middle">y″ − 9y = 0</text>
+    <text x="179" y="229" fill="#F472B6" font-family="Georgia, serif" font-size="17" font-weight="700" text-anchor="middle">r² − 9r = 0   ✗</text>
+    <text x="179" y="253" fill="#E2E8F0" font-family="Georgia, serif" font-size="13.5" text-anchor="middle">r(r − 9) = 0  ⇒  r = 0, 9</text>
+    <text x="179" y="275" fill="#FDA4AF" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" text-anchor="middle">Feil: Byttet ut y med r i stedet for 1!</text>
+    <!-- Høyre boks: RIKTIG -->
+    <rect x="352" y="148" width="298" height="140" rx="12" fill="rgba(124, 238, 255, 0.09)" stroke="#7CEEFF" stroke-width="1.7"/>
+    <rect x="381" y="158" width="240" height="22" rx="11" fill="rgba(124, 238, 255, 0.22)"/>
+    <text x="501" y="173" fill="#7CEEFF" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">✓ RIKTIG (SKRIV INN SKJULT 0y′!)</text>
+    <text x="501" y="203" fill="#CBD5E1" font-family="Georgia, serif" font-size="14.5" text-anchor="middle">1y″ + 0y′ − 9y = 0</text>
+    <text x="501" y="229" fill="#7CEEFF" font-family="Georgia, serif" font-size="16" font-weight="700" text-anchor="middle">r² + 0r − 9 = 0  ⇒  r² − 9 = 0   ✓</text>
+    <text x="501" y="253" fill="#FFFFFF" font-family="Georgia, serif" font-size="13.5" text-anchor="middle">(r − 3)(r + 3) = 0  ⇒  r = 3, −3</text>
+    <text x="501" y="275" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">Riktig: To ulike reelle røtter (+3 og −3)!</text>
+  </svg>
+</div>
+
+#### Steg 1: Karakteristisk ligning
+Med $a = 1$, $b = 0$ og $c = -9$ blir den karakteristiske ligningen:
+
+$$
+1r^2 + 0r - 9 = 0 \quad \implies \quad r^2 - 9 = 0
+$$
+
+#### Steg 2: Løs for $r$ (stopp og sjekk!)
+Vi bruker konjugatsetningen ($a^2 - b^2 = (a - b)(a + b)$):
+
+$$
+(r - 3)(r + 3) = 0 \quad \implies \quad r_1 = 3 \quad \text{og} \quad r_2 = -3
+$$
+
+*(Du kan også flytte $-9$ over til $r^2 = 9$ og ta kvadratroten – bare husk **$\pm$**, så du får begge røttene $+3$ og $-3$!)*
+
+* **Stopp-sjekk:** $+3$ og $-3$ er to **ulike, reelle røtter**!
+
+#### Steg 3: Sett inn i den generelle formen
+
+$$
+y(t) = c_1 e^{3t} + c_2 e^{-3t}
+$$
+
+---
+
+### Eksempel 5: Andregradsformelen og irrasjonelle røtter (ser komplekst ut – men er reelt!)
+
+Finn den generelle løsningen til differensialligningen:
+
+$$
+y'' - 6y' - 2y = 0
+$$
+
+Her leser vi av koeffisientene: $a = 1$, $b = -6$ og $c = -2$.
+
+#### Steg 1: Karakteristisk ligning
+
+$$
+r^2 - 6r - 2 = 0
+$$
+
+#### Steg 2: Løs med andregradsformelen (stopp og sjekk!)
+Finnes det to heltall som ganges til $-2$ og legges sammen til $-6$? Nei! Så snart en andregradsligning ikke lar seg faktorisere pent i hodet, henter vi rett og slett frem **andregradsformelen**:
+
+$$
+r = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+$$
+
+Vi setter inn $a = 1$, $b = -6$ og $c = -2$ (pass godt på alle minustegnene!):
+
+$$
+r = \frac{-(-6) \pm \sqrt{(-6)^2 - 4(1)(-2)}}{2(1)}
+$$
+
+Inni rottegnet gir $(-6)^2 = +36$ og $-4(1)(-2) = +8$:
+
+$$
+r = \frac{6 \pm \sqrt{36 + 8}}{2} = \frac{6 \pm \sqrt{44}}{2}
+$$
+
+Nå forenkler vi kvadratroten $\sqrt{44}$ ved å finne det største kvadrattallet som går opp i $44$ (nemlig $4$, siden $44 = 4 \cdot 11$):
+
+$$
+\sqrt{44} = \sqrt{4 \cdot 11} = \sqrt{4}\cdot\sqrt{11} = 2\sqrt{11}
+$$
+
+Da kan vi dele **begge** leddene i telleren på $2$ *(husk å alltid dele hele telleren, ikke bare $6$-tallet!)*:
+
+$$
+r = \frac{6 \pm 2\sqrt{11}}{2} = \frac{6}{2} \pm \frac{2\sqrt{11}}{2} = 3 \pm \sqrt{11}
+$$
+
+Dermed har vi de to røttene:
+
+$$
+r_1 = 3 + \sqrt{11} \qquad \text{og} \qquad r_2 = 3 - \sqrt{11}
+$$
+
+::: {.callout-warning title="Ser ut som en kompleks rot – men er IKKE det!"}
+
+Når man ser et uttrykk med **$\pm$ og en kvadratrot** som $3 \pm \sqrt{11}$, er det fort gjort å kveppe litt og tro at man har fått komplekse røtter!
+
+**Sjekk alltid fortegnet inni kvadratroten ($\Delta = b^2 - 4ac$):**
+
+* Her var tallet under rottegnet **$+44$** (positivt!), så $\sqrt{11} \approx 3{,}32$ er et helt vanlig reelt tall!
+* Det gir de to helt ekte, ulike **reelle** tallene $r_1 = 3 + \sqrt{11} \approx 6{,}32$ og $r_2 = 3 - \sqrt{11} \approx -0{,}32$.
+* **Komplekse røtter** får du *bare* når tallet under rottegnet er **negativt** (som $\sqrt{-44} = 2i\sqrt{11}$)!
+
+:::
+
+#### Steg 3: Sett inn i den generelle formen
+Vi legger begge de irrasjonelle røttene inn i parentes oppe i eksponenten så hele roten ganges med $t$:
+
+$$
+y(t) = c_1 e^{(3 + \sqrt{11})t} + c_2 e^{(3 - \sqrt{11})t}
+$$
+
+---
+
+::: {.callout-tip title="Liten ekstra merknad om startbetingelser (IVP)"}
+
+I både Eksempel 2 og Eksempel 3 var startbetingelsene oppgitt ved **$t = 0$** ($y(0)$ og $y'(0)$). Startbetingelsene *må* ikke være ved null – en oppgave kan like gjerne gi $y(1)$ og $y'(1)$ – men de er **som regel oppgitt ved $0$** fordi $e^0 = 1$ gjør $2 \times 2$-ligningssettet kjempepent å løse!
+
+*(Hvis du møter en oppgave der startbetingelsen ikke er ved $0$, bruker du akkurat samme metode – og ser etter en felles $e$-faktor du kan dele bort på begge sider, slik vi viste i Eksempel 5 på [intro-siden](andreordens-differensialligninger-reelle-losninger-intro.qmd).)*
+
+:::
+
+---
+
+## Hurtigoppsummering – hele verktøykassen (Ulike reelle røtter)
+
+| Steg / tema | Formel / regel | Viktig å huske (og klassiske feller!) |
 | :--- | :--- | :--- |
-| **Standardform** | $a y'' + b y' + c y = 0$ | 2. orden ($y''$), lineær i $y$, homogen ($= 0$), og faste tall $a, b, c$. |
-| **Karakteristisk ligning (Steg 1)** | $a r^2 + b r + c = 0$ | Kommer direkte fra $y(t) = e^{rt} \implies e^{rt}(ar^2 + br + c) = 0$ der $e^{rt} \neq 0$. |
-| **Løs og stopp-sjekk (Steg 2)** | Faktorisering / andregradsformel | 2. grad $\implies$ alltid 2 røtter ($r_1, r_2$). **Stopp alltid** og sjekk om de er ulike reelle, like (dobbeltrot) eller komplekse! |
-| **Generell løsning (Steg 3)** | $y(t) = c_1 e^{r_1 t} + c_2 e^{r_2 t}$ | **Kun** for ulike reelle røtter ($r_1 \neq r_2$). Rekkefølgen på $r_1$ og $r_2$ spiller ingen rolle. |
-| **Superposisjonsprinsippet** | $y = c_1 y_1 + c_2 y_2$ | Begrunner hvorfor summen av $e^{r_1 t}$ og $e^{r_2 t}$ gir alle løsningene. |
-| **Startverdiproblem / IVP (Steg 4)** | $y(t_0)$ og $y'(t_0)$ | Finn $y'(t)$, sett inn $t_0$ i begge, og løs $2 \times 2$-systemet (f.eks. med addisjonsmetoden) for $c_1$ og $c_2$. |
+| **Standardform** | $a y'' + b y' + c y = 0$ | 2. orden ($y''$), lineær i $y$ (kun 1. potens), homogen ($= 0$), og konstante tall $a, b, c$. |
+| **Karakteristisk ligning (Steg 1)** | $a r^2 + b r + c = 0$ | Fra $y(t) = e^{rt} \implies e^{rt}(ar^2 + br + c) = 0$ (siden $e^{rt} \neq 0$). Husk: **$r$ står for antall derivasjoner**, så $y'' \to r^2$, $y' \to r$, og **$y \to 1$**! |
+| **Manglende $y'$-ledd** | $y'' - 9y = 0 \implies r^2 - 9 = 0$ | **Klassisk felle (Eksempel 4):** Skriv inn skjult $+ 0y'$ så du ikke ved uhell skriver $r^2 - 9r = 0$! |
+| **Løs & stopp-sjekk (Steg 2)** | Faktorisering eller $r = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}$ | Grad 2 $\implies$ alltid 2 røtter. **Stopp alltid** før steg 3 og sjekk om røttene er ulike reelle, like (dobbeltrot) eller komplekse! |
+| **Irrasjonelle røtter** | F.eks. $r = 3 \pm \sqrt{11}$ | **Ikke komplekse (Eksempel 5)!** Så lenge tallet inni rottegnet er **positivt** ($\Delta > 0$), er det to ulike, reelle røtter. Husk parentes i eksponenten: $e^{(3+\sqrt{11})t}$. |
+| **Generell løsning (Steg 3)** | $y(t) = c_1 e^{r_1 t} + c_2 e^{r_2 t}$ | **Kun** for ulike reelle røtter ($r_1 \neq r_2$). Bygger på **superposisjonsprinsippet** ($y = c_1 y_1 + c_2 y_2$). Rekkefølgen på $r_1$ og $r_2$ spiller ingen rolle. |
+| **Startverdiproblem / IVP (Steg 4)** | To betingelser: $y(t_0)$ og $y'(t_0)$ | Deriver $y(t)$ for å få $y'(t)$, sett inn $t_0$ (oftest $0$, der $e^0 = 1$), og løs $2 \times 2$-systemet (f.eks. med addisjonsmetoden og fellesnevner ved brøker, Eksempel 2 og 3). |
 
 ---
 
