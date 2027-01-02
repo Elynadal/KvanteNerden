@@ -1,0 +1,689 @@
+---
+title: "Kraftmoment – Helt fra bunnen av (Introduksjon til rotasjon)"
+description: "En grundig og visuell innføring i kraftmoment (torque) helt fra bunnen av: intuisjonen bak dører og skiftenøkler, de tre måtene å regne ut kraftmoment på (formel, vinkelrett kraft og kraftarm), høyrehåndsregelen, kryssprodukt i 3D, fire utregnede eksempler og oversettelsestabellen til treghetsmoment, vinkelhastighet og spinn."
+image: images/fys1105-bilde.jpg
+image-alt: "Klassisk fysikklaboratorium med gyroskop i messing, fjærpendler, skråplan, notatbøker og krittavle med formler som L = T - V."
+---
+
+::: {.callout-note appearance="simple"}
+**Om kilder og arbeidsmåte:** Dette er min grunnmur og begrepsintroduksjon til **kraftmoment** før jeg ser videre på YouTube-forelesninger og løser egne oppgaver i FYS1105. Her bygger jeg hele forståelsen helt fra bunnen av sammen med Gemini – og fyller på med egne video-notater og flere oppgaver nederst på siden etter hvert.
+:::
+
+Når vi tenker på fysikk fra videregående, tenker vi nesten alltid på ting som **flytter seg fra A til B**: en bil som akselererer rett frem, en stein som faller, eller en kjelke som glir bortover snøen. I den verdenen er det én hovedperson som bestemmer alt: **kraft** ($\mathbf{F}$).
+
+Men ute i virkeligheten gjør gjenstander noe annet også – de **snurrer, vipper, roterer og velter**! Dører åpner seg rundt hengsler, hjul ruller bortover veien, skruer strammes med skiftenøkkel, planeter snurrer rundt sin egen akse, og kunstløpere piruetterer på isen.
+
+For å forstå rotasjon trenger vi **kraftens rotasjons-tvilling**. Og den heter **kraftmoment** (på engelsk *torque*).
+
+---
+
+## Del 1: Hva er egentlig kraftmoment? (Dør- og skiftenøkkel-testen)
+
+Se for deg at du skal åpne en skikkelig tung, gammel eikedør. Du kan dytte med nøyaktig samme muskelkraft ($F$) på tre helt forskjellige måter – og få tre helt ulike resultater:
+
+1. **Du dytter helt inne ved hengslene:** Selv om du tar i alt du orker, rikker døra seg knapt!
+2. **Du dytter helt ytterst ved dørhåndtaket, rett vinkelrett på dørbladet:** Døra svinger opp nesten uten anstrengelse!
+3. **Du tar tak i dørhåndtaket og drar rett utover langs selve dørbladet (vekk fra hengslene):** Døra åpner seg **ikke i det hele tatt** – du bare sliter i hengslene!
+
+Dette lille tankeeksperimentet avslører hele hemmeligheten bak kraftmomentet:
+
+> **Kraftmoment er et mål på en krafts *vridningsevne* rundt et valgt omdreiningspunkt (aksel/hengsel).**
+
+Når noe skal rotere, holder det altså ikke å bare vite *hvor stor* kraften er. Tre ting bestemmer til sammen hvor kraftig vridning du får:
+
+1. **Hvor hardt du dytter:** Størrelsen på kraften **$F$** (målt i newton, $\text{N}$). Dobbelt så stor kraft gir dobbelt så stort kraftmoment.
+2. **Hvor langt fra omdreiningspunktet du dytter:** Avstanden **$r$** (målt i meter, $\text{m}$) fra omdreiningspunktet $O$ (hengselet/bolten) ut til punktet der kraften angriper. Dobbelt så lang skiftenøkkel gir dobbelt så stort kraftmoment!
+3. **I hvilken vinkel du dytter:** Vinkelen **$\theta$** mellom posisjonsvektoren $\mathbf{r}$ (armen) og kraften $\mathbf{F}$. Vinkelrett ($90^\circ$) gir maksimal effekt, på skrå gir mindre effekt, og rett langs armen ($0^\circ$ eller $180^\circ$) gir **null** effekt!
+
+Figuren under oppsummerer de tre situasjonene på en skiftenøkkel som prøver å løsne en rusten bolt:
+
+<div style="margin: 1.5rem 0; text-align: center;">
+  <svg viewBox="0 0 680 320" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustrasjon av en skiftenøkkel festet til en bolt O som viser tre måter å dytte på: nær bolten gir liten r og lite kraftmoment, langt ute i 90 grader gir maksimalt kraftmoment, og rett langs skiftenøkkelen i 0 grader gir null kraftmoment.">
+    <defs>
+      <linearGradient id="km1Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#171436"/>
+        <stop offset="55%" stop-color="#1A1E42"/>
+        <stop offset="100%" stop-color="#10253B"/>
+      </linearGradient>
+      <marker id="k1Cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#7CEEFF"/>
+      </marker>
+      <marker id="k1Lilac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#C4B5FD"/>
+      </marker>
+      <marker id="k1Pink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#F472B6"/>
+      </marker>
+      <marker id="k1Gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#FBBF24"/>
+      </marker>
+    </defs>
+    <rect x="1" y="1" width="678" height="318" rx="14" fill="url(#km1Bg)" stroke="#7CEEFF" stroke-opacity="0.32" stroke-width="1.5"/>
+    <text x="340" y="27" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" letter-spacing="0.4">SKIFTENØKKEL-TESTEN: DE TRE TINGENE SOM STYRER KRAFTMOMENT</text>
+    <!-- Rotasjonspil rundt bolten -->
+    <path d="M 118 148 A 42 42 0 1 0 116 218" fill="none" stroke="#FBBF24" stroke-dasharray="4 3" stroke-width="2" marker-start="url(#k1Gold)"/>
+    <!-- Skiftenøkkel-arm -->
+    <rect x="92" y="176" width="420" height="18" rx="9" fill="#334155" stroke="#94A3B8" stroke-width="1.6"/>
+    <!-- Skiftenøkkel-hode rundt bolten -->
+    <circle cx="95" cy="185" r="24" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+    <!-- Sekskant-bolt O -->
+    <polygon points="95,171 107,178 107,192 95,199 83,192 83,178" fill="#FBBF24" stroke="#0F172A" stroke-width="1.3"/>
+    <text x="95" y="232" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">O (omdreiningspunkt)</text>
+    <!-- Avstandslinje r under skiftenøkkelen -->
+    <line x1="95" y1="210" x2="495" y2="210" stroke="rgba(144, 224, 239, 0.5)" stroke-width="1.4"/>
+    <line x1="95" y1="205" x2="95" y2="215" stroke="rgba(144, 224, 239, 0.65)" stroke-width="1.5"/>
+    <line x1="495" y1="205" x2="495" y2="215" stroke="rgba(144, 224, 239, 0.65)" stroke-width="1.5"/>
+    <text x="295" y="227" fill="#90E0EF" font-family="Georgia, serif" font-size="13.5" font-style="italic" text-anchor="middle">avstand r fra omdreiningspunktet</text>
+    <!-- Kraft 1: Nær bolten -->
+    <line x1="205" y1="176" x2="205" y2="108" stroke="#C4B5FD" stroke-width="3" marker-end="url(#k1Lilac)"/>
+    <circle cx="205" cy="185" r="4" fill="#C4B5FD"/>
+    <text x="205" y="79" fill="#C4B5FD" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">1. Nær bolten</text>
+    <text x="205" y="96" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" text-anchor="middle">Liten r → tungt å vri!</text>
+    <!-- Kraft 2: Skrå vinkel på midten -->
+    <line x1="345" y1="176" x2="395" y2="112" stroke="#FBBF24" stroke-width="3" marker-end="url(#k1Gold)"/>
+    <circle cx="345" cy="185" r="4" fill="#FBBF24"/>
+    <path d="M 378 176 A 33 33 0 0 0 366 151" fill="none" stroke="#FBBF24" stroke-width="1.5"/>
+    <text x="383" y="164" fill="#FBBF24" font-family="Georgia, serif" font-size="13.5" font-weight="700">θ</text>
+    <text x="356" y="79" fill="#FBBF24" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">2. Skrå vinkel</text>
+    <text x="356" y="96" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" text-anchor="middle">Bare sin θ-delen virker</text>
+    <!-- Kraft 3: Langt ute, 90 grader (MAKS!) -->
+    <line x1="495" y1="176" x2="495" y2="90" stroke="#7CEEFF" stroke-width="3.4" marker-end="url(#k1Cyan)"/>
+    <circle cx="495" cy="185" r="4.5" fill="#7CEEFF"/>
+    <path d="M 495 163 L 482 163 L 482 176" fill="none" stroke="#7CEEFF" stroke-width="1.5"/>
+    <text x="530" y="62" fill="#7CEEFF" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">3. Ytterst i 90°</text>
+    <text x="530" y="79" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">MAKS kraftmoment!</text>
+    <!-- Kraft 4: Rett ut langs skiftenøkkelen (0 grader -> 0) -->
+    <line x1="512" y1="185" x2="610" y2="185" stroke="#F472B6" stroke-width="3" marker-end="url(#k1Pink)"/>
+    <text x="588" y="156" fill="#F472B6" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">4. Langs armen</text>
+    <text x="588" y="172" fill="#FDA4AF" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" text-anchor="middle">θ = 0° ⇒ τ = 0!</text>
+    <!-- Bunnlinje med hovedformel -->
+    <rect x="65" y="256" width="550" height="44" rx="10" fill="rgba(124, 238, 255, 0.10)" stroke="rgba(124, 238, 255, 0.35)" stroke-width="1.4"/>
+    <text x="340" y="284" fill="#FFFFFF" font-family="Georgia, serif" font-size="17" font-weight="700" text-anchor="middle">Størrelsen på kraftmomentet:   τ = r · F · sin(θ)</text>
+  </svg>
+</div>
+
+::: {.callout-note title="To viktige ting å merke seg før du ser YouTube-videoer: Symbol og enhet!"}
+
+1. **To helt vanlige symboler – nøyaktig samme betydning:**
+   * På YouTube, i videregående fysikk og i mange lærebøker skrives kraftmoment med den lille greske bokstaven **tau**: **$\boldsymbol{\tau}$** (av engelsk *torque*).
+   * I vår lærebok i FYS1105 (*Classical Mechanics* av Taylor) brukes i stedet den store greske bokstaven **gamma**: **$\boldsymbol{\Gamma}$** (fordi Taylor bruker $\tau$ for svingetid/periode).
+   * De betyr **100 % det samme**! Her på siden bruker vi mest $\tau$ for å matche YouTube-videoer og introfysikk, og minner om $\Gamma$ når vi kobler til Taylor.
+
+2. **SI-enheten er newtonmeter ($\text{N}\cdot\text{m}$) – IKKE joule ($\text{J}$)!**
+   * Siden vi ganger lengde ($\text{m}$) med kraft ($\text{N}$), får kraftmoment enheten **$\text{N}\cdot\text{m}$**.
+   * *Klassisk fysikkfelle:* Arbeid og energi ($W = \mathbf{F} \cdot d\mathbf{r}$) har jo *også* enheten $\text{N}\cdot\text{m} = \text{J}$ (joule) – **men vi skriver ALDRI joule for kraftmoment!** Hvorfor? Fordi arbeid er et rent tall (skalar) der kraften virker *langs* forflytningen, mens kraftmoment er en **vektor** der kraften virker *vinkelrett* på armen! Ved å beholde $\text{N}\cdot\text{m}$ for kraftmoment og $\text{J}$ for energi blander man aldri to helt forskjellige fysiske størrelser.
+
+:::
+
+---
+
+## Del 2: Tre likeverdige måter å regne ut kraftmoment på
+
+Formelen for størrelsen på kraftmomentet er kort og vakker:
+
+$$
+\tau = r F \sin\theta
+$$
+
+der $\theta$ er vinkelen mellom posisjonsvektoren $\mathbf{r}$ (som peker **fra** omdreiningspunktet $O$ **ut til** punktet der kraften virker) og kraftvektoren $\mathbf{F}$.
+
+Men i praksis finnes det **tre måter** å lese denne ene formelen på – og det å kjenne alle tre er en enorm superkraft i fysikkoppgaver! Hvorfor? Fordi i noen oppgaver er den ene måten superrask, mens i andre oppgaver er en annen måte mye lettere:
+
+1. **Metode A – Formelen rett frem:** Regn ut $\tau = r \cdot F \cdot \sin\theta$ når du kjenner avstanden $r$, kraften $F$ og vinkelen $\theta$ direkte.
+2. **Metode B – Splitt kraften ($\tau = r \cdot F_\perp$):** Del kraften $\mathbf{F}$ opp i to biter:
+   * **$F_\parallel = F\cos\theta$** peker rett langs armen (inn mot eller rett bort fra hengselet). Denne delen skaper **null** rotasjon!
+   * **$F_\perp = F\sin\theta$** står vinkelrett på armen. Det er **bare denne delen** som får gjenstanden til å snurre!
+3. **Metode C – Finn kraftarmen ($\tau = r_\perp \cdot F$):** Trekk en rett linje rett gjennom kraftpilen i begge retninger – denne linjen kalles kraftens **virkelinje** (*line of action*). Den korteste (vinkelrette) avstanden fra omdreiningspunktet $O$ og bort til denne virkelinjen kalles **kraftarmen** (eller *momentarmen*, på engelsk *lever arm*) **$r_\perp = r\sin\theta$**.
+
+Se på figuren under! Begge panelene viser **nøyaktig samme** pinne, samme omdreiningspunkt $O$ og samme skrå kraft $\mathbf{F}$ – men sett med de to brillene side om side:
+
+<div style="margin: 1.5rem 0; text-align: center;">
+  <svg viewBox="0 0 680 345" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="To paneler side ved side som viser de to geometriske tolkningene av kraftmoment: til venstre splittes kraften i F parallell og F vinkelrett slik at tau = r ganger F vinkelrett; til høyre forlenges kraftens virkelinje slik at man finner kraftarmen r vinkelrett og regner tau = r vinkelrett ganger F.">
+    <defs>
+      <linearGradient id="km2Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#171436"/>
+        <stop offset="55%" stop-color="#1A1E42"/>
+        <stop offset="100%" stop-color="#10253B"/>
+      </linearGradient>
+      <marker id="k2Cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#7CEEFF"/>
+      </marker>
+      <marker id="k2Pink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#F472B6"/>
+      </marker>
+      <marker id="k2Gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#FBBF24"/>
+      </marker>
+      <marker id="k2Muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"/>
+      </marker>
+    </defs>
+    <rect x="1" y="1" width="678" height="343" rx="14" fill="url(#km2Bg)" stroke="#7CEEFF" stroke-opacity="0.32" stroke-width="1.5"/>
+    <!-- Midtskille -->
+    <line x1="340" y1="22" x2="340" y2="322" stroke="rgba(144, 224, 239, 0.22)" stroke-dasharray="4 4" stroke-width="1.4"/>
+    <!-- VENSTRE PANEL: METODE B (r * F_perp) -->
+    <text x="170" y="32" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="middle">METODE B: SPLITT KRAFTEN (r · F⊥)</text>
+    <!-- Forlengelse av r forbi P -->
+    <line x1="235" y1="155" x2="312" y2="120" stroke="rgba(148, 163, 184, 0.45)" stroke-dasharray="4 4" stroke-width="1.4"/>
+    <!-- Posisjonsvektor r fra O(70,230) til P(235,155) -->
+    <line x1="70" y1="230" x2="230" y2="157" stroke="#7CEEFF" stroke-width="3" marker-end="url(#k2Cyan)"/>
+    <text x="145" y="182" fill="#7CEEFF" font-family="Georgia, serif" font-size="16" font-weight="700">r</text>
+    <!-- Dekomponeringsrektangel -->
+    <line x1="260" y1="60" x2="291.5" y2="129.3" stroke="rgba(255, 255, 255, 0.28)" stroke-dasharray="3 3" stroke-width="1.3"/>
+    <line x1="260" y1="60" x2="203.5" y2="85.7" stroke="rgba(255, 255, 255, 0.28)" stroke-dasharray="3 3" stroke-width="1.3"/>
+    <!-- F_parallell (gir null rotasjon) -->
+    <line x1="235" y1="155" x2="288" y2="131" stroke="#94A3B8" stroke-width="2.4" marker-end="url(#k2Muted)"/>
+    <text x="303" y="147" fill="#94A3B8" font-family="Georgia, serif" font-size="13" text-anchor="middle">F∥ (0 vridning)</text>
+    <!-- F_vinkelrett (gjør hele jobben!) -->
+    <line x1="235" y1="155" x2="205.5" y2="90" stroke="#FBBF24" stroke-width="3.2" marker-end="url(#k2Gold)"/>
+    <text x="180" y="96" fill="#FBBF24" font-family="Georgia, serif" font-size="14.5" font-weight="700" text-anchor="end">F⊥ = F sin θ</text>
+    <!-- Total kraft F -->
+    <line x1="235" y1="155" x2="259" y2="64" stroke="#F472B6" stroke-width="3" marker-end="url(#k2Pink)"/>
+    <text x="272" y="72" fill="#F472B6" font-family="Georgia, serif" font-size="16" font-weight="700">F</text>
+    <!-- Vinkel theta mellom forlenget r og F -->
+    <path d="M 267 140 A 35 35 0 0 0 244 121" fill="none" stroke="#FDE68A" stroke-width="1.6"/>
+    <text x="266" y="122" fill="#FDE68A" font-family="Georgia, serif" font-size="13.5" font-weight="700">θ</text>
+    <!-- Omdreiningspunkt O og angrepspunkt P -->
+    <circle cx="70" cy="230" r="5.5" fill="#FBBF24" stroke="#171436" stroke-width="1.5"/>
+    <text x="64" y="252" fill="#CBD5E1" font-family="Georgia, serif" font-size="14" font-weight="700">O</text>
+    <circle cx="235" cy="155" r="4.5" fill="#FFFFFF" stroke="#171436" stroke-width="1.3"/>
+    <!-- Bunnforklaring venstre -->
+    <rect x="26" y="274" width="288" height="52" rx="10" fill="rgba(251, 191, 36, 0.10)" stroke="rgba(251, 191, 36, 0.35)" stroke-width="1.3"/>
+    <text x="170" y="296" fill="#FFFFFF" font-family="Georgia, serif" font-size="15.5" font-weight="700" text-anchor="middle">τ = r · F⊥ = r · (F sin θ)</text>
+    <text x="170" y="316" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" text-anchor="middle">Bruk hele armen r, men bare kraften som står 90° på!</text>
+    <!-- HØYRE PANEL: METODE C (r_perp * F / kraftarm) -->
+    <text x="510" y="32" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="middle">METODE C: KRAFTARM (r⊥ · F)</text>
+    <!-- Virkelinjen (line of action) gjennom P=(575,155) langs F=(25,-95) -->
+    <line x1="605" y1="42" x2="541" y2="284" stroke="rgba(244, 114, 182, 0.55)" stroke-dasharray="5 4" stroke-width="1.8"/>
+    <text x="615" y="214" fill="#FDA4AF" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" text-anchor="middle">Virkelinje</text>
+    <text x="615" y="229" fill="#FDA4AF" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" text-anchor="middle">(line of action)</text>
+    <!-- Posisjonsvektor r fra O(410,230) til P(575,155) -->
+    <line x1="410" y1="230" x2="570" y2="157" stroke="#7CEEFF" stroke-width="2.6" marker-end="url(#k2Cyan)"/>
+    <text x="485" y="182" fill="#7CEEFF" font-family="Georgia, serif" font-size="16" font-weight="700">r</text>
+    <!-- Kraftarmen r_perp fra O(410,230) vinkelrett bort til H(546,266) -->
+    <line x1="410" y1="230" x2="546" y2="266" stroke="#FBBF24" stroke-width="3.2"/>
+    <text x="470" y="266" fill="#FBBF24" font-family="Georgia, serif" font-size="14.5" font-weight="700" text-anchor="middle">r⊥ = r sin θ</text>
+    <!-- 90-graders hjørne ved H(546,266) -->
+    <path d="M 534 262.8 L 537.2 250.8 L 549.2 254" fill="none" stroke="#FBBF24" stroke-width="1.6"/>
+    <!-- Total kraft F -->
+    <line x1="575" y1="155" x2="599" y2="64" stroke="#F472B6" stroke-width="3.2" marker-end="url(#k2Pink)"/>
+    <text x="612" y="72" fill="#F472B6" font-family="Georgia, serif" font-size="16" font-weight="700">F</text>
+    <!-- Omdreiningspunkt O og punkt P -->
+    <circle cx="410" cy="230" r="5.5" fill="#FBBF24" stroke="#171436" stroke-width="1.5"/>
+    <text x="398" y="248" fill="#CBD5E1" font-family="Georgia, serif" font-size="14" font-weight="700">O</text>
+    <circle cx="575" cy="155" r="4.5" fill="#FFFFFF" stroke="#171436" stroke-width="1.3"/>
+    <!-- Bunnforklaring høyre -->
+    <rect x="366" y="274" width="288" height="52" rx="10" fill="rgba(251, 191, 36, 0.10)" stroke="rgba(251, 191, 36, 0.35)" stroke-width="1.3"/>
+    <text x="510" y="296" fill="#FFFFFF" font-family="Georgia, serif" font-size="15.5" font-weight="700" text-anchor="middle">τ = r⊥ · F = (r sin θ) · F</text>
+    <text x="510" y="316" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" text-anchor="middle">Bruk hele kraften F og 90°-avstanden til virkelinjen!</text>
+  </svg>
+</div>
+
+::: {.callout-tip title="Når bør du velge hvilken metode?"}
+
+* **Bruk Metode B ($\tau = r F_\perp$)** når det er lett å splitte kraften (for eksempel når kraften henger i en vaier med vinkel $\theta$ mot en vannrett bjelke).
+* **Bruk Metode C (kraftarm, $\tau = r_\perp F$)** når kraften er **helt loddrett eller helt vannrett** (som tyngdekraften $mg$!), mens stangen eller stigen står på skrå. Da er det superenkelt å bare lese av den vannrette avstanden fra hengselet bort til tyngdekraftens loddrette linje – helt uten å styre med å finne vinkelen mellom vektorene!
+* **Alle tre metodene gir alltid 100 % eksakt samme tall!** Du skal se dette i aksjon i Eksempel 3 lenger ned.
+
+:::
+
+---
+
+## Del 3: Retning, fortegn og høyrehåndsregelen
+
+En kraft på $10\text{ N}$ mot høyre og en kraft på $10\text{ N}$ mot venstre utligner hverandre – det er derfor fortegn og retning er helt avgjørende. Nøyaktig det samme gjelder kraftmoment: ett kraftmoment prøver kanskje å vri et hjul **mot klokka**, mens et annet prøver å vri det **med klokka**!
+
+### 1. Den enkle 2D-regelen (når alt skjer i ett flatt plan på papiret)
+
+I nesten alle oppgaver på et ark eller en skjerm skjer rotasjonen i $xy$-planet, rundt en akse som står rett ut/inn av skjermen ($z$-aksen). Da bruker fysikere én universell fortegnsregel:
+
+* **Rotasjon MOT klokka (CCW) = POSITIVT kraftmoment ($+$)**
+* **Rotasjon MED klokka (CW) = NEGATIVT kraftmoment ($-$)**
+
+### 2. Men hvorfor peker kraftmoment-vektoren $\boldsymbol{\tau}$ *ut eller inn av skjermen*?!
+
+Dette er noe nesten alle studenter stusser over første gang: *Hvis hjulet snurrer rundt i sirkel på arket, hvorfor i all verden peker vektoren $\boldsymbol{\tau}$ rett ut mot nesa mi, langs rotasjonsaksen?*
+
+Tenk over det i tre sekunder – det er faktisk kjempesmart:
+Når et sykkelhjul snurrer, beveger toppen av hjulet seg fremover, bunnen bakover, fronten nedover og baksiden oppover. Retningen til hvert punkt skifter hvert eneste millisekund! **Den eneste retningen i hele rommet som står bom stille under hele rotasjonen, er selve hjulakselen!**
+
+Derfor lar vi kraftmoment-vektoren $\boldsymbol{\tau}$ peke langs selve rotasjonsaksen, og vi bruker **høyrehåndsregelen** til å koble retningen på pilen til retningen på rotasjonen:
+
+> **Høyrehåndsregelen (krølle-metoden):**
+> Hold opp **høyre hånd** og bøy (krøll) fingrene i den retningen kraften prøver å få objektet til å snurre:
+> * Krøller fingrene **mot klokka**? Da peker tommelen **ut av skjermen mot deg** ($+\hat{z}$, symbol $\odot$, positivt!).
+> * Krøller fingrene **med klokka**? Da peker tommelen **inn i skjermen vekk fra deg** ($-\hat{z}$, symbol $\otimes$, negativt!).
+
+*(Et supert hverdagstriks: Tenk på en vanlig skrue eller en brusflaskekork! Skrur du **mot klokka**, kommer korken **ut mot deg** ($+$). Skrur du **med klokka**, går skruen **inn i veggen** ($-$)!)*
+
+<div style="margin: 1.5rem 0; text-align: center;">
+  <svg viewBox="0 0 680 286" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram over fortegnsregelen og høyrehåndsregelen for kraftmoment: til venstre gir rotasjon mot klokka positivt kraftmoment som peker ut av skjermen med prikk-i-sirkel-symbolet; til høyre gir rotasjon med klokka negativt kraftmoment som peker inn i skjermen med kryss-i-sirkel-symbolet.">
+    <defs>
+      <linearGradient id="km3Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#171436"/>
+        <stop offset="55%" stop-color="#1A1E42"/>
+        <stop offset="100%" stop-color="#10253B"/>
+      </linearGradient>
+      <marker id="k3Cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#7CEEFF"/>
+      </marker>
+      <marker id="k3Pink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#F472B6"/>
+      </marker>
+    </defs>
+    <rect x="1" y="1" width="678" height="284" rx="14" fill="url(#km3Bg)" stroke="#7CEEFF" stroke-opacity="0.32" stroke-width="1.5"/>
+    <text x="340" y="27" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" letter-spacing="0.4">FORTEGN &amp; HØYREHÅNDSREGELEN (FLASKEKORK-TRIKSET)</text>
+    <!-- Venstre kort: POSITIVT (+) -->
+    <rect x="24" y="44" width="304" height="222" rx="12" fill="rgba(124, 238, 255, 0.08)" stroke="#7CEEFF" stroke-width="1.7"/>
+    <rect x="76" y="55" width="200" height="24" rx="12" fill="rgba(124, 238, 255, 0.2)"/>
+    <text x="176" y="71" fill="#7CEEFF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">POSITIVT (+) · MOT KLOKKA</text>
+    <!-- Mot-klokka bue (CCW) -->
+    <path d="M 218 140 A 42 42 0 1 0 176 182" fill="none" stroke="#7CEEFF" stroke-width="3.2" marker-end="url(#k3Cyan)"/>
+    <!-- Symbol ut av skjermen (prikk i sirkel) -->
+    <circle cx="176" cy="140" r="14" fill="#171436" stroke="#7CEEFF" stroke-width="2.2"/>
+    <circle cx="176" cy="140" r="4.5" fill="#7CEEFF"/>
+    <text x="176" y="210" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Tommel peker UT av skjermen (+ẑ)</text>
+    <text x="176" y="230" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" text-anchor="middle">Symbol ⊙ (du ser pilspissen mot deg)</text>
+    <text x="176" y="250" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-style="italic" text-anchor="middle">Som å skru av en flaskekork!</text>
+    <!-- Høyre kort: NEGATIVT (-) -->
+    <rect x="352" y="44" width="304" height="222" rx="12" fill="rgba(244, 114, 182, 0.08)" stroke="#F472B6" stroke-width="1.7"/>
+    <rect x="404" y="55" width="200" height="24" rx="12" fill="rgba(244, 114, 182, 0.2)"/>
+    <text x="504" y="71" fill="#F472B6" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">NEGATIVT (−) · MED KLOKKA</text>
+    <!-- Med-klokka bue (CW) -->
+    <path d="M 462 140 A 42 42 0 1 1 504 182" fill="none" stroke="#F472B6" stroke-width="3.2" marker-end="url(#k3Pink)"/>
+    <!-- Symbol inn i skjermen (kryss i sirkel) -->
+    <circle cx="504" cy="140" r="14" fill="#171436" stroke="#F472B6" stroke-width="2.2"/>
+    <line x1="496" y1="132" x2="512" y2="148" stroke="#F472B6" stroke-width="2.4"/>
+    <line x1="512" y1="132" x2="496" y2="148" stroke="#F472B6" stroke-width="2.4"/>
+    <text x="504" y="210" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">Tommel peker INN i skjermen (−ẑ)</text>
+    <text x="504" y="230" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" text-anchor="middle">Symbol ⊗ (du ser fjærene bak på pila)</text>
+    <text x="504" y="250" fill="#FDA4AF" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-style="italic" text-anchor="middle">Som å skru en skrue inn i veggen!</text>
+  </svg>
+</div>
+
+---
+
+## Del 4: Den fulle vektorformelen – $\boldsymbol{\tau} = \mathbf{r} \times \mathbf{F}$
+
+Nå har vi egentlig allerede bygget opp hele den formelle universitetsdefinisjonen av kraftmoment! Fra [Del 1 av Klassisk mekanikk](klassisk-mekanikk-forberedelse.qmd) husker vi at **kryssproduktet** mellom to vektorer har:
+
+* størrelse $|\mathbf{r} \times \mathbf{F}| = r F \sin\theta$, og
+* retning vinkelrett på både $\mathbf{r}$ og $\mathbf{F}$ gitt av høyrehåndsregelen!
+
+Dermed samles både størrelsen og retningen til kraftmomentet i én sylskarp vektorligning:
+
+$$
+\boldsymbol{\tau} = \mathbf{r} \times \mathbf{F} \qquad \text{(hos Taylor: } \boldsymbol{\Gamma} = \mathbf{r} \times \mathbf{F}\text{)}
+$$
+
+::: {.callout-warning title="PASS PÅ REKKEFØLGEN: Alltid $\mathbf{r}$ først, så $\mathbf{F}$!"}
+
+I vanlig tallregning er $3 \cdot 5 = 5 \cdot 3$, men i kryssprodukt snur fortegnet hvis du bytter plass på vektorene:
+
+$$
+\mathbf{F} \times \mathbf{r} = -(\mathbf{r} \times \mathbf{F})
+$$
+
+Skriver du $\mathbf{F} \times \mathbf{r}$ ved et uhell, får du **stikk motsatt rotasjonsretning**! Huskeregel: Du må alltid gå **fra omdreiningspunktet langs armen $\mathbf{r}$** ut til der **kraften $\mathbf{F}$** virker – altså **$\mathbf{r}$ rett før $\mathbf{F}$**!
+
+:::
+
+### Når oppgaven gir deg koordinater (komponentform)
+
+Hvis du får oppgitt vektorene med komponenter i stedet for vinkler, slipper du å tegne eller finne $\theta$ i det hele tatt – kryssproduktet ordner både størrelse og fortegn automatisk:
+
+* **I 2D** (når $\mathbf{r} = (x, y)$ og $\mathbf{F} = (F_x, F_y)$ ligger i $xy$-planet):
+  $$
+  \tau_z = x F_y - y F_x
+  $$
+* **I 3D** (med $3 \times 3$-determinant):
+  $$
+  \boldsymbol{\tau} = \mathbf{r} \times \mathbf{F} = \det\begin{bmatrix} \hat{x} & \hat{y} & \hat{z} \\ r_x & r_y & r_z \\ F_x & F_y & F_z \end{bmatrix} = (r_y F_z - r_z F_y)\hat{x} - (r_x F_z - r_z F_x)\hat{y} + (r_x F_y - r_y F_x)\hat{z}
+  $$
+
+---
+
+## Del 5: Fire eksempler – steg for steg fra lett til 3D
+
+Nå setter vi alle reglene i arbeid på fire veldig ulike oppgaver, så du får se hvordan verktøyene oppfører seg i praksis!
+
+---
+
+### Eksempel 1: Skiftenøkkelen i tre ulike vinkler
+
+Du bruker en skiftenøkkel med lengde $r = 0{,}30\text{ m}$ og dytter med en kraft på $F = 50\text{ N}$ helt ytterst på skaftet (slik at den prøver å vri bolten **mot klokka**). Finn kraftmomentet når du dytter i vinkel:
+
+1. $\theta = 90^\circ$ (rett vinkelrett på skiftenøkkelen),
+2. $\theta = 30^\circ$ (på skrå),
+3. $\theta = 0^\circ$ (rett ut langs skaftet).
+
+#### Løsning med Metode A ($\tau = r F \sin\theta$)
+
+1. **Ved $\theta = 90^\circ$:** Siden $\sin 90^\circ = 1$, får vi maksimal effekt:
+   $$
+   \tau = (0{,}30\text{ m})(50\text{ N})\sin 90^\circ = 15\text{ N}\cdot\text{m} \quad (\text{mot klokka, } +)
+   $$
+2. **Ved $\theta = 30^\circ$:** Siden $\sin 30^\circ = 0{,}5$, halveres kraftmomentet!
+   $$
+   \tau = (0{,}30\text{ m})(50\text{ N})\sin 30^\circ = 15 \cdot 0{,}5 = 7{,}5\text{ N}\cdot\text{m} \quad (\text{mot klokka, } +)
+   $$
+   *(Hvor ble resten av kraften av? Den andre komponenten, $50\cos 30^\circ \approx 43{,}3\text{ N}$, dro bare rett ut langs stålet og gjorde null nytte for rotasjonen!)*
+3. **Ved $\theta = 0^\circ$:** Siden $\sin 0^\circ = 0$:
+   $$
+   \tau = (0{,}30\text{ m})(50\text{ N})\sin 0^\circ = 0\text{ N}\cdot\text{m}
+   $$
+
+---
+
+### Eksempel 2: Dumpehuska – netto kraftmoment og balanse (statikk!)
+
+Når **flere krefter** virker på samme objekt samtidig, legger vi bare sammen alle kraftmomentene med riktige fortegn ($+$ mot klokka, $-$ med klokka) for å finne **netto kraftmoment**:
+
+$$
+\tau_{\text{netto}} = \sum \tau_i
+$$
+
+Hvis objektet skal holde seg helt i balanse uten å vippe over (rotasjonslikevekt), må **$\sum \tau_i = 0$**!
+
+**Oppgave:** På en jevn dumpehuske (som har vippepunktet $O$ midt på) sitter Person A med masse $m_A = 60\text{ kg}$ i avstand $r_A = 1{,}5\text{ m}$ til **venstre** for vippepunktet. Hvor langt til **høyre** ($x$) må Person B med masse $m_B = 45\text{ kg}$ sette seg for at dumpehuska skal balansere helt vannrett?
+
+<div style="margin: 1.5rem 0; text-align: center;">
+  <svg viewBox="0 0 680 264" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram av en dumpehuske i balanse: Person A på 60 kg sitter 1,5 meter til venstre og gir tyngdekraften m_A ganger g nedover (ca. 589 N) med positivt kraftmoment mot klokka, mens Person B på 45 kg sitter 2,0 meter til høyre og gir tyngdekraften m_B ganger g nedover (ca. 441 N) med like stort negativt kraftmoment med klokka.">
+    <defs>
+      <linearGradient id="km4Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#171436"/>
+        <stop offset="55%" stop-color="#1A1E42"/>
+        <stop offset="100%" stop-color="#10253B"/>
+      </linearGradient>
+      <marker id="k4Cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#7CEEFF"/>
+      </marker>
+      <marker id="k4Pink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#F472B6"/>
+      </marker>
+    </defs>
+    <rect x="1" y="1" width="678" height="262" rx="14" fill="url(#km4Bg)" stroke="#7CEEFF" stroke-opacity="0.32" stroke-width="1.5"/>
+    <text x="340" y="27" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" letter-spacing="0.4">EKSEMPEL 2: BALANSE PÅ DUMPEHUSKA (∑τ = 0)</text>
+    <!-- Vippepunkt / trekant -->
+    <polygon points="340,136 318,186 362,186" fill="rgba(251, 191, 36, 0.22)" stroke="#FBBF24" stroke-width="2"/>
+    <line x1="295" y1="186" x2="385" y2="186" stroke="#94A3B8" stroke-width="2"/>
+    <text x="340" y="203" fill="#FDE68A" font-family="Georgia, serif" font-size="13" font-weight="700" text-anchor="middle">O (vippepunkt)</text>
+    <!-- Planke -->
+    <rect x="115" y="124" width="450" height="12" rx="6" fill="#475569" stroke="#CBD5E1" stroke-width="1.4"/>
+    <circle cx="340" cy="130" r="4.5" fill="#FBBF24"/>
+    <!-- Person A (venstre, x=205 => 135px = 1.5 m) -->
+    <rect x="175" y="84" width="60" height="40" rx="8" fill="rgba(124, 238, 255, 0.18)" stroke="#7CEEFF" stroke-width="1.8"/>
+    <text x="205" y="109" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="middle">60 kg</text>
+    <!-- Kraftpil A nedover -->
+    <line x1="205" y1="136" x2="205" y2="195" stroke="#7CEEFF" stroke-width="3" marker-end="url(#k4Cyan)"/>
+    <text x="142" y="170" fill="#7CEEFF" font-family="Georgia, serif" font-size="13" font-weight="700" text-anchor="middle">F_A = m_A · g</text>
+    <text x="142" y="186" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="11" text-anchor="middle">(≈ 589 N)</text>
+    <!-- Rotasjonspil A (mot klokka +) -->
+    <path d="M 136 104 A 34 34 0 0 0 132 152" fill="none" stroke="#7CEEFF" stroke-dasharray="4 3" stroke-width="2" marker-end="url(#k4Cyan)"/>
+    <text x="86" y="124" fill="#7CEEFF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">+τ_A</text>
+    <text x="86" y="140" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" text-anchor="middle">(mot klokka)</text>
+    <!-- Person B (høyre, x=520 => 180px = 2.0 m) -->
+    <rect x="490" y="88" width="60" height="36" rx="8" fill="rgba(244, 114, 182, 0.18)" stroke="#F472B6" stroke-width="1.8"/>
+    <text x="520" y="111" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" text-anchor="middle">45 kg</text>
+    <!-- Kraftpil B nedover -->
+    <line x1="520" y1="136" x2="520" y2="184" stroke="#F472B6" stroke-width="3" marker-end="url(#k4Pink)"/>
+    <text x="582" y="168" fill="#F472B6" font-family="Georgia, serif" font-size="13" font-weight="700" text-anchor="middle">F_B = m_B · g</text>
+    <text x="582" y="184" fill="#FDA4AF" font-family="system-ui, -apple-system, sans-serif" font-size="11" text-anchor="middle">(≈ 441 N)</text>
+    <!-- Rotasjonspil B (med klokka -) -->
+    <path d="M 594 104 A 34 34 0 0 1 598 152" fill="none" stroke="#F472B6" stroke-dasharray="4 3" stroke-width="2" marker-end="url(#k4Pink)"/>
+    <text x="636" y="124" fill="#F472B6" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle">−τ_B</text>
+    <text x="636" y="140" fill="#FDA4AF" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" text-anchor="middle">(med klokka)</text>
+    <!-- Avstandslinjer over planken -->
+    <line x1="205" y1="62" x2="340" y2="62" stroke="#7CEEFF" stroke-width="1.5"/>
+    <line x1="205" y1="56" x2="205" y2="68" stroke="#7CEEFF" stroke-width="1.5"/>
+    <line x1="340" y1="56" x2="340" y2="68" stroke="#FBBF24" stroke-width="1.5"/>
+    <text x="272" y="54" fill="#7CEEFF" font-family="Georgia, serif" font-size="13" font-weight="700" text-anchor="middle">r_A = 1,5 m</text>
+    <line x1="340" y1="62" x2="520" y2="62" stroke="#F472B6" stroke-width="1.5"/>
+    <line x1="520" y1="56" x2="520" y2="68" stroke="#F472B6" stroke-width="1.5"/>
+    <text x="430" y="54" fill="#F472B6" font-family="Georgia, serif" font-size="13" font-weight="700" text-anchor="middle">r_B = x = 2,0 m</text>
+    <!-- Bunnlinje med ligning -->
+    <rect x="45" y="216" width="590" height="34" rx="9" fill="rgba(255, 255, 255, 0.05)" stroke="rgba(144, 224, 239, 0.3)" stroke-width="1.2"/>
+    <text x="340" y="238" fill="#FFFFFF" font-family="Georgia, serif" font-size="13.5" text-anchor="middle">∑τ = r_A·m_A·g − x·m_B·g = 0   ⇒   x = (1,5 m · 60 kg) / 45 kg = 2,0 m</text>
+  </svg>
+</div>
+
+#### Steg-for-steg-løsning
+
+1. **Velg omdreiningspunkt $O$ midt i vippepunktet:** Hvorfor er det så smart? Fordi den ukjente normalkraften fra støtten virker rett i $O$ (med avstand $r = 0$) og gir **null** kraftmoment! Det samme gjør vekten til selve planken når den er jevn og har massesenteret rett over $O$.
+2. **Finn tyngdekraften og kraftmomentet fra Person A (venstre side):** Husk at kraftmoment krever en **kraft i newton** ($F = m \cdot g$, der $g = 9{,}81\text{ m/s}^2$ er tyngdeakselerasjonen – så $F_A = 60\text{ kg} \cdot 9{,}81\text{ m/s}^2 \approx 589\text{ N}$). Kraften drar rett ned ($90^\circ$ på planken) og prøver å vippe dumpehuska **mot klokka** ($+$):
+   $$
+   \tau_A = +r_A \cdot F_A = +r_A m_A g
+   $$
+3. **Finn tyngdekraften og kraftmomentet fra Person B (høyre side):** Tilsvarende er tyngdekraften $F_B = m_B \cdot g \approx 441\text{ N}$, som drar rett ned ($90^\circ$) og prøver å vippe dumpehuska **med klokka** ($-$):
+   $$
+   \tau_B = -x \cdot F_B = -x m_B g
+   $$
+4. **Sett summen av kraftmomentene lik null, løs symbolsk først, og sett inn tall med enheter:**
+   $$
+   \sum \tau = r_A m_A g - x m_B g = 0
+   $$
+   Her kan vi dele hele ligningen på tyngdeakselerasjonen $g$ *(fin bonus: balansepunktet er nøyaktig det samme på Månen som på Jorden!)*:
+   $$
+   r_A m_A = x m_B \quad \implies \quad x = \frac{r_A m_A}{m_B}
+   $$
+   Nå setter vi inn tallene med fulle enheter – og ser at $\text{kg}$ i teller og nevner strykes pent mot hverandre:
+   $$
+   x = \frac{1{,}5\text{ m} \cdot 60\text{ kg}}{45\text{ kg}} = \frac{90}{45}\text{ m} = 2{,}0\text{ m}
+   $$
+
+> **Fornuftssjekk:** Person B er lettere enn Person A ($45\text{ kg}$ mot $60\text{ kg}$), så Person B **må** sitte lenger ut fra midten ($2{,}0\text{ m}$ mot $1{,}5\text{ m}$) for å få like stor vridningsevne. Stemmer 100 % med magefølelsen!
+
+---
+
+### Eksempel 3: Skrå stang – se at alle tre metodene gir eksakt samme svar!
+
+En stang med lengde $L = 4{,}0\text{ m}$ er festet med et hengsel i bunnen $O = (0, 0)$, og stikker skrått opp mot høyre i vinkel **$30^\circ$** over bakken. Helt i ytterenden henger et lodd som drar rett nedover med kraften **$F = 100\text{ N}$**.
+
+**Oppgave:** Finn kraftmomentet fra loddet om hengselet $O$.
+
+---
+
+<div style="margin: 1.5rem 0; text-align: center;">
+  <svg viewBox="0 0 680 340" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram til Eksempel 3 av en 4 meter lang stang som står 30 grader over bakken med hengsel i origo O og en loddrett kraft på 100 N rett ned i ytterenden P = (2√3, 2). Figuren viser kraftarmen r vinkelrett = 2√3 m langs x-aksen, vinkelen 120 grader mellom forlenget r og F, samt en oversiktsboks som viser at kraftarm, formel og komponentform alle gir minus 200√3 newtonmeter.">
+    <defs>
+      <linearGradient id="km5Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#171436"/>
+        <stop offset="55%" stop-color="#1A1E42"/>
+        <stop offset="100%" stop-color="#10253B"/>
+      </linearGradient>
+      <marker id="k5Axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"/>
+      </marker>
+      <marker id="k5Cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#7CEEFF"/>
+      </marker>
+      <marker id="k5Pink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#F472B6"/>
+      </marker>
+    </defs>
+    <rect x="1" y="1" width="678" height="338" rx="14" fill="url(#km5Bg)" stroke="#7CEEFF" stroke-opacity="0.32" stroke-width="1.5"/>
+    <text x="340" y="27" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" letter-spacing="0.4">EKSEMPEL 3: SKRÅ STANG – ALLE TRE METODENE I ÉN FIGUR</text>
+    <!-- Akser (origo O ved x=68, y=255) -->
+    <line x1="48" y1="255" x2="405" y2="255" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#k5Axis)"/>
+    <line x1="68" y1="275" x2="68" y2="54" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#k5Axis)"/>
+    <text x="413" y="260" fill="#CBD5E1" font-family="Georgia, serif" font-size="14" font-style="italic">x</text>
+    <text x="68" y="46" fill="#CBD5E1" font-family="Georgia, serif" font-size="14" font-style="italic" text-anchor="middle">y</text>
+    <!-- Støttelinje for y = 2 m -->
+    <line x1="68" y1="140" x2="267" y2="140" stroke="rgba(196, 181, 253, 0.35)" stroke-dasharray="4 4" stroke-width="1.3"/>
+    <line x1="63" y1="140" x2="73" y2="140" stroke="#C4B5FD" stroke-width="1.6"/>
+    <text x="58" y="144" fill="#C4B5FD" font-family="Georgia, serif" font-size="12.5" text-anchor="end">y = 2 m</text>
+    <!-- Rotasjonsmerke i øvre venstre åpne felt -->
+    <rect x="96" y="56" width="144" height="46" rx="10" fill="rgba(244, 114, 182, 0.10)" stroke="rgba(244, 114, 182, 0.42)" stroke-width="1.3"/>
+    <path d="M 110 73 A 11 11 0 1 1 119 90" fill="none" stroke="#F472B6" stroke-width="2.2" marker-end="url(#k5Pink)"/>
+    <text x="142" y="75" fill="#F472B6" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700">Med klokka</text>
+    <text x="142" y="92" fill="#FDA4AF" font-family="Georgia, serif" font-size="11.5">⇒ negativt (−)</text>
+    <!-- Forlengelse av posisjonsvektor r forbi P(267, 140) i 30 grader -->
+    <line x1="267" y1="140" x2="332" y2="102.5" stroke="rgba(124, 238, 255, 0.55)" stroke-dasharray="5 4" stroke-width="1.8" marker-end="url(#k5Cyan)"/>
+    <text x="338" y="98" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-style="italic">forlenget r</text>
+    <!-- Virkelinje rett ned fra P(267, 140) til x-aksen (267, 255) -->
+    <line x1="267" y1="140" x2="267" y2="274" stroke="rgba(244, 114, 182, 0.48)" stroke-dasharray="5 4" stroke-width="1.7"/>
+    <text x="278" y="242" fill="#FDA4AF" font-family="system-ui, -apple-system, sans-serif" font-size="11">Virkelinje</text>
+    <!-- Kraftarmen r_perp i gull langs x-aksen fra O(68,255) til H(267,255) -->
+    <line x1="68" y1="255" x2="267" y2="255" stroke="#FBBF24" stroke-width="3.6"/>
+    <!-- 90-graders hjørne ved H(267, 255) -->
+    <path d="M 255 255 L 255 243 L 267 243" fill="none" stroke="#FBBF24" stroke-width="1.6"/>
+    <text x="168" y="282" fill="#FBBF24" font-family="Georgia, serif" font-size="13" font-weight="700" text-anchor="middle">r⊥ = L cos 30° = 2√3 m</text>
+    <text x="168" y="299" fill="#FDE68A" font-family="system-ui, -apple-system, sans-serif" font-size="11" text-anchor="middle">(kraftarm ≈ 3,46 m)</text>
+    <!-- Vinkelbue 30 grader ved O -->
+    <path d="M 122 255 A 54 54 0 0 0 114.8 228" fill="none" stroke="#7CEEFF" stroke-width="1.8"/>
+    <text x="131" y="244" fill="#7CEEFF" font-family="Georgia, serif" font-size="13.5" font-weight="700">30°</text>
+    <!-- Selve stangen / posisjonsvektoren r fra O(68,255) til P(267,140) -->
+    <line x1="68" y1="255" x2="262" y2="143" stroke="#7CEEFF" stroke-width="4.5" stroke-linecap="round"/>
+    <text x="155" y="185" fill="#7CEEFF" font-family="Georgia, serif" font-size="14" font-weight="700" text-anchor="end">L = 4,0 m</text>
+    <!-- Vinkelbue theta = 120 grader mellom forlenget r og F ved P(267, 140) -->
+    <path d="M 296.4 123 A 34 34 0 0 1 267 174" fill="none" stroke="#FBBF24" stroke-width="2"/>
+    <text x="307" y="157" fill="#FBBF24" font-family="Georgia, serif" font-size="13.5" font-weight="700">θ = 120°</text>
+    <!-- Kraftpil F = 100 N rett ned fra P(267, 140) -->
+    <line x1="267" y1="140" x2="267" y2="220" stroke="#F472B6" stroke-width="3.5" marker-end="url(#k5Pink)"/>
+    <text x="279" y="206" fill="#F472B6" font-family="Georgia, serif" font-size="14" font-weight="700">F = 100 N</text>
+    <!-- Hengsel O og ytterende P -->
+    <circle cx="68" cy="255" r="5.5" fill="#FBBF24" stroke="#171436" stroke-width="1.6"/>
+    <text x="54" y="274" fill="#CBD5E1" font-family="Georgia, serif" font-size="13.5" font-weight="700">O</text>
+    <circle cx="267" cy="140" r="5" fill="#FFFFFF" stroke="#171436" stroke-width="1.5"/>
+    <text x="256" y="128" fill="#FFFFFF" font-family="Georgia, serif" font-size="13" font-weight="700" text-anchor="end">P = (2√3, 2)</text>
+    <!-- Oppsummeringsboks til høyre -->
+    <rect x="436" y="48" width="224" height="274" rx="12" fill="rgba(255, 255, 255, 0.05)" stroke="rgba(144, 224, 239, 0.3)" stroke-width="1.3"/>
+    <text x="548" y="72" fill="#90E0EF" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">ALLE 3 METODENE</text>
+    <text x="450" y="98" fill="#FBBF24" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">1. Kraftarm (raskest):</text>
+    <text x="450" y="116" fill="#E2E8F0" font-family="Georgia, serif" font-size="12">r⊥ = 4 cos 30° = 2√3 m</text>
+    <text x="450" y="134" fill="#CBD5E1" font-family="Georgia, serif" font-size="12">τ_z = −(2√3)(100)</text>
+    <text x="450" y="162" fill="#7CEEFF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">2. Formel (r F sin θ):</text>
+    <text x="450" y="180" fill="#E2E8F0" font-family="Georgia, serif" font-size="12">θ = 30° + 90° = 120°</text>
+    <text x="450" y="198" fill="#CBD5E1" font-family="Georgia, serif" font-size="12">τ_z = −4 · 100 · sin 120°</text>
+    <text x="450" y="226" fill="#C4B5FD" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">3. Komponenter (xF_y − yF_x):</text>
+    <text x="450" y="244" fill="#E2E8F0" font-family="Georgia, serif" font-size="12">r = (2√3, 2),  F = (0, −100)</text>
+    <text x="450" y="262" fill="#CBD5E1" font-family="Georgia, serif" font-size="12">τ_z = (2√3)(−100) − (2)(0)</text>
+    <!-- Felles svarboks nederst -->
+    <rect x="448" y="278" width="200" height="34" rx="8" fill="rgba(124, 238, 255, 0.14)" stroke="#7CEEFF" stroke-width="1.3"/>
+    <text x="548" y="299" fill="#FFFFFF" font-family="Georgia, serif" font-size="12.5" font-weight="700" text-anchor="middle">Alle gir: −200√3 ≈ −346 N·m</text>
+  </svg>
+</div>
+
+---
+
+La oss løse **akkurat denne ene oppgaven** på alle tre måtene, så du ser hvor mye arbeid kraftarm-trikset sparer deg for!
+
+#### Måte 1: Kraftarm-metoden (Metode C – raskest!)
+Kraften på $100\text{ N}$ peker **rett nedover** (loddrett). Da er virkelinjen bare en loddrett linje rett ned fra spissen av stangen! Hvor langt vannrett unna hengselet $O$ ligger spissen av stangen?
+
+Fra rettvinklet trekant er den vannrette avstanden:
+
+$$
+r_\perp = L\cos 30^\circ = 4{,}0 \cdot \frac{\sqrt{3}}{2} = 2\sqrt{3}\text{ m} \approx 3{,}46\text{ m}
+$$
+
+Loddet drar stangen **med klokka** (negativt), så vi ganger rett og slett kraftarmen med kraften:
+
+$$
+\tau_z = -r_\perp F = -\big(2\sqrt{3}\text{ m}\big)(100\text{ N}) = -200\sqrt{3}\text{ N}\cdot\text{m} \approx -346\text{ N}\cdot\text{m}
+$$
+
+#### Måte 2: Direkte med formelen $\tau = r F \sin\theta$ (Metode A)
+Stangen $\mathbf{r}$ peker $30^\circ$ *over* vannrett, mens kraften $\mathbf{F}$ peker $90^\circ$ *under* vannrett (rett ned). Vinkelen mellom pilene $\mathbf{r}$ og $\mathbf{F}$ er derfor $\theta = 30^\circ + 90^\circ = 120^\circ$!
+
+$$
+|\tau| = L F \sin 120^\circ = (4{,}0)(100)\left(\frac{\sqrt{3}}{2}\right) = 200\sqrt{3}\text{ N}\cdot\text{m} \approx 346\text{ N}\cdot\text{m}
+$$
+
+Med minus for med-klokka rotasjon: **$\tau_z = -200\sqrt{3}\text{ N}\cdot\text{m} \approx -346\text{ N}\cdot\text{m}$** – nøyaktig det samme!
+
+#### Måte 3: 2D-kryssprodukt på komponentform ($\tau_z = x F_y - y F_x$)
+Posisjonen til tuppen av stangen er:
+
+$$
+\mathbf{r} = (L\cos 30^\circ,\ L\sin 30^\circ) = (2\sqrt{3},\ 2)\text{ m}
+$$
+
+Kraften som peker rett ned er $\mathbf{F} = (0,\ -100)\text{ N}$. Vi setter rett inn i $\tau_z = x F_y - y F_x$:
+
+$$
+\tau_z = (2\sqrt{3})(-100) - (2)(0) = -200\sqrt{3}\text{ N}\cdot\text{m} \approx -346\text{ N}\cdot\text{m}
+$$
+
+**Alle tre metodene lander på prikk likt svar – og komponentformelen ga oss til og med minustegnet helt automatisk!**
+
+---
+
+### Eksempel 4: Fullt 3D-kraftmoment med kryssprodukt (universitetsnivå!)
+
+En kraft $\mathbf{F} = (2\hat{x} + 5\hat{y} - 1\hat{z})\text{ N}$ angriper en partikkel i posisjonen $\mathbf{r} = (3\hat{x} - 1\hat{y} + 2\hat{z})\text{ m}$ målt fra origo $O$. Finn kraftmoment-vektoren $\boldsymbol{\tau} = \mathbf{r} \times \mathbf{F}$!
+
+#### Steg 1: Sett opp $3 \times 3$-determinanten (husk $\mathbf{r}$ på rad 2 og $\mathbf{F}$ på rad 3!)
+
+$$
+\boldsymbol{\tau} = \mathbf{r} \times \mathbf{F} = \det\begin{bmatrix} \hat{x} & \hat{y} & \hat{z} \\ 3 & -1 & 2 \\ 2 & 5 & -1 \end{bmatrix}
+$$
+
+#### Steg 2: Regn ut hver komponent rolig (pass på minustegnet foran $\hat{y}$-leddet!)
+
+* **$\hat{x}$-komponenten:** $(-1)(-1) - (2)(5) = 1 - 10 = -9$
+* **$\hat{y}$-komponenten:** $-\big[(3)(-1) - (2)(2)\big] = -\big[-3 - 4\big] = -(-7) = +7$
+* **$\hat{z}$-komponenten:** $(3)(5) - (-1)(2) = 15 - (-2) = +17$
+
+Dermed er kraftmoment-vektoren:
+
+$$
+\boldsymbol{\tau} = (-9\hat{x} + 7\hat{y} + 17\hat{z})\text{ N}\cdot\text{m}
+$$
+
+#### Steg 3: Proff kontrollsjekk med prikkproduktet!
+Fordi kryssproduktet $\boldsymbol{\tau} = \mathbf{r} \times \mathbf{F}$ **alltid** må stå vinkelrett på både $\mathbf{r}$ og $\mathbf{F}$, må begge prikkproduktene bli eksakt **$0$**:
+
+* $\boldsymbol{\tau} \cdot \mathbf{r} = (-9)(3) + (7)(-1) + (17)(2) = -27 - 7 + 34 = 0$ *(stemmer!)*
+* $\boldsymbol{\tau} \cdot \mathbf{F} = (-9)(2) + (7)(5) + (17)(-1) = -18 + 35 - 17 = 0$ *(stemmer!)*
+
+Hvis du noen gang lurer på om du gjorde en fortegnsfeil i et 3D-kryssprodukt på eksamen, avslører denne to-sekunders-sjekken det umiddelbart!
+
+---
+
+## Del 6: Veikartet videre – Oversettelsestabellen til rotasjon
+
+Du husker kanskje at nesten hele rotasjonsmekanikken (kraftmoment, treghetsmoment, vinkelhastighet og spinn) kan virke overveldende fordi det dukker opp så mange nye greske bokstaver på én gang.
+
+Men her er den beste hemmeligheten i hele kapittelet: **det er egentlig ingen helt nye naturlover – det er bare de gamle, kjente lovene fra rettlinjet bevegelse oversatt til rotasjon!**
+
+Tabellen under er «ordboken» du nå bygger grunnmuren rundt, side for side:
+
+| Rettlinjet bevegelse (du kan allerede!) | Rotasjonsbevegelse (det vi bygger nå!) | Hva det betyr |
+| :--- | :--- | :--- |
+| Posisjon **$x$** | Vinkel **$\theta$** *(eller $\phi$)* | Hvor langt objektet har rotert (i radianer) |
+| Fart **$v = \dot{x}$** | Vinkelhastighet **$\omega = \dot{\theta}$** | Hvor fort det snurrer ($\text{rad/s}$) |
+| Akselerasjon **$a = \ddot{x}$** | Vinkelakselerasjon **$\alpha = \ddot{\theta}$** | Hvor fort snurringen øker eller bremser ($\text{rad/s}^2$) |
+| Masse / treghet **$m$** | **Treghetsmoment $I$** | Motstand mot å bli satt i rotasjon – avhenger av *hvordan massen er fordelt*! |
+| Kraft **$\mathbf{F}$** | **Kraftmoment $\boldsymbol{\tau}$ *(eller $\boldsymbol{\Gamma}$)* = $\mathbf{r} \times \mathbf{F}$** | **Du er her!** Vridningsevnen som skaper rotasjon |
+| Bevegelsesmengde **$\mathbf{p} = m\mathbf{v}$** | **Dreieimpuls / spinn $\mathbf{L} = \mathbf{r} \times \mathbf{p}$** *(og $L = I\omega$)* | «Rotasjons-futt» – bevart når netto ytre kraftmoment er null! |
+| Newtons 2. lov **$\mathbf{F} = m\mathbf{a} = \dot{\mathbf{p}}$** | **Rotasjonsloven $\boldsymbol{\Gamma} = I\boldsymbol{\alpha} = \dot{\mathbf{L}}$** | Netto kraftmoment gir vinkelakselerasjon og endrer spinn! |
+| Kinetisk energi **$K = \frac{1}{2}mv^2$** | **Rotasjonsenergi $K_{\text{rot}} = \frac{1}{2}I\omega^2$** | Bevegelsesenergi lagret i selve spinnet |
+
+*(Vil du allerede se hvordan kraftmoment henger sammen med statikk og dreieimpuls $\dot{\mathbf{L}} = \boldsymbol{\Gamma}^{\text{ext}}$ i læreboken til Taylor, kan du kikke innom [forberedelsen til første forelesning](klassisk-mekanikk-forberedelse-forste-forelesning.qmd) etterpå – nå gir alt der dobbelt så mye mening!)*
+
+---
+
+## Egne notater og oppgaver fra YouTube
+
+*(Klar for påfyll! Etter hvert som jeg ser videoer på YouTube om kraftmoment og løser oppgaver, fyller jeg på med egne notater og utregnede eksempler her.)*
+
+<!-- LIM INN YOUTUBE-NOTATER OM KRAFTMOMENT HER -->
+
+---
+
+## Hurtigoppsummering – Kraftmoment
+
+| Begrep / regel | Formel / symbol | Det viktigste å huske |
+| :--- | :--- | :--- |
+| **Definisjon (vektor)** | $\boldsymbol{\tau} = \mathbf{r} \times \mathbf{F}$ *(Taylor: $\boldsymbol{\Gamma} = \mathbf{r} \times \mathbf{F}$)* | Alltid **$\mathbf{r}$ først, så $\mathbf{F}$** ($\mathbf{r}$ peker fra omdreiningspunkt $O$ ut til kraftens angrepspunkt). |
+| **Størrelse (tre måter)** | $\tau = r F \sin\theta = r F_\perp = r_\perp F$ | Bruk $r F_\perp$ når du splitter kraften, eller **kraftarmen** $r_\perp$ (vinkelrett avstand til virkelinjen) når kraften er loddrett/vannrett! |
+| **Null kraftmoment** | $\theta = 0^\circ,\ 180^\circ$ eller $r = 0$ | Krefter som peker rett gjennom omdreiningspunktet $O$ skaper **null** rotasjon – kjempesmart å plassere $O$ der ukjente krefter virker! |
+| **Fortegn i 2D** | Mot klokka $= +$ ($\odot$ ut)<br>Med klokka $= -$ ($\otimes$ inn) | Bruk **høyrehåndsregelen** (flaskekork-trikset: mot klokka kommer ut mot deg!). |
+| **Komponentform (2D)** | $\tau_z = x F_y - y F_x$ | Gir både riktig tall og riktig fortegn helt automatisk uten å finne $\theta$. |
+| **Enhet** | $\text{N}\cdot\text{m}$ | Skriv **aldri joule ($\text{J}$)** for kraftmoment – kraftmoment er en vektor, ikke energi! |
+| **Rotasjonslikevekt** | $\sum \tau_i = 0$ | Summen av alle med-klokka og mot-klokka kraftmomenter utligner hverandre. |
+
+---
+
+[← Tilbake til Klassisk mekanikk (FYS1105)](fys1105.qmd) | [Se også: Strategi, statikk og dreieimpuls (Taylor 3.4–3.5) →](klassisk-mekanikk-forberedelse-forste-forelesning.qmd) | [Tilbake til Fagene mine](fag.qmd)

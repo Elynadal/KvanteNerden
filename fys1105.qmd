@@ -92,6 +92,36 @@ Hvorfor klassisk mekanikk er viktig, seks-stegs-strategien for problemløsning, 
 
 ---
 
+## Rotasjon – Kraftmoment, treghetsmoment og spinn
+
+Her bygger jeg opp rotasjonsmekanikken helt fra bunnen av – med introduksjoner, diagrammer og egne notater fra videoer og oppgaver:
+
+::: {.forside-kort-grid}
+
+::: {.forside-kort}
+[Rotasjon · Del 1 · Intro klar]{.kort-tag}
+
+[Kraftmoment – helt fra bunnen av](kraftmoment-intro.qmd){.kort-tittel}
+
+Skiftenøkkel-intuisjon, de tre måtene å regne ut kraftmoment på (formel, vinkelrett kraft og kraftarm), høyrehåndsregelen, 3D-kryssprodukt, fire eksempler og rotasjons-ordboken.
+
+[Åpne Kraftmoment →](kraftmoment-intro.qmd){.kort-knapp}
+:::
+
+::: {.forside-kort}
+[Rotasjon · Del 2 · Kommer snart]{.kort-tag .kort-tag-snart}
+
+[Vinkelhastighet, treghetsmoment og spinn](#sentrale-temaer-og-notater){.kort-tittel}
+
+Neste steg i grunnmuren: vinkelhastighet ($\omega$), vinkelakselerasjon ($\alpha$), treghetsmoment ($I$) og hvordan kraftmoment driver rotasjon og spinn ($\mathbf{L}$).
+
+[Se planen under ↓](#sentrale-temaer-og-notater){.kort-knapp}
+:::
+
+:::
+
+---
+
 ## Sentrale temaer og notater
 
 - [Forberedelse – Del 1: Vektorer, kraftmoment, derivasjon og Newtons lover](klassisk-mekanikk-forberedelse.qmd)
