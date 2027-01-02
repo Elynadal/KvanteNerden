@@ -16,11 +16,11 @@ Her samler jeg notater, steg-for-steg-forklaringer, matematiske forberedelser og
 ::: {.forside-kort}
 ![](images/fys1105-bilde.jpg){fig-alt="Klassisk fysikklaboratorium med gyroskop i messing, fjærpendler, skråplan, notatbøker og krittavle med formler som L = T - V." class="kort-bilde"}
 
-[FYS1105 · 5 deler klare]{.kort-tag}
+[FYS1105 · Forberedelser klare]{.kort-tag}
 
 [Klassisk mekanikk (FYS1105)](fys1105.qmd){.kort-tittel}
 
-Vektorregning, Newtons lover, polarkoordinater, statikk, dreieimpuls og bevaringslover – fire grundige forberedelsesdeler før Lagrange- og Hamilton-formalisme.
+Vektorregning, Newtons lover, polarkoordinater, statikk, dreieimpuls og bevaringslover – flere grundige forberedelsesdeler før Lagrange- og Hamilton-formalisme.
 
 [Åpne FYS1105 →](fys1105.qmd){.kort-knapp}
 :::

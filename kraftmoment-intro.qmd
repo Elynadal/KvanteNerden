@@ -662,9 +662,8 @@ Tabellen under er «ordboken» du nå bygger grunnmuren rundt, side for side:
 
 ## Egne notater og oppgaver fra YouTube
 
-*(Klar for påfyll! Etter hvert som jeg ser videoer på YouTube om kraftmoment og løser oppgaver, fyller jeg på med egne notater og utregnede eksempler her.)*
 
-<!-- LIM INN YOUTUBE-NOTATER OM KRAFTMOMENT HER -->
+- **[Walter Lewin – Spinn, kraftmoment og bevaring av spinn (forelesningsnotater) →](spinn-kraftmoment-walter-lewin.qmd)**
 
 ---
 
@@ -682,4 +681,4 @@ Tabellen under er «ordboken» du nå bygger grunnmuren rundt, side for side:
 
 ---
 
-[← Tilbake til Klassisk mekanikk (FYS1105)](fys1105.qmd) | [Se også: Strategi, statikk og dreieimpuls (Taylor 3.4–3.5) →](klassisk-mekanikk-forberedelse-forste-forelesning.qmd) | [Tilbake til Fagene mine](fag.qmd)
+[← Tilbake til Klassisk mekanikk (FYS1105)](fys1105.qmd) | [Neste: Spinn og dreieimpuls (intro) →](spinn-dreieimpuls-intro.qmd) | [Tilbake til Fagene mine](fag.qmd)

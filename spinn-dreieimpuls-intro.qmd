@@ -1,12 +1,12 @@
 ---
 title: "Spinn og dreieimpuls (Angular Momentum) – Helt fra bunnen av"
-description: "En grundig og visuell innføring i spinn / dreieimpuls (angular momentum) helt fra null: intuisjon, hvorfor en partikkel i rett linje har spinn, sammenhengen med kraftmoment, bevaring av spinn på dreiestolen og Walter Lewins sykkelhjul-triks, pluss fire fullt utregnede eksempler."
+description: "En grundig og visuell innføring i spinn / dreieimpuls (angular momentum) helt fra null: intuisjon, hvorfor en partikkel i rett linje har spinn, sammenhengen med kraftmoment, bevaring av spinn på dreiestolen og Walter Lewins sykkelhjultriks pluss fire fullt utregnede eksempler."
 image: images/fys1105-bilde.jpg
 image-alt: "Klassisk fysikklaboratorium med gyroskop i messing, fjærpendler, skråplan, notatbøker og krittavle med formler som L = T - V."
 ---
 
 ::: {.callout-note appearance="simple"}
-**Om kilder og arbeidsmåte:** Dette er min grunnmur og introduksjon til **spinn / dreieimpuls** (*angular momentum*) før jeg ser Walter Lewins MIT-forelesning på YouTube om *Torque, Angular Momentum and Conservation of Angular Momentum*. Her bygger jeg hele forståelsen helt fra bunnen av sammen med Gemini – og fyller på med egne video-notater nederst på siden etterpå.
+**Om kilder og arbeidsmåte:** Dette er min grunnmur og introduksjon til **spinn / dreieimpuls** (*angular momentum*) som forberedelse til Walter Lewins MIT-forelesning på YouTube om *Torque, Angular Momentum and Conservation of Angular Momentum*. Her bygger jeg hele forståelsen helt fra bunnen av sammen med Gemini – og fyller på med egne video-notater nederst på siden etterpå.
 :::
 
 På [forrige side om kraftmoment](kraftmoment-intro.qmd) ble vi kjent med **kraftens rotasjons-tvilling** ($\boldsymbol{\tau} = \mathbf{r} \times \mathbf{F}$). Nå møter vi den andre hovedpersonen i hele rotasjonsfysikken – selve tvillingen til **bevegelsesmengde** ($\mathbf{p} = m\mathbf{v}$):
@@ -373,7 +373,7 @@ Når du trekker de tunge vektene inn mot kroppen, blir avstanden $r$ mye mindre 
 
 ### 2. Walter Lewins berømte sykkelhjul-triks (forstå det FØR han gjør det!)
 
-I forelesningen gjør Walter Lewin et eksperiment som ser ut som ren magi hvis man ikke tenker med **vektorer** – men som blir 100 % krystallklart på ti sekunder når du følger pilene:
+I en annen forelesning gjør Walter Lewin et eksperiment som ser ut som ren magi hvis man ikke tenker med **vektorer** – men som blir 100 % krystallklart på ti sekunder når du følger pilene:
 
 1. **Før snuing:** En person sitter helt stille på en friksjonsfri dreiestol og holder et raskt snurrende sykkelhjul vannrett foran seg (sett ovenfra snurrer hjulet **mot klokka**).
    * Hjulet har spinn **$\mathbf{L}_{\text{hjul}} = +L_0$** rett **opp** ($+\hat{z}$).
@@ -491,7 +491,7 @@ $$
 En partikkel med masse $m = 3{,}0\text{ kg}$ flyr snorrett mot høyre langs linjen $y = 4{,}0\text{ m}$ med konstant fart $\mathbf{v} = (5{,}0\hat{x} + 0\hat{y})\text{ m/s}$. Finn spinnet $\boldsymbol{\ell}$ om origo $O = (0, 0)$ i det øyeblikket partikkelen passerer punktet $P = (2{,}0\text{ m},\ 4{,}0\text{ m})$.
 
 <div style="margin: 1.5rem 0; text-align: center;">
-  <svg viewBox="0 0 680 340" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" role="img" aria-label="Diagram til Eksempel 2 av en partikkel på 3,0 kg som flyr rett mot høyre langs linjen y = 4,0 m med bevegelsesmengde p = (15, 0) kg m/s. Ved punktet P = (2,0 m, 4,0 m) vises posisjonsvektoren r fra origo O, den vinkelrette avstanden r_perp = y = 4,0 m langs y-aksen, x = 2,0 m som faller bort, med-klokka retning inn i skjermen, og en oversiktsboks med både geometrisk utregning og 2D-kryssprodukt som begge gir -60 kg m^2/s.">
+  <svg viewBox="0 0 680 340" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram til Eksempel 2 av en partikkel på 3,0 kg som flyr rett mot høyre langs linjen y = 4,0 m med bevegelsesmengde p = (15, 0) kg m/s. Ved punktet P = (2,0 m, 4,0 m) vises posisjonsvektoren r fra origo O, den vinkelrette avstanden r_perp = y = 4,0 m langs y-aksen, x = 2,0 m som faller bort, med-klokka retning inn i skjermen, og en oversiktsboks med både geometrisk utregning og 2D-kryssprodukt som begge gir -60 kg m^2/s.">
     <defs>
       <linearGradient id="spEx2Bg" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stop-color="#171436"/>
@@ -641,7 +641,7 @@ $$
 En friksjonsfri karusellplate har treghetsmoment $I_{\text{plate}} = 40\text{ kg}\cdot\text{m}^2$ og radius $R = 2{,}0\text{ m}$. Den snurrer jevnt med $\omega_1 = 3{,}0\text{ rad/s}$. Plutselig slippes en tung sekk med masse $m = 5{,}0\text{ kg}$ rett ovenfra (loddrett ned) og lander helt ytterst på kanten ($r = 2{,}0\text{ m}$), der den blir liggende fast. Hva blir den nye vinkelhastigheten $\omega_2$?
 
 <div style="margin: 1.5rem 0; text-align: center;">
-  <svg viewBox="0 0 680 344" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" role="img" aria-label="Før- og etter-diagram for Eksempel 4 med en friksjonsfri karusellplate som fanger en 5,0 kg sekk på kanten ved R = 2,0 m. Før landing har platen I_1 = 40 kg m^2, vinkelhastighet 3,0 rad/s, spinn 120 kg m^2/s og energi 180 J, mens sekken faller rett ned med spinn 0. Etter landing gir sekken et ekstra treghetsmoment m R^2 = 20 kg m^2 slik at samlet I_2 = 60 kg m^2 og farten synker til 2,0 rad/s. Spinnet er fortsatt 120 kg m^2/s, mens kinetisk energi synker til 120 J fordi 60 J går tapt som varme i friksjonen.">
+  <svg viewBox="0 0 680 344" style="width: 100%; max-width: 680px; height: auto; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Før- og etter-diagram for Eksempel 4 med en friksjonsfri karusellplate som fanger en 5,0 kg sekk på kanten ved R = 2,0 m. Før landing har platen I_1 = 40 kg m^2, vinkelhastighet 3,0 rad/s, spinn 120 kg m^2/s og energi 180 J, mens sekken faller rett ned med spinn 0. Etter landing gir sekken et ekstra treghetsmoment m R^2 = 20 kg m^2 slik at samlet I_2 = 60 kg m^2 og farten synker til 2,0 rad/s. Spinnet er fortsatt 120 kg m^2/s, mens kinetisk energi synker til 120 J fordi 60 J går tapt som varme i friksjonen.">
     <defs>
       <linearGradient id="spEx4Bg" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stop-color="#171436"/>
@@ -771,7 +771,7 @@ Mens du ser forelesningen på YouTube, legg merke til disse fem klassiske øyebl
 
 ## Egne notater fra Walter Lewins forelesning
 
-- **[Walter Lewin – Spinn, kraftmoment og bevaring av spinn (forelesningsnotater, Del 1) →](spinn-kraftmoment-walter-lewin.qmd)**
+- **[Walter Lewin – Spinn, kraftmoment og bevaring av spinn (forelesningsnotater) →](spinn-kraftmoment-walter-lewin.qmd)**
 
 
 ---
@@ -791,4 +791,4 @@ Mens du ser forelesningen på YouTube, legg merke til disse fem klassiske øyebl
 
 ---
 
-[← Forrige: Kraftmoment – helt fra bunnen av](kraftmoment-intro.qmd) | [Se også: Strategi, statikk og dreieimpuls (Taylor 3.4–3.5)](klassisk-mekanikk-forberedelse-forste-forelesning.qmd) | [Tilbake til Klassisk mekanikk (FYS1105)](fys1105.qmd)
+[← Forrige: Kraftmoment – helt fra bunnen av](kraftmoment-intro.qmd) | [Neste: Walter Lewin – Forelesningsnotater →](spinn-kraftmoment-walter-lewin.qmd) | [Tilbake til Klassisk mekanikk (FYS1105)](fys1105.qmd)

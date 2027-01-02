@@ -1,21 +1,23 @@
 ---
 title: "Walter Lewin – Spinn, kraftmoment og bevaring av spinn (Forelesningsnotater)"
-description: "Pedagogisk gjennomgang av notatene mine fra Walter Lewins MIT 8.01-forelesning om Angular Momentum, Torques and Conservation of Angular Momentum: referansepunkt Q, iboende vs. punktavhengig egenskap, fallende stein, Solen og Jorden, roterende skive og Ice Skater's Delight med sylinder-utregning."
+description: "Pedagogisk gjennomgang av notatene mine fra Walter Lewins MIT 8.01x-forelesning (Lect 20) om Angular Momentum, Torques and Conservation of Angular Momentum: referansepunkt Q, iboende vs. punktavhengig egenskap, fallende stein, Solen og Jorden, roterende skive og Ice Skater's Delight med sylinder-utregning."
 image: images/fys1105-bilde.jpg
 image-alt: "Klassisk fysikklaboratorium med gyroskop i messing, fjærpendler, skråplan, notatbøker og krittavle med formler som L = T - V."
 ---
 
 ::: {.callout-note appearance="simple"}
-**Om kilder og arbeidsmåte:** Dette notatet bygger på mine egne håndskrevne notater fra Walter Lewins MIT 8.01-forelesning *«Angular Momentum, Torques and Conservation of Angular Momentum»* på YouTube, og bygger rett videre på grunnmuren i [Kraftmoment – helt fra bunnen av](kraftmoment-intro.qmd) og [Spinn og dreieimpuls – helt fra bunnen av](spinn-dreieimpuls-intro.qmd). Her renskriver og pakker Gemini ut hvert steg og spørsmål jeg noterte underveis *(Del 1 – første halvdel av forelesningen)*.
+**Om kilder og arbeidsmåte:** Dette notatet bygger på mine egne håndskrevne notater fra Walter Lewins MIT 8.01x-forelesning [8.01x – Lect 20: Angular Momentum, Torques, Conservation of Angular Momentum](https://www.youtube.com/watch?v=sNaaL19opxw){target="_blank"} på YouTube (mekanikkdelen, frem til astronomidelen starter), og bygger rett videre på grunnmuren i [Kraftmoment – helt fra bunnen av](kraftmoment-intro.qmd) og [Spinn og dreieimpuls – helt fra bunnen av](spinn-dreieimpuls-intro.qmd). Her renskriver og pakker Gemini ut hvert steg, hver utledning og hvert spørsmål jeg noterte underveis i forelesningen.
 :::
 
-I denne første halvdelen av forelesningen tar Walter Lewin oss med fra definisjonen av spinn for én enkelt partikkel, via et av fysikkens mest tankevekkende skiller (hvorfor valg av punkt $Q$ betyr *alt*), over til planetbaner og utledningen av $\frac{d\vec{L}_Q}{dt} = \vec{\tau}_Q$, og helt frem til en roterende skive og det berømte dreiestol-eksperimentet **«Ice Skater's Delight»** – komplett med tall og sylinder-modell!
+I denne forelesningen tar Walter Lewin oss med hele veien fra definisjonen av spinn for én enkelt partikkel, via et av fysikkens mest tankevekkende skiller (hvorfor valg av referansepunkt $Q$ betyr *alt*), over til planetbaner og utledningen av $\frac{d\vec{L}_Q}{dt} = \vec{\tau}_Q$, og helt frem til en roterende skive og det berømte dreieskive-eksperimentet **«Ice Skater's Delight»** – komplett med tall og sylinder-modell!
+
+*Vil du følge med på tavlen og se live-eksperimentet samtidig som du leser? [Se hele forelesningen på YouTube →](https://www.youtube.com/watch?v=sNaaL19opxw){target="_blank"}*
 
 ---
 
-## Alle formlene fra første halvdel (samlet på ett sted)
+## Alle formlene fra forelesningen (samlet på ett sted)
 
-::: {.callout-important title="Formelboks – Walter Lewin (Del 1)"}
+::: {.callout-important title="Formelboks – Spinn og kraftmoment (Walter Lewin)"}
 
 | Størrelse / lov | Formel | Huskeregel |
 | :--- | :--- | :--- |
@@ -58,9 +60,9 @@ $$
 
 ---
 
-::: {.callout-tip title="Ditt eget spørsmål fra notatene: Hvorfor er bevegelsesmengde en iboende egenskap, mens spinn IKKE er det?"}
+::: {.callout-tip title="Spørsmål fra forelesningen: Hvorfor er bevegelsesmengde en iboende egenskap, mens spinn IKKE er det?"}
 
-I notatene dine stoppet du opp og skrev: *«momentum intrinsic property unlike angular momentum ??? Explain!»* – og det er et **helt sentralt** fysikkpoeng!
+Et av de viktigste poengene Walter Lewin løfter frem er forskjellen mellom *bevegelsesmengde* som en iboende egenskap (*intrinsic property*) og *spinn* som en punktavhengig størrelse:
 
 **1. Bevegelsesmengde ($\vec{p} = m\vec{v}$) er en iboende egenskap (*intrinsic property*):**
 En bil på $1000\text{ kg}$ som kjører østover i $20\text{ m/s}$ har bevegelsesmengden $\vec{p} = 20\,000\text{ kg}\cdot\text{m/s}$ østover. Punktum! Du trenger **ikke** å velge noe origo eller punkt $Q$ i rommet for å spørre hva bilens bevegelsesmengde er – enten du måler fra Oslo, Trondheim eller Månen (så lenge du står i samme referansesystem), er $m$ og $\vec{v}$ de samme, og bilen *eier* sin egen $\vec{p}$.
@@ -174,7 +176,7 @@ Hvis vi ser på Jordens bane om Solen $C$:
   $$
   |\vec{L}_C| = m|\vec{r}_C \times \vec{v}| = m r v = \text{konstant!}
   $$
-* **MEN – og dette er et superviktig poeng fra notatene dine:** Spinnet er **kun bevart om punktet $C$ (Solen)**! Velger du et annet referansepunkt **$Q$** et stykke unna Solen, er $\vec{L}_Q$ **ikke** bevart!
+* **MEN – og dette er et helt avgjørende poeng:** Spinnet er **kun bevart om punktet $C$ (Solen)**! Velger du et annet referansepunkt **$Q$** et stykke unna Solen, er $\vec{L}_Q$ **ikke** bevart!
 
 *Hvorfor det?* For å bevise det utleder Walter Lewin sammenhengen mellom spinn og kraftmoment rett på tavla!
 
@@ -303,14 +305,14 @@ $$
 
 På slutten av skive-utledningen nevner Walter Lewin et skikkelig kult skille (med **Jorden** som eksempel!):
 
-* **Egenrotasjon (*spin angular momentum*):** Når et symmetrisk legeme (som skiven, eller Jorden som snurrer rundt sin egen nord–sør-akse) roterer rundt en symmetriakse gjennom sitt eget massesenter $C$, gjelder **$\vec{L} = I_C\vec{\omega}$ alltid** – og det fantastiske er at for ren egenrotasjon **trenger du ikke engang å spesifisere et referansepunkt $Q$**! Det har samme verdi uansett hvilket punkt du velger!
+* **Egenrotasjon (*spin angular momentum*):** Når et symmetrisk legeme (som skiven, eller Jorden som snurrer rundt sin egen nord–sør-akse) roterer rundt en symmetriakse gjennom sitt eget massesenter $C$, gjelder **$\vec{L} = I_C\vec{\omega}$ alltid** – og det fantastiske er at for ren egenrotasjon **trenger du ikke engang å spesifisere et referansepunkt $Q$**! Det er en iboende egenskap og har samme verdi uansett hvilket punkt du velger!
 * **Banespinn (*orbital angular momentum*):** Når hele Jorden i tillegg farer i bane rundt Solen, kommer *banespinn* om Solen på toppen – og *den* delen avhenger av hvilket punkt du velger (akkurat som i Del 2)!
 
 :::
 
 ---
 
-## Del 4: «Ice Skater's Delight» – Walter Lewins dreiestol-utregning!
+## Del 4: «Ice Skater's Delight» – Walter Lewins dreieskive-utregning!
 
 Nå bruker Walter Lewin alt dette på sitt klassiske live-eksperiment: **«Ice Skater's Delight»**! En person med masse **$M = 75\text{ kg}$** står på en nesten friksjonsfri dreieskive og holder **to tunge vekter på $m = 1{,}8\text{ kg}$ hver** i hendene.
 
@@ -326,8 +328,8 @@ Når personen trekker armene inn mot kroppen, skjer det bare **indre krefter** m
 
 1. **Hva går ned med faktor 3 – og hva er konstant?**
    Når armene trekkes inn i regnestykket under, er det **treghetsmomentet $I$** som går **ned** med en faktor på $3$ (fra $4{,}5$ til $1{,}5$), og **vinkelhastigheten $\omega$** som går **opp** med en faktor på $3$ – mens selve **spinnet $L = I\omega$** forblir **100 % konstant** hele tiden!
-2. **Høyrehåndsregelen for retningen på $\vec{L}$:**
-   I notatene stod det *«$\vec{L} \uparrow$ goes up»*. Husk høyrehåndsregelen (flaskekork-trikset!): Når tommelen $\vec{L}$ peker rett **oppover** ($\uparrow$), krøller fingrene på høyre hånd **mot klokka** sett ovenfra! *(Hadde personen snurret med klokka sett ovenfra, ville tommelen $\vec{L}$ pekt rett nedover $\downarrow$.)*
+2. **Høyrehåndsregelen for retningen på $\vec{L}$ (sett ovenfra vs. nedenfra!):**
+   I forelesningen velger Walter Lewin å rotere **med klokka sett nedenfra** (*clockwise from below*) – som er nøyaktig det samme som **mot klokka sett ovenfra**! Med høyrehåndsregelen (flaskekork-trikset!) peker derfor spinnvektoren $\vec{L}$ rett **oppover** ($\uparrow$). *(Hadde han snurret med klokka sett ovenfra, ville tommelen $\vec{L}$ pekt rett nedover $\downarrow$.)*
 
 :::
 
@@ -450,9 +452,7 @@ Siden $I_{\text{ut}}\,\omega_{\text{ut}} = I_{\text{inn}}\,\omega_{\text{inn}}$,
 
 ---
 
-<!-- LIM INN ANDRE HALVDEL AV WALTER LEWIN HER -->
-
-## Hurtigoppsummering – Del 1 av Walter Lewins forelesning
+## Hurtigoppsummering – Walter Lewins forelesning
 
 | Tema i forelesningen | Nøkkelpoeng |
 | :--- | :--- |
@@ -461,7 +461,7 @@ Siden $I_{\text{ut}}\,\omega_{\text{ut}} = I_{\text{inn}}\,\omega_{\text{inn}}$,
 | **Solen og Jorden** | Tyngdekraften $\vec{F}$ peker rett mot Solen ($C$), så $\vec{\tau}_C = \vec{r}_C \times \vec{F} = \vec{0} \implies \vec{L}_C$ er bevart – **kun om $C$**, ikke om et annet punkt $Q$! |
 | **$\dfrac{d\vec{L}_Q}{dt} = \vec{\tau}_Q$** | Utledet med produktregelen for kryssprodukt ($\vec{v} \times \vec{p} = \vec{0}$). Kraftmoment endrer spinn; null kraftmoment bevarer spinn. |
 | **Roterende skive** | Summering av $L_{ci} = m_i r_{ic}^2 \omega$ gir $\vec{L}_{\text{skive}} = I_C \vec{\omega}$ der $I_C = \sum m_i r_{ic}^2$ er treghetsmomentet. |
-| **Egenrotasjon vs. banespinn** | Egenrotasjon (*spin angular momentum*) om symmetriakse gjennom massesenteret avhenger ikke av punkt $Q$, i motsetning til banespinn (*orbital*). |
+| **Egenrotasjon vs. banespinn** | Egenrotasjon (*spin angular momentum*) om symmetriakse gjennom massesenteret er en iboende egenskap og avhenger ikke av punkt $Q$, i motsetning til banespinn (*orbital*). |
 | **Ice Skater's Delight** | $M = 75\text{ kg}$, $R = 20\text{ cm} \implies I_{\text{inn}} = \frac{1}{2}MR^2 = 1{,}5\text{ kg}\cdot\text{m}^2$. Med to $1{,}8\text{ kg}$ vekter ved $90\text{ cm}$ blir $I_{\text{ut}} \approx 4{,}5\text{ kg}\cdot\text{m}^2$. Armer inn: $I$ ned $3\times \implies \omega$ opp $3\times$! |
 
 ---

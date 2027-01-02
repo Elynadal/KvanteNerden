@@ -94,7 +94,7 @@ Hva spinn egentlig er ($\mathbf{r} \times \mathbf{p}$ og $I\omega$), hvorfor ret
 
 [Spinn & kraftmoment – Forelesningsnotater](spinn-kraftmoment-walter-lewin.qmd){.kort-tittel}
 
-Samlet formelboks, iboende vs. punktavhengig egenskap, fallende stein, Solen og Jorden, roterende skive og full utregning av *Ice Skater's Delight* (Del 1).
+Samlet formelboks, iboende vs. punktavhengig egenskap, fallende stein, Solen og Jorden, roterende skive og full utregning av *Ice Skater's Delight*.
 
 [Åpne notatene →](spinn-kraftmoment-walter-lewin.qmd){.kort-knapp}
 :::

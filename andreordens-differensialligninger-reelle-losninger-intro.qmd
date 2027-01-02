@@ -4,6 +4,7 @@ description: "En pedagogisk og visuell innføring i andreordens lineære homogen
 image: images/diff-likning-del3-bilde.jpg
 image-alt: "Fantasikart over reisen gjennom andreordens differensialligninger med reelle røtter, fra Inngangsporten og Karakteristiske Forvandlings-Smien via Diskriminantpasset til to ulike reelle røtter, dobbeltrot og Startbetingelsenes Borg."
 ---
+
 ![](images/diff-likning-del3-bilde.jpg){fig-alt="Fantasikart over reisen gjennom andreordens differensialligninger med reelle røtter, fra Inngangsporten ay'' + by' + cy = 0, Gjetningsskogen y = e^(rt) og Karakteristiske Forvandlings-Smien ar^2 + br + c = 0, via Diskriminantpasset til Tilfelle 1 (to ulike reelle røtter) og Tilfelle 2 (dobbeltrot med t-broen), videre over Superposisjonens Bro til Startbetingelsenes Borg og Den Partikulære Havn." width="100%"}
 
 ::: {.callout-note appearance="simple"}
@@ -598,8 +599,8 @@ Det er nettopp denne balansen ingeniører regner seg frem til når de designer s
 
 ## Egne oppgaver fra CalcWorkshop
 
- [Ulike reelle røtter (CalcWorkshop-oppgaver) →](andreordens-differensialligninger-ulike-reelle-rotter.qmd) 
- 
+ - [Ulike reelle røtter (CalcWorkshop-oppgaver) →](andreordens-differensialligninger-ulike-reelle-rotter.qmd) 
+
 ---
 
 ## Hurtigoppsummering – andreordens homogene ligninger (reelle røtter)
